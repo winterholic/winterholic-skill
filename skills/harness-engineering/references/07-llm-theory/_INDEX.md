@@ -1,0 +1,10 @@
+# 07-llm-theory — LLM 거동의 학술 근거
+
+상위 [INDEX](../../INDEX.md)에서 들어온다. 한 줄 형식: 파일 — 핵심 한 줄. `키워드:` 뒤는 grep용 사용자 표현.
+
+- [context-engineering-principles](context-engineering-principles.md) — **"Good context engineering means finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome."** — 컨텍스트는 attention budget을 소모하는 유한 자원이며, 하네스의 모든 컴포넌트 결정(스킬·룰·훅·메모리)은 결국 이 키워드: context engineering, attention budget, 고신호 토큰
+- [context-rot-length-vs-performance](context-rot-length-vs-performance.md) — **컨텍스트가 길어지면 윈도우가 꽉 차기 한참 전부터 LLM 성능이 떨어진다.** "context window가 200K니까 다 넣어도 된다"는 흔한 가정은 거짓 — 모델은 토큰을 균일하게 처리하지 않는다. 따라서 프롬프트·FC 설계의 default는 "최대한 넣기"가 아니라 **고신호 토큰만 추려 넣기**다. 키워드: 컨텍스트 길수록 성능 떨어지나, context rot, 많이 넣을수록 좋은 거 아냐, 긴 프롬프트 트레이드오프, effective context length, lost in the middle
+- [function-calling-tool-design](function-calling-tool-design.md) — 공식 원칙은 "신입 팀원에게 설명하듯" 툴을 기술하고 **적을수록 낫다**는 것 — 학술 측정으로 "selectively reducing the number of tools available to LLMs significantly improves their function-calling performance"(arXiv:2411.15399). MCP 서버 도입 결정([[../05-decisi 키워드: FC/툴 프롬프트 설계 원칙, function calling 프롬프트, MCP 툴 너무 많아, 툴 개수 성능
+- [harness-academic-literature-2026](harness-academic-literature-2026.md) — 컴포넌트 이득은 조건부·비가산적이고 성숙 하네스 간 차이는 주로 토큰. 전부 preprint 키워드: 논문, 학술 근거, ablation, 하네스 효과, preprint; 스킬이 진짜 효과 있어?, SkillsBench, 하네스가 모델보다 중요?, 스킬 정리 기준; 하네스 관련 논문 있어, 학술 근거, harness disclosure
+- [harness-structure-vs-prose](harness-structure-vs-prose.md) — "하네스를 개선한다"가 프롬프트·문서를 다듬는 일을 뜻한다면 근거가 약하다. 이득을 분해 측정한 연구는 이득을 툴·미들웨어·장기 메모리에 국소화했고, 자기 개선 하네스에서 held-out 으로 전이된 것도 재시도·재실행·정지를 강제하는 구조였다. 근거는 독립 preprint 3건으로 늘었지만 각각 단일 연구다. 키워드: 프롬프트 다듬는 게 효과 있나, 하네스 어디에 투자해야, 구조 vs 문구, 2026 논문
+- [prompt-evaluation-methodology](prompt-evaluation-methodology.md) — LLM-as-judge는 인간 선호와 80%+ 일치하는 확장 가능한 평가법이지만 position·verbosity·self-enhancement 편향이 문서화돼 있다(Zheng 2023). 2026 preprint 들은 블라인드 조건에서 자기선호가 약하거나 사라지고 "내 것" 라벨 자체가 점수를 움직인다고 보고했다. 처방은 결정론적 채점 우선, LLM 은 필요할 때만, 저자 라벨을 숨기고 순 키워드: 프롬프트 완성도 평가, LLM-as-judge 편향, eval 설계, 같은 모델로 평가하면 안 되나

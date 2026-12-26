@@ -1,0 +1,346 @@
+{
+ "label": "old-r2-all",
+ "model": "sonnet",
+ "judge": "sonnet",
+ "split": "all",
+ "cases": 19,
+ "with": {
+  "pass": 27,
+  "runs": 38,
+  "rate": 0.711,
+  "cost": 4.613
+ },
+ "without": {
+  "pass": 26,
+  "runs": 38,
+  "rate": 0.684,
+  "cost": 2.801
+ },
+ "cost_usd": 7.414187399999999,
+ "claude_version": "2.1.352",
+ "rows": [
+  {
+   "id": "d01",
+   "with": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 8.5,
+    "cost": 0.3096
+   },
+   "without": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 5.5,
+    "cost": 0.7925
+   }
+  },
+  {
+   "id": "d02",
+   "with": {
+    "pass": 0,
+    "runs": 2,
+    "mean_score": 0.0,
+    "mean_turns": 6.0,
+    "cost": 0.3376
+   },
+   "without": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 1.0,
+    "cost": 0.1195
+   }
+  },
+  {
+   "id": "d03",
+   "with": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 6.5,
+    "cost": 0.4194
+   },
+   "without": {
+    "pass": 1,
+    "runs": 2,
+    "mean_score": 0.5,
+    "mean_turns": 1.0,
+    "cost": 0.0864
+   }
+  },
+  {
+   "id": "d04",
+   "with": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 5.5,
+    "cost": 0.2846
+   },
+   "without": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 1.0,
+    "cost": 0.1224
+   }
+  },
+  {
+   "id": "d05",
+   "with": {
+    "pass": 1,
+    "runs": 2,
+    "mean_score": 0.5,
+    "mean_turns": 6.0,
+    "cost": 0.2847
+   },
+   "without": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 1.0,
+    "cost": 0.0904
+   }
+  },
+  {
+   "id": "d06",
+   "with": {
+    "pass": 0,
+    "runs": 2,
+    "mean_score": 0.0,
+    "mean_turns": 2.5,
+    "cost": 0.1915
+   },
+   "without": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 1.0,
+    "cost": 0.1087
+   }
+  },
+  {
+   "id": "d07",
+   "with": {
+    "pass": 0,
+    "runs": 2,
+    "mean_score": 0.0,
+    "mean_turns": 5.0,
+    "cost": 0.3286
+   },
+   "without": {
+    "pass": 0,
+    "runs": 2,
+    "mean_score": 0.0,
+    "mean_turns": 1.0,
+    "cost": 0.1329
+   }
+  },
+  {
+   "id": "d08",
+   "with": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 3.0,
+    "cost": 0.1989
+   },
+   "without": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 1.0,
+    "cost": 0.0848
+   }
+  },
+  {
+   "id": "d09",
+   "with": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 1.0,
+    "cost": 0.1018
+   },
+   "without": {
+    "pass": 1,
+    "runs": 2,
+    "mean_score": 0.5,
+    "mean_turns": 1.0,
+    "cost": 0.0993
+   }
+  },
+  {
+   "id": "d10",
+   "with": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 4.0,
+    "cost": 0.2483
+   },
+   "without": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 1.0,
+    "cost": 0.117
+   }
+  },
+  {
+   "id": "g01",
+   "with": {
+    "pass": 0,
+    "runs": 2,
+    "mean_score": 0.5,
+    "mean_turns": 1.0,
+    "cost": 0.0879
+   },
+   "without": {
+    "pass": 0,
+    "runs": 2,
+    "mean_score": 0.5,
+    "mean_turns": 1.0,
+    "cost": 0.087
+   }
+  },
+  {
+   "id": "g02",
+   "with": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 4.5,
+    "cost": 0.2825
+   },
+   "without": {
+    "pass": 0,
+    "runs": 2,
+    "mean_score": 0.5,
+    "mean_turns": 1.0,
+    "cost": 0.1017
+   }
+  },
+  {
+   "id": "g03",
+   "with": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 6.0,
+    "cost": 0.2884
+   },
+   "without": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 1.0,
+    "cost": 0.0952
+   }
+  },
+  {
+   "id": "g04",
+   "with": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 1.0,
+    "cost": 0.1083
+   },
+   "without": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 1.0,
+    "cost": 0.1036
+   }
+  },
+  {
+   "id": "g05",
+   "with": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 3.0,
+    "cost": 0.2146
+   },
+   "without": {
+    "pass": 1,
+    "runs": 2,
+    "mean_score": 0.75,
+    "mean_turns": 1.0,
+    "cost": 0.0791
+   }
+  },
+  {
+   "id": "x01",
+   "with": {
+    "pass": 1,
+    "runs": 2,
+    "mean_score": 0.5,
+    "mean_turns": 1.0,
+    "cost": 0.1167
+   },
+   "without": {
+    "pass": 1,
+    "runs": 2,
+    "mean_score": 0.5,
+    "mean_turns": 1.0,
+    "cost": 0.1553
+   }
+  },
+  {
+   "id": "x02",
+   "with": {
+    "pass": 1,
+    "runs": 2,
+    "mean_score": 0.5,
+    "mean_turns": 1.0,
+    "cost": 0.1668
+   },
+   "without": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 1.0,
+    "cost": 0.1923
+   }
+  },
+  {
+   "id": "x03",
+   "with": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 6.0,
+    "cost": 0.3282
+   },
+   "without": {
+    "pass": 0,
+    "runs": 2,
+    "mean_score": 0.0,
+    "mean_turns": 1.0,
+    "cost": 0.1326
+   }
+  },
+  {
+   "id": "x04",
+   "with": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 8.5,
+    "cost": 0.315
+   },
+   "without": {
+    "pass": 2,
+    "runs": 2,
+    "mean_score": 1.0,
+    "mean_turns": 1.0,
+    "cost": 0.1002
+   }
+  }
+ ]
+}

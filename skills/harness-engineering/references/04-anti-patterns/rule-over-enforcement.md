@@ -7,6 +7,7 @@ source: 내부 분석 + obra/superpowers 관찰 + Anthropic "Building Effective 
 tags: [anti-pattern, iron-law, over-enforcement, trivial-tasks]
 status: partial
 verification_note: Anthropic "Building Effective Agents"는 evaluator-optimizer 패턴 사용 조건으로 "first-attempt quality already meets requirements면 X", "time/cost constraints outweigh quality면 X"를 명시 — 본 안티 패턴 정신과 정합.
+revision_note: 2026-12-27 감사 반영: 출처의 개인 홈 경로를 '내부 분석 보고서(2026-05-26, 비공개)' 같은 일반 표기로 바꿨다.
 ---
 
 # 룰 과강제 안티 패턴
@@ -74,4 +75,4 @@ superpowers 14개 중 cherry-pick 3개만 한국어 트리거로 재작성:
 - **Anthropic 공식 (확인일 2026-05-26)**:
   - https://www.anthropic.com/research/building-effective-agents — "find the simplest solution possible, and only increase complexity when needed" 정신
 - **외부**: obra/superpowers — https://github.com/obra/superpowers (Iron Law 통째 적용 사례)
-- 내부 분석 보고서: `./artifacts/reports/2026-05-26-analysis-harness-engineering-superpowers.html` (섹션 3.3, 7.1, 7.4, 8.3)
+- 내부 분석 보고서(2026-05-26, 비공개) (섹션 3.3, 7.1, 7.4, 8.3)

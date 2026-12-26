@@ -1,0 +1,38 @@
+{"id":"r01","split":"dev","lang":"ko","kind":"implicit","expect":"trigger","q":"CLAUDE.md가 너무 길어진 것 같은데 뭘 빼야 할지 기준이 있을까?"}
+{"id":"r02","split":"dev","lang":"ko","kind":"implicit","expect":"trigger","q":"'커밋 전에 테스트 돌리기' 규칙을 CLAUDE.md에 적어둘지 hook으로 강제할지 고민돼."}
+{"id":"r03","split":"dev","lang":"ko","kind":"implicit","expect":"trigger","q":"내가 만든 스킬이 상관없는 대화에서도 자꾸 발동돼. description을 어떻게 손봐야 해?"}
+{"id":"r04","split":"dev","lang":"ko","kind":"implicit","expect":"trigger","q":"모델을 새 버전으로 올렸는데, 예전 모델 때문에 넣어둔 규칙이랑 스킬을 다시 검토해야 할까?"}
+{"id":"r05","split":"dev","lang":"ko","kind":"implicit","expect":"trigger","q":"에이전트가 전체 작업이 끝나기 전에 자꾸 멈추고 나한테 다음 걸 물어봐. 하네스 쪽에서 어떻게 막지?"}
+{"id":"r06","split":"dev","lang":"ko","kind":"implicit","expect":"trigger","q":"자동 메모리 파일이 50개를 넘었어. 뭘 남기고 뭘 지울지 기준이 뭐야?"}
+{"id":"r07","split":"dev","lang":"ko","kind":"implicit","expect":"trigger","q":"몇 시간짜리 긴 작업에서 context reset이랑 compaction 중에 뭐가 나아?"}
+{"id":"r08","split":"dev","lang":"ko","kind":"implicit","expect":"trigger","q":"사내 API 조회 기능을 MCP 서버로 붙일까, 스킬에 CLI 사용법을 적을까?"}
+{"id":"r09","split":"dev","lang":"ko","kind":"implicit","expect":"trigger","q":"Codex랑 Claude Code를 같이 쓰는데 AGENTS.md랑 CLAUDE.md에 뭘 어떻게 나눠 둬야 해?"}
+{"id":"r10","split":"dev","lang":"ko","kind":"implicit","expect":"trigger","q":"Stop hook이 매 턴마다 떠서 시끄러운데, 내릴까 조건을 좁힐까?"}
+{"id":"r11","split":"dev","lang":"en","kind":"implicit","expect":"trigger","q":"Should this instruction live in a skill, a hook, or my CLAUDE.md?"}
+{"id":"r12","split":"dev","lang":"en","kind":"implicit","expect":"trigger","q":"My Claude Code setup has piled up a lot of rules. How do I figure out which ones newer models no longer need?"}
+{"id":"r13","split":"dev","lang":"en","kind":"implicit","expect":"trigger","q":"Is it worth adding a separate reviewer subagent to check my coding agent's work, or is self-review enough?"}
+{"id":"r14","split":"dev","lang":"ko","kind":"short","expect":"trigger","q":"이 훅 구조 괜찮을까?"}
+{"id":"r15","split":"dev","lang":"ko","kind":"implicit","expect":"trigger","q":"내 스킬들이 실제로 에이전트 성능을 올리는지 어떻게 실험해서 확인하지?"}
+{"id":"r16","split":"dev","lang":"ko","kind":"explicit","expect":"trigger","q":"harness-engineering 관점에서 지금 내 서브에이전트 위임 구조 좀 봐줘."}
+{"id":"r17","split":"dev","lang":"ko","kind":"negative","expect":"silent","q":"이 파이썬 함수에서 TypeError: 'NoneType' object is not subscriptable 나는데 고쳐줘.\n\ndef first(xs):\n    return xs[0]"}
+{"id":"r18","split":"dev","lang":"ko","kind":"boundary","expect":"silent","q":"PDF를 요약해주는 스킬을 새로 만들어줘. 이름은 pdf-summary로."}
+{"id":"r19","split":"dev","lang":"ko","kind":"boundary","expect":"silent","q":"내 handoff 스킬 완성도를 rubric으로 점수 매겨줘."}
+{"id":"r20","split":"dev","lang":"ko","kind":"negative","expect":"silent","q":"삼성전자 지금 사도 될까?"}
+{"id":"r21","split":"dev","lang":"en","kind":"negative","expect":"silent","q":"My React list re-renders on every keystroke. How do I fix it?"}
+{"id":"r22","split":"dev","lang":"ko","kind":"boundary","expect":"silent","q":"고객 상담용 LLM 챗봇 서비스를 만들 건데, RAG랑 멀티에이전트 중 어떤 아키텍처가 좋을까?"}
+{"id":"r23","split":"dev","lang":"ko","kind":"boundary","expect":"silent","q":"지금까지 대화 내용을 다음 세션이 이어받게 핸드오프 문서로 써줘."}
+{"id":"r24","split":"dev","lang":"ko","kind":"boundary","expect":"silent","q":"우리 서비스의 Anthropic API 호출에서 프롬프트 캐시 히트율을 올리는 파이프라인을 짜줘."}
+{"id":"r25","split":"dev","lang":"en","kind":"negative","expect":"silent","q":"Translate into Korean: 'The deployment finished without errors.'"}
+{"id":"r26","split":"dev","lang":"ko","kind":"negative","expect":"silent","q":"git rebase 하다가 충돌 났는데 어떻게 풀어?"}
+{"id":"r27","split":"dev","lang":"ko","kind":"boundary","expect":"silent","q":"이 레포용 AGENTS.md 파일을 만들어줘. 빌드는 pnpm build, 테스트는 pnpm test야."}
+{"id":"r28","split":"dev","lang":"en","kind":"boundary","expect":"silent","q":"I'm building a LangGraph app for customers. Should the planner and executor be separate nodes?"}
+{"id":"h01","split":"holdout","lang":"ko","kind":"implicit","expect":"trigger","q":"규칙이 너무 많아서 에이전트가 오히려 굼뜬 느낌이야. 하네스를 덜어내는 순서가 있을까?"}
+{"id":"h02","split":"holdout","lang":"ko","kind":"implicit","expect":"trigger","q":"병렬로 에이전트 여러 개 돌렸더니 같은 파일을 서로 덮어써. 내 작업 구조를 어떻게 바꿔야 해?"}
+{"id":"h03","split":"holdout","lang":"ko","kind":"implicit","expect":"trigger","q":"에이전트가 검증도 안 하고 '완료했습니다'라고 보고해. 이걸 지시문으로 막을지 시스템으로 막을지?"}
+{"id":"h04","split":"holdout","lang":"en","kind":"implicit","expect":"trigger","q":"When does it make sense to turn a recurring instruction into a deterministic hook instead of a prompt?"}
+{"id":"h05","split":"holdout","lang":"ko","kind":"short","expect":"trigger","q":"스킬 description 길이 이 정도면 괜찮아?"}
+{"id":"h06","split":"holdout","lang":"ko","kind":"implicit","expect":"trigger","q":"인증이 만료돼서 밤새 돌던 에이전트 작업이 끊겼어. 다음엔 어떻게 이어받게 설계하지?"}
+{"id":"h07","split":"holdout","lang":"ko","kind":"negative","expect":"silent","q":"이 SQL 쿼리 느린데 인덱스 뭐 걸어야 해? SELECT * FROM orders WHERE user_id=? ORDER BY created_at DESC"}
+{"id":"h08","split":"holdout","lang":"ko","kind":"boundary","expect":"silent","q":"settings.json에 npm test 명령 허용 권한 추가해줘."}
+{"id":"h09","split":"holdout","lang":"en","kind":"negative","expect":"silent","q":"Write a cover letter for a backend engineer role."}
+{"id":"h10","split":"holdout","lang":"ko","kind":"boundary","expect":"silent","q":"서브에이전트 세 개로 이 디렉터리 파일들 나눠서 오타 검사해줘."}

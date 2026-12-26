@@ -1,13 +1,16 @@
 ---
 name: context-rot-length-vs-performance
-topic: 컨텍스트가 길수록 LLM 성능이 떨어진다 — "많이 넣을수록 좋다"는 거짓
+topic: 컨텍스트가 길수록 LLM 성능이 떨어진다 — "많이 넣을수록 좋다"는 거짓, 단 원인은 길이보다 경쟁 정보일 수 있다
 category: 07-llm-theory
 added: 2026-05-27
 updated: 2026-05-28
-source: https://www.trychroma.com/research/context-rot · https://arxiv.org/abs/2307.03172 · https://arxiv.org/abs/2404.06654 · https://arxiv.org/abs/2502.05167 · https://arxiv.org/abs/2311.11829 · https://arxiv.org/abs/2310.11324 · LLMLingua (EMNLP 2023)
-tags: [context-rot, long-context, lost-in-the-middle, effective-context-length, prompt-design, attention-budget, brittleness, prompt-compression]
-status: partial
-verification_note: Chroma 본문·Lost-in-the-Middle abstract는 직접 fetch로 verbatim 확정(2026-05-27). RULER·NoLiMa 수치는 WebSearch 요약 기반이라 원문 full 직접 확인 필요. 2026-05-28 보강 — vault `sources/papers/`의 lost-in-the-middle·system-2-attention·prompt-format-sensitivity(Sclar) + `sources/articles/prompt-compression-llmlingua` + `wiki/prompt-engineering/prompt-brittleness-empirical`(status: review) cross-link. 수치를 사용자에게 단정 인용하기 전 arXiv 원문 대조 권장.
+last_verified: 2026-12-27
+volatility: experiment
+source: https://www.trychroma.com/research/context-rot · https://arxiv.org/abs/2307.03172 · https://arxiv.org/abs/2404.06654 · https://arxiv.org/abs/2502.05167 · https://arxiv.org/abs/2311.11829 · https://arxiv.org/abs/2310.11324 · LLMLingua (EMNLP 2023) · 2026-12 재검토: arXiv 2611.04169 · 2610.31778 · 2607.17937 · 2606.29718 (R4 연구, V-R4)
+tags: [context-rot, long-context, lost-in-the-middle, effective-context-length, prompt-design, attention-budget, brittleness, prompt-compression, competition, compaction]
+status: revised-2026-12-27
+revision_note: 2026-12-27 "최신 모델 재검토 노트" 절을 추가했다(경쟁 정보 탓 결과는 3B 이하 한정, 1M 모델의 compaction 임계 둔감과 규칙 손실). 깨진 위키 링크 function-calling-prompt-design 을 실재 파일 function-calling-tool-design 으로 바꾸고, 이미 존재하는 context-engineering-principles 의 "(예정)" 표기를 지웠다.
+verification_note: Chroma 본문·Lost-in-the-Middle abstract는 직접 fetch로 verbatim 확정(2026-05-27). RULER·NoLiMa 수치는 WebSearch 요약 기반이라 원문 full 직접 확인 필요. 2026-12 추가분은 R4 연구 요약과 V-R4 대조를 따른다(2611.04169·2610.31778 은 본문, 2607.17937·2606.29718 은 초록). 1M 컨텍스트 세대 프런티어 모델을 직접 대상으로 한 context rot 재측정은 찾지 못했다. 수치를 단정 인용하기 전 원문 대조 권장.
 ---
 
 # Context Rot — 컨텍스트 길이 vs 성능
@@ -67,7 +70,7 @@ context rot은 LLM brittleness의 한 얼굴. vault `wiki/prompt-engineering/pro
 - "effective length ≪ claimed length"(RULER). 광고된 윈도우를 신뢰 상한으로 쓰지 말 것.
 
 **FC 프롬프트 설계** (간접):
-- 툴 description·예시를 무한정 늘리면 그 자체가 context rot 유발. 툴이 많아질수록 distractor처럼 작동 → 다음 reference [[function-calling-prompt-design]]에서 별도로 다룸.
+- 툴 description·예시를 무한정 늘리면 그 자체가 context rot 유발. 툴이 많아질수록 distractor처럼 작동 → [[function-calling-tool-design]]에서 별도로 다룸.
 
 **프롬프트 완성도 평가** (간접):
 - eval 시 입력 길이를 변수로 분리해야 함 (Chroma 방법론 차용): 길이를 늘렸을 때 성능 하락이 "문제가 어려워서"인지 "길어서"인지 분리. 길이 sweep을 eval 축에 포함.
@@ -88,10 +91,22 @@ LLMLingua (Microsoft Research, EMNLP 2023): 작은 LM으로 토큰별 perplexity
 - LongLLMLingua는 long-context 시나리오 확장. RAG 프레임워크(LlamaIndex)에 통합됨.
 - 본 reference의 큐레이션 룰을 자동화하고 싶을 때의 진입점.
 
+### 8. 최신 모델 재검토 노트 (2026-12-27)
+위 근거의 다수는 2023년부터 2025년까지의 모델로 측정됐다. 2026 하반기 문헌이 바꾼 것과 바꾸지 않은 것을 분리해 둔다. 전부 preprint 다.
+
+- **원인은 길이보다 경쟁일 수 있다. 단 3B 이하 결과다.** 같은 길이·위치에서 주변 내용만 바꾸자 중립 filler 는 32K 까지 비용이 0에 가까웠고(0.97–1.00), 증거와 같은 형식의 문장은 0.16–0.33 으로 떨어뜨렸으며 경쟁값 1개가 손실을 9–110배 키웠다. 증거에 남은 attention 질량이 손실 분산을 최대 58% 설명했고 log 길이는 8% 이하였다 [arXiv 2611.04169, 0.5B~3B 오픈모델 5종, 합성 검색 1과업, 상관이며 인과 아님, 단독 저자]. 3절의 Chroma "distractor 한 개도 비싸다"를 기제 수준에서 보강한다. 그러나 프런티어 장문 모델에 대한 반박은 아니다. "길어지는 것만으로 성능이 내려간다"는 문장에는 "경쟁·유사 정보를 통제하면 길이 효과는 작을 수 있다"는 단서를 붙인다.
+- **1M 모델에서 compaction 임계값은 성능을 거의 바꾸지 않았지만 규칙을 잃었다.** compaction 임계 160K~380K 는 1M 모델(Claude Opus 4.6, GPT-5.4) 성능을 측정 가능하게 바꾸지 않았다. 반면 금지·절차 지시가 기능 명세보다 약 6배 자주 빠졌다 [arXiv 2610.31778, 조건당 2회, 탈락 판정은 LLM judge 의존]. 성능 무변화는 규칙 보존이 아니다. 규칙은 매 턴 재주입되는 경로(CLAUDE.md, rules, hook)에 둔다.
+- **코딩 에이전트에서도 같은 방향의 약한 신호.** 코드 감사 스킬에서 깨끗한 컨텍스트는 8/10, 같은 길이의 관련·무관 299K자 컨텍스트에서는 3/10 이었다(p=0.0698, 추세 수준). 상세한 외부 체크리스트는 10/10, 범용 자기점검은 5/10 이었다 [arXiv 2607.17937, gpt-5.4-mini, n=10, 단독 저자, 초록].
+- **장기 검색에서는 창이 차기 전에 포기한다.** 컨텍스트가 길어지면 모델이 창 한참 전에 조기 종료하거나 불확실한 오답을 냈고, 컨텍스트 관리는 peak 길이를 낮춰 탐색을 이어가게 하는 수단으로 볼 수 있다 [arXiv 2606.29718, 초록, 검색 도메인 한정].
+
+실무 규칙의 변화: "줄여라"보다 "유사·충돌 정보(오래된 버전 문서, 상충 규칙)를 먼저 제거하라"가 우선이다. 1M 창이어도 큐레이션 원칙은 유지한다. 최신 프런티어 모델 세대를 직접 측정한 context rot 연구는 이번 조사에서 찾지 못했다(증거 미발견은 부재가 아니다).
+
 ## 관련 자료
 - [[../03-patterns/context-reset-vs-compaction]] — 길어진 컨텍스트를 운영으로 어떻게 끊을지 (reset/handoff)
-- [[function-calling-prompt-design]] — (예정) 툴 정의 비대화도 context rot의 한 형태
-- [[context-engineering-principles]] — (예정) attention budget·고신호 토큰 큐레이션 원리
+- [[function-calling-tool-design]] — 툴 정의 비대화도 context rot의 한 형태
+- [[context-engineering-principles]] — attention budget·고신호 토큰 큐레이션 원리
+- [[context-engineering]] — 컨텍스트 결정을 묶은 영역 hub
+- [[harness-academic-literature-2026]] — 2026 하반기 compaction·규칙 손실 논문 요약
 - [[../99-sources/context-rot-chroma-2025-07-14]] — verbatim 인용 백업
 
 ### Vault cross-link (Obsidian)
@@ -111,3 +126,4 @@ LLMLingua (Microsoft Research, EMNLP 2023): 작은 LM으로 토큰별 perplexity
 - **Weston & Sukhbaatar, arXiv 2311.11829 (vault 정리본 확인 2026-05-28)**: https://arxiv.org/abs/2311.11829 — System 2 Attention, soft attention의 구조적 약점
 - **Sclar et al., arXiv 2310.11324 (vault 정리본 확인 2026-05-28)**: https://arxiv.org/abs/2310.11324 — 포맷 민감도 정량
 - **Jiang et al. LLMLingua, EMNLP 2023 (vault 정리본 확인 2026-05-28)**: 20× 압축 / 1.5% 손실
+- **2026-12 재검토 (R4 연구, V-R4 대조, 2026-12-27)**: https://arxiv.org/abs/2611.04169 · https://arxiv.org/abs/2610.31778 · https://arxiv.org/abs/2607.17937 · https://arxiv.org/abs/2606.29718

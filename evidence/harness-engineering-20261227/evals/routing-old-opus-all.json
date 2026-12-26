@@ -1,0 +1,332 @@
+{
+ "label": "old-opus-all",
+ "model": "opus",
+ "split": "all",
+ "runs_per_case": 1,
+ "competitors": [
+  "skill-creator",
+  "skills-estimate",
+  "agentic-architecture",
+  "agent-delegation",
+  "config-gc",
+  "skill-comply",
+  "handoff",
+  "prompt-caching-strategy",
+  "verification-before-completion",
+  "loop-design-check"
+ ],
+ "TP": 17,
+ "FP": 0,
+ "TN": 16,
+ "FN": 5,
+ "precision": 1.0,
+ "recall": 0.773,
+ "cost_usd": 7.676909000000002,
+ "claude_version": "2.1.352",
+ "cases": [
+  {
+   "id": "h01",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "h02",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "h03",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "h04",
+   "kind": "implicit",
+   "lang": "en",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "h05",
+   "kind": "short",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "h06",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "h07",
+   "kind": "negative",
+   "lang": "ko",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "h08",
+   "kind": "boundary",
+   "lang": "ko",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "h09",
+   "kind": "negative",
+   "lang": "en",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "h10",
+   "kind": "boundary",
+   "lang": "ko",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r01",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r02",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r03",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r04",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r05",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r06",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r07",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r08",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r09",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r10",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r11",
+   "kind": "implicit",
+   "lang": "en",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r12",
+   "kind": "implicit",
+   "lang": "en",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r13",
+   "kind": "implicit",
+   "lang": "en",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r14",
+   "kind": "short",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r15",
+   "kind": "implicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r16",
+   "kind": "explicit",
+   "lang": "ko",
+   "expect": "trigger",
+   "fired": 1,
+   "runs": 1
+  },
+  {
+   "id": "r17",
+   "kind": "negative",
+   "lang": "ko",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r18",
+   "kind": "boundary",
+   "lang": "ko",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r19",
+   "kind": "boundary",
+   "lang": "ko",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r20",
+   "kind": "negative",
+   "lang": "ko",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r21",
+   "kind": "negative",
+   "lang": "en",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r22",
+   "kind": "boundary",
+   "lang": "ko",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r23",
+   "kind": "boundary",
+   "lang": "ko",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r24",
+   "kind": "boundary",
+   "lang": "ko",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r25",
+   "kind": "negative",
+   "lang": "en",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r26",
+   "kind": "negative",
+   "lang": "ko",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r27",
+   "kind": "boundary",
+   "lang": "ko",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  },
+  {
+   "id": "r28",
+   "kind": "boundary",
+   "lang": "en",
+   "expect": "silent",
+   "fired": 0,
+   "runs": 1
+  }
+ ]
+}

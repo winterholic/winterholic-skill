@@ -1,11 +1,13 @@
 ---
 name: hook-events-claude-code-docs-2026-05-26
-topic: Claude Code Hook Events — 공식 docs 전체 목록 (~29개)
+topic: Claude Code Hook Events — 공식 docs 전체 목록 (~29개, 2026-05-26 값, 현행은 claude-code 프로파일)
 category: 99-sources
 added: 2026-05-26
 source: https://code.claude.com/docs/en/hooks
 tags: [hooks, claude-code, primary-source, events]
 status: active
+revision_note: 2026-12-27 현재 이벤트 수가 달라졌다는 정정만 frontmatter 에 추가했다. 본문은 2026-05-26 시점 기록으로 그대로 둔다. 2026-12-27 감사 반영: topic에 '2026-05-26 값, 현행은 claude-code 프로파일'을 붙였다.
+verification_note: 2026-12-27 기준 공식 hooks 페이지는 35개 이벤트를 나열한다(R1b:C01, R2:D11). 이 문서의 "약 29개"는 2026-05-26 시점 값이다. 이후 추가된 예로 PreModelSwitch·PostModelSwitch(v2.1.251), PreSkillShellCommand(v2.1.332), Interrupt(v2.1.335)가 있다. 현재 목록은 런타임 프로파일 claude-code 를 본다.
 ---
 
 # Claude Code 공식 Hook Events 전체 목록 (확인일 2026-05-26)

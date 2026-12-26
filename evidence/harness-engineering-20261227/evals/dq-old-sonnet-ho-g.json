@@ -1,0 +1,91 @@
+{
+ "label": "old-sonnet-ho-g",
+ "model": "sonnet",
+ "judge": "sonnet",
+ "split": "all",
+ "cases": 4,
+ "with": {
+  "pass": 0,
+  "runs": 0,
+  "rate": null,
+  "cost": 0
+ },
+ "without": {
+  "pass": 0,
+  "runs": 0,
+  "rate": null,
+  "cost": 0
+ },
+ "cost_usd": 0,
+ "claude_version": "2.1.352",
+ "rows": [
+  {
+   "id": "x01",
+   "with": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   },
+   "without": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   }
+  },
+  {
+   "id": "x02",
+   "with": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   },
+   "without": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   }
+  },
+  {
+   "id": "x03",
+   "with": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   },
+   "without": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   }
+  },
+  {
+   "id": "x04",
+   "with": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   },
+   "without": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   }
+  }
+ ]
+}

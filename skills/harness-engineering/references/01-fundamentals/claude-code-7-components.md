@@ -5,11 +5,17 @@ category: 01-fundamentals
 added: 2026-05-26
 source: 내부 분석 + Claude Code 공식 docs
 tags: [claude-code, components, architecture]
-status: revised-2026-05-26
-revision_note: "7대 컴포넌트"는 사용자 셋업 분류이며 Anthropic 공식 분류가 아님을 명시. hook 개수 ~29개로 수정.
+volatility: runtime
+status: superseded
+superseded_by: 12-standard-components
+revision_note: 2026-12-27 R1a 클러스터 F 통합 판정에 따라 12-standard-components 진단 체크리스트로 합쳤다. 본문은 2026-05-26 기록 그대로 두고, 틀린 사실(hook 약 29개, Todo 도구 상시 컴포넌트, 서브에이전트 독립 컨텍스트)에 맨 위 정정만 붙였다. 2026-05-26 개정 이력: 사용자 셋업 분류임을 명시, hook 개수 수정.
 ---
 
 # Claude Code 하네스의 컴포넌트 — 사용자 분류 7개
+
+> **superseded(2026-12-27)**: 이 분류는 [[12-standard-components]]의 진단 체크리스트와 Claude Code 매핑으로 통합됐다. 런타임 사실은 [[claude-code]]를 보라.
+>
+> 아래 본문의 틀린 사실: ① hook 이벤트는 "약 29개"가 아니라 35종이다(hooks 문서 2026-12-27 확인). ② ⑦의 TaskCreate·TaskList는 Opus 4.7·Sonnet 4.6·Haiku 4.5 이하에서만 기본 제공된다(R2:D16). ③ ⑥ "독립 컨텍스트"는 non-fork 서브에이전트도 CLAUDE.md 전 계층을 상속하고, fork는 대화 전체를 상속한다는 점에서 부정확하다(sub-agents 문서). ④ rules, permissions·sandbox, output style, 세션 간 메시징, dynamic workflows 축이 빠져 있다.
 
 ## 핵심 한 줄
 awesome-harness-engineering의 11개 Design Primitives를 Claude Code 환경에 매핑하면 사용자 셋업 기준 7개 — 시스템 프롬프트, 도구, 메모리, 훅, 스킬, 서브에이전트, 플랜·태스크. **Anthropic 공식 "Claude Code 7대 컴포넌트" 분류는 아님** — 본 references의 정리 도구.
@@ -61,5 +67,5 @@ awesome-harness-engineering의 11개 Design Primitives를 Claude Code 환경에 
   - https://code.claude.com/docs/en/skills
   - https://code.claude.com/docs/en/hooks
   - https://code.claude.com/docs/en/claude-directory
-- 내부 분석 보고서: `./artifacts/reports/2026-05-26-analysis-harness-engineering-superpowers.html`
+- 내부 분석 보고서: `~/.claude/reports/reports/2026-05-26-analysis-harness-engineering-superpowers.html`
 - WaveSpeed, "Claude Code Agent Harness: Architecture Breakdown" (커뮤니티) — https://wavespeed.ai/blog/posts/claude-code-agent-harness-architecture/

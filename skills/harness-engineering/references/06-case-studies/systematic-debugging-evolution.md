@@ -5,11 +5,15 @@ category: 06-case-studies
 added: 2026-05-26
 source: work-history 2026-05-26 (line 176-243, 274-305, 324-357)
 tags: [case-study, systematic-debugging, skills-estimate, root-cause]
-status: active
+status: historical
+volatility: internal
+revision_note: 2026-12-27 깨진 위키 링크(learning-loop-diagnosis)를 일반 텍스트로 바꿨다. 점수는 2026-05 skills-estimate 루브릭 기준이며 이후 재채점 기록이 없어 역사 사례로 돌렸다(R1b:C22).
 verification_note: 외부 검증 X — 사용자 셋업 내부 사례. work-history·skills-estimate 점수 등 1차 사료는 내부 기록.
 ---
 
 # Case Study — systematic-debugging (66 → 87, 3회 반복)
+
+> 역사 사례(2026-05 시점). 현재 평가 방법은 [[harness-evaluation]], 개정 루프의 가드레일은 [[self-evolving-harness]] 를 본다.
 
 ## 핵심 한 줄
 **"5턴 우왕좌왕 → 1턴 root cause"** 를 만든 디버깅 절차 스킬. verification과 자매 신설로 같은 절차 거쳐 B+ → A. **도메인 특화 fallback**(Phase 1 진행 질의)이 결정적.
@@ -42,7 +46,7 @@ verification_note: 외부 검증 X — 사용자 셋업 내부 사례. work-hist
 ## 관련 자료
 - [[verification-evolution]] — 자매 사례
 - [[caveman-evolution]] — 톤 협조 사례
-- [[learning-loop-diagnosis]] *(예정)* — 5요소 평가
+- 학습 루프 5요소 진단은 별도 문서로 만들지 않았다. 하네스 자동 개선 루프는 [[self-evolving-harness]] 를 본다
 
 ## 출처
 - work-history 2026-05-26: line 176-243, 274-305, 324-357

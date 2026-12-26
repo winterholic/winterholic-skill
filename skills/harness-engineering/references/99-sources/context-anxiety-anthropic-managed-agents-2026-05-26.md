@@ -6,9 +6,13 @@ added: 2026-05-26
 source: https://www.anthropic.com/engineering/managed-agents · https://www.anthropic.com/engineering/harness-design-long-running-apps
 tags: [context-anxiety, sonnet-4.5, compaction, reset, primary-source]
 status: active
+verification_note: 2026-05-26 스냅샷. 아래 '확증' 표기는 당시 판단이다. context anxiety는 Sonnet 4.5 특정 현상으로, 현행 판단은 context-reset-vs-compaction §1이 정본이다.
+revision_note: 2026-12-27 감사 반영: verification_note와 상단 현행 링크를 달고 '확증 ✅'을 Sonnet 4.5 한정 당시 판단으로 낮췄다.
 ---
 
 # Context Anxiety — Anthropic 공식 1차 자료
+
+> 현행 판단은 [[context-reset-vs-compaction]] §1이다. 이 인용은 Sonnet 4.5 한정이며 "Reset이 Compaction을 이긴다"를 일반 전제로 쓰지 않는다.
 
 ## 핵심 인용
 
@@ -39,7 +43,7 @@ status: active
 > "work on only one feature at a time. This incremental approach turned out to be critical"
 
 ## 본 references와 정합성
-- references/03-patterns/context-reset-vs-compaction.md 핵심 주장 ("Anthropic이 Sonnet 4.5에서 직접 검증", "Reset이 Compaction을 이긴다") 모두 공식 1차 자료로 확증. ✅
+- references/03-patterns/context-reset-vs-compaction.md 핵심 주장 ("Anthropic이 Sonnet 4.5에서 직접 검증", "Reset이 Compaction을 이긴다") 는 2026-05-26 당시 공식 1차 자료와 맞았다(Sonnet 4.5 한정). 현행 canonical은 이 주장을 일반 전제에서 모델 특정 역사로 내렸다.
 - 단 "Reset이 Compaction을 이긴다"는 본 references 표현은 약간 과한 단순화 — 공식 입장은 "compaction alone wasn't sufficient" + "reset provides clean slate at the cost of handoff artifact". Opus 4.5에선 context anxiety 거의 사라져 reset 안 써도 됨 (managed-agents 글).
 
 ## 출처

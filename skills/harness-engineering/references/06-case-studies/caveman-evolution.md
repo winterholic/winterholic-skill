@@ -5,11 +5,15 @@ category: 06-case-studies
 added: 2026-05-26
 source: 사용자 셋업 현황 (skills 목록) + work-history 2026-05-26 (caveman 카테고리 협조 언급)
 tags: [case-study, caveman, trigger-design, intensity-levels]
-status: active
+status: historical
+volatility: internal
+revision_note: 2026-12-27 깨진 위키 링크(trigger-category-pattern)를 일반 텍스트로 바꾸고 이미 존재하는 skill-description-tuning 의 "(예정)" 표기를 지웠다. caveman 은 현재 등록 스킬이 아니고(sub-skill) 점수는 2026-05 루브릭 기준이라 역사 사례로 돌렸다(R1b:C18·C22).
 verification_note: 외부 검증 X — 사용자 셋업 내부 사례. work-history·skills-estimate 점수 등 1차 사료는 내부 기록.
 ---
 
 # Case Study — caveman (91.4/A+)
+
+> 역사 사례(2026-05 시점). 현재 스킬 트리거 설계는 [[skill-description-tuning]], 하네스 실패 패턴은 [[user-harness-failure-patterns-2026]] 을 본다.
 
 ## 핵심 한 줄
 **"발화 의도 → 발동 강도"를 6단계로 매핑하고 SKIP 룰로 false positive를 잡는** 정교한 트리거 설계. 본 사용자 셋업에서 가장 높은 점수(91.4/A+).
@@ -40,8 +44,8 @@ verification_note: 외부 검증 X — 사용자 셋업 내부 사례. work-hist
 
 ## 본 스킬과의 연계
 
-- [[skill-description-tuning]] *(예정)* — caveman description 양식이 표준
-- [[trigger-category-pattern]] *(예정)* — 5 카테고리 + SKIP 룰 패턴
+- [[skill-description-tuning]] — caveman description 양식이 당시 표준이었다
+- 트리거 카테고리 패턴(5 카테고리 + SKIP 룰)은 별도 문서로 만들지 않았다. 현재 트리거 설계는 [[skill-description-tuning]] 을 본다
 - [[systematic-debugging-evolution]] — caveman 카테고리(3)와 협조하는 패턴
 
 ## 관련 자료

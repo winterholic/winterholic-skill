@@ -5,11 +5,16 @@ category: 01-fundamentals
 added: 2026-05-26
 source: 다수 1차 자료 — Anthropic engineering 블로그·Claude Code docs·외부 보도
 tags: [trends, 2026, skills, plugin-marketplace, mcp]
-status: revised-2026-05-26
-revision_note: 각 트렌드별 공식 1차 자료 URL 첨부. Plugin Marketplace·MCP 수치 등 확인 못한 부분은 "확인 필요" 표시.
+volatility: runtime
+status: historical
+revision_note: 2026-12-27 historical 전환(R1a 판정 '신규로대체'). 2026-05 시점 트렌드 기록으로 보존한다. pushy description 출처 오귀속, Sonnet 4.5 한정 reset 서사, generator-evaluator 상시 분리 권고에 정정을 붙였다. 2026-05-26 개정 이력: 트렌드별 1차 자료 URL 첨부, 미확인 수치 표시.
 ---
 
 # 2026 하네스 엔지니어링 트렌드
+
+> 현재 상태는 [[claude-code]] 또는 [[claude-fable-5-2]] 를 보라. 이 문서는 2026-05-26 시점 기록이다(historical). 현재의 핵심 원리는 [[harness-design-principles]].
+>
+> **정정(2026-12-27)**: ① ①의 "pushy description 권장(사용자 운영 관행)"은 오귀속이다. 출처는 Anthropic 공식 skill-creator 플러그인 본문이다(R1a:C4). 같은 Anthropic의 prompting best practices는 4.5·4.6 세대 이후 공격적 문구가 overtrigger를 낳는다고 경고한다(R1a:C6, R2:B7). 현행 판단은 [[skill-description-tuning]]. ② ⑤의 reset 서사는 Sonnet 4.5의 context anxiety에 한정된다. 원 글도 Opus 4.5에서 reset을 뺐다(R1a:C1). Fable 5에서는 모델에게 토큰 잔량 카운트다운을 보여주는 하네스가 비슷한 행동을 유발했다(R2:B10). ③ ④·액션 표의 "코드 작성과 리뷰를 항상 다른 에이전트로"는 원문의 조건(현재 모델이 혼자 안정적으로 못 하는 작업일 때 evaluator가 비용 값을 한다)을 빠뜨렸다(R1a:C1). 현행 판단은 [[generator-evaluator-separation]]. ④ ⑥ commodity 명제는 재실행 통제 실험과 긴장한다. [[harness-concept]] 참고.
 
 ## 핵심 한 줄
 2026년 하네스 흐름 6개: ① Skills/progressive disclosure ② Plugin Marketplace 공식 출범 ③ MCP 확산 ④ Generator/Evaluator 분리 ⑤ Context Reset + Handoff Artifact ⑥ "모델 commodity, 하네스 IP".

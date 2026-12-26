@@ -4,10 +4,15 @@ topic: Skill·CLAUDE.md 룰을 Stop hook으로 승격할 시점 결정 기준
 category: 05-decision-trees
 added: 2026-05-26
 source: 내부 분석 + 사용자 셋업 관찰
+volatility: internal
 tags: [decision-tree, stop-hook, promotion, enforcement]
-status: partial
-verification_note: "A급 4주 연속" 같은 정량 기준은 사용자 내부 운영 룰. Anthropic 공식 docs에는 hook 승격 기준이 별도 명시되지 않음.
+status: superseded
+superseded_by: enforcement-placement-and-promotion
+verification_note: "A급 4주 연속"·FP 20% 같은 정량 기준은 사용자 내부 운영 룰이며 외부 근거가 없다. 본문의 "Anthropic 공식 docs에는 hook 승격 기준이 없음"은 2026-12-27 기준 틀렸다. 공식 skills 문서는 "매번 지켜져야 하는데 건너뛴 규칙은 hook으로"라는 질적 기준을 준다(R1b:C05).
+revision_note: 2026-12-27 대체. 정량 기준은 enforcement-placement-and-promotion 의 '내부 경험 규칙' 절로 옮겨 보존했고, 공식 질적 기준·비차단 hook 경로·표본 검토 절차를 그쪽에 추가했다. 본문은 2026-05-26 시점 기록으로 보존하되 존재하지 않는 링크 1개를 지우고 '(예정)' 오표기를 정리했다. 2026-12-27 감사 반영: 출처의 개인 홈 경로를 일반 표기로 바꿨다.
 ---
+
+> **대체됨 (2026-12-27)**: 현재 기준은 [[enforcement-placement-and-promotion]]이다. 아래는 2026-05-26 시점 기록이며, 사례 표의 점수와 주차는 그 날짜 기준이다.
 
 # Stop Hook 승격 기준
 
@@ -79,10 +84,10 @@ Stop hook은 **모든 응답 마무리 직전에 발동**한다. 매번. → 조
 
 ## 관련 자료
 - [[skill-vs-hook-vs-claude-md]] — 셋의 본질 차이
-- [[hook-noise]] *(예정)* — hook 노이즈 안티 패턴
-- [[learning-loop-diagnosis]] *(예정)* — A급 평가 기준
+- [[hook-noise]] — hook 노이즈 안티 패턴
+- [[enforcement-placement-and-promotion]] — 이 문서를 대체한 현재 기준
 
 ## 출처
 - **공식 (확인일 2026-05-26)**: https://code.claude.com/docs/en/hooks — hook events 명세 (~29개)
 - 사용자 settings.json (Stop hook 현재 작동 중)
-- 내부 분석 보고서: `./artifacts/reports/2026-05-26-analysis-harness-engineering-superpowers.html`
+- 내부 분석 보고서(2026-05-26, 비공개)

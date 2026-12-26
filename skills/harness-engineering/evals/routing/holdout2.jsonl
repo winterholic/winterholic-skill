@@ -1,0 +1,16 @@
+{"id":"k01","split":"holdout2","lang":"ko","kind":"implicit","expect":"trigger","q":"프로젝트마다 .claude 폴더에 거의 같은 설정이 복붙돼 있어. 전역으로 올릴 것과 프로젝트에 남길 것을 어떻게 가르면 좋을까?"}
+{"id":"k02","split":"holdout2","lang":"ko","kind":"implicit","expect":"trigger","q":"MCP 서버를 열 개쯤 붙여놨더니 세션 시작하자마자 컨텍스트가 꽤 차 있더라. 어떤 걸 빼고 어떤 걸 남길지 판단 기준이 있어?"}
+{"id":"k03","split":"holdout2","lang":"ko","kind":"implicit","expect":"trigger","q":"권한 확인 창이 너무 자주 떠서 그냥 전부 허용 모드로 돌릴까 싶은데, 그러면 대신 어떤 안전장치를 깔아둬야 할까?"}
+{"id":"k04","split":"holdout2","lang":"ko","kind":"implicit","expect":"trigger","q":"Codex가 테스트 파일을 지워버리는 실수를 벌써 세 번째 했어. 이걸 메모에 적어둘지, 규칙으로 박을지, 아예 못 하게 막을지 정하고 싶어."}
+{"id":"k05","split":"holdout2","lang":"ko","kind":"short","expect":"trigger","q":"메모리 이렇게 쌓는 거 맞아?"}
+{"id":"k06","split":"holdout2","lang":"ko","kind":"short","expect":"trigger","q":"이거 슬래시 커맨드로 둘까 스킬로 뺄까?"}
+{"id":"k07","split":"holdout2","lang":"en","kind":"implicit","expect":"trigger","q":"I keep pasting the same 40-line preamble at the start of every Claude Code session. Where should that actually live?"}
+{"id":"k08","split":"holdout2","lang":"en","kind":"implicit","expect":"trigger","q":"My coding agent burns most of its context reading huge log files. What's the better fix on my setup side: offload reads to a subagent, cap tool output, or something else?"}
+{"id":"k09","split":"holdout2","lang":"en","kind":"implicit","expect":"trigger","q":"How can I tell whether the global instructions I gave my agent are actually followed, rather than silently ignored after a few turns?"}
+{"id":"k10","split":"holdout2","lang":"ko","kind":"boundary","expect":"silent","q":"우리 쇼핑몰 앱에 넣을 고객용 AI 비서 기능의 시스템 프롬프트랑 도구 목록을 설계해줘."}
+{"id":"k11","split":"holdout2","lang":"ko","kind":"boundary","expect":"silent","q":"이미 정한 거니까 ~/.claude/settings.json에 파일 저장 후 prettier 돌리는 PostToolUse hook 그대로 추가해줘."}
+{"id":"k12","split":"holdout2","lang":"ko","kind":"boundary","expect":"silent","q":"배포 전 체크리스트를 스킬로 만들어줘. SKILL.md랑 scripts 폴더까지 다 짜서."}
+{"id":"k13","split":"holdout2","lang":"en","kind":"boundary","expect":"silent","q":"Spin up one subagent per service and migrate these five services to the new logger library."}
+{"id":"k14","split":"holdout2","lang":"ko","kind":"negative","expect":"silent","q":"엑셀에서 VLOOKUP 대신 XLOOKUP 쓰는 법 알려줘."}
+{"id":"k15","split":"holdout2","lang":"ko","kind":"negative","expect":"silent","q":"Dockerfile 빌드할 때 npm install 레이어가 매번 캐시를 안 타는데 왜 그래?"}
+{"id":"k16","split":"holdout2","lang":"en","kind":"negative","expect":"silent","q":"Suggest a few names for a small coffee shop near a university campus."}

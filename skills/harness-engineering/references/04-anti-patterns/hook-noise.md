@@ -4,9 +4,12 @@ topic: Hook 노이즈 — 같은 reminder 반복으로 학습 효과 0
 category: 04-anti-patterns
 added: 2026-05-26
 source: 내부 분석 + 커뮤니티 운영 관행
+last_verified: 2026-12-27
+volatility: runtime
 tags: [anti-pattern, hooks, noise, reminder-fatigue]
-status: partial
-verification_note: "Success is silent, failures are verbose"는 커뮤니티 격언 (Anthropic 공식 아님). hook 노이즈로 인한 무시 학습 메커니즘은 사용자 운영 경험 + 일반적 UX 원칙.
+status: revised-2026-12-27
+revision_note: hook 이벤트 수를 29개에서 현행 공식 35개로 고쳤다. Stop hook block 상한과 비차단 additionalContext 경로를 추가하고, 차단 오탐 축은 harness-bloat-family의 Hook Over-enforcement로 연결했다. 오경로 링크를 고쳤다. 2026-12-27 감사 반영: hook 이벤트 수를 본문에서 지우고 [[claude-code]] 링크로 바꿨다. 2026-12-27 감사 반영: 출처의 개인 홈 경로를 '내부 분석 보고서(2026-05-26, 비공개)' 같은 일반 표기로 바꿨다.
+verification_note: "Success is silent, failures are verbose"는 커뮤니티 격언 (Anthropic 공식 아님). hook 노이즈로 인한 무시 학습 메커니즘은 사용자 운영 경험 + 일반적 UX 원칙. 이벤트 목록·block 상한·additionalContext는 R1b C01·C02, R2 D10·D11의 공식 문서 확인(2026-12-27).
 ---
 
 # Hook 노이즈 안티 패턴
@@ -55,8 +58,14 @@ Stop hook 출력 (매 응답마다):
 ### 좋은 예
 ```
 Stop hook 출력 (work-history 미작성 + 코드 수정 있을 때만):
-[BLOCK] work-history 미작성: <오늘 작업 요약 + vault에 기록 필요>
+[BLOCK] work-history 미작성: <오늘 작업 요약 + Obsidian Vault에 기록 필요>
 ```
+
+### 2026-12 런타임 사실 (Claude Code)
+- hook 이벤트 목록은 계속 늘고 있다. `PreModelSwitch`·`PostModelSwitch`·`PreSkillShellCommand`·`Interrupt`가 2026-08 이후 추가됐다. 현행 이벤트 목록과 수는 [[claude-code]] [R1b:C01·R2:D11]
+- Stop hook은 도구 호출 없이 8회 연속 block하면 무시된다(`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`) [R2:D10]. 매 턴 block하는 소음형 Stop hook은 결국 효과를 잃는다
+- Stop·SubagentStop은 `hookSpecificOutput.additionalContext`도 받는다 [R1b:C02]. 차단 대신 비차단 컨텍스트 주입으로 내리는 선택지가 있다
+- 차단 오탐이 많은 가드는 소음과 별개 축이다. [[harness-bloat-family]] 6절(Hook Over-enforcement)
 
 ### Hook reminder vs Skill prompt 차이
 - **Hook**: 결정론적, 외부 주입 — 무시 못 함 (그래서 노이즈 되기 쉬움)
@@ -64,11 +73,13 @@ Stop hook 출력 (work-history 미작성 + 코드 수정 있을 때만):
 - 노이즈가 될 만한 건 Skill로, 진짜 차단해야 할 건 Hook로
 
 ## 관련 자료
-- [[components/hooks]] — Hook 컴포넌트
+- [[hooks]] — Hook 컴포넌트
 - [[iron-laws-pattern]] — Hook 승격 판단
-- [[../05-decision-trees/stop-hook-promotion-criteria]] — Skill을 Hook으로
+- [[enforcement-placement-and-promotion]] — 강제 지점 배치와 승격(구 stop-hook-promotion-criteria 대체)
+- [[harness-bloat-family]] — Hook Over-enforcement
 
 ## 출처
-- **공식 (확인일 2026-05-26)**: https://code.claude.com/docs/en/hooks — hook events 명세 (29개)
+- **공식 (확인일 2026-12-27)**: https://code.claude.com/docs/en/hooks — lifecycle 표, Stop additionalContext [R1b:C01·C02]. 이벤트 수의 현행 값은 [[claude-code]]
+- **공식 (확인일 2026-12-27)**: https://code.claude.com/docs/en/hooks-guide — Stop hook block cap [R2:D10]
 - disler/claude-code-hooks-mastery — https://github.com/disler/claude-code-hooks-mastery
-- 내부 분석 보고서: `./artifacts/reports/2026-05-26-analysis-harness-engineering-superpowers.html` (섹션 2.4)
+- 내부 분석 보고서(2026-05-26, 비공개) (섹션 2.4)

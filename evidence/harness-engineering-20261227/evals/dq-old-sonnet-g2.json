@@ -1,0 +1,108 @@
+{
+ "label": "old-sonnet-g2",
+ "model": "sonnet",
+ "judge": "sonnet",
+ "split": "dev",
+ "cases": 5,
+ "with": {
+  "pass": 0,
+  "runs": 0,
+  "rate": null,
+  "cost": 0
+ },
+ "without": {
+  "pass": 0,
+  "runs": 0,
+  "rate": null,
+  "cost": 0
+ },
+ "cost_usd": 0,
+ "claude_version": "2.1.352",
+ "rows": [
+  {
+   "id": "g01",
+   "with": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   },
+   "without": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   }
+  },
+  {
+   "id": "g02",
+   "with": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   },
+   "without": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   }
+  },
+  {
+   "id": "g03",
+   "with": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   },
+   "without": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   }
+  },
+  {
+   "id": "g04",
+   "with": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   },
+   "without": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   }
+  },
+  {
+   "id": "g05",
+   "with": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   },
+   "without": {
+    "pass": 0,
+    "runs": 0,
+    "mean_score": null,
+    "mean_turns": null,
+    "cost": 0
+   }
+  }
+ ]
+}

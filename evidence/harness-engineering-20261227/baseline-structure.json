@@ -1,0 +1,61 @@
+{
+ "metrics": {
+  "references_total": 86,
+  "references_active": 86,
+  "references_by_category": {
+   "01-fundamentals": 11,
+   "02-components": 14,
+   "03-patterns": 15,
+   "04-anti-patterns": 12,
+   "05-decision-trees": 7,
+   "06-case-studies": 5,
+   "07-llm-theory": 6,
+   "99-sources": 16
+  },
+  "skill_md_bytes": 26073,
+  "skill_body_chars": 14424,
+  "description_chars": 915,
+  "index_bytes": 22197,
+  "index_reachable_active": 86,
+  "index_coverage_pct": 100.0,
+  "fails": 32,
+  "warns": 1
+ },
+ "fails": [
+  "leak references/01-fundamentals/antigravity-harness-architecture.md: ~/",
+  "leak references/01-fundamentals/antigravity-harness-architecture.md: ~/",
+  "leak references/02-components/antigravity-rules-and-hooks.md: ~/",
+  "leak references/02-components/antigravity-rules-and-hooks.md: ~/",
+  "leak references/02-components/antigravity-rules-and-hooks.md: ~/",
+  "leak references/02-components/antigravity-rules-and-hooks.md: ~/",
+  "leak references/02-components/antigravity-skills-and-workflows-migration.md: ~/",
+  "leak references/02-components/antigravity-skills-and-workflows-migration.md: ~/",
+  "leak references/02-components/antigravity-subagents-mcp-permissions.md: ~/",
+  "leak references/04-anti-patterns/cross-harness-confusion-anti-patterns.md: ~/",
+  "leak references/04-anti-patterns/cross-harness-confusion-anti-patterns.md: ~/",
+  "leak references/04-anti-patterns/cross-harness-confusion-anti-patterns.md: ~/",
+  "leak references/04-anti-patterns/cross-harness-confusion-anti-patterns.md: ~/",
+  "leak references/05-decision-trees/cross-harness-portability-and-steering.md: ~/",
+  "leak references/05-decision-trees/cross-harness-portability-and-steering.md: ~/",
+  "leak references/05-decision-trees/cross-harness-portability-and-steering.md: ~/",
+  "leak references/05-decision-trees/cross-harness-portability-and-steering.md: ~/",
+  "broken-wiki references/05-decision-trees/mcp-vs-skill.md -> [[plugin-marketplace]]",
+  "broken-wiki references/05-decision-trees/memory-vs-claude-md-vs-skill.md -> [[learning-loop-diagnosis]]",
+  "broken-wiki references/05-decision-trees/memory-vs-claude-md-vs-skill.md -> [[memory-curation]]",
+  "broken-wiki references/05-decision-trees/stop-hook-promotion-criteria.md -> [[learning-loop-diagnosis]]",
+  "broken-wiki references/06-case-studies/caveman-evolution.md -> [[trigger-category-pattern]]",
+  "broken-wiki references/06-case-studies/systematic-debugging-evolution.md -> [[learning-loop-diagnosis]]",
+  "broken-wiki references/06-case-studies/verification-evolution.md -> [[skills-estimate-methodology]]",
+  "broken-wiki references/07-llm-theory/context-rot-length-vs-performance.md -> [[function-calling-prompt-design]]",
+  "broken-wiki references/07-llm-theory/context-rot-length-vs-performance.md -> [[function-calling-prompt-design]]",
+  "leak references/99-sources/antigravity-docs-rules-hooks-subagents-mcp-permissions-2026-10-16.md: ~/",
+  "leak references/99-sources/antigravity-docs-rules-hooks-subagents-mcp-permissions-2026-10-16.md: ~/",
+  "leak references/99-sources/antigravity-docs-rules-hooks-subagents-mcp-permissions-2026-10-16.md: ~/",
+  "leak references/99-sources/antigravity-docs-rules-hooks-subagents-mcp-permissions-2026-10-16.md: ~/",
+  "leak references/99-sources/antigravity-docs-rules-hooks-subagents-mcp-permissions-2026-10-16.md: ~/",
+  "leak references/99-sources/antigravity-docs-skills-workflows-context-2026-10-16.md: ~/"
+ ],
+ "warns": [
+  "SKILL.md 본문 14424자 > 12000"
+ ]
+}
