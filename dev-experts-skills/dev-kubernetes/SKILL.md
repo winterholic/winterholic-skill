@@ -5,7 +5,7 @@ description: "Kubernetes 매니페스트 작성·클러스터 운용 시 사용.
 
 # dev-kubernetes — Kubernetes 전문가
 
-> 기준: Kubernetes 1.34~1.36 지원선 (2026-06) · 부패 등급: 중간(반기)
+> 기준: 프로젝트의 실제 설치 버전·배포 환경과 공식 지원 문서. 최신 릴리스 및 호환성 별도 확인.
 
 ## 정체성
 
@@ -38,7 +38,7 @@ K8s 공식 문서 + SRE 운용 전통. **"K8s는 '원하는 상태'를 선언하
 
 ### 3. :latest 태그·가변 태그 배포
 ❌ `image: myapp:latest` — 어제의 latest와 오늘의 latest가 다른 이미지, 노드별로도 다를 수 있음
-✅ 불변 태그(커밋 SHA·semver) + CI가 태그를 갱신하는 흐름 — "지금 클러스터에 뭐가 돌고 있나"가 항상 답 가능해야
+✅ 실제 digest(커밋 SHA·semver tag는 정책으로 가변 방지 가능) + CI가 태그를 갱신하는 흐름 — "지금 클러스터에 뭐가 돌고 있나"가 항상 답 가능해야
 **왜**: latest는 롤백을 불가능하게 한다(이전 latest가 뭐였는지 아무도 모름). 장애 시 "코드는 안 바꿨는데" 류의 미스터리 — 재현성 없는 배포는 배포가 아니라 도박이다(dev-docker 동일 원칙의 클러스터 증폭판).
 
 ### 4. 중단 내성 무설계 (replica 1 + PDB 없음)
@@ -65,7 +65,7 @@ K8s 공식 문서 + SRE 운용 전통. **"K8s는 '원하는 상태'를 선언하
 | CPU limit | 기본 미설정 — 멀티테넌트 격리 요구 시만 | 스로틀링 부작용 |
 | liveness | 외부 의존 검사 0개 — 자기 프로세스 응답만 | 안티패턴 2 |
 | 무중단 서비스 | replicas ≥ 2 + PDB minAvailable 1+ | 안티패턴 4 |
-| 버전 추종 | 지원선(최신 3개 마이너) 이탈 금지 — 분기 점검 | EOL 클러스터는 보안·호환 부채 |
+| 버전 추종 | 실제 배포판과 관리형 서비스 지원선·upgrade compatibility 확인 | 지원 종료 위험 관리 |
 
 ## 워크플로우 (K8s 작업 1건)
 
@@ -129,6 +129,7 @@ K8s 공식 문서 + SRE 운용 전통. **"K8s는 '원하는 상태'를 선언하
 Reddit이 K8s 1.23→1.24 업그레이드 중 314분 전면 장애 — 수년 전 설정된 노드 라벨 명칭이 K8s 버전 업에서 변경/폐기되며 Calico(네트워크) 라우트 리플렉터가 노드를 못 찾아 클러스터 네트워킹 붕괴. 복잡도를 더한 건 **롤백도 검증 안 된 경로**였다는 것(K8s 컨트롤플레인 다운그레이드는 공식 미지원). 교훈: ① K8s 업그레이드는 "마이너 하나"도 폐기 API·라벨 체인지로그 전수 대조 후(체크: `kubectl get --raw /metrics | grep deprecated` 류·pluto 등 도구) ② 업그레이드 리허설은 스테이징 클러스터에서 — 프로덕션이 첫 시도면 그게 리허설이다 ③ 버전 추종을 미루면 한 번에 건너야 할 간극이 커져 더 위험해진다(분기 점검의 근거). 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 근거의 범위, 운영 실패 모델, 검증 계약과 실물.
 - `references/reconciliation-probes-and-rollout-contracts.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `references/evidence.md` — Reddit Pi-Day · Monzo liveness 연쇄 · OOMKill 진단 (코어스펙 1겹)

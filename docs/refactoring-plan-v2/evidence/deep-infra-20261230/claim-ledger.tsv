@@ -1,0 +1,13 @@
+skill	source_ids	claim	status
+docker	S01	Tag is not immutable artifact identity	PARTIAL_PRIMARY
+kubernetes	S02	Probe restart and traffic readiness differ	MEDIATED_ONLY
+cloud-aws	S03	Budget alert does not enforce hard cap	PARTIAL_PRIMARY
+iac	S04	Removing configuration bypasses prevent_destroy protection	PARTIAL_PRIMARY
+cicd	S05	Pending run may be replaced in default concurrency group	PARTIAL_PRIMARY
+linux-ops	S06	Service started does not establish initialization complete	PARTIAL_PRIMARY
+networking	S07a,S07b	Connect and handshake times are cumulative	PARTIAL_PRIMARY
+nginx	S08	Read timeout is interval not whole response time	PARTIAL_PRIMARY
+monitoring	S09	Burn rate requires defined SLI denominator	PARTIAL_PRIMARY
+incident-response	S10	Incident roles and handoff support controlled changes	PARTIAL_PRIMARY
+load-testing	S11	Closed model arrival rate falls with slower responses	PARTIAL_PRIMARY
+virtualization	S12a,S12b	Version-specific virtualization behavior	UNVERIFIED

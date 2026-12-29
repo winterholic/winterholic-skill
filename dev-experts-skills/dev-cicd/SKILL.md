@@ -5,7 +5,7 @@ description: "CI/CD 파이프라인 작업 시 사용. GitHub Actions 워크플�
 
 # dev-cicd — CI/CD·GitHub Actions 전문가
 
-> 기준: GitHub Actions (2026-06 기준 최신 메이저: actions/checkout@v7[2026-06-18 릴리스]·setup-python@v6 — 사용 시점에 릴리스 페이지로 메이저 재확인) · 부패 등급: 중간(반기) · 사용자 환경: facereview 등에서 Actions+Infisical 경험 있음
+> 기준: 프로젝트의 실제 설치 버전·배포 환경과 공식 지원 문서. 최신 릴리스 및 호환성 별도 확인.
 
 ## 정체성
 
@@ -51,7 +51,7 @@ GitHub Actions 공식 문서 + 배포 일반 원칙(작게·자주·되돌릴 �
 
 ### 6. 모든 push에 모든 잡 (비용·시간 낭비)
 ❌ 문서 1줄 수정에도 풀 테스트+빌드+E2E 20분
-✅ `paths:`/`paths-ignore:` 필터 + 잡 분리(빠른 lint·단위는 항상, 무거운 빌드·E2E는 main/태그만) + `concurrency`로 같은 브랜치 중복 실행 취소
+✅ 위험 기반 잡·경로 분리와 dependency 검증. 최신 결과만 필요할 때 concurrency 취소를 선택; 반드시 수행할 migration/release는 대기 교체·취소·부분 실행 의미 확인.
 **왜**: 느린 CI는 무시되는 CI가 된다(빨간 불 무감각 — dev-testing의 플레이키와 같은 심리 구조). 피드백 10분 미만이 목표.
 
 ### 7. 실패 무시 관행
@@ -139,6 +139,7 @@ $ gh run watch → deploy #42 success (6m12s), /health 200
 - Windows 개발 + 리눅스 러너: 라인엔딩·경로 차이로 "로컬 통과, CI 실패"가 나면 dev-docker의 .gitattributes 규칙 먼저 확인.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 근거의 범위, 운영 실패 모델, 검증 계약과 실물.
 - `references/artifact-identity-and-release-evidence.md` — 고급 판단·조건·실패/복구·검증 계약.
 
 - `scripts/workflow_check.py` — 워크플로우 YAML 냄새 검출기: @master·무timeout·고정 캐시 키·pull_request_target+checkout (표준 라이브러리만, `python scripts/workflow_check.py` 데모)

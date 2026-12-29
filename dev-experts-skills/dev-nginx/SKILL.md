@@ -5,7 +5,7 @@ description: "nginx 설정 작성·리버스 프록시 구성 시 사용. locati
 
 # dev-nginx — nginx 전문가
 
-> 기준: nginx 1.30.x stable / 1.31.x mainline (2026-06) — 보안상 최소 1.31.1+/1.30.2+ (CVE-2026-9256 수정본) · 부패 등급: 중간(반기)
+> 기준: 프로젝트의 실제 설치 버전·배포 환경과 공식 지원 문서. 최신 릴리스 및 호환성 별도 확인.
 
 ## 정체성
 
@@ -61,7 +61,7 @@ nginx 공식 문서·"If is Evil" 위키 전통. **"nginx 설정은 절차형 �
 | 항목 | 기준값 | 근거 |
 |---|---|---|
 | client_max_body_size | 서비스 합의값 명시 (기본 1m 방치 금지) | 안티패턴 4 |
-| proxy_read_timeout | 백엔드 p99 × 1.5 안팎 — 무한정 금지 | 안티패턴 4 |
+| proxy_read_timeout | read 사이 idle 허용 시간으로 설계, 전체 deadline 별도 | 실제 stream과 짧은 요청 구분 |
 | ssl_protocols | TLSv1.2 + TLSv1.3 만 | 안티패턴 5 |
 | worker_connections | 기본 1024 — 동시접속 큰 서비스만 상향(파일 한도와 함께) | 소규모는 기본 충분 |
 | 변경 절차 | `nginx -t` → `reload` (restart 불필요·무중단) | 문법 오류 배포 차단 |
@@ -124,6 +124,7 @@ nginx 공식 문서·"If is Evil" 위키 전통. **"nginx 설정은 절차형 �
 리버스 프록시 경로 변환 오해의 무서운 형태는 단순 404가 아니라 **접근 제어 우회**다: `location /public { proxy_pass http://internal/; }` 류 설정에서 경로 정규화 차이를 이용한 `/public../admin` 형 우회(별칭 traversal — nginx alias 설정에서도 동형)가 침투 테스트의 고전 항목이다. 또한 2026-05-22 nginx는 rewrite 모듈 힙 버퍼 오버플로(CVE-2026-9256, ngx_http_rewrite_module — 중첩 PCRE 캡처 + `$1$2` 류 replacement 조합에서 URI 이스케이프 길이 과소계산으로 OOB write)를 **1.31.1 / 1.30.2**에서 수정 발표. **함정**: 9일 앞서 같은 모듈의 별개 오버플로(CVE-2026-42945)가 1.31.0 / 1.30.1에서 수정됐는데, 이 버전들은 CVE-2026-9256에는 여전히 취약 — "최근에 올렸으니 괜찮겠지"가 통하지 않는다. 웹서버도 부패 점검(보안 패치 추종) 대상임의 실증. 교훈: ① 프록시 경로 변환은 "내가 의도한 것"이 아니라 "백엔드가 실제 받은 것"으로 검증 ② location/alias 끝 슬래시는 보안 경계의 일부 ③ **패키지 버전이 아니라 실행 바이너리 버전**으로 1.31.1+/1.30.2+ 확인 + rewrite 지시어의 중첩 캡처 감사. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 근거의 범위, 운영 실패 모델, 검증 계약과 실물.
 - `references/proxy-time-budget-and-streaming-contracts.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `references/evidence.md` — 경로 traversal·add_header 소실(+1.29.3 add_header_inherit)·502 진단 절차·CVE-2026-9256/42945 패치 추종 (코어스펙 1겹, 공식 출처 URL 포함)

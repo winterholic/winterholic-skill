@@ -5,7 +5,7 @@ description: "리눅스 서버 운영 작업 시 사용. systemd 서비스 작�
 
 # dev-linux-ops — 리눅스 서버 운영 전문가
 
-> 기준: Ubuntu LTS(22.04/24.04) + systemd (2026-06) · 부패 등급: 느림(연 1회) · 사용자 환경: ubuntu-01(192.168.0.3), 14개 서비스, ServerManager 레포로 관리
+> 기준: 프로젝트의 실제 설치 버전·배포 환경과 공식 지원 문서. 최신 릴리스 및 호환성 별도 확인.
 
 ## 정체성
 
@@ -67,7 +67,7 @@ systemd·전통 유닉스 관행 + 구글 SRE의 "토일 줄이기" 정신. **"�
 | 디스크 경보 | 사용률 80% | 풀 도달 전 조치 시간 확보 |
 | journald 상한 | SystemMaxUse=500M | 무제한 방지(안티패턴 5) |
 | 유닛 재시작 | Restart=on-failure, RestartSec=5 | always는 설정 깨짐도 무한 재시작(플래핑) |
-| ssh | 키 전용·root 금지 | 안티패턴 6 |
+| ssh | 관리 경로·인증·권한은 승인된 운영 정책과 접근 복구 절차에 맞춤 | 최소 권한 유지 |
 | 점검 주기 | 주 1회: df·docker system df·journal 크기·실패 유닛(`systemctl --failed`) | 4개 명령 2분 — 사고의 대부분을 선행 차단 |
 
 **주간 점검 (copy-paste)**:
@@ -175,6 +175,7 @@ GitLab 공개 postmortem: 복제 지연 대응으로 지친 엔지니어가 새�
 - Windows에서 ssh winserver/ubuntu-01 — 원격 작업 시에도 변경의 ServerManager 역반영 규칙은 동일.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 근거의 범위, 운영 실패 모델, 검증 계약과 실물.
 - `references/service-readiness-and-resource-diagnosis.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/unit_check.py` — systemd 유닛 파일 냄새 검출기: Restart 부재·root 실행·절대경로 미사용·After=network 누락 (표준 라이브러리만, `python scripts/unit_check.py` 데모)

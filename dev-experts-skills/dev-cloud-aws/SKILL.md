@@ -60,7 +60,7 @@ AWS Well-Architected Framework 전통. **"클라우드의 양날: 실수도 탄�
 
 | 항목 | 기준값 | 근거 |
 |---|---|---|
-| Budget 알람 | 계정당 최소 2단(50%·100%) — 리소스 생성 전 | 안티패턴 2 |
+| Budget 알람 | 업무별 예상 지출·대응 시간과 비용 owner로 설정 | 알림은 hard cap 아님 |
 | 루트 | MFA + 액세스 키 0개 | 안티패턴 1 |
 | Block Public Access | 계정 수준 ON 고정 | 안티패턴 3 |
 | 키 수명 | 장수 액세스 키 0개 목표(역할/OIDC로) — 불가피하면 90일 회전 | 안티패턴 1 |
@@ -124,6 +124,7 @@ AWS Well-Architected Framework 전통. **"클라우드의 양날: 실수도 탄�
 전직 클라우드 업체 직원이 Capital One의 WAF EC2에서 SSRF로 메타데이터 자격증명을 탈취 — 그 역할에 부여된 **과대 S3 권한**으로 1억 건+ 고객 데이터 유출. 합의금·벌금 수억 달러. 교훈 3겹: ① IMDSv2 강제(세션 토큰 요구 — SSRF로 메타데이터 못 긁게)가 이 사고 이후의 표준 ② 역할 권한이 최소였다면 SSRF가 성공해도 폭발 반경은 한 줌(안티패턴 4의 실증) ③ "클라우드 보안 사고"의 대부분은 클라우드의 취약점이 아니라 **설정의 취약점** — 책임공유모델에서 설정은 항상 고객 몫. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 근거의 범위, 운영 실패 모델, 검증 계약과 실물.
 - `references/workload-economics-and-recovery.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `references/evidence.md` — Capital One · S3 노출 장르 · us-east-1 S3 장애 · 요금 폭탄 패턴 (코어스펙 1겹)

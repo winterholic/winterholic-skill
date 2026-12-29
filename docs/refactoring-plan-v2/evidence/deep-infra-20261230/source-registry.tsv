@@ -1,0 +1,15 @@
+id	title	url	access_level	locator	claim
+S01	Docker Building best practices	https://docs.docker.com/build/building/best-practices/	PARTIAL_PRIMARY_HTML	236–252	mutable tags; digest pinning and update tradeoff
+S02	Kubernetes Probes	https://kubernetes.io/docs/concepts/workloads/pods/probes/	MEDIATED_REWRITTEN_TEXT	932–949,959–969	probe distinctions; liveness cascade; exact version not certified
+S03	AWS Budgets	https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html	PARTIAL_PRIMARY_HTML	5–9,32	notification delay; overspend possible
+S04	Terraform lifecycle	https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle	PARTIAL_PRIMARY_HTML	237–240	prevent_destroy protection needs configuration
+S05	Actions workflow syntax	https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax	PARTIAL_PRIMARY_HTML	977–982	default pending replacement; returned queue option requires version check
+S06	systemd.service	https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html	PARTIAL_PRIMARY_HTML	119,227–230,622	startup type; stop timeout; readiness distinction
+S07a	libcurl connect time	https://curl.se/libcurl/c/CURLINFO_CONNECT_TIME.html	PARTIAL_PRIMARY_HTML	53–55	cumulative connect timing, redirect addition
+S07b	libcurl application connect time	https://curl.se/libcurl/c/CURLINFO_APPCONNECT_TIME.html	PARTIAL_PRIMARY_HTML	54–56	cumulative handshake timing and multiplexing distinction
+S08	Nginx proxy module	https://nginx.org/en/docs/http/ngx_http_proxy_module.html	PARTIAL_PRIMARY_HTML	819–826	read idle timeout, not full response deadline
+S09	SRE Workbook: Alerting on SLOs	https://sre.google/workbook/alerting-on-slos/	PARTIAL_PRIMARY_HTML	148–168,184–194,219–225,267–270	burn rate; multi-window; low traffic limitations
+S10	SRE Book: Managing Incidents	https://sre.google/sre-book/managing-incidents/	PARTIAL_PRIMARY_HTML	89–107	roles, live record, handoff
+S11	k6 open and closed models	https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/	PARTIAL_PRIMARY_HTML	73–75	closed workload throughput affected by response time
+S12a	Proxmox storage	https://pve.proxmox.com/pve-docs/chapter-pvesm.html	BLOCKED	no content returned	no source claim
+S12b	Proxmox VM	https://pve.proxmox.com/pve-docs/chapter-qm.html	BLOCKED	no content returned	no source claim

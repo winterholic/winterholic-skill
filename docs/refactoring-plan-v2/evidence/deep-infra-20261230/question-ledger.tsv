@@ -1,0 +1,13 @@
+skill	question	next_action
+docker	Tag is not immutable artifact identity — when does it hold?	target runtime or approved test environment, full prior-reference audit and independent ABC pending
+kubernetes	Probe restart and traffic readiness differ — when does it hold?	target runtime or approved test environment, full prior-reference audit and independent ABC pending
+cloud-aws	Budget alert does not enforce hard cap — when does it hold?	target runtime or approved test environment, full prior-reference audit and independent ABC pending
+iac	Removing configuration bypasses prevent_destroy protection — when does it hold?	target runtime or approved test environment, full prior-reference audit and independent ABC pending
+cicd	Pending run may be replaced in default concurrency group — when does it hold?	target runtime or approved test environment, full prior-reference audit and independent ABC pending
+linux-ops	Service started does not establish initialization complete — when does it hold?	target runtime or approved test environment, full prior-reference audit and independent ABC pending
+networking	Connect and handshake times are cumulative — when does it hold?	target runtime or approved test environment, full prior-reference audit and independent ABC pending
+nginx	Read timeout is interval not whole response time — when does it hold?	target runtime or approved test environment, full prior-reference audit and independent ABC pending
+monitoring	Burn rate requires defined SLI denominator — when does it hold?	target runtime or approved test environment, full prior-reference audit and independent ABC pending
+incident-response	Incident roles and handoff support controlled changes — when does it hold?	target runtime or approved test environment, full prior-reference audit and independent ABC pending
+load-testing	Closed model arrival rate falls with slower responses — when does it hold?	target runtime or approved test environment, full prior-reference audit and independent ABC pending
+virtualization	Version-specific virtualization behavior — when does it hold?	target runtime or approved test environment, full prior-reference audit and independent ABC pending

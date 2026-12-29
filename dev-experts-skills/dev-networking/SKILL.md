@@ -27,7 +27,7 @@ description: "네트워크 작업 시 사용. HTTP/1.1·2·3 동작, TLS·인증
 ### 1. 추측 진단 (계층 안 나누고 재부팅)
 ❌ "인터넷 안 돼" → 공유기 재부팅 반복 — 어느 계층인지 모름
 ✅ 계층 배제 순서: `ping 8.8.8.8`(L3 경로) → `nslookup host`(DNS) → `curl -v host`(TCP+TLS+HTTP) → 앱 로그. 각 단계가 성공/실패로 범위를 좁힌다
-**왜**: dev-linux-ops·dev-postgres의 추측 금지와 동형 — 네트워크는 계층이 명확해 분해가 특히 강력하다. "ping은 되는데 curl 안 됨" = DNS·방화벽·앱 문제로 즉시 좁혀짐. 재부팅은 증상이 우연히 사라질 뿐.
+**왜**: dev-linux-ops·dev-postgres의 추측 금지와 동형 — 네트워크는 계층이 명확해 분해가 특히 강력하다. ping 성공은 ICMP 경로의 일부 증거일 뿐, 이름 해석·TCP·TLS·HTTP·앱의 관측을 따로 확인. 재부팅은 증상이 우연히 사라질 뿐.
 
 ### 2. 타임아웃 없는 연결
 ❌ 외부 호출에 타임아웃 미설정 — 상대가 응답 안 하면 영원히 대기(스레드·커넥션 점유)
@@ -131,6 +131,7 @@ description: "네트워크 작업 시 사용. HTTP/1.1·2·3 동작, TLS·인증
 - 인증서는 Let's Encrypt 자동 갱신 + 만료 경보를 monitoring-discord-bot에 연결(dev-monitoring).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 근거의 범위, 운영 실패 모델, 검증 계약과 실물.
 - `references/connection-stages-and-user-visible-failures.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/net_check.py` — 소스의 verify=False·타임아웃 없는 요청·http:// 평문 URL 검출 (표준 라이브러리만, `python scripts/net_check.py` 데모)

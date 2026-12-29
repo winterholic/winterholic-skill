@@ -5,7 +5,7 @@ description: "Docker·컨테이너 작업 시 사용. Dockerfile 작성(멀티�
 
 # dev-docker — Docker·컨테이너 전문가
 
-> 기준: Docker Engine 29.x / Compose v2 (2026-06) · 부패 등급: 중간(반기) · 사용자 환경: 홈서버 ubuntu-01에서 14개 서비스 compose 운영
+> 기준: 프로젝트의 실제 설치 버전·배포 환경과 공식 지원 문서. 최신 릴리스 및 호환성 별도 확인.
 
 ## 정체성
 
@@ -65,7 +65,7 @@ description: "Docker·컨테이너 작업 시 사용. Dockerfile 작성(멀티�
 | 항목 | 기준값 | 근거 |
 |---|---|---|
 | 베이스 이미지 | `<런타임>-slim` + 멀티스테이지 | alpine은 호환 검증 후(musl) |
-| 이미지 태그 | 메이저.마이너 고정, latest 금지 | 안티패턴 1 |
+| 이미지 식별 | 검증된 digest와 플랫폼·build identity 기록, tag는 가변 가능 | 업데이트 정책과 결합 |
 | 로그 | max-size 10m × 3 파일 / 서비스 | 안티패턴 7 |
 | 메모리 한도 | 서비스 실측 피크 × 1.5 (DB는 내부 설정과 정렬) | 무한도는 OOM 룰렛 |
 | 헬스체크 | 상태 가진 서비스(DB·큐)에 healthcheck + `depends_on: condition: service_healthy` | "떴지만 준비 안 됨" 레이스 차단 |
@@ -145,6 +145,7 @@ $ down/up 테스트 → 토큰 캐시 유지·정상 수집 확인
 - Windows 개발 PC에서 빌드 → 홈서버 배포: 라인엔딩(CRLF가 엔트리포인트 스크립트를 깨뜨림 — `.gitattributes`로 sh는 LF 강제)과 플랫폼(`--platform linux/amd64`) 명시.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 근거의 범위, 운영 실패 모델, 검증 계약과 실물.
 - `references/image-runtime-and-persistence-contracts.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/docker_check.py` — Dockerfile·compose 냄새 검출기: latest 태그·COPY 순서·ENV 비밀·로그 로테이션 부재 (표준 라이브러리만, `python scripts/docker_check.py` 데모)

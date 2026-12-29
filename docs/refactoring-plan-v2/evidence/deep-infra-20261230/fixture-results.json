@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-30",
+  "python": "3.13.5",
+  "nginx": "1.26.3",
+  "command": "python3 infra_contracts.py",
+  "exit_code": 0,
+  "git_blob": "2192064927499ca19fc9cbc6875efaf657f875fd",
+  "checks": [
+    {
+      "name": "mutable_label_different_content",
+      "actual": true,
+      "expected": true,
+      "scope": "model",
+      "status": "PASS"
+    },
+    {
+      "name": "burn_rate",
+      "actual": "10",
+      "expected": "10",
+      "scope": "model",
+      "status": "PASS"
+    },
+    {
+      "name": "no_traffic_unknown",
+      "actual": null,
+      "expected": null,
+      "scope": "model",
+      "status": "PASS"
+    },
+    {
+      "name": "fast_budget_spend_fraction",
+      "actual": "1/50",
+      "expected": "1/50",
+      "scope": "model",
+      "status": "PASS"
+    },
+    {
+      "name": "closed_fast_completions",
+      "actual": 100,
+      "expected": 100,
+      "scope": "model",
+      "status": "PASS"
+    },
+    {
+      "name": "closed_slow_completions",
+      "actual": 50,
+      "expected": 50,
+      "scope": "model",
+      "status": "PASS"
+    },
+    {
+      "name": "open_scheduled_arrivals_unchanged",
+      "actual": 100,
+      "expected": 100,
+      "scope": "model",
+      "status": "PASS"
+    },
+    {
+      "name": "guest_capacity_overcommit",
+      "actual": true,
+      "expected": true,
+      "scope": "model",
+      "status": "PASS"
+    },
+    {
+      "name": "old_reader_incompatible",
+      "actual": false,
+      "expected": false,
+      "scope": "model",
+      "status": "PASS"
+    },
+    {
+      "name": "live_not_ready",
+      "actual": 200,
+      "expected": 200,
+      "scope": "local HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "readiness_failure",
+      "actual": 503,
+      "expected": 503,
+      "scope": "local HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "readiness_recovery",
+      "actual": 200,
+      "expected": 200,
+      "scope": "local HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "nginx_config_syntax",
+      "actual": 0,
+      "expected": 0,
+      "scope": "actual nginx",
+      "status": "PASS"
+    },
+    {
+      "name": "nginx_upstream_uri",
+      "actual": [
+        200,
+        "/ready"
+      ],
+      "expected": [
+        200,
+        "/ready"
+      ],
+      "scope": "actual nginx",
+      "status": "PASS"
+    },
+    {
+      "name": "nginx_upstream_status",
+      "actual": [
+        503,
+        "/ready"
+      ],
+      "expected": [
+        503,
+        "/ready"
+      ],
+      "scope": "actual nginx",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Only local loopback HTTP and temporary nginx process; no external targets, Docker/Kubernetes/AWS/IaC/CI/systemd/Prometheus/k6/hypervisor integration or performance benchmark."
+}

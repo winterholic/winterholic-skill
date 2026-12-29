@@ -51,14 +51,14 @@ IaC 실무 전통, **스노우플레이크 서버 박멸**. **"손으로 ssh 들
 
 ### 6. plan 안 보고 apply / 파괴적 변경 무경계
 ❌ `terraform apply -auto-approve` 습관 / plan의 destroy·replace를 안 읽고 승인
-✅ **plan을 항상 읽는다** — 특히 destroy/replace(데이터 손실!) 표시. 운영은 plan 리뷰 후 apply. 상태 보유 리소스(DB·디스크)는 lifecycle `prevent_destroy`
+✅ **plan을 항상 읽는다** — 특히 destroy/replace(데이터 손실!) 표시. 운영은 plan 리뷰 후 apply. 상태 보유 리소스(DB·디스크)는 plan·권한·복원·lifecycle 보호를 함께 검토(설정 제거 시 prevent_destroy 무효)
 **왜**: terraform plan은 "무엇이 생성·변경·**파괴**될지"를 미리 보여준다 — 안 읽고 apply는 dev-postgres·dev-linux-ops의 추측 실행과 동형. 특히 일부 변경은 리소스 replace(삭제 후 생성)를 유발해 DB·디스크 데이터가 날아간다. plan 읽기가 마지막 방어선.
 
 ## 정량 기준 (출발점)
 
 | 항목 | 기준값 | 근거 |
 |---|---|---|
-| 변경 경로 | 100% 코드 경유 + 드리프트 정기 감지 | 안티패턴 1 |
+| 변경 경로 | 선언 코드 우선, 긴급 승인 변경은 기록·재정합 | drift 검증 |
 | 멱등 | 모든 프로비저닝 멱등(모듈 우선, 생 셸 최소) | 안티패턴 2 |
 | state | 원격 + 잠금 + 백업 + 암호화 | 안티패턴 3 |
 | 시크릿 | 코드·state 평문 0, 매니저 참조 | 안티패턴 4 |
@@ -127,6 +127,7 @@ IaC의 가장 비싼 사고는 **무심한 destroy·replace**다 — `terraform 
 - 상태 보유(DB 볼륨)는 IaC 재생성에서 제외 + dev-backup-dr 백업 — IaC가 데이터를 날리지 않게.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 근거의 범위, 운영 실패 모델, 검증 계약과 실물.
 - `references/drift-state-and-safe-change.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/iac_lint.py` — Terraform/Ansible의 하드코딩 시크릿·auto-approve·생 command/shell·로컬 state 검출 (표준 라이브러리만, `python scripts/iac_lint.py` 데모)
