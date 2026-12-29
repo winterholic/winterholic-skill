@@ -1,0 +1,15 @@
+source_id	title	author_or_org	url	accessed_at	access_level	evidence_scope
+S01	Virtual Threads	Oracle JDK21	https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html	2026-12-30	partial	lines 1–7; lightweight thread intro
+S02	Migration guidance in JEP 444	OpenJDK-hosted Devoxx 2023 presentation	https://cr.openjdk.org/~alanb/devoxx2023/ProjectLoomDevoxx2023.pdf#page=13	2026-12-30	snippet	search excerpt only: task per thread, semaphore, ThreadLocal; no PDF opened or visual review
+S03	Transaction Propagation	Spring Framework 7.1.1	https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html	2026-12-30	partial	27–32,42–43: logical/physical tx, REQUIRED and REQUIRES_NEW pool
+S04	HQL guide	Hibernate ORM 7.4.18.Final	https://docs.hibernate.org/orm/7.4/querylanguage/html_single/	2026-12-30	partial	2375–2410: limit and collection fetch join change, dialect exception
+S05	Coroutines and tasks	Python 3.13.18 docs	https://docs.python.org/3.13/library/asyncio-task.html	2026-12-30	partial	274–275,362–366: TaskGroup/gather
+S06	Timeouts	HTTPX	https://www.python-httpx.org/advanced/timeouts/	2026-12-30	partial	54–58,79–92: default inactivity and timeout categories
+S07	Advanced Dependencies	FastAPI	https://fastapi.tiangolo.com/advanced/advanced-dependencies/	2026-12-30	partial	604–616: function/request scope, versions
+S08	Promise.all	MDN	https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all	2026-12-30	partial	221–230: order, rejection, no implicit cancellation
+S09	Type Compatibility	TypeScript Handbook	https://www.typescriptlang.org/docs/handbook/type-compatibility.html	2026-12-30	partial	167–171: structural compatibility and soundness
+S10	useEffect	React docs v19.3	https://react.dev/reference/react/useEffect	2026-12-30	partial	73,84,128–145: setup and cleanup
+S11	Server and Client Components	Next.js	https://nextjs.org/docs/app/getting-started/server-and-client-components	2026-12-30	partial	253–254: client module graph and server children
+S12	Detecting classes	Tailwind v4.3	https://tailwindcss.com/docs/detecting-classes-in-source-files	2026-12-30	partial	255–297: plain text scanning and complete class strings
+S13	JEP 444	OpenJDK	https://openjdk.org/jeps/444	2026-12-30	blocked	direct open failed
+S14	JEP 491	OpenJDK	https://openjdk.org/jeps/491	2026-12-30	blocked	direct open failed

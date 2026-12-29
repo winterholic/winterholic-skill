@@ -7,7 +7,7 @@ description: "Next.js 앱 작업 시 사용. App Router 구조, 서버/클라이
 
 > 기준: Next.js 16 / App Router / Turbopack 기본(dev·build 모두) / React 19.2 / Node 20.9+ (2026-06, 16 발표 2025-10-21·공식 블로그) · 부패 등급: **최속(분기 점검 의무)** — 버전 의존 세부는 항상 공식 문서·기보유 next-best-practices가 이긴다. 이 문서는 잘 안 변하는 경계 원칙·함정 위주.
 >
-> Next 16 진입 시 즉시 깨지는 것: ① `cookies()`·`headers()`·`draftMode()`·`params`·`searchParams`는 **async**(반드시 `await`) — 15에서 비동기화, 16에서 동기 사용 경로 제거 ② `experimental.ppr`/`experimental.dynamicIO` 플래그 폐지 → `cacheComponents: true`로 통합 ③ Turbopack이 빌드까지 기본(webpack은 `--webpack` 명시). 업그레이드는 `npx @next/codemod@canary upgrade latest` 전제.
+> Next 16 진입 시 즉시 깨지는 것: ① `cookies()`·`headers()`·`draftMode()`·`params`·`searchParams`는 **async**(반드시 `await`) — 15에서 비동기화, 16에서 동기 사용 경로 제거 ② `experimental.ppr`/`experimental.dynamicIO` 플래그 폐지 → `cacheComponents: true`로 통합 ③ Turbopack이 빌드까지 기본(webpack은 `--webpack` 명시). 업그레이드는 승인된 목표 버전·migration guide·codemod 및 lockfile 검증에 따라 수행.
 
 ## 정체성
 
@@ -66,7 +66,7 @@ Vercel 공식 문서 전통. **"서버가 기본, 클라이언트는 선언한 �
 
 | 항목 | 기준값 | 근거 |
 |---|---|---|
-| 'use client' 위치 | 라우트 세그먼트 파일(page/layout) 금지, 잎 컴포넌트만 | 안티패턴 1 |
+| 'use client' 위치 | interactive 책임과 import graph·server children 조합에 맞게 결정 | 고정 leaf 규칙 대신 bundle/실제 기능 검증 |
 | 캐시 선언 | 데이터 fetch마다 캐시 의도 명시(주석 또는 옵션) | 안티패턴 5 |
 | 비밀 접두 | NEXT_PUBLIC_은 공개 가능 값만 — 코드리뷰 항목 | 안티패턴 2 |
 | 번들 점검 | `next build` 출력의 First Load JS — 라우트당 150kB 넘으면 경계 재검토 (확인 필요: 현 권장치) | 경계 설계의 정량 신호 |
@@ -142,6 +142,7 @@ Next 15는 **fetch 기본 캐시를 force-cache에서 no-store로 뒤집었다**
 - 기보유 `sub-skills\next-best-practices`(vercel-labs)가 버전 상세의 1차 참조 — 이 스킬과 충돌하면 그쪽(더 최신·더 구체) 우선, 경계 설계 원칙은 이쪽.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 버전별 근거, 런타임 계약·반례·실행 검증.
 - `references/rendering-cache-and-request-contracts.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/next_check.py` — Next 소스 냄새 검출기: 라우트 파일 'use client'·NEXT_PUBLIC_ 의심값·suppressHydrationWarning·클라이언트 env 비밀 (표준 라이브러리만, `python scripts/next_check.py` 데모)

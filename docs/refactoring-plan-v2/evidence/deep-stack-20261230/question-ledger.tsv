@@ -1,0 +1,11 @@
+skill	question	source_ids	decision	next_action
+java	What does the runtime or framework actually guarantee?	S01,S02	virtual threads are lightweight; resource concurrency separately constrained	partially sourced, snippet plus actual JDK21 fixture; JDK24 pinning not verified; full audit and independent ABC pending
+spring	What does the runtime or framework actually guarantee?	S03	independent inner transaction may exhaust connections held by outer transactions	source partial; runtime NOT_RUN; full audit and independent ABC pending
+spring-jpa	What does the runtime or framework actually guarantee?	S04	7.4 supports collection fetch pagination where subquery limit/offset supported	source partial; SQLite relational analogy only; full audit and independent ABC pending
+python	What does the runtime or framework actually guarantee?	S05,S06	TaskGroup sibling cancellation differs from gather; HTTPX has default inactivity timeout	source partial, local actual tests; full audit and independent ABC pending
+fastapi	What does the runtime or framework actually guarantee?	S07	function exit before response and request exit after response	source partial, TestClient 0.128.2; full audit and independent ABC pending
+javascript	What does the runtime or framework actually guarantee?	S08	Promise.all rejection does not cancel siblings	source partial, Node test; full audit and independent ABC pending
+typescript	What does the runtime or framework actually guarantee?	S09	structural compatibility is not full soundness	source partial, actual compiler/JS fixture; full audit and independent ABC pending
+react	What does the runtime or framework actually guarantee?	S10	cleanup before changed setup; Strict Mode extra development cycle	source partial, abstract JS model only; full audit and independent ABC pending
+nextjs	What does the runtime or framework actually guarantee?	S11	direct import graph differs from server-rendered children	source partial, actual Next NOT_RUN; full audit and independent ABC pending
+css-tailwind	What does the runtime or framework actually guarantee?	S12	text token detection does not evaluate interpolation	source partial, Chromium layout test only, Tailwind compiler NOT_RUN; full audit and independent ABC pending

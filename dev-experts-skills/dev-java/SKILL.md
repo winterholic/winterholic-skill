@@ -56,7 +56,7 @@ description: "Java 언어 코어 작업 시 사용. 현대 Java 문법(record·s
 
 ### 7. 스레드별 플랫폼 스레드·수동 풀 (가상 스레드 시대)
 ❌ I/O 대기 작업에 `new Thread()` 남발 또는 200개짜리 스레드풀 튜닝
-✅ Java 21+ I/O 바운드 동시 작업은 **가상 스레드**(`Executors.newVirtualThreadPerTaskExecutor()`) — 풀 크기 고민 자체가 사라짐. `synchronized` 블록 내 I/O 피닝은 **JDK 24의 JEP 491로 해소**(synchronized·Object.wait()에서 블로킹해도 캐리어를 더는 점유하지 않음). Java 24/25 잔여 피닝은 ① 네이티브 코드(FFM/네이티브 메서드)가 다시 Java 블로킹을 호출하는 경우 ② 클래스 초기화자뿐 — 진단은 `-Djdk.tracePinnedThreads`(JDK 24에서 제거됨) 대신 JFR `jdk.VirtualThreadPinned` 이벤트(기본 20ms 임계, 항상 활성)
+✅ Java 21+ I/O 바운드 동시 작업은 **가상 스레드**(`Executors.newVirtualThreadPerTaskExecutor()`) — 스레드 비용을 줄이는 후보이며 DB pool·원격 quota 등 자원 한도는 별도 제어. `synchronized` 블록 내 I/O 피닝은 **JDK 24의 JEP 491로 해소**(synchronized·Object.wait()에서 블로킹해도 캐리어를 더는 점유하지 않음). JDK24+ 세부 pinning 조건과 JFR 진단은 설치 버전 원문 및 실측으로 확인(이번 JEP 직접 열람 불가).
 **왜**: 가상 스레드는 dev-python의 async가 풀던 문제(I/O 동시성)를 코드 변경 없이 푼다 — async 전염(색깔 함수) 없이. 옛 스레드풀 튜닝 지식으로 새 코드를 짜는 것이 전형적 "옛 Java" 함정.
 
 ## 정량 기준 (출발점)
@@ -132,6 +132,7 @@ Log4Shell(CVE-2021-44228)은 Java 생태계 최대 사고로, 본질은 "로깅 
 - 주력은 Python — Java 접점은 기존 자바 코드 읽기·면접·Spring 프로젝트 가능성. dev-python과의 1:1 대응(dataclass↔record, 유니언↔sealed, async↔가상 스레드, mypy↔javac+ErrorProne)으로 직관 이식이 빠른 길.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 버전별 근거, 런타임 계약·반례·실행 검증.
 - `references/value-semantics-and-runtime-choices.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/java_check.py` — .java 소스 냄새 검출기: equals-without-hashCode·java.util.Date·printStackTrace·raw type (표준 라이브러리만, `python scripts/java_check.py` 데모)

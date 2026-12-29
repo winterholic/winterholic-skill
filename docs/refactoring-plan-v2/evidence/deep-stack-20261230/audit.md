@@ -1,0 +1,8 @@
+# Language and framework deep pass — 2026-12-30
+Baseline d06dbdff469a5136a8328b3557ae37de972645b5. Relevant entrypoint sections and ten contextual references inspected; 10 active entries and 10 deep dives changed. Existing legacy evidence is not comprehensively audited. Source registry: 11 partial HTML, 1 search snippet (OpenJDK-hosted presentation), 2 blocked direct JEP opens. No full-source claim or latest-release sweep. No route/installer/harness change.
+
+Main corrections: Hibernate 7.4 dialect-dependent pagination; HTTPX default timeout; virtual-thread downstream limits; Spring propagation resource bounds; FastAPI yield scope; Promise aggregate failure vs cancellation; TypeScript structural unsoundness; React cleanup; Next client module boundary; Tailwind token scanning. Spring pool example is analytical only. React/Next fixtures are abstract JS; JPA uses SQLite SQL analogy, not provider. Browser test verifies single plain CSS case, not Tailwind or UX.
+
+Actual container runs: 26 runtime assertions, all pass, and tsc compiler check (two @ts-expect-error assertions). Versions/commands and exact file blobs in fixture-results.json. Verify all five committed blob IDs before updating branch. layout scrollWidth 1255→320 for 320px container. No performance benchmark; no app builds for Spring/Hibernate/React/Next/Tailwind. Full legacy source and rule reconciliation, actual integration, independent A/B/C and acceptance remain pending.
+
+Integrity note: this pass records only attributable text returned by retrieval and actual execution. Earlier deep-pass source labels and test records require independent audit before treating them as verified; this audit does not validate earlier claimed source counts or execution records.

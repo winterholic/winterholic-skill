@@ -1,0 +1,11 @@
+skill	source_ids	statement	limitations	status
+java	S01,S02	virtual threads are lightweight; resource concurrency separately constrained	partially sourced, snippet plus actual JDK21 fixture; JDK24 pinning not verified	SUPPORTED_IN_LIMITED_SCOPE
+spring	S03	independent inner transaction may exhaust connections held by outer transactions	source partial; runtime NOT_RUN	SUPPORTED_IN_LIMITED_SCOPE
+spring-jpa	S04	7.4 supports collection fetch pagination where subquery limit/offset supported	source partial; SQLite relational analogy only	SUPPORTED_IN_LIMITED_SCOPE
+python	S05,S06	TaskGroup sibling cancellation differs from gather; HTTPX has default inactivity timeout	source partial, local actual tests	SUPPORTED_IN_LIMITED_SCOPE
+fastapi	S07	function exit before response and request exit after response	source partial, TestClient 0.128.2	SUPPORTED_IN_LIMITED_SCOPE
+javascript	S08	Promise.all rejection does not cancel siblings	source partial, Node test	SUPPORTED_IN_LIMITED_SCOPE
+typescript	S09	structural compatibility is not full soundness	source partial, actual compiler/JS fixture	SUPPORTED_IN_LIMITED_SCOPE
+react	S10	cleanup before changed setup; Strict Mode extra development cycle	source partial, abstract JS model only	SUPPORTED_IN_LIMITED_SCOPE
+nextjs	S11	direct import graph differs from server-rendered children	source partial, actual Next NOT_RUN	SUPPORTED_IN_LIMITED_SCOPE
+css-tailwind	S12	text token detection does not evaluate interpolation	source partial, Chromium layout test only, Tailwind compiler NOT_RUN	SUPPORTED_IN_LIMITED_SCOPE

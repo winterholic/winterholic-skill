@@ -126,9 +126,10 @@ Tailwind 공식 문서 + *Refactoring UI*(Wathan·Schoger) 전통. **"유틸리�
 
 ## 실전 케이스 — "배포하니 스타일이 사라졌다" (purge 사고, 생태계 반복 실증)
 
-Tailwind 도입 팀이 가장 많이 밟는 사고의 표준형: 로컬·스테이징에선 멀쩡하던 화면이 프로덕션 빌드에서만 무스타일로 깨짐. 원인은 동적 클래스 조립(안티패턴 1) 또는 스캔 경로 밖 파일(모노레포 공용 패키지·CMS 데이터의 클래스). dev 빌드는 관대하게 많은 클래스를 포함하지만 prod는 스캔에 걸린 것만 생성한다 — **환경 차이가 곧 재현 불가**라 디버깅이 길어진다. v4의 자동 콘텐츠 감지로 "경로 누락"은 줄었지만 "동적 조립"은 원리상 영원히 못 잡는다. 교훈: ① 스타일 검증은 prod 빌드로 ② 클래스는 항상 완전한 문자열 ③ CMS·DB에서 오는 클래스는 safelist 명시 — v4는 JS `safelist` 옵션을 폐기했으므로 CSS에 `@source inline("...")`(v4.1+, ≤4.0.17은 미지원) 사용. 상세: `references/evidence.md`
+Tailwind 도입 팀이 가장 많이 밟는 사고의 표준형: 로컬·스테이징에선 멀쩡하던 화면이 프로덕션 빌드에서만 무스타일로 깨짐. 원인은 동적 클래스 조립(안티패턴 1) 또는 스캔 경로 밖 파일(모노레포 공용 패키지·CMS 데이터의 클래스). dev/prod 모두 소스 탐지 설정과 실제 입력·빌드 버전을 확인해야 한다 — **환경 차이가 곧 재현 불가**라 디버깅이 길어진다. v4의 자동 콘텐츠 감지로 "경로 누락"은 줄었지만 "동적 조립"은 원리상 영원히 못 잡는다. 교훈: ① 스타일 검증은 prod 빌드로 ② 클래스는 항상 완전한 문자열 ③ CMS·DB에서 오는 클래스는 safelist 명시 — v4는 JS `safelist` 옵션을 폐기했으므로 CSS에 `@source inline("...")`(v4.1+, ≤4.0.17은 미지원) 사용. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 버전별 근거, 런타임 계약·반례·실행 검증.
 - `references/cascade-layout-and-responsive-composition.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — purge 증발 · @apply 후회 공언 · 다크모드 반쪽 적용 실증 (코어스펙 1겹)

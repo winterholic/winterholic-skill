@@ -1,0 +1,172 @@
+{
+  "environment": {
+    "java": "21.0.12.1",
+    "python": "3.13.5",
+    "node": "22.16.0",
+    "typescript": "5.8.3",
+    "fastapi": "0.128.2",
+    "httpx": "0.28.1",
+    "sqlite": "3.46.1",
+    "chromium": "144.0.7559.96"
+  },
+  "total": 26,
+  "passed": 26,
+  "compiler": "tsc exit 0; two expected diagnostics via @ts-expect-error",
+  "layout": {
+    "before": {
+      "client": 320,
+      "scroll": 1255
+    },
+    "after": {
+      "client": 320,
+      "scroll": 320
+    }
+  },
+  "results": [
+    {
+      "file": "JvmContracts.java",
+      "git_blob": "e2ed4b87f39c1e5b872192f2e6ccb6435abf7ee7",
+      "command": "java JvmContracts.java",
+      "exit_code": 0,
+      "checks": [
+        {
+          "name": "record_alias",
+          "status": "PASS"
+        },
+        {
+          "name": "defensive_copy",
+          "status": "PASS"
+        },
+        {
+          "name": "scale_contract",
+          "status": "PASS"
+        },
+        {
+          "name": "virtual_task_count",
+          "status": "PASS"
+        },
+        {
+          "name": "separate_resource_limit",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "file": "runtime_contracts.py",
+      "git_blob": "d6ae82298cfb2721b105bec44ba9ce0f4e05279e",
+      "command": "python runtime_contracts.py",
+      "exit_code": 0,
+      "checks": [
+        {
+          "name": "taskgroup_failure_and_cleanup",
+          "status": "PASS"
+        },
+        {
+          "name": "httpx_default_timeouts",
+          "status": "PASS"
+        },
+        {
+          "name": "join_row_limit_wrong_grain",
+          "status": "PASS"
+        },
+        {
+          "name": "parent_page_and_complete_children",
+          "status": "PASS"
+        },
+        {
+          "name": "request_scope_response",
+          "status": "PASS"
+        },
+        {
+          "name": "request_scope_cleanup",
+          "status": "PASS"
+        },
+        {
+          "name": "function_scope_response",
+          "status": "PASS"
+        },
+        {
+          "name": "function_scope_cleanup",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "file": "runtime_contracts.cjs",
+      "git_blob": "b2c69df48b941e405a2b0ee0d668b5c230e47d0a",
+      "command": "node runtime_contracts.cjs",
+      "exit_code": 0,
+      "checks": [
+        {
+          "name": "aggregate_failed_before_sibling",
+          "status": "PASS"
+        },
+        {
+          "name": "sibling_not_canceled",
+          "status": "PASS"
+        },
+        {
+          "name": "input_order_preserved",
+          "status": "PASS"
+        },
+        {
+          "name": "stale_result_rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "abstract_lifecycle_single_owner",
+          "status": "PASS"
+        },
+        {
+          "name": "abstract_lifecycle_cleanup",
+          "status": "PASS"
+        },
+        {
+          "name": "abstract_cache_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "unsafe_integer_boundary",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "file": "runtime-types.ts",
+      "git_blob": "046a096dd293e7673eb4c2d04f916ffe7dba0da8",
+      "command": "tsc --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --target es2022 --outDir build runtime-types.ts && node build/runtime-types.js",
+      "exit_code": 0,
+      "checks": [
+        {
+          "name": "validated_input",
+          "status": "PASS"
+        },
+        {
+          "name": "invalid_external_shape",
+          "status": "PASS"
+        },
+        {
+          "name": "invalid_domain_value",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "file": "layout_contracts.py",
+      "git_blob": "eb4fc434bcc6382b7bd6fe2a22da252387c49c47",
+      "command": "python layout_contracts.py",
+      "exit_code": 0,
+      "checks": [
+        {
+          "name": "intrinsic_overflow",
+          "status": "PASS"
+        },
+        {
+          "name": "reflow_without_hidden_content",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "limitations": "Local isolated executions. No Spring, Hibernate, React, Next.js or Tailwind runtime; no live network, load test, independent skill evaluation or production deployment."
+}

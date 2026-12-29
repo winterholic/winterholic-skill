@@ -5,7 +5,7 @@ description: "TypeScript 언어 작업 시 사용. 타입 설계(유니언·제�
 
 # dev-typescript — TypeScript 전문가
 
-> 기준: TypeScript 6.x stable + 7.0 RC (2026-06-18 RC 공개, 7.0은 Go 네이티브 포트 — 타입 검사 의미론 동일·tsc 약 10배 가속, 문법 불변) · 부패 등급: 중간(반기) · 출처: devblogs.microsoft.com/typescript
+> 기준: 프로젝트 설치 TypeScript compiler/tsconfig 및 dependency 선언. 버전별 변경·native compiler 성능은 실제 공식 릴리스와 실측 확인.
 
 ## 정체성
 
@@ -135,6 +135,7 @@ Airbnb는 대규모 TS 전환 분석에서 **포스트모템상 버그의 38%가
 - TS 7(네이티브 Go 포트) 전환기: 2026-06-18 RC 공개 — tsc 호출이 약 10배 빨라질 뿐 문법·타입 규칙 동일(MS 공식). 이 스킬의 내용은 유효, 도구 명령(`tsgo`/별도 패키지 흡수 여부)만 시점 확인. erasableSyntaxOnly 흐름상 enum·namespace 회피(안티패턴 4)는 7 시대에 더 중요해진다.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 버전별 근거, 런타임 계약·반례·실행 검증.
 - `references/structural-types-and-runtime-contracts.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/ts_check.py` — TS 소스 냄새 검출기: `: any`/`as any`·이중 단언·enum 선언·무설명 @ts-ignore (표준 라이브러리만, `python scripts/ts_check.py` 데모)

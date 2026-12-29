@@ -67,7 +67,7 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 |---|---|---|
 | lint | ESLint `eqeqeq`, `no-floating-promises`(TS), `prefer-const` 의무 | 안티패턴 1·4 기계 검출 |
 | 동시성 한도 | 외부 API 병렬 호출 기본 5~10, 실측 조정 | 안티패턴 2 |
-| 돈 계산 | number 금지 — 정수 최소 단위 | 안티패턴 5 |
+| 돈 계산 | 안전 정수 범위의 최소 단위 또는 decimal/BigInt와 명시적 직렬화 | 단위·범위·반올림 계약 |
 | == 허용 | `x == null` 1패턴만 | 안티패턴 4 |
 | 신규 파일 | .js 신규 작성 전 TS 가능 여부 1회 확인 (→ dev-typescript) | 경계 규칙 |
 
@@ -129,6 +129,7 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 2016년 left-pad 사태(11줄 패키지 unpublish로 npm 생태계 빌드 연쇄 실패)의 절반은 공급망 문제(→ dev-dependency-security)지만, 나머지 절반은 **표준 라이브러리가 얇은 언어에서 사소한 것까지 의존성이 되는 구조**다 — 이후 `String.prototype.padStart`(ES2017)가 언어에 들어오며 그 패키지의 존재 이유가 소멸했다. 교훈: 한 줄짜리 의존성 추가 전 "이거 이제 언어에 있지 않나?"를 MDN에서 1회 확인(includes·at·structuredClone·toSorted·Object.groupBy 등 — 옛 JS 습관이 만든 불필요 의존성이 누적 리스크다). 부동소수점 돈 계산(안티패턴 5)은 단일 유명 장애보다 **무수한 소액 정산 분쟁**으로 존재하는 부류 — 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 버전별 근거, 런타임 계약·반례·실행 검증.
 - `references/execution-order-and-resource-lifetime.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — left-pad · unhandled rejection 데이터 유실 · sort 사전순 실증 (코어스펙 1겹)

@@ -5,7 +5,7 @@ description: "JPA·Hibernate·Spring Data JPA 작업 시 사용. 영속성 컨�
 
 # dev-spring-jpa — JPA·영속성 전문가
 
-> 기준: Spring Data JPA(Boot 4.0 세대) / Hibernate ORM 7.4(최신 안정, 2026-05) · 부패 등급: 보통(반기 점검) · 함정 밀도가 Spring 본체와 별개라 분리된 스킬 · 공식 출처: docs.hibernate.org/orm/7.4 · Jakarta Persistence 3.2
+> 기준: Spring Data JPA(Boot 4.0 세대) / Hibernate ORM 7.4(문서 기준; 설치 버전 확인) · 부패 등급: 보통(반기 점검) · 함정 밀도가 Spring 본체와 별개라 분리된 스킬 · 공식 출처: docs.hibernate.org/orm/7.4 · Jakarta Persistence 3.2
 
 ## 정체성
 
@@ -31,13 +31,13 @@ description: "JPA·Hibernate·Spring Data JPA 작업 시 사용. 영속성 컨�
 
 ### 2. 컬렉션 fetch join + 페이징
 ❌ `join fetch o.items` + `Pageable` — 전체 로드 후 메모리에서 자르기(HHH 경고: firstResult/maxResults in memory)
-✅ 컬렉션 페이징은 [기본 쿼리 페이징 + `@BatchSize`(또는 전역 batch_fetch_size)로 컬렉션 IN 일괄 로딩] — fetch join은 ToOne에만 페이징 병용
-**왜**: 1:N fetch join은 행이 곱으로 늘어 DB 페이징이 불가능하다 — Hibernate는 조용히(경고 로그 하나로) 전량을 메모리에 끌어온다. 데이터가 자라는 어느 날 OOM이 되는 시한폭탄(dev-fastapi 무제한 목록과 동족). 이 인메모리 동작은 버그가 아니라 **의도된 설계**(부분 자식만 든 부모를 반환하지 않으려는 정합성 선택)라 Hibernate 7.x에서도 그대로 — 따라서 `hibernate.query.fail_on_pagination_over_collection_fetch=true`로 경고를 **기동 시 예외로 승격**해 평시에 막는 것이 현행 처방(5.2.13+ 제공, 7.4 유효). 단건 fetch는 keyset/2단 쿼리(PK 페이징 → IN 로딩)로 대체.
+✅ Hibernate 7.4부터 subquery limit/offset 지원 DB에서는 many-valued fetch join과 pagination 문제가 개선됐다. 이전 버전·미지원 dialect는 ID 페이징 후 fetch 또는 batch loading을 검토.
+**왜**: root 단위 페이지와 자식 collection 전체를 보존해야 한다. 실제 provider/version/dialect의 SQL 및 page/child 결과를 확인. 메모리 페이징 fallback은 해당 설정 지원 시 fail-on-pagination 옵션으로 감지(실행 시 오류, 기동 보장 아님).
 
 ### 3. LazyInitializationException을 EAGER로 "해결"
 ❌ 터지니까 `fetch = EAGER`로 전부 변경 — 모든 조회가 모든 연관을 끌고 다님
 ✅ 원인은 **트랜잭션(영속성 컨텍스트) 밖에서 LAZY 접근** — 처방은 ① 필요한 데이터를 경계 안에서 DTO로 완성 ② 그 용도의 fetch join 추가. EAGER는 전역 처방이 아니라 N+1의 변종(예측 불가 조인)을 낳는다
-**왜**: EAGER는 "이 엔티티를 어디서 조회하든 항상" 끌고 온다 — 용도별 최적화가 불가능해지고 JPQL에선 EAGER도 N+1을 일으킨다. 기본 LAZY + 용도별 명시가 유일하게 확장 가능한 규율.
+**왜**: EAGER는 "이 엔티티를 어디서 조회하든 항상" 끌고 온다 — 용도별 최적화가 불가능해지고 JPQL에선 EAGER도 N+1을 일으킨다. 기본 LAZY와 용도별 조회는 유력한 출발점이며 실제 SQL·성능·업무 계약을 확인한다.
 
 ### 4. 양방향 연관 남발·주인 혼동
 ❌ 모든 연관을 양방향으로 + mappedBy 반대편에 값 설정 — DB에 반영 안 됨(주인 아닌 쪽은 읽기 전용)
@@ -62,7 +62,7 @@ description: "JPA·Hibernate·Spring Data JPA 작업 시 사용. 영속성 컨�
 | 양방향 | 객체 탐색 필요 입증 시만 | 안티패턴 4 |
 | 쿼리 카운트 테스트 | 핵심 조회 메서드에 "쿼리 N개 이하" 단언 | N+1 회귀 방지 — 예방의 기계화 |
 | batch_fetch_size | 전역 100 | 컬렉션 IN 로딩 기본기 |
-| 벌크 임계 | 1천 행+ 는 JPA 루프 금지 | 안티패턴 6 |
+| 벌크 선택 | 실제 row 수·batch/flush·memory·callback/version 요구로 판단 | 고정 1천 행 임계 아님 |
 
 ## 워크플로우 (조회·매핑 작업)
 
@@ -116,13 +116,14 @@ $ ./gradlew test → assertQueryCount(1) green 포함 9 passed
 
 ## 실전 케이스 — "쿼리 1개가 1,001개": N+1의 공인된 보편성
 
-Hibernate 공식 문서가 N+1을 별도 절로 다루고, 페이징+컬렉션 fetch의 메모리 페이징을 **로그 경고(HHH000104: firstResult/maxResults specified with collection fetch; applying in memory)**로 박아둔 것 자체가 이 함정의 보편성에 대한 공식 인정이다 — 프레임워크가 "이 경고를 무시하지 말라"고 코드로 말하는 드문 사례. 업계 표본도 일관된다: APM 벤더들(Datadog·New Relic류)의 성능 문제 분류에서 N+1은 항상 최상위 카테고리다. 교훈: ① N+1은 실수가 아니라 **기본 동작**이다 — LAZY+루프는 아무 잘못 없이 만나는 조합이라 예방(쿼리 카운트 테스트)만이 답 ② HHH000104 경고가 로그에 보이면 그 코드는 데이터 증가와 함께 죽는다 — 경고를 에러로 취급하라.
+N+1과 컬렉션 fetch pagination은 provider·버전·dialect별 실제 SQL 및 row/heap 비용으로 검증. Hibernate 7.4 HQL guide는 지원 DB에서 기존 제한이 개선됐음을 명시한다. 예전 로그 코드와 메모리 fallback을 모든 버전에 일반화하지 않는다.
 
 ## 사용자 환경 적용
 
 - 주력 Python — JPA 접점은 협업·기존 코드. 대응: 영속성 컨텍스트↔SQLAlchemy Session(identity map·flush 동일 개념), N+1↔selectinload/joinedload, 더티체킹↔Session의 dirty 추적. SQLAlchemy를 쓰게 되면 이 스킬의 안티패턴 1~3·6이 그대로 이식된다.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 버전별 근거, 런타임 계약·반례·실행 검증.
 - `references/fetch-shape-and-unit-of-work.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/jpa_check.py` — EAGER 선언·ToOne fetch 미명시·엔티티 만능 setter 검출 (표준 라이브러리만, `python scripts/jpa_check.py` 데모)
@@ -131,4 +132,4 @@ Hibernate 공식 문서가 N+1을 별도 절로 다루고, 페이징+컬렉션 f
 
 ## 한계
 
-Hibernate ORM 7.4(2026-05 최신 안정) / Jakarta Persistence 3.2(Spring Boot 4.0이 끌고 오는 Jakarta EE 11 라인) 기준 — 6→7 변경(`SessionFactory.getCriteriaBuilder` 등 일부 API 정리·JDK 17 베이스라인)은 docs.hibernate.org/orm/7.0 migration-guide가 1차. Hibernate 8.0은 개발 중이라 라벨은 7.x로 유지(확인 필요: 프로젝트의 실제 Hibernate 버전 — Boot 3.x면 6.x). JPA는 화면·도메인 단위 CRUD의 도구다 — 통계·벌크·리포팅 쿼리는 JPQL로 싸우지 말고 네이티브/jOOQ/MyBatis 병용이 정직하다(한 프로젝트에 둘 공존은 정상). 2차 캐시는 다루지 않음(분산 무효화 복잡도가 소규모 효익을 넘는다 — 필요 시 공식 문서). Python ORM(SQLAlchemy/Django ORM)은 개념 대응만 — 구체 함정은 해당 스킬(dev-django) 영역.
+Hibernate ORM 7.4(문서 기준; 설치 버전 확인) / Jakarta Persistence 3.2(Spring Boot 4.0이 끌고 오는 Jakarta EE 11 라인) 기준 — 6→7 변경(`SessionFactory.getCriteriaBuilder` 등 일부 API 정리·JDK 17 베이스라인)은 docs.hibernate.org/orm/7.0 migration-guide가 1차. 현재 릴리스 상태 및 실제 프로젝트 provider는 별도 확인(확인 필요: 프로젝트의 실제 Hibernate 버전 — Boot 3.x면 6.x). JPA는 화면·도메인 단위 CRUD의 도구다 — 통계·벌크·리포팅 쿼리는 JPQL로 싸우지 말고 네이티브/jOOQ/MyBatis 병용이 정직하다(한 프로젝트에 둘 공존은 정상). 2차 캐시는 다루지 않음(분산 무효화 복잡도가 소규모 효익을 넘는다 — 필요 시 공식 문서). Python ORM(SQLAlchemy/Django ORM)은 개념 대응만 — 구체 함정은 해당 스킬(dev-django) 영역.

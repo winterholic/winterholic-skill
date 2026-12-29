@@ -66,8 +66,8 @@ description: "Python 언어 코어 작업 시 사용. 파이썬다운(Pythonic) 
 |---|---|---|
 | 포매터·린터 | ruff (포맷+린트 통합) | 2026 현재 사실상 표준, black+flake8+isort 대체 |
 | 줄 길이 | 88 | black/ruff 기본값 — 바꿀 이유 없으면 유지 |
-| 타입 체크 | mypy(CI 기본), 신규 코드만 strict부터 | 전체 strict 일괄 도입은 실패 패턴(Dropbox도 점진). Astral `ty`는 2025-12 beta·stable 미출시(2026 목표)·플러그인 없음(Django/Pydantic v1 미지원) → CI 단독 대체 금지, 에디터 빠른 피드백 병용만. Meta `pyrefly`는 1.0 stable(2026-05) |
-| HTTP 타임아웃 | **항상 명시** (예: 10s) | requests/httpx 기본 타임아웃 없음 → 행 걸면 영원히 대기 |
+| 타입 체크 | mypy(CI 기본), 신규 코드만 strict부터 | 전체 strict 일괄 도입은 실패 패턴(Dropbox도 점진). ty/pyrefly 등은 실제 지원·프로젝트 호환·진단 품질을 비교; 최신 릴리스 별도 확인 |
+| HTTP 타임아웃 | **항상 명시** (예: 10s) | requests는 기본 timeout 미지정; HTTPX는 기본 5초 네트워크 비활동 제한. connect/read/write/pool과 전체 deadline을 분리 |
 | f-string | 문자열 포매팅 기본값 | %·format()보다 빠르고 읽기 좋음. 로깅만 예외: `logger.info("x=%s", x)` (지연 평가) |
 | dataclass vs dict | 필드 3개+ 구조면 dataclass | dict는 오타 키가 런타임까지 침묵 |
 
@@ -142,6 +142,7 @@ Instagram은 uWSGI fork 기반 배포에서 CPython의 가비지 컬렉션이 co
 - 스케줄 실행(APScheduler·cron) 환경은 venv 경로를 절대경로로 박을 것 — "셸에선 되는데 cron에선 ModuleNotFoundError"의 원인.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 버전별 근거, 런타임 계약·반례·실행 검증.
 - `references/execution-model-and-structured-task-ownership.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/pitfall_scan.py` — ast 기반 안티패턴 검출기(가변 기본 인자·bare except·encoding 누락 open) (표준 라이브러리만, `python scripts/pitfall_scan.py` 데모)

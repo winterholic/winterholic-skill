@@ -67,7 +67,7 @@ react.dev 신공식 문서(Dan Abramov 멘탈모델 — "Thinking in React"·"Yo
 | useEffect 개수 | 컴포넌트당 0~2개가 정상권, 3개+는 설계 재검토 신호 | Effect 안티패턴 농도 지표 |
 | eslint-plugin-react-hooks | exhaustive-deps **경고 0** (끄기 금지) | 안티패턴 3 |
 | 전역 상태 도입 | props 3단 드릴링 + 2곳 이상 공유부터 | 그 전엔 끌어올리기로 충분(YAGNI) |
-| StrictMode | 개발에서 항상 on | Effect 이중 실행이 버그 검출기로 작동 |
+| StrictMode | 개발 검증에 활용; 적용 범위/기존 호환성 확인 | 추가 setup/cleanup으로 수명 문제 탐지 |
 
 ## 워크플로우 A (컴포넌트 신설)
 
@@ -143,6 +143,7 @@ react.dev 개편(2023)에서 React 팀은 이례적으로 **"You Might Not Need 
 - 기보유 `sub-skills\vercel-react-best-practices`는 Vercel 관행 원문 — 충돌 시 그쪽이 더 구체적이면 그쪽, 진단 절차는 이쪽.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 버전별 근거, 런타임 계약·반례·실행 검증.
 - `references/external-runtime-and-render-boundaries.md` — 고급 판단·조건·실물과 검증의 범위.
 
 - `scripts/react_check.py` — React 소스 냄새 검출기: setState-in-Effect 동기화 패턴·index key·deps 린트 억제 (표준 라이브러리만, `python scripts/react_check.py` 데모)

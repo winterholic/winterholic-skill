@@ -5,7 +5,7 @@ description: "FastAPI 웹 프레임워크 작업 시 사용. 엔드포인트·�
 
 # dev-fastapi — FastAPI 프레임워크 전문가
 
-> 기준: FastAPI 0.138 / Pydantic 2.13 (2026-06) · 부패 등급: 중간(반기 점검) · **Pydantic v1 문법은 금지**(0.128에서 `pydantic.v1` shim까지 제거됨, 현재 최소 의존성 `pydantic>=2.9`)
+> 기준: 프로젝트 설치 FastAPI/Pydantic 버전. v1/v2 migration 및 yield scope는 해당 버전 공식 문서 확인. 부패 등급: 중간(반기 점검)
 
 ## 정체성
 
@@ -52,7 +52,7 @@ tiangolo 공식 문서 + full-stack-fastapi-template 전통. **"타입힌트가 
 
 ### 6. @app.on_event / 모듈 임포트 시점 초기화
 ❌ `@app.on_event("startup")` (deprecated) 또는 모듈 최상단에서 DB 연결 생성
-✅ lifespan 컨텍스트: `@asynccontextmanager async def lifespan(app): pool = await create_pool(); yield {"pool": pool}; await pool.close()`
+✅ lifespan 컨텍스트: pool 획득 후 try/finally로 yield 및 close를 보장하고 실제 app state/worker 수명 확인.
 **왜**: on_event는 deprecated이고 정리(teardown) 보장이 약하다. 임포트 시점 초기화는 테스트에서 임포트만 해도 DB에 붙는 부작용 — lifespan은 생성·정리가 한 함수에 묶인다.
 
 ### 7. CORS 와일드카드 + credentials
@@ -141,6 +141,7 @@ Pydantic 2.1이 나오자 상한 없이 `pydantic>=2.0`으로 열어둔 FastAPI 
 - Windows 개발 → 리눅스(홈서버) 배포: uvicorn `--reload`는 개발 전용. systemd 서비스로 띄울 땐 venv python 절대경로(dev-python 사용자 환경 규칙과 동일).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 버전별 근거, 런타임 계약·반례·실행 검증.
 - `references/asgi-dependency-and-response-lifetimes.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/fastapi_check.py` — ast 기반 검출기: async def 내 블로킹 호출·response_model 누락·on_event·CORS 와일드카드+credentials (표준 라이브러리만, `python scripts/fastapi_check.py` 데모)
