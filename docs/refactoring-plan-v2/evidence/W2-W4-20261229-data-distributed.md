@@ -47,4 +47,10 @@ Coverage, duplicate/conflict/late revision and gap fill; join overcount and NULL
 ## W2 scope
 The structural validator and evaluation receipt validator are added in this batch; their own synthetic positive/negative tests and structural repository observations will be recorded separately. They do not invoke models, prove the truth of evidence or make approval decisions. The baseline queue stays immutable; status-w1.tsv is the overlay. No automatic active registration, no new CI trigger or environment changes. All 12 new skills remain staged.
 
-Cumulative planned: 50 existing initial implementations + 12 staged new = 62 of 266. Accepted 0. Continue W2 actual evaluation runner integration and deeper research; parallelizable existing BIZ/DEV batches. 
+Cumulative planned: 50 existing initial implementations + 12 staged new = 62 of 266. Accepted 0. Continue W2 actual evaluation runner integration and deeper research; parallelizable existing BIZ/DEV batches.
+
+## Fresh post-commit verification
+- Parent implementation commit dfb5d249d15833b0e5253e2061aacd1c3817cf83: 30 changed files, 16 added, 14 modified, 0 deleted. 12 existing entries changed, 12 new references. Harness unchanged. Main still 372dc01b75009622a24e935e2f4ea00887787029.
+- Repository tree and overlay: 267 unique queue IDs, 62 unique status paths, zero missing existing entries, plans, evidence files or staged candidates. 255 active SKILL.md files (unchanged), 12 staged drafts, 0 accepted. 204 planned work items untouched excluding harness.
+- Executed the exact pure validator functions used to generate tools/validate.mjs in Code Mode: 8 structural and 10 receipt assertions passed. Node checkout CLI invocation itself has not been tested. These are synthetic tests, not model runs.
+- Fetched all 62 tracked entry bodies in batches and checked frontmatter delimiters and 248 literal references/*.md occurrences. One ambiguous local path in skill-creator actually referred to skills-estimate's reference. This follow-up corrects it to an explicit relative link. External links, dynamic references, nested reference documents, installation and actual effect evaluations are not covered by this scan.

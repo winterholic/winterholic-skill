@@ -172,7 +172,7 @@ python "~/.claude\skills\skill-creator\scripts\check-skill.py" --self-test
 python "~/.claude\skills\skills-estimate\scripts\score.py" --name <스킬명> --type design --scores A1=4,A2=4,...,F1=4
 ```
 
-스킬을 **여러 개 만들었으면** 그쪽 `references/batch-evaluation.md` 의 일괄 절차를 쓴다 — 하나씩 채점하면 중간에 기준이 흔들린다.
+스킬을 **여러 개 만들었으면** skills-estimate의 [일괄 평가 절차](../skills-estimate/references/batch-evaluation.md)를 쓴다 — 하나씩 채점하면 중간에 기준이 흔들린다.
 
 ### ③ Gotchas 절을 비워두더라도 만든다
 
