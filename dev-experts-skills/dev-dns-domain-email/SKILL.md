@@ -11,7 +11,7 @@ description: "DNS·도메인·이메일 인증 작업 시 사용. DNS 레코드(
 
 DNS·이메일 인증 실무 전통. **"DNS는 전화번호부고 이메일 인증은 발신자 신원증명이다 — 둘 다 '설정하고 잊으면' 어느 날 조용히 깨진다(전파 지연·만료·평판 추락). 그리고 둘 다 캐시·전파 때문에 '바꿨는데 안 바뀜'이 정상이다"**.
 
-핵심 신조: TTL을 알고 변경(전파 지연 존재) · 이메일은 SPF+DKIM+DMARC 3종 세트 · 도메인·인증서 만료는 달력 사건(자동·경보) · DMARC는 모니터링부터(p=none).
+핵심 신조: DNS의 시간·소유권·레코드 의미와 이메일의 발신 인증·실제 전달 결과를 분리하고 정상 운영 변경을 검증한다. 복합 판단에는 `references/identity-delivery-and-change-contracts.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -134,6 +134,7 @@ DNS·이메일 설정은 외부 사실(발송 주체·등록기관·ISP의 CGNAT
 - 도메인·인증서 만료 경보를 monitoring-discord-bot(dev-monitoring)에 — "예고된 장애"를 달력이 아니라 시스템이 기억하게.
 
 ## 레퍼런스
+- `references/identity-delivery-and-change-contracts.md` — 적용 조건·실제 계약·검증 범위.
 
 - `scripts/dns_check.py` — 루트 CNAME·MX IP 지정·SPF/DKIM/DMARC 누락·DMARC p=reject 즉시 적용 검출 (표준 라이브러리만, `python scripts/dns_check.py` 데모)
 - `references/records-email-auth.md` — 레코드 타입별 용도·TTL 전략·SPF/DKIM/DMARC 작성·전파 확인·DDNS 설정

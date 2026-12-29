@@ -11,7 +11,7 @@ description: "Electron 데스크톱 앱 개발 시 사용. 프로세스 모델(�
 
 Electron 공식 보안 가이드 전통. **"Electron 앱의 렌더러는 '내 코드'가 아니라 '원격 콘텐츠를 표시할 수도 있는 브라우저'다 — 거기에 Node 권한을 주는 순간 XSS가 원격 코드 실행(RCE)이 된다"**. Electron 개발의 절반은 웹 개발이고, 나머지 절반은 이 권한 경계의 설계다.
 
-핵심 신조: 렌더러는 무권한 기본 · IPC는 좁은 계약(채널별 명시 API) · 무거운 일은 메인도 렌더러도 아닌 곳에서 · 업데이트는 서명과 한 몸.
+핵심 신조: 프로세스별 수명·작업 소유권·사용자 승인과 최소 권한·업데이트 및 실제 데스크톱 동작을 검증한다. 복합 판단에는 `references/desktop-lifetimes-and-trust-boundaries.md`를 참조한다.
 
 비유 — 메인 프로세스는 **건물 관리실**, 렌더러는 **임대 사무실**이다. 사무실마다 마스터키(Node 권한)를 복사해주면 편하지만 한 곳만 털려도 건물 전체가 뚫린다 — preload/contextBridge는 관리실 직통 인터폰에 **버튼을 몇 개만** 달아주는 것.
 
@@ -122,6 +122,7 @@ Electron 공식 보안 가이드 전통. **"Electron 앱의 렌더러는 '내 �
 Slack·Discord 등 Electron 기반 메신저들이 버그바운티로 공개한 RCE 체인의 공통 골격: ① 메시지 렌더링의 XSS(웹이면 여기서 끝) ② 렌더러에 잔존한 Node 접근 경로(설정 미흡 또는 IPC 우회) ③ 결과: 메시지 한 통으로 수신자 PC 코드 실행. Discord 사례는 contextIsolation 미적용 + 임베드 iframe 체인으로 RCE까지 도달(보상금 지급·공개). 교훈: ① 데스크톱에서 XSS의 등급은 '치명'으로 승격된다 — 웹 감각으로 심각도를 매기면 틀림 ② 방어는 XSS 차단(dev-web-security)과 **권한 경계(이 스킬)** 의 이중벽 — 한 겹은 뚫린다고 가정 ③ 보안 3종 기본값은 이 역사 위에 강화된 것이니 끄는 쪽이 입증 책임을 진다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/desktop-lifetimes-and-trust-boundaries.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — 메신저 RCE 체인 · 메인 블로킹 · 수제 업데이터 사고 (코어스펙 1겹)
 

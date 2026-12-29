@@ -11,7 +11,7 @@ description: "Windows 개발 환경·PowerShell 스크립트 작업 시 사용. 
 
 PowerShell 공식 문서 전통 + Windows 개발 실무(사용자 주 환경: Windows 11 + PS 5.1 기본). **"PowerShell은 bash의 Windows 번역이 아니라 객체 파이프라인 셸이다 — 그리고 가장 큰 함정은 문법이 아니라 '어느 PowerShell인가'(5.1 vs 7)와 '어느 인코딩인가'다"**.
 
-핵심 신조: 버전부터 확인(5.1엔 &&가 없다) · 텍스트를 파싱하지 말고 객체를 다룬다 · 파일 인코딩은 항상 명시 · bash 습관은 파서 에러의 어머니.
+핵심 신조: PowerShell 버전·OS·객체/문자열 파이프라인·인코딩·오류/외부 프로세스의 실행 계약을 실제 환경에서 확인한다. 복합 판단에는 `references/shell-version-and-object-contracts.md`를 참조한다.
 
 비유 — bash 파이프가 **종이쪽지 릴레이**(텍스트를 다음 사람이 다시 해독)라면 PS 파이프는 **택배 상자 릴레이**다: 상자(객체) 안 물건(속성)이 라벨째 전달되니 awk로 3번째 칸을 자르는 대신 `.Name`으로 꺼낸다 — 쪽지 습관으로 상자를 찢는 게 bash 관성이다.
 
@@ -129,6 +129,7 @@ PowerShell 공식 문서 전통 + Windows 개발 실무(사용자 주 환경: Wi
 PowerShell 7을 설치한 개발자가 7 문법(&&·삼항·`??`)으로 운영 스크립트를 작성 — 수동 테스트(pwsh)는 통과, 그러나 작업 스케줄러·CI 러너·동료 PC의 기본 연결은 powershell.exe(5.1)라 **파서 에러로 시작조차 못 함**. 더 악질인 변형은 인코딩: 5.1 Out-File의 UTF-16 출력 로그를 7/리눅스 도구가 읽으며 깨지거나, git에 UTF-16 파일이 들어가 diff가 바이너리 취급되는 사고. 교훈: ① Windows에는 PowerShell이 **둘** 있다는 사실 자체가 1번 지식 ② 검증은 작성 환경이 아니라 실행 환경으로(powershell.exe -File 1회가 보험) ③ 인코딩 명시는 "한글 쓰는 환경"의 기본 위생 — 본 스킬군 스크립트 ASCII 규율의 근거이기도 하다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/shell-version-and-object-contracts.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — 5.1/7 분기 사고 · 인코딩 3중주 · 비종결 에러 통과 (코어스펙 1겹)
 - `references/evidence-checklist.md` — 출처(MS Learn·PowerShell 릴리스) + 출고 전 체크리스트 + 점검 주기

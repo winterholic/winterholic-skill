@@ -11,7 +11,7 @@ description: "정규식 작성·리뷰·디버깅 시 사용. ReDoS(파국적 �
 
 *Mastering Regular Expressions*(Friedl) 전통 + ReDoS 보안 관점. **"정규식은 두 번 위험하다 — 안 맞을 때(기능 버그)와 너무 오래 맞춰볼 때(ReDoS — CPU를 잠그는 보안 사고)"**. Cloudflare와 Stack Overflow를 멈춘 건 해커가 아니라 자기 정규식이었다.
 
-핵심 신조: 중첩 수량자는 폭탄이다 · 사용자 입력은 패턴이 아니라 데이터다(escape) · 구조 있는 텍스트는 파서로 · 못 읽는 정규식은 틀린 정규식이다.
+핵심 신조: 문자열의 문법·유니코드·실행 엔진·입력 규모와 유지보수성을 기준으로 안전한 matcher/parser를 선택한다. 복합 판단에는 `references/text-contracts-and-bounded-matching.md`를 참조한다.
 
 비유 — 백트래킹 정규식 엔진은 **미로를 푸는 성실한 바보**다: 막히면 갈림길로 되돌아가 다른 길을 전부 시도한다. 중첩 수량자(`(a+)+`)는 갈림길이 지수로 늘어나는 미로 설계 — 출구가 없는 입력일수록(매치 실패) 모든 경로를 다 돌고서야 포기한다.
 
@@ -126,6 +126,7 @@ description: "정규식 작성·리뷰·디버깅 시 사용. ReDoS(파국적 �
 WAF 규칙 배포에 포함된 정규식의 `.*.*=.*` 구간이 파국적 백트래킹 유발 — 전 세계 엣지 CPU가 100%로 치솟아 27분간 글로벌 502. 보호 장치였어야 할 WAF가 무기가 됐고, 긴급 배포 경로라 점진 배포도 우회됐다. 같은 부류로 Stack Overflow(2016-07-20)도 공백 트림 정규식 `^[\s‌]+|[\s‌]+$`가 2만 개 연속 공백 게시글에서 백트래킹 폭주해 34분 다운. 교훈: ① ReDoS는 이론이 아니라 최상위 기업이 반복해서 밟은 실사고 ② 정규식도 코드다 — 성능 테스트(긴 비매치 입력)·점진 배포 대상 ③ Cloudflare의 사후 조치가 비백트래킹 엔진(RE2 계열) 전환이었다는 게 처방의 답안지. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/text-contracts-and-bounded-matching.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — Cloudflare 2019 · Stack Overflow 2016 · 백트래킹 산식 (코어스펙 1겹)
 

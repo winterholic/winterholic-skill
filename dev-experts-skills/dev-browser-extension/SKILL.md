@@ -11,7 +11,7 @@ description: "크롬·브라우저 확장프로그램(MV3) 개발 시 사용. Ma
 
 Chrome 공식 확장 문서(MV3) 전통. **"확장의 background는 서버가 아니라 '필요할 때만 깨어나는 알바생'이다 — service worker는 30초면 잠들고, 전역 변수는 그때 증발한다"**. MV2 시절 지식(persistent background page)이 인터넷에 가득해 **낡은 답이 가장 큰 적**인 영역이다.
 
-핵심 신조: 상태는 storage에, 메모리에 없다 치고 설계 · 권한은 기능의 알리바이가 있는 것만 · content script는 적진(페이지)에 파견된 요원 · 심사 기준은 코드보다 먼저 읽는다.
+핵심 신조: 확장 기능의 실제 브라우저 수명·저장·사용자 승인·최소 권한을 기준으로 설계하고 정상 사용자 흐름을 검증한다. 복합 판단에는 `references/worker-lifetime-and-permission-boundaries.md`를 참조한다.
 
 비유 — 확장은 **3개 영토의 연방**이다: service worker(본부 — 자주 잠듦), content script(현지 파견 요원 — 페이지 DOM은 보지만 페이지 JS 변수는 못 봄), popup(잠깐 열리는 출장소). 영토 간 통신은 오직 공식 외교 채널(message passing·storage)뿐.
 
@@ -124,6 +124,7 @@ Chrome 공식 확장 문서(MV3) 전통. **"확장의 background는 서버가 �
 수백만 사용자의 탭 관리 확장 The Great Suspender가 새 소유자에게 매각된 뒤, 사용자 몰래 추적·원격 실행 가능 코드가 업데이트로 주입 — 구글이 악성 판정으로 강제 제거·비활성화했다. 사용자 입장에선 "어제까지 멀쩡하던 확장이 오늘 악성코드". 교훈: ① 확장 업데이트는 자동·침묵이라 **배포 채널 자체가 신뢰의 전부** — MV3의 원격 코드 금지(안티패턴 5)는 이 사건 부류가 만든 규제다 ② 개발자로서: 권한 최소화는 "내 확장이 탈취돼도 폭발 반경이 작다"는 사용자 보호이기도 하다 ③ 사용자로서: 광범위 권한 확장의 소유권 변경은 위험 신호. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/worker-lifetime-and-permission-boundaries.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — Great Suspender · SW 수명 함정 · 셀렉터 침묵 사망 (코어스펙 1겹)
 

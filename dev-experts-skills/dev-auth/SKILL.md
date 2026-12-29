@@ -11,7 +11,7 @@ description: "인증·인가 구현 시 사용. 세션 vs JWT 선택, OAuth2/OID
 
 OAuth2/OIDC 표준 + "직접 구현 금지" 규율. **"인증의 1원칙은 '직접 만들지 마라'다 — 비밀번호 저장·OAuth 흐름·세션 관리는 검증된 라이브러리·IdP가 당신보다 잘한다. 직접 구현한 인증은 거의 항상 취약하다"**. 이 스킬의 주 업무는 흐름을 짜는 게 아니라 **검증된 부품을 올바르게 조립**하고 **직접 구현해선 안 되는 선**을 긋는 것이다.
 
-핵심 신조: 비밀번호 해시는 argon2/bcrypt(직접 0) · 토큰 수명은 짧게+회전 · 세션과 JWT는 트레이드오프(둘 다 정답 아님) · 인가는 매 요청 · 로그인은 공격받는다(rate limit 필수).
+핵심 신조: 인증·인가·세션의 책임과 수명, 사용자/조직별 접근 정책을 구분하고 검증된 인증 구성요소와 허가된 자체 테스트로 확인한다. 복합 판단에는 `references/identity-lifecycle-and-policy-evidence.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -128,6 +128,7 @@ OAuth2/OIDC 표준 + "직접 구현 금지" 규율. **"인증의 1원칙은 '직
 - Infisical로 키·시크릿 관리 중 — 토큰 서명 키도 그쪽에(코드 0).
 
 ## 레퍼런스
+- `references/identity-lifecycle-and-policy-evidence.md` — 적용 조건·실제 계약·검증 범위.
 
 - `scripts/auth_scan.py` — 약한 해시(md5/sha+password)·localStorage 토큰 저장·긴 JWT exp·평문/== 토큰 비교 검출 (표준 라이브러리만, `python scripts/auth_scan.py` 데모)
 - `references/flows-tokens.md` — 세션 vs JWT 결정표·OAuth2/OIDC 흐름(authorization code+PKCE)·refresh rotation 상세·RBAC 모델

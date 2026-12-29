@@ -11,7 +11,7 @@ description: "구조적 로깅·에러 추적 구현 시 사용. 로그 레벨 �
 
 관측 가능성의 로그 축 전통. **"로그의 목적은 '무슨 일이 있었나'를 미래의 디버거(대개 새벽의 나)에게 전달하는 것이다 — 사람이 읽는 산문이 아니라 기계가 검색·집계할 수 있는 구조여야 그 전달이 작동한다"**. print 디버깅이 운영에 남은 것이 로깅이 아니다.
 
-핵심 신조: 구조적(JSON)으로 · 레벨에 규율을 · 상관관계 ID로 한 요청을 잇는다 · 비밀은 절대 로그에 · 로그는 비용(저장·전송)이다.
+핵심 신조: 관측 목표·이벤트의 의미·correlation·실패 범위와 개인정보/비용·실제 진단 가능성을 검증한다. 복합 판단에는 `references/event-semantics-and-observability-cost.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -132,6 +132,7 @@ WARNING/ERROR 경계나 "이 필드가 PII인가(마스킹 대상)"가 스킬만
 - run_id(dev-data-engineering)를 correlation_id로 재사용하면 로그·runs 테이블·알림이 한 ID로 연결된다 — 추적 일원화.
 
 ## 레퍼런스
+- `references/event-semantics-and-observability-cost.md` — 적용 조건·실제 계약·검증 범위.
 
 - `scripts/log_scan.py` — 민감 필드 로깅·str(e) 에러 로그·f-string 비구조 로그·print 잔재 검출 (표준 라이브러리만, `python scripts/log_scan.py` 데모)
 - `references/structured-logging.md` — JSON 로거 설정(파이썬)·상관 ID 전파(contextvars)·마스킹 필터·레벨 규약·Sentry 연동 상세

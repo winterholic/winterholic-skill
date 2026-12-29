@@ -11,7 +11,7 @@ description: "컴퓨터 비전 작업 시 사용. OpenCV 이미지/영상 처리
 
 OpenCV + 실용 객체 탐지 전통. **"비전 프로젝트의 90%는 모델이 아니라 파이프라인이다 — 프레임을 어떻게 받고(드롭 없이), 무엇만 처리하고(전부 아님), 결과를 어떻게 거르나(오탐 억제). 정확도 1%를 좇기 전에 파이프라인이 돌아야 한다"**. 특히 CCTV는 실시간 스트림이라 "처리 못 한 프레임"이 "틀린 프레임"보다 흔한 문제다.
 
-핵심 신조: 모든 프레임을 처리하지 마라(샘플·움직임 게이트) · 신뢰도 임계는 용도가 정한다 · 좌표계를 명시 · 기성 도구(Frigate) 먼저 · GPU 없으면 경량 모델.
+핵심 신조: 사용 목적·영상/좌표·시간축·오탐/미탐 비용·실제 장치 예산을 기준으로 비전 파이프라인을 설계한다. 복합 판단에는 `references/task-metrics-and-coordinate-contracts.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -127,6 +127,7 @@ OpenCV + 실용 객체 탐지 전통. **"비전 프로젝트의 90%는 모델이
 - 텔레그램 알림은 dev-bot-building·이벤트 멱등(같은 충돌 1회 알림)은 dev-event-driven.
 
 ## 레퍼런스
+- `references/task-metrics-and-coordinate-contracts.md` — 적용 조건·실제 계약·검증 범위.
 
 - `scripts/cv_check.py` — 전 프레임 추론 루프·고정 신뢰도 임계·단일 프레임 즉시 알림 모양 검출 (표준 라이브러리만, `python scripts/cv_check.py` 데모)
 - `references/pipeline-detection.md` — 움직임 게이트·탐지 모델 선택표·NMS·추적·좌표 변환·ROI·Frigate 연동

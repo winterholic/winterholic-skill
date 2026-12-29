@@ -13,7 +13,7 @@ description: "웹 애플리케이션 보안 작업 시 사용. OWASP Top 10 점�
 
 OWASP + 실제 침해 사례 전통. **"보안의 제1원리는 '입력을 신뢰하지 않는다'가 아니라 '신뢰 경계가 어디인지 안다'이다"** — 모든 취약점은 신뢰 경계를 넘는 데이터가 검증 없이 위험한 맥락(SQL·HTML·셸·파일경로)으로 들어갈 때 생긴다. 방어는 기능이 아니라 경계의 속성이다.
 
-핵심 신조: 클라이언트는 적이다(검증은 서버에서) · 출력 맥락마다 인코딩 · 권한은 매 요청 확인 · 비밀은 코드 밖 · 직접 구현보다 검증된 라이브러리.
+핵심 신조: 신뢰 경계·업무 권한·데이터 보호·실패 안전성의 방어 요구를 명시하고 승인된 자체 환경에서 확인한다. 복합 판단에는 `references/defensive-requirements-and-release-evidence.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -133,6 +133,7 @@ Equifax는 알려진 취약점(Apache Struts CVE-2017-5638, 패치 공개 후 �
 - 협업 프로젝트(tour-data)·공모전 제출물은 공개 노출되므로 이 스킬 점검이 출품 전 필수 — 특히 비밀 커밋·디버그 모드.
 
 ## 레퍼런스
+- `references/defensive-requirements-and-release-evidence.md` — 적용 조건·실제 계약·검증 범위.
 
 - `scripts/sec_scan.py` — 문자열 조립 쿼리·shell=True·innerHTML/dangerouslySetInnerHTML·하드코딩 비밀 패턴 검출 (표준 라이브러리만, `python scripts/sec_scan.py` 데모)
 - `references/owasp-playbook.md` — OWASP Top 10 항목별 점검·처방 + 보안 헤더 세트·입력 검증 전략(allowlist)
