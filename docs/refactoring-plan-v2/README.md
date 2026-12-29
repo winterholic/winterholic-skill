@@ -46,6 +46,15 @@
 - [13-new-biz-skills.md](13-new-biz-skills.md), [14-new-dev-skills.md](14-new-dev-skills.md), [15-new-workflow-skill.md](15-new-workflow-skill.md): 신규 개별 설계, 원전·실물 조사 및 검증 과제.
 - [new-skills-inventory.tsv](new-skills-inventory.tsv): 신규 후보 12개 별도 추적. 기존 기준선 255개(254개 검토+하네스 제외 1개)는 유지; 신규가 모두 채택되면 267개 경로 예상(통합/삭제 없다는 가정). 신규 스킬 구현·등록·실측 미실행.
 
-## 4. 현재 한계
+## 4. 실행 명세 v2.1 (추가)
+
+- [16~20 실행 표준 및 22 작업 패킷 인덱스](22-knowledge-workpacks.md): 심층 연구·실물 레퍼런스·지식 깊이·실제 평가·실행/감독 기준.
+- [21-skill-work-queue.tsv](21-skill-work-queue.tsv): 기존 255(제외 1) + 신규 12의 경로/ID·웨이브·개별 계획/작업 패킷 연결. 기존/신규 분모를 분리한다.
+- [23 BIZ](23-biz-workpacks.md), [24 DEV](24-dev-workpacks.md), [25 STOCK/LIFE](25-stock-life-workpacks.md), [26 글로벌/외부](26-global-workpacks.md), [27 신규](27-new-skills-workpacks.md): 스킬별 세부 연구 축·실물/실행·판정 초점.
+- [28-vertical-pilot-acceptance.md](28-vertical-pilot-acceptance.md): 디자인·기획·창작·교육·AI/SDK·제품 출시의 수직 파일럿과 실제 결과 판정 앵커.
+
+계획의 실행 해상도를 높인 것이며 원전 전문의 전수 연구/기존 스킬 감사/실측은 아직 미완료다.
+
+## 5. 현재 한계
 
 전체 트리와 카탈로그 대조, 대표 스킬 원문 확인, 255개 경로별 개선 방향 작성까지 수행했다. 255개의 SKILL.md 및 references/scripts를 전수 정독하거나 원전 후보를 검증한 연구 보고서는 아니다. 각 문서에서 제안한 부족한 영역은 확인된 결함과 구분되는 개편 가설이다. 각 항목별 원문·실사용·참조의 심층 감사를 실행 웨이브 첫 과제로 수행한다. 성능 향상은 실제 비교 평가 전까지 미확정이며 P0/P1/P2는 사용 빈도 통계가 아닌 제안된 우선순위다. 이 디렉토리는 후속 작업의 정본이며 스킬 개편은 별도 커밋으로 진행한다.
