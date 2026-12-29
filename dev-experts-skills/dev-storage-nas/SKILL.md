@@ -5,7 +5,7 @@ description: "스토리지·NAS 설계 시 사용. RAID≠백업 원칙, RAID �
 
 # dev-storage-nas — 스토리지·NAS 전문가
 
-> 기준: OpenZFS 2.3.x(2025-01 GA, RAIDZ 확장·fast dedup·Direct I/O) · RAID 일반 (2026-06 현행) · 부패 등급: 느림(연 1회 점검) · 공식 출처: openzfs.github.io · Backblaze Drive Stats 2025(연간/Q4)
+> 기준: 설치된 OpenZFS/파일시스템·OS·장치의 실제 버전과 호환성. RAID 일반 원리; 최신 릴리스와 장치 사양 별도 확인.
 
 ## 정체성
 
@@ -119,7 +119,7 @@ description: "스토리지·NAS 설계 시 사용. RAID≠백업 원칙, RAID �
 
 스토리지는 비가역 조작(풀 파괴·디스크 분리·교체)이 데이터 전체를 걸기 때문에, 디스크 정체·풀 상태가 불확실하면 추측 조치를 금지하고 4요소로 멈춘다(누가/언제/어떻게/기대값):
 
-- **디스크 사망 의심**: "재할당/펜딩 섹터 추세인지·일시 오류인지를 / 디스크 교체·풀 조작 전에 / `smartctl -a /dev/sdX`의 Reallocated/Pending 추세 + `zpool status -v`로 / 추세 증가면 교체 대상, 0 유지면 케이블·컨트롤러 의심" — 단발 에러로 디스크 분리 단정 금지.
+- **디스크 사망 의심**: "재할당/펜딩 섹터 추세인지·일시 오류인지를 / 디스크 교체·풀 조작 전에 / `smartctl -a /dev/sdX`의 Reallocated/Pending 추세 + `zpool status -v`로 / 추세와 I/O 오류·장비별 속성 의미·연결·풀 상태를 함께 조사; 단일 수치로 교체 여부 확정 금지" — 단발 에러로 디스크 분리 단정 금지.
 - **교체 대상 디스크 식별**: "물리적으로 어느 디스크를 뽑을지를 / 분리 전에 / 시리얼 대조(`smartctl -i`·디스크 LED 점멸)로 / 시리얼 일치 확인 후에만 분리" — GitLab류 "엉뚱한 대상 조작"의 스토리지판, 잘못 뽑으면 정상 디스크 탈락으로 리빌드 도박 진입.
 - **SMR 여부 불명**: "이 모델이 CMR인지를 / 구매·풀 투입 전에 / 제조사 스펙시트 + 커뮤니티 DB(서브레딧 SMR 목록) 대조로 / CMR 확정이면 투입, 불명/SMR이면 RAID 풀 배제" — 확인 못 하면 `[확인 필요: 기록 방식 — 스펙시트 미확인]`로 남기고 아카이브 단독 용도로만 한정.
 
@@ -130,6 +130,7 @@ description: "스토리지·NAS 설계 시 사용. RAID≠백업 원칙, RAID �
 WD가 NAS 라인업(Red)에 SMR 방식을 **표기 없이** 혼입 — 사용자들이 ZFS 리실버 실패·RAID 리빌드 탈락(타임아웃으로 어레이에서 축출)을 겪고 커뮤니티 조사로 발각. 집단소송·합의, 이후 제조사들이 CMR/SMR 표기를 명시하게 됐다. 교훈: ① "NAS용 라벨"이 아니라 **기록 방식 스펙**이 진실이다 — 구매 전 스펙시트 확인이 의무가 된 역사적 근거 ② 평시 벤치마크로는 안 보였다 — SMR의 절벽은 리빌드급 지속 쓰기에서만 드러난다(최악의 순간에만 보이는 결함) ③ 커뮤니티 집단 검증(Backblaze 통계·서브레딧 조사)이 제조사 마케팅보다 신뢰할 만한 데이터 소스다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 원전의 적용 범위, 실제 실패·정합 계약과 재현 예제.
 - `references/storage-workloads-and-recovery-boundaries.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `references/evidence.md` — WD SMR 사태 · RAID5 리빌드 수학 · Backblaze 통계 활용 (코어스펙 1겹)

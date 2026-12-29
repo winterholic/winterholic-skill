@@ -60,7 +60,7 @@ description: "메시지 브로커·작업 큐 선택·운영 시 사용. 브로�
 |---|---|---|
 | 선택 사다리 | DB 큐 시작 (일 10만 건↓·지연 초 단위 허용이면 충분) | 안티패턴 1 |
 | 재시도 | 3~5회 지수 백오프 → DLQ | 안티패턴 2 |
-| DLQ 경보 | 1건이라도 즉시 알림 (DLQ는 항상 비어 있어야 정상) | 격리의 목적은 인지 |
+| DLQ 경보 | 업무 위험·건수·oldest age·복구 SLA에 맞춰 정의 | 격리/관찰/원인 해결과 재처리 |
 | lag 경보 | 임계 + 증가 추세 결합 | 안티패턴 4 |
 | 컨슈머 처리 시간 | 메시지당 처리 < 가시성 타임아웃/하트비트의 1/3 | 재전달 폭풍(처리 중 재배정) 방지 |
 
@@ -120,9 +120,10 @@ AWS SQS가 DLQ를 1급 기능으로, Kafka 생태계가 "poison pill" 처리를 
 
 ## 사용자 환경 적용
 
-- 현 규모의 정답은 거의 항상 **DB 큐**(위 작성 예시) — 이미 PostgreSQL·백업·모니터링이 있다. Redis Streams 승격은 Redis가 다른 이유로 이미 떠 있고 처리량이 DB 큐를 넘어설 때. Celery류 프레임워크는 워커 1~2개 규모에선 자체 루프(SKIP LOCKED 폴링)보다 운영 무게가 크다.
+- 소규모에서 **DB 큐**는 유력한 후보(위 작성 예시) — 이미 PostgreSQL·백업·모니터링이 있다. Redis Streams 승격은 Redis가 다른 이유로 이미 떠 있고 처리량이 DB 큐를 넘어설 때. Celery류 프레임워크는 워커 1~2개 규모에선 자체 루프(SKIP LOCKED 폴링)보다 운영 무게가 크다.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 원전의 적용 범위, 실제 실패·정합 계약과 재현 예제.
 - `references/backlog-delivery-and-replay-contracts.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `scripts/queue_check.py` — 무DLQ 재큐잉 루프·수신 즉시 ack 모양 검출 (표준 라이브러리만, `python scripts/queue_check.py` 데모)

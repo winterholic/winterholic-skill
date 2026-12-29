@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-30",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1"
+  },
+  "file": "data_runtime_contracts.py",
+  "git_blob": "96cd729cf1cb9cb7558a372e0890dcba94255886",
+  "command": "python data_runtime_contracts.py",
+  "exit_code": 0,
+  "total": 20,
+  "passed": 20,
+  "checks": [
+    {
+      "name": "join_fanout",
+      "actual": 300,
+      "expected": 300,
+      "status": "PASS",
+      "scope": "actual SQLite"
+    },
+    {
+      "name": "distinct_amount_is_not_grain",
+      "actual": 100,
+      "expected": 100,
+      "status": "PASS",
+      "scope": "actual SQLite"
+    },
+    {
+      "name": "semijoin_correct_total",
+      "actual": 200,
+      "expected": 200,
+      "status": "PASS",
+      "scope": "actual SQLite"
+    },
+    {
+      "name": "not_in_null",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS",
+      "scope": "actual SQLite"
+    },
+    {
+      "name": "not_exists",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS",
+      "scope": "actual SQLite"
+    },
+    {
+      "name": "missing_expected_keys",
+      "actual": [
+        3
+      ],
+      "expected": [
+        3
+      ],
+      "status": "PASS",
+      "scope": "actual SQLite"
+    },
+    {
+      "name": "as_of_revision",
+      "actual": 20,
+      "expected": 20,
+      "status": "PASS",
+      "scope": "actual SQLite"
+    },
+    {
+      "name": "current_revision",
+      "actual": 22,
+      "expected": 22,
+      "status": "PASS",
+      "scope": "actual SQLite"
+    },
+    {
+      "name": "restore_integrity",
+      "actual": "ok",
+      "expected": "ok",
+      "status": "PASS",
+      "scope": "actual SQLite"
+    },
+    {
+      "name": "restore_business_total",
+      "actual": 200,
+      "expected": 200,
+      "status": "PASS",
+      "scope": "actual SQLite"
+    },
+    {
+      "name": "source_changed_independently",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS",
+      "scope": "actual SQLite"
+    },
+    {
+      "name": "stale_fill_rejected",
+      "actual": [
+        2,
+        "new"
+      ],
+      "expected": [
+        2,
+        "new"
+      ],
+      "status": "PASS",
+      "scope": "synthetic local model"
+    },
+    {
+      "name": "receipt_first",
+      "actual": "accepted",
+      "expected": "accepted",
+      "status": "PASS",
+      "scope": "synthetic local model"
+    },
+    {
+      "name": "receipt_duplicate",
+      "actual": "duplicate",
+      "expected": "duplicate",
+      "status": "PASS",
+      "scope": "synthetic local model"
+    },
+    {
+      "name": "receipt_conflict",
+      "actual": "conflict",
+      "expected": "conflict",
+      "status": "PASS",
+      "scope": "synthetic local model"
+    },
+    {
+      "name": "receipt_unchanged",
+      "actual": 20,
+      "expected": 20,
+      "status": "PASS",
+      "scope": "synthetic local model"
+    },
+    {
+      "name": "rrf_consensus_first",
+      "actual": "B",
+      "expected": "B",
+      "status": "PASS",
+      "scope": "synthetic local model"
+    },
+    {
+      "name": "rrf_unretrieved_absent",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "synthetic local model"
+    },
+    {
+      "name": "drain_seconds",
+      "actual": 120,
+      "expected": 120,
+      "status": "PASS",
+      "scope": "synthetic local model"
+    },
+    {
+      "name": "deadline_budget",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "synthetic local model"
+    }
+  ],
+  "limitations": "No Redis/MongoDB/PostgreSQL/Kafka/Beam/Elastic/ZFS/NAS/HTTP provider integration, load test or independent ABC."
+}

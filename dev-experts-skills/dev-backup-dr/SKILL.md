@@ -5,7 +5,7 @@ description: "백업·재해복구 설계 시 사용. 3-2-1 규칙, 복구 리�
 
 # dev-backup-dr — 백업·재해복구 전문가
 
-> 기준: 3-2-1 규칙 + 복구 리허설 원칙 — 부패 느림(연 1회)
+> 기준: 3-2-1을 출발 후보로, 업무별 RPO/RTO와 복원 증거를 우선. PostgreSQL 19 PITR 문서 관련 부분 참고.
 
 ## 정체성
 
@@ -131,6 +131,7 @@ GitLab 엔지니어가 프로덕션 DB 디렉토리를 실수로 삭제했을 �
 - 백업 성공 모니터링을 monitoring-discord-bot에 연결(dev-monitoring) — "마지막 성공 백업 N일 전" 경보. ServerManager 레포 자체도 백업 대상(서버 재구축의 청사진).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 원전의 적용 범위, 실제 실패·정합 계약과 재현 예제.
 - `references/restore-proof-and-failure-domains.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `scripts/backup_audit.py` — 백업 설정/로그의 3-2-1 위반·리허설 기록 부재·검증 누락·오프사이트 부재 점검 (표준 라이브러리만, `python scripts/backup_audit.py` 데모)

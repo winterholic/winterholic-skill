@@ -1,0 +1,11 @@
+skill	source	claim	verification_status	limitation
+redis	S01	WAIT acknowledges replicas; failover loss remains possible; restart without persistence has replication risks	SUPPORTED_IN_PARTIAL_SOURCE	Redis server not run
+mongodb	S02	Single-document atomicity and expected-value update filter	SUPPORTED_IN_PARTIAL_SOURCE	MongoDB server not run
+sql	S03	NOT IN with NULL may yield UNKNOWN	SUPPORTED_IN_PARTIAL_SOURCE	SQLite relational fixture only
+messaging-queue	S04	No Kafka-specific claim verified in this pass	NOT_VERIFIED	versioned broker/producer/consumer docs and integration pending
+data-engineering	S05	event versus processing time, watermark estimate, late data trigger	SUPPORTED_IN_PARTIAL_SOURCE	Beam not run
+search	S06	rank fusion formula, constant, window and candidate truncation	SUPPORTED_IN_PARTIAL_SOURCE	toy rank model only
+backup-dr	S07	base backup and continuous WAL needed for recovery	SUPPORTED_IN_PARTIAL_SOURCE	SQLite file backup/reopen only
+storage-nas	S08	snapshot block references and space as live data diverges	SUPPORTED_IN_PARTIAL_SOURCE	ZFS/NAS not run
+rest-api-design	S09	idempotent intended effect, response may differ, non-idempotent retry limitations	SUPPORTED_IN_PARTIAL_SOURCE	HTTP service not run
+api-integration	S10	retry load, circuit-breaker modal behavior, idempotency, jitter	MEDIATED_SUMMARY_ONLY	original full text and actual external calls not verified

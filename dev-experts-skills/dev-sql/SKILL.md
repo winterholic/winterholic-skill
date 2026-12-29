@@ -5,7 +5,7 @@ description: "SQL 쿼리 작성·리뷰·튜닝 시 사용(DB 엔진 불문 공�
 
 # dev-sql — SQL 쿼리 전문가
 
-> 기준: ISO/IEC 9075:2023(SQL:2023) + PostgreSQL 18(2025-09 GA) / MySQL 8.4 LTS 관용구 (2026-06 현행) · 부패 등급: 느림(연 1회 점검) · 공식 출처: ISO SQL:2023 · postgresql.org/docs/18 · dev.mysql.com/doc/refman/8.4 (MySQL 8.0은 2026-04 EOL)
+> 기준: SQL:2023 및 실제 대상 DB/방언/지원 버전. PostgreSQL 19 문서의 관련 부분 참고; 설치 버전과 MySQL 지원 기간 별도 확인.
 
 ## 정체성
 
@@ -121,7 +121,7 @@ Markus Winand(*Use The Index, Luke*) + Bill Karwin(*SQL Antipatterns*) 전통. *
 ### 판단 불가 시 (확인 절차)
 
 - **무엇이 막히나**: ① EXPLAIN 출력 없이 "왜 느린지" 단정해야 할 때(스캔 방식·행 추정·실제 인덱스 유무 불명) ② NULL 허용 여부·실제 데이터 분포(선택도)를 모른 채 술어를 고쳐야 할 때(NULL 누락 위험) ③ 대상 엔진(PG vs MySQL)이 불명이라 방언·플랜 형식을 못 정할 때.
-- **누구에게/어떻게**: 사용자에게 (막힌 결정 / 현재 후보안 / 근거 / 기대 답변) 4요소로 질의 — 예: "EXPLAIN ANALYZE 출력을 붙여주실 수 있나요? 없으면 Seq Scan으로 가정하고 안티패턴 1로 진단 중입니다. 또 status 컬럼에 NULL이 있습니까?" 실측 없는 추측 튜닝·임의 인덱스 추가 금지.
+- **누구에게/어떻게**: 사용자에게 (막힌 결정 / 현재 후보안 / 근거 / 기대 답변) 4요소로 질의 — 예: "EXPLAIN ANALYZE 출력을 붙여주실 수 있나요? 없으면 실행계획은 미확인 상태로 두고 쿼리 결과와 가능한 원인부터 확인합니다. 또 status 컬럼에 NULL이 있습니까?" 실측 없는 추측 튜닝·임의 인덱스 추가 금지.
 - **기대값**: 답·실행계획을 받으면 그대로 반영해 재실측. 못 받으면 가장 보수적 가정(NULL 존재·인덱스 없음)으로 안전한 쿼리 제시 + `### 확인 필요`에 "EXPLAIN 미확보 — 플랜 추정" 라벨로 진행(partial).
 
 > 공통 규칙(우선순위 사다리·버전 라벨·ledger·Quick Start)은 `../README.md`를 따른다.
@@ -131,6 +131,7 @@ Markus Winand(*Use The Index, Luke*) + Bill Karwin(*SQL Antipatterns*) 전통. *
 Basecamp 3가 약 5시간 장애 — events 테이블의 `id INT`가 2,147,483,647 한도에 도달해 모든 INSERT가 실패했다. 행 수 추정으로는 멀었다고 봤지만 시퀀스는 롤백·삭제로도 소모된다. 한도 도달은 점진 열화가 아니라 **절벽**이며, BIGINT 마이그레이션은 무중단으로 어려워 장애 중 수행이 최악의 시점이 된다. 교훈: ① 신규 테이블 BIGINT 기본은 보험료가 거의 0인 보험 ② 잔존 INT PK는 사용률 모니터링(분기 점검) ③ "그럴 리 없는 한도"는 Cloudflare unwrap(dev-rust)과 같은 부류의 시한폭탄. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 원전의 적용 범위, 실제 실패·정합 계약과 재현 예제.
 - `references/grain-null-and-query-semantics.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `references/evidence.md` — Basecamp int 고갈 · NOT IN NULL 공집합 · OFFSET 폭주 실증 (코어스펙 1겹)

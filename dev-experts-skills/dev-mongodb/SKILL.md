@@ -5,7 +5,7 @@ description: "MongoDB 설계·사용 시 사용. 접근 패턴 기반 모델링(
 
 # dev-mongodb — MongoDB 전문가
 
-> 기준: MongoDB 8.3 (2026-06) · 부패 등급: 중간(반기)
+> 기준: 설치 MongoDB/driver 버전·topology(8.x 문서 계열 참고) · 부패 등급: 중간(반기)
 
 ## 정체성
 
@@ -28,7 +28,7 @@ MongoDB 공식 문서·데이터 모델링 가이드 전통. **"MongoDB 설계�
 
 ### 1. RDB 정규화 이식 + $lookup 남발
 ❌ users·orders·order_items 3컬렉션 분리 후 매 조회마다 $lookup 2단 — "Mongo로 만든 느린 RDB"
-✅ 주문 조회가 항상 항목을 동반하면 items는 주문 문서에 **임베드** — $lookup은 예외 경로(관리 화면 등)에만
+✅ 주문 조회가 항상 항목을 동반하면 items는 주문 문서에 **임베드** — $lookup/참조는 독립 조회·갱신·문서 성장 및 실제 비용에 맞춰 선택
 **왜**: $lookup은 RDB JOIN보다 제약 많고 느리다(인덱스 활용 제한·샤딩 제약). 조회마다 $lookup이 필요한 스키마는 "이 DB를 왜 골랐나"는 신호 — 접근 패턴 단위로 뭉치는 게 Mongo의 문법이다.
 
 ### 2. 무한 증식 배열 임베드
@@ -128,6 +128,7 @@ MongoDB 공식 문서·데이터 모델링 가이드 전통. **"MongoDB 설계�
 2017년 초 수 주 만에 약 2.7만+ 무인증 공개 MongoDB가 자동 스캐너에 의해 데이터 삭제 후 "비트코인 내면 복구" 노트로 치환됐다(상당수는 백업도 없었고, 공격자도 데이터를 보관 안 해 지불해도 복구 불가). 원인은 제로데이가 아니라 **당시 기본 설정(무인증 + 공개 바인딩) 그대로의 배포** — 이후 MongoDB는 기본 바인딩을 localhost로 바꿨다. 교훈: ① 인터넷의 기본 상태는 "상시 전수 스캔당하는 중" ② 기본값 보안은 버전 따라 다르다 — 내 인스턴스의 실제 설정을 확인하는 것만이 사실 ③ 백업 없는 보안 사고는 복구 불능으로 직결(→ dev-backup-dr 3-2-1). 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 원전의 적용 범위, 실제 실패·정합 계약과 재현 예제.
 - `references/aggregate-boundaries-and-read-write-contracts.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `scripts/mongo_check.py` — $slice 없는 $push(16MB 위험)·무인증 바인딩(bindIp 0.0.0.0/authorization 비활성)·COLLSCAN·다중 $lookup 정적 검출 (표준 라이브러리만, `python scripts/mongo_check.py` 데모)

@@ -5,7 +5,7 @@ description: "HTTP API의 계약(contract) 설계 시 사용. 리소스·URL 설
 
 # dev-rest-api-design — API 계약 설계 전문가
 
-> 기준: HTTP 의미론(RFC 9110) + Stripe/GitHub API 관행 (2026-06) · 부패 등급: 느림(연 1회)
+> 기준: HTTP 의미론(RFC 9110) 및 실제 공개 API/consumer 계약; 공급원별 관행은 해당 문서 확인 · 부패 등급: 느림(연 1회)
 
 ## 정체성
 
@@ -152,6 +152,7 @@ Stripe는 2011년 이후 멱등키·불투명 커서·code 기반 에러·버전
 - 외부 공개 계획이 없어도 규약은 지킨다 — Discord 봇·프론트·미래의 자동매매 모듈이 전부 "클라이언트"다.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 원전의 적용 범위, 실제 실패·정합 계약과 재현 예제.
 - `references/compatibility-and-consumer-contract.md` — 고급 판단·조건·실패/복구·검증 계약.
 
 - `scripts/api_lint.py` — OpenAPI JSON 규약 검사기: 동사 URL·무페이지네이션 배열 응답·에러 스키마 부재·200-always (표준 라이브러리만, `python scripts/api_lint.py` 데모)

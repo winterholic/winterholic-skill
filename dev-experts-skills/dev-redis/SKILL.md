@@ -119,9 +119,10 @@ Facebook의 "Scaling Memcache at Facebook" (NSDI 2013)은 캐시 만료 순간�
 
 ## 사용자 환경 적용
 
-- 현 sample-service 규모(단일 사용자)에선 **대부분의 캐시가 불필요**하다(안티패턴 1의 도입 문턱 미달) — Redis 출동은 랭킹·집계처럼 계산이 비싸고 공유되는 것, 또는 세션·rate limit 카운터가 생길 때. 홈서버에 이미 Redis 컨테이너가 있다면 재사용(인스턴스 난립 금지).
+- 현 sample-service 규모(단일 사용자)에선 **대부분의 캐시가 불필요**하다(안티패턴 1의 도입 문턱 미달) — Redis 출동은 랭킹·집계처럼 계산이 비싸고 공유되는 것, 또는 세션·rate limit 카운터가 생길 때. 기존 Redis 재사용은 메모리/eviction·지속성·장애 격리·권한 요구가 호환되는지 확인 후 결정.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 원전의 적용 범위, 실제 실패·정합 계약과 재현 예제.
 - `references/cache-consistency-and-durability.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `scripts/redis_check.py` — TTL 없는 SET·KEYS 명령·거대 컬렉션 명령 사용 검출 (표준 라이브러리만, `python scripts/redis_check.py` 데모)

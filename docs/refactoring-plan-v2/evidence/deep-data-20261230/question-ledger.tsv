@@ -1,0 +1,11 @@
+skill	question	next_action
+redis	What guarantees and failure boundaries does this technology actually provide?	Redis server not run; full legacy reference audit and independent ABC pending
+mongodb	What guarantees and failure boundaries does this technology actually provide?	MongoDB server not run; full legacy reference audit and independent ABC pending
+sql	What guarantees and failure boundaries does this technology actually provide?	SQLite relational fixture only; full legacy reference audit and independent ABC pending
+messaging-queue	What guarantees and failure boundaries does this technology actually provide?	versioned broker/producer/consumer docs and integration pending; full legacy reference audit and independent ABC pending
+data-engineering	What guarantees and failure boundaries does this technology actually provide?	Beam not run; full legacy reference audit and independent ABC pending
+search	What guarantees and failure boundaries does this technology actually provide?	toy rank model only; full legacy reference audit and independent ABC pending
+backup-dr	What guarantees and failure boundaries does this technology actually provide?	SQLite file backup/reopen only; full legacy reference audit and independent ABC pending
+storage-nas	What guarantees and failure boundaries does this technology actually provide?	ZFS/NAS not run; full legacy reference audit and independent ABC pending
+rest-api-design	What guarantees and failure boundaries does this technology actually provide?	HTTP service not run; full legacy reference audit and independent ABC pending
+api-integration	What guarantees and failure boundaries does this technology actually provide?	original full text and actual external calls not verified; full legacy reference audit and independent ABC pending
