@@ -16,3 +16,6 @@
 SDK-01 최소 SDK+두 consumer(기본/확장), SDK-02 source/wire/behavioral 호환 vs default 변경/삭제의 근접 실패, SDK-03 실제 package install·upgrade/migration/실패 진단. 합성 Python consumer fixture는 source/behavior 계약의 일부만 검사하며 ABI/패키지 install은 미실행.
 ## 5. 원전
 [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html), [Google AIP-180](https://google.aip.dev/180): 공개 API 선언, major 변경, source/wire/semantic 호환에 대한 규약. 공식 발췌 확인; Google API 특수 규약을 모든 언어 SDK의 강제 표준으로 적용하지 않는다. 후속: 실제 공개 SDK release/migration, consumer package matrix 및 언어별 ABI.
+
+## 심층 판단과 검증
+[evidence-deep-dive.md](evidence-deep-dive.md) — 원문 대조, 구현 반례, 제한적인 실행 fixture와 실제 검증의 경계. 관련 질문에서만 선택적으로 읽는다. staging 상태 유지.

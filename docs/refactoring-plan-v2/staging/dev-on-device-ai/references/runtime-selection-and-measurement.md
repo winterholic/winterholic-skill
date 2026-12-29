@@ -19,3 +19,6 @@ manifest: workload_id, device/OS, runtime+version, model hash, tokenizer hash, q
 ## 4. 원전 및 실측
 [Apple Core ML performance report](https://developer.apple.com/documentation/coreml/analyzing-a-core-ml-model-s-performance-in-xcode), [Core AI Instruments](https://developer.apple.com/documentation/CoreAI/analyzing-model-runtime-performance-with-instruments): 실제 기기 및 compute placement/load/inference 분리, 반복 load와 경쟁 자원 확인. 공식 설명 일부 확인. Core AI와 Core ML의 버전/지원 구분은 원문 재확인. [llama.cpp](https://github.com/ggml-org/llama.cpp) 공식 repo의 benchmark/지원 backend는 선택한 commit에서 확인; 이번에는 공식 benchmark 파일 전문 미열람.
 OD-01 같은 모델/과제의 runtime/quant 비교, OD-02 생성+embedding 경쟁과 복구, OD-03 손상/저메모리 모의 fixture. 실제 기기/모델이 없으면 해당 품질은 미검증. 번들 hash/서명 검증·실패 안전 처리·roll back을 허가된 환경에서 확인.
+
+## 심층 판단과 검증
+[evidence-deep-dive.md](evidence-deep-dive.md) — 원문 대조, 구현 반례, 제한적인 실행 fixture와 실제 검증의 경계. 관련 질문에서만 선택적으로 읽는다. staging 상태 유지.

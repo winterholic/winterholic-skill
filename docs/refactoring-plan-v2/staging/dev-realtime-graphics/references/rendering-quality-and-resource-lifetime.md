@@ -20,3 +20,6 @@ RG-01 동일 camera/scene/resolution에서 객체 수·draw calls·CPU/GPU frame
 
 ## 5. 원전
 [Three.js Optimize Lots of Objects](https://threejs.org/manual/pages/optimize-lots-of-objects.html), [Cleanup](https://threejs.org/manual/pages/cleanup.html), [How to dispose of Objects](https://threejs.org/manual/pages/how-to-dispose-of-objects.html): 객체/merge의 비용과 GPU 자원 해제, 공유/내부 resource의 차이. 공식 예제/설명 일부 확인. 후속: WebGPU/WGSL/Khronos glTF 및 장치 호환, 실제 샘플 scene/profiler와 독립 실물 평가.
+
+## 심층 판단과 검증
+[evidence-deep-dive.md](evidence-deep-dive.md) — 원문 대조, 구현 반례, 제한적인 실행 fixture와 실제 검증의 경계. 관련 질문에서만 선택적으로 읽는다. staging 상태 유지.

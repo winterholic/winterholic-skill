@@ -20,3 +20,6 @@ state hoisting은 변경 소유권·재사용·테스트의 선택이지 모든 
 AN-01 오프라인 Compose 메모 앱: 회전·process 재생성·동일 요청/권한·복원. AN-02 실제 저사양/고주사율 장치의 목록과 입력, Perfetto/Macrobenchmark 전후. AN-03 build/ABI/권한·업데이트 migration. 예제의 순수 상태 모델 검증은 OS 재생성이나 실기기 결과 아님. 실제 앱/기기/접근성/배포가 없으면 NOT_RUN.
 ## 5. 원전
 [Android architecture recommendations](https://developer.android.com/topic/architecture/recommendations), [Save UI state](https://developer.android.com/develop/ui/compose/state-saving), [SavedStateHandle](https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-savedstate), [Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview). 공식 설명/검색 발췌 확인; 전체 샘플 빌드 및 버전별 검증 미실행. 권고는 앱 규모·제약에 맞춰 적용.
+
+## 심층 판단과 검증
+[evidence-deep-dive.md](evidence-deep-dive.md) — 원문 대조, 구현 반례, 제한적인 실행 fixture와 실제 검증의 경계. 관련 질문에서만 선택적으로 읽는다. staging 상태 유지.

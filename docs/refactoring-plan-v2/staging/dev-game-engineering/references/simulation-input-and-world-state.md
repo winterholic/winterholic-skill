@@ -14,3 +14,6 @@ NPC는 IDLE→GREET→FOLLOW→RETURN 등 전이 주체/조건/취소/실패/tim
 GE-01 동일 tick/input의 다양한 frame partition에서 결과와 edge 소비를 비교; 합성 fixture는 scalar model만 검증. GE-02 작은 playable scene의 충돌/경사·카메라·걷기/달리기·NPC feedback·pause/teleport; 실제 플레이 녹화/프레임. GE-03 versioned save/load·손상/중복 ID·migration, 실제 상태 정합. 저사양/고주사율·키보드/터치/게임패드·접근성. 그래픽 품질/재미는 별도 전문가와 검증.
 ## 4. 원전
 [Godot fixed timestep interpolation](https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html), [CPU optimization](https://docs.godotengine.org/en/latest/tutorials/performance/cpu_optimization.html): tick/frame 불일치와 지연·성능 tradeoff의 공식 설명 부분 확인. latest 문서와 실제 engine 버전을 구분. 후속: Game Programming Patterns·Godot demo·실제 프로젝트의 상태/저장/프로파일 비교. 실제 engine/physics 실행 전 정확성 주장 금지.
+
+## 심층 판단과 검증
+[evidence-deep-dive.md](evidence-deep-dive.md) — 원문 대조, 구현 반례, 제한적인 실행 fixture와 실제 검증의 경계. 관련 질문에서만 선택적으로 읽는다. staging 상태 유지.

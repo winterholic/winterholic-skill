@@ -1,0 +1,207 @@
+{
+  "execution": "Same pure JS function executed in tool isolate; repository Node CLI not executed",
+  "results": [
+    {
+      "id": "benchmark_context_separation",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "benchmark_cold_separation",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "benchmark_concurrency_separation",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "benchmark_failed_not_hidden",
+      "pass": true,
+      "actual": {
+        "success": 2,
+        "failed": 1,
+        "p95": 140
+      },
+      "expected": {
+        "success": 2,
+        "failed": 1,
+        "p95": 140
+      }
+    },
+    {
+      "id": "kv_approx_mib",
+      "pass": true,
+      "actual": 384,
+      "expected": 384
+    },
+    {
+      "id": "kv_batch_scaling",
+      "pass": true,
+      "actual": 768,
+      "expected": 768
+    },
+    {
+      "id": "new_response_applied",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "stale_response_rejected",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "id": "current_value_preserved",
+      "pass": true,
+      "actual": "new",
+      "expected": "new"
+    },
+    {
+      "id": "canceled_response_rejected",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "id": "restore_selection",
+      "pass": true,
+      "actual": {
+        "query": "snow",
+        "selected": "x"
+      },
+      "expected": {
+        "query": "snow",
+        "selected": "x"
+      }
+    },
+    {
+      "id": "restore_deleted",
+      "pass": true,
+      "actual": {
+        "query": "snow",
+        "selected": null
+      },
+      "expected": {
+        "query": "snow",
+        "selected": null
+      }
+    },
+    {
+      "id": "restore_account_boundary",
+      "pass": true,
+      "actual": {
+        "query": "",
+        "selected": null
+      },
+      "expected": {
+        "query": "",
+        "selected": null
+      }
+    },
+    {
+      "id": "shared_resource_retained",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "duplicate_release_rejected",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "id": "last_owner_disposal",
+      "pass": true,
+      "actual": [
+        "texture"
+      ],
+      "expected": [
+        "texture"
+      ]
+    },
+    {
+      "id": "late_scene_load_rejected",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "id": "tick_partition_invariant",
+      "pass": true,
+      "actual": {
+        "x": 20,
+        "ticks": 10,
+        "actions": 1,
+        "acc": 0
+      },
+      "expected": {
+        "x": 20,
+        "ticks": 10,
+        "actions": 1,
+        "acc": 0
+      }
+    },
+    {
+      "id": "edge_consumed_once",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "id": "teleport_reset",
+      "pass": true,
+      "actual": 99,
+      "expected": 99
+    },
+    {
+      "id": "hitch_policy_explicit",
+      "pass": true,
+      "actual": {
+        "ticks": 5,
+        "dropped": 950
+      },
+      "expected": {
+        "ticks": 5,
+        "dropped": 950
+      }
+    },
+    {
+      "id": "old_consumer_baseline",
+      "pass": true,
+      "actual": "a,b,c",
+      "expected": "a,b,c"
+    },
+    {
+      "id": "opt_in_preserves_old_consumer",
+      "pass": true,
+      "actual": "a,b,c",
+      "expected": "a,b,c"
+    },
+    {
+      "id": "default_change_detected",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "new_consumer_opt_in",
+      "pass": true,
+      "actual": [
+        "a",
+        "b"
+      ],
+      "expected": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

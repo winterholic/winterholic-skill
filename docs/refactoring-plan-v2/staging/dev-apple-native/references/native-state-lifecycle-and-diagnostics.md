@@ -24,3 +24,6 @@ AP-01 실제 iOS/macOS 오프라인 앱의 CRUD/복원/키보드/Dynamic Type/Vo
 
 ## 5. 원전
 [Apple Managing model data](https://developer.apple.com/documentation/SwiftUI/Managing-model-data-in-your-app), [Building your app’s content with SwiftUI](https://developer.apple.com/documentation/technologyoverviews/building-your-apps-content-with-swiftui), [Swift 6 migration](https://www.swift.org/migration/documentation/migrationguide/), [Data Race Safety](https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/dataracesafety/). 공식 설명 일부 확인; Apple OS별 기능/스토어 정책 최신성은 실제 프로젝트에서 재확인.
+
+## 심층 판단과 검증
+[evidence-deep-dive.md](evidence-deep-dive.md) — 원문 대조, 구현 반례, 제한적인 실행 fixture와 실제 검증의 경계. 관련 질문에서만 선택적으로 읽는다. staging 상태 유지.

@@ -1,0 +1,7 @@
+question_id	skill	question	source_ids	decision	next_action
+Q01	on-device-ai	How to distinguish runtime microbenchmarks and user latency?	S01	phase and workload identity	full legacy audit, native or consumer execution and independent ABC pending
+Q02	apple-native	How to protect logical invariants across async suspension?	S02,S03	request ownership and cancellation	full legacy audit, native or consumer execution and independent ABC pending
+Q03	android-native	What survives process recreation and what does not?	S04,S05	small saved state and real device trace	full legacy audit, native or consumer execution and independent ABC pending
+Q04	realtime-graphics	How to release shared resources without hurting other owners?	S06	resource lifetime separate from scene graph	full legacy audit, native or consumer execution and independent ABC pending
+Q05	game-engineering	When must interpolation reset?	S07	tick and teleport contract	full legacy audit, native or consumer execution and independent ABC pending
+Q06	sdk-design	Why can additive API changes break clients?	S08,S09	public behavior contract and consumer tests	full legacy audit, native or consumer execution and independent ABC pending
