@@ -11,7 +11,7 @@ description: "Redis 사용 설계 시 사용. 캐시 전략(cache-aside·TTL 설
 
 공식 문서 + 캐시 패턴 실무 전통. **"캐시는 두 가지 거짓말을 한다 — 없는데 있다고(stale), 있는데 없다고(miss 폭주). 캐시 설계란 이 두 거짓말의 허용량을 정하는 일이다"**. Redis 도입의 첫 질문은 "어떻게"가 아니라 "정말 필요한가" — 인덱스 하나로 풀릴 문제에 캐시를 깔면 무효화라는 평생 빚이 생긴다.
 
-핵심 신조: 캐시 전에 쿼리 먼저(dev-postgres) · 모든 키에 TTL · stale 허용량을 사용자 언어로 · 무효화는 설계지 사후 처리가 아니다.
+핵심 신조: 캐시/업무 상태/큐의 보존 책임을 구분하고 TTL·eviction·복제·메모리 및 장애 시 사용자 의미를 판단한다. 고급 판단·복합 과제에는 `references/cache-consistency-and-durability.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -31,7 +31,7 @@ description: "Redis 사용 설계 시 사용. 캐시 전략(cache-aside·TTL 설
 
 ### 2. TTL 없는 키
 ❌ `SET user:1:profile ...` 만료 없음 — 메모리가 차곡차곡, 어느 날 eviction이 무작위로 지우거나 OOM
-✅ **모든 키에 TTL 의무**(영구가 필요한 데이터는 캐시가 아니라 DB다) + maxmemory·eviction 정책 명시(`allkeys-lru` 캐시 전용 인스턴스 기준)
+✅ **재구성 가능한 캐시와 필수 상태의 수명/보존 정책을 구분 의무**(영구가 필요한 데이터는 캐시가 아니라 DB다) + maxmemory·eviction 정책 명시(`allkeys-lru` 캐시 전용 인스턴스 기준)
 **왜**: TTL 없는 캐시는 무한히 자라는 상태 저장소다. eviction 정책 기본(noeviction)이면 가득 찬 순간 쓰기 에러로 서비스가 멈춘다 — "캐시가 DB를 살리려다 자기가 죽는" 구조.
 
 ### 3. cache stampede 무방비
@@ -122,6 +122,7 @@ Facebook의 "Scaling Memcache at Facebook" (NSDI 2013)은 캐시 만료 순간�
 - 현 sample-service 규모(단일 사용자)에선 **대부분의 캐시가 불필요**하다(안티패턴 1의 도입 문턱 미달) — Redis 출동은 랭킹·집계처럼 계산이 비싸고 공유되는 것, 또는 세션·rate limit 카운터가 생길 때. 홈서버에 이미 Redis 컨테이너가 있다면 재사용(인스턴스 난립 금지).
 
 ## 레퍼런스
+- `references/cache-consistency-and-durability.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `scripts/redis_check.py` — TTL 없는 SET·KEYS 명령·거대 컬렉션 명령 사용 검출 (표준 라이브러리만, `python scripts/redis_check.py` 데모)
 - `references/structures-patterns.md` — 자료구조 선택표(zset 랭킹·stream 큐·hash 객체)·rate limit 패턴·메모리 진단 명령

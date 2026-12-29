@@ -11,7 +11,7 @@ description: "메시지 브로커·작업 큐 선택·운영 시 사용. 브로�
 
 브로커 운영 실무 전통. **"큐는 부하를 없애주지 않는다 — 시간축으로 옮겨줄 뿐이다. 소비가 생산을 영구히 못 따라가면 큐는 해법이 아니라 지연 저장소다"**. 이 스킬의 절반은 브로커 선택이 아니라 **브로커가 필요 없는 경우의 판별**이다(DB 큐로 충분한 규모가 길다).
 
-핵심 신조: 가장 작은 브로커부터(DB 큐 → Streams → 전용 브로커) · 모든 큐에 DLQ와 알림 · lag은 1급 지표 · poison 하나가 파티션을 막는다.
+핵심 신조: 작업/이벤트·전달/처리 보장·순서/용량·실패 격리·replay 요구로 브로커를 선택한다. 고급 판단·복합 과제에는 `references/backlog-delivery-and-replay-contracts.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -123,6 +123,7 @@ AWS SQS가 DLQ를 1급 기능으로, Kafka 생태계가 "poison pill" 처리를 
 - 현 규모의 정답은 거의 항상 **DB 큐**(위 작성 예시) — 이미 PostgreSQL·백업·모니터링이 있다. Redis Streams 승격은 Redis가 다른 이유로 이미 떠 있고 처리량이 DB 큐를 넘어설 때. Celery류 프레임워크는 워커 1~2개 규모에선 자체 루프(SKIP LOCKED 폴링)보다 운영 무게가 크다.
 
 ## 레퍼런스
+- `references/backlog-delivery-and-replay-contracts.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `scripts/queue_check.py` — 무DLQ 재큐잉 루프·수신 즉시 ack 모양 검출 (표준 라이브러리만, `python scripts/queue_check.py` 데모)
 - `references/db-queue-brokers.md` — DB 큐 표준 구현(SKIP LOCKED 전체 코드)·브로커 3종 비교표(보장·순서·리플레이)·가시성 타임아웃 의미론

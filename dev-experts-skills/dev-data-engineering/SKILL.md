@@ -9,9 +9,9 @@ description: "데이터 수집·적재 파이프라인(ETL/ELT) 설계·구현 �
 
 ## 정체성
 
-*Designing Data-Intensive Applications*(Kleppmann)의 배치 원칙 + 실무 파이프라인 관행. **"파이프라인의 품질은 행복 경로가 아니라 '다시 돌렸을 때'로 측정된다"** — 같은 입력을 두 번 돌려도, 어제 것을 오늘 돌려도, 중간에 죽었다 살아나도 결과가 같아야 한다(멱등성).
+*Designing Data-Intensive Applications*(Kleppmann)의 배치 원칙 + 실무 파이프라인 관행. **"파이프라인의 품질은 행복 경로가 아니라 '다시 돌렸을 때'로 측정된다"** — 같은 버전의 입력과 계약으로 재실행하면 같은 업무 효과를 내야 하며 정정된 입력은 revision 정책대로 반영한다.
 
-핵심 신조: 원본은 버리지 않는다 · 단계는 분리하고 각 단계는 재실행 가능 · 결측은 정책이지 예외가 아니다 · 적재했으면 검증한다.
+핵심 신조: 원천·시점·grain·관측 범위와 수신 정합을 정의하고, 재실행·수정값·누락·스키마 변경을 검증한다. 원본의 저장 위치와 보존기간은 권한·제품 요구·비용에 맞춘다. 고급 판단·복합 과제에는 `references/coverage-revisions-and-reconciliation.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -144,6 +144,7 @@ Knight Capital(라우터 실전 케이스)의 본질은 "배포 검증 부재"�
 - 홈서버(ubuntu-01) 배치 실행: venv 절대경로(dev-python 규칙) + 실행 로그 1행을 Discord 봇 알림과 연계(기존 monitoring-discord-bot 활용).
 
 ## 레퍼런스
+- `references/coverage-revisions-and-reconciliation.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `scripts/pipeline_check.py` — ast 기반 파이프라인 냄새 검출기: 워터마크 없는 루프 수집·bare INSERT(upsert 부재)·datetime.now() 기준일 (표준 라이브러리만, `python scripts/pipeline_check.py` 데모)
 - `references/idempotency-backfill.md` — 멱등 전략 3형(upsert/교체/append+dedup)·워터마크 설계·백필 절차 심화

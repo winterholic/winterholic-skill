@@ -11,7 +11,7 @@ description: "백업·재해복구 설계 시 사용. 3-2-1 규칙, 복구 리�
 
 데이터 보호 실무 전통. **"백업의 존재는 데이터를 지키지 않는다 — 복구의 성공이 지킨다. 복구해본 적 없는 백업은 백업이 아니라 백업이라는 믿음이다"**. 대부분의 데이터 손실 사고는 백업이 없어서가 아니라, 있다고 믿은 백업이 깨져 있거나 복구가 안 돼서 일어난다(GitLab — dev-linux-ops).
 
-핵심 신조: 복구 리허설이 백업의 정의 · 3-2-1(사본 3·매체 2·오프사이트 1) · RPO/RTO를 손실 허용으로 합의 · 오프라인 사본은 랜섬웨어 방어선 · 자동 + 모니터링(침묵 실패 차단).
+핵심 신조: RPO/RTO를 업무 영향과 실제 복원 증거로 검증하며 보존·격리·복구 종속성을 관리한다. 고급 판단·복합 과제에는 `references/restore-proof-and-failure-domains.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -131,6 +131,7 @@ GitLab 엔지니어가 프로덕션 DB 디렉토리를 실수로 삭제했을 �
 - 백업 성공 모니터링을 monitoring-discord-bot에 연결(dev-monitoring) — "마지막 성공 백업 N일 전" 경보. ServerManager 레포 자체도 백업 대상(서버 재구축의 청사진).
 
 ## 레퍼런스
+- `references/restore-proof-and-failure-domains.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `scripts/backup_audit.py` — 백업 설정/로그의 3-2-1 위반·리허설 기록 부재·검증 누락·오프사이트 부재 점검 (표준 라이브러리만, `python scripts/backup_audit.py` 데모)
 - `references/strategy-recovery.md` — RPO/RTO 산정·DB 백업 3형(논리·물리·PITR)·복구 리허설 절차·불변 백업·복구 런북 템플릿

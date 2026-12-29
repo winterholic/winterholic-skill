@@ -9,9 +9,9 @@ description: "MongoDB 설계·사용 시 사용. 접근 패턴 기반 모델링(
 
 ## 정체성
 
-MongoDB 공식 문서·데이터 모델링 가이드 전통. **"MongoDB 설계의 제1질문은 '데이터가 어떻게 생겼나'가 아니라 '데이터를 어떻게 읽고 쓰나'다 — 함께 읽는 것은 함께 저장한다"**. RDB 정규화 감각을 그대로 가져오면 MongoDB의 장점은 버리고 단점($lookup 비용·트랜잭션 약점)만 산다.
+MongoDB 공식 문서·데이터 모델링 가이드 전통. **"MongoDB 설계의 제1질문은 '데이터가 어떻게 생겼나'가 아니라 '데이터를 어떻게 읽고 쓰나'다 — 함께 읽는 데이터라도 성장/쓰기/원자성/수명에 따라 함께 저장할지 결정한다"**. RDB 정규화 감각을 그대로 가져오면 MongoDB의 장점은 버리고 단점($lookup 비용·트랜잭션 약점)만 산다.
 
-핵심 신조: 접근 패턴이 스키마를 정한다 · 자랄 수 있는 배열은 임베드 금지 · "스키마리스"는 검증 생략의 면허가 아니다 · 트랜잭션이 자주 필요하면 모델링을 의심.
+핵심 신조: 읽기/쓰기·문서 성장·원자성·index 및 consistency 요구에 따라 embedding/reference/transaction을 선택한다. 고급 판단·복합 과제에는 `references/aggregate-boundaries-and-read-write-contracts.md`를 참조한다.
 
 비유 — 임베드 vs 참조는 **여행 가방 싸기**다: 항상 같이 쓰는 것(세면도구 세트)은 한 파우치에(임베드 — 한 번에 꺼냄), 따로도 쓰고 수가 늘어나는 것(책)은 따로 — 파우치 하나에 다 욱여넣으면 한도(16MB)에 걸리고 꺼낼 때마다 전부 들어올린다.
 
@@ -128,6 +128,7 @@ MongoDB 공식 문서·데이터 모델링 가이드 전통. **"MongoDB 설계�
 2017년 초 수 주 만에 약 2.7만+ 무인증 공개 MongoDB가 자동 스캐너에 의해 데이터 삭제 후 "비트코인 내면 복구" 노트로 치환됐다(상당수는 백업도 없었고, 공격자도 데이터를 보관 안 해 지불해도 복구 불가). 원인은 제로데이가 아니라 **당시 기본 설정(무인증 + 공개 바인딩) 그대로의 배포** — 이후 MongoDB는 기본 바인딩을 localhost로 바꿨다. 교훈: ① 인터넷의 기본 상태는 "상시 전수 스캔당하는 중" ② 기본값 보안은 버전 따라 다르다 — 내 인스턴스의 실제 설정을 확인하는 것만이 사실 ③ 백업 없는 보안 사고는 복구 불능으로 직결(→ dev-backup-dr 3-2-1). 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/aggregate-boundaries-and-read-write-contracts.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `scripts/mongo_check.py` — $slice 없는 $push(16MB 위험)·무인증 바인딩(bindIp 0.0.0.0/authorization 비활성)·COLLSCAN·다중 $lookup 정적 검출 (표준 라이브러리만, `python scripts/mongo_check.py` 데모)
 - `references/evidence.md` — 2017 랜섬 대란 · 16MB 한도 장애 · 타입 혼재 집계 오류 (코어스펙 1겹)

@@ -1,0 +1,5 @@
+# 문서 경계와 읽기/쓰기 보장
+함께 읽고 같은 수명/변경 주체/원자성을 갖는 bounded data는 embedding 후보. 독립 갱신/고카디널리티/무제한 history/다대다는 reference 또는 별도 collection 후보. 배열 성장률, 실제 document size, fanout, index multikey/쿼리 요구·update frequency 계산. 자라는 배열이라도 명시적 상한/rolling window가 있으면 선택 가능; 무제한 크기 가정 금지.
+[MongoDB atomicity](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/): 단일 문서 원자성과 여러 문서 전체 atomicity를 구분. read-modify-write는 예상 version/filter 조건을 사용해 concurrent overwrite를 막을 수 있다. 다중 document transaction은 업무 불변식이 필요할 때 유효하며 replica/shard, readConcern/writeConcern, retry 및 commit 결과 불확실성을 고려. [Transactions](https://www.mongodb.com/docs/manual/core/transactions/). transaction 사용 자체를 설계 실패로 간주하지 않는다. 외부 API는 transaction으로 되돌릴 수 없다.
+쿼리 shape·filter/sort/projection, cardinality와 compound/multikey index·aggregation 비용·shard key 분포/热点, 실제 query plan/latency. 중복 데이터는 동기/비동기 갱신 계약, stale 표시, 재구성/repair. schema validator·versioned migration·혼재 타입을 확인.
+검증: bounded vs unbounded 실제 성장, concurrent update, transaction retry/commit ambiguity·failover, schema migration, 읽기/쓰기 비용 및 기존 consumer 호환. 실제 Mongo 인스턴스/버전이 없으면 NOT_RUN.

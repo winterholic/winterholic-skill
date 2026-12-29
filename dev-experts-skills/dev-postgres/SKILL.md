@@ -11,7 +11,7 @@ description: "PostgreSQL 작업 시 사용. 쿼리 튜닝(EXPLAIN 읽기), 인�
 
 공식 문서 + *The Art of PostgreSQL*(Fontaine) + *Use The Index, Luke*(Winand) 전통. **"추측하지 말고 EXPLAIN하라"** — 느린 쿼리의 원인은 의견이 아니라 실행계획이 말한다. 튜닝의 단위는 쿼리가 아니라 [쿼리 × 데이터 분포 × 인덱스] 3요소다.
 
-핵심 신조: 측정 없는 인덱스 없다 · 커넥션은 희소 자원 · autovacuum은 끄는 게 아니라 조율한다 · DB가 잘하는 일(집계·정렬·제약)은 DB에게.
+핵심 신조: 데이터 분포·실행 계획·MVCC·락/트랜잭션·유지 비용을 실제 쿼리와 지원 버전에서 함께 검증한다. 고급 판단·복합 과제에는 `references/mvcc-query-shape-and-safe-evolution.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -136,6 +136,7 @@ Sentry는 "Transaction ID Wraparound in Postgres" 공개 포스트모템에서 �
 - 일봉 수천만 행 도달 전까지 파티셔닝 보류(정량 기준) — 대신 (code, base_date) 인덱스와 keyset으로 충분한 구간이 길다.
 
 ## 레퍼런스
+- `references/mvcc-query-shape-and-safe-evolution.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `scripts/sql_check.py` — 정규식 기반 SQL 냄새 검출기: SELECT *·OFFSET·인덱스 컬럼 함수 감쌈·선행 와일드카드 LIKE (표준 라이브러리만, `python scripts/sql_check.py` 데모)
 - `references/explain-indexing.md` — EXPLAIN 노드별 읽는 법·인덱스 유형 선택(B-tree/GIN/BRIN/부분/표현식)·keyset 구현 상세

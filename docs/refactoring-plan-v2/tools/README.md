@@ -1,0 +1,12 @@
+# W2 read-only validation tools
+
+Run from repository root:
+- `node docs/refactoring-plan-v2/tools/validate.mjs --self-test` — synthetic structural/receipt tests.
+- `node docs/refactoring-plan-v2/tools/validate.mjs .` — all baseline queue/inventory, status overlay, evidence paths, staged/active paths, and literal local references in tracked changed entries. Requires Git and Node.js; uses the checkout's tracked existing files, not working-tree untracked artifacts. Reports wave deviations and incomplete scans as warnings. No modification.
+- `node docs/refactoring-plan-v2/tools/validate.mjs --receipt plan.json receipt.json` — validates structured A/B/C execution receipts against predeclared conditions. This is a receipt consistency checker, not an evaluator or model runner.
+
+The baseline inventory/queue is intentionally immutable; status-w1.tsv is the historical overlay name used across waves. While this stage has no accepted candidates, the checker deliberately rejects ACCEPTED and new active paths; introducing promotion requires a separate reviewed acceptance gate and updated policy. Static validation does not verify source accuracy, external URLs, license compliance, file contents of evidence, actual holdout secrecy, evaluator independence, real tool execution or output quality.
+
+## Receipt format (schema description)
+Plan: task_id, fixture_id, rubric_sha, brief_sha, environment_sha, model, effort, budget_sha, baseline_sha, candidate_sha, repeats. SHA fields are 40–64 hex characters identifying immutable artifacts/conditions. Predeclare separate holdout ownership and rubric in the evaluation records; this tool does not enforce secrecy.
+Receipt: task_id, fixture_id, runs[], judgments[]. For every A/B/C arm and repeat, record run_id, distinct context_id, brief_sha/environment_sha/model/effort/budget_sha, skill_sha (A=NONE, B=baseline, C=candidate), status PASS/FAIL/NOT_RUN. Executed runs require output_ref/trace_ref/author_id/tokens/elapsed_ms. NOT_RUN requires reason. Each executed run has an independent judgment with run_id, evaluator_id, blinded=true, evidence_ref, rubric_sha, critical_failure boolean, axes.K and axes.O each with status, observation, and integer 0–3 score if measured. A true critical candidate failure is flagged; pending does not mean pass. S/R/C, holdout, cost/quality effect and release decision still require actual evidence and independent review under 19-evaluation-framework.md. The tool never returns an approval.

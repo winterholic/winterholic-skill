@@ -11,7 +11,7 @@ description: "스토리지·NAS 설계 시 사용. RAID≠백업 원칙, RAID �
 
 스토리지 실무 + Backblaze 통계 전통. **"RAID는 가용성 장치지 백업이 아니다 — 디스크가 죽어도 서비스가 계속되게 할 뿐, 삭제·랜섬웨어·풀 손상·화재 앞에선 모든 RAID가 평등하게 무력하다"**. 그리고 디스크는 죽는 게 정상이다(연 1~2% — 통계가 있다). 설계란 그 죽음을 일정에 넣는 것.
 
-핵심 신조: RAID≠백업(주문처럼) · 대용량 패리티는 리빌드가 고비 · ZFS는 scrub과 함께만 완성 · 디스크는 흩어 산다(로트 분산) · 감시 없는 스토리지는 시한폭탄.
+핵심 신조: 실제 I/O 패턴·용량·내구성/복구·독립 백업·프로토콜과 운영 조건으로 선택한다. 고급 판단·복합 과제에는 `references/storage-workloads-and-recovery-boundaries.md`를 참조한다.
 
 비유 — RAID는 **자동차 스페어타이어**다: 펑크(디스크 1개 사망)에도 달릴 수 있게 하는 장치 — 그러나 차가 통째로 침수(풀 손상·랜섬웨어)되면 스페어도 같이 잠긴다. 침수 대비는 다른 차고의 다른 차(백업 — dev-backup-dr)다.
 
@@ -130,6 +130,7 @@ description: "스토리지·NAS 설계 시 사용. RAID≠백업 원칙, RAID �
 WD가 NAS 라인업(Red)에 SMR 방식을 **표기 없이** 혼입 — 사용자들이 ZFS 리실버 실패·RAID 리빌드 탈락(타임아웃으로 어레이에서 축출)을 겪고 커뮤니티 조사로 발각. 집단소송·합의, 이후 제조사들이 CMR/SMR 표기를 명시하게 됐다. 교훈: ① "NAS용 라벨"이 아니라 **기록 방식 스펙**이 진실이다 — 구매 전 스펙시트 확인이 의무가 된 역사적 근거 ② 평시 벤치마크로는 안 보였다 — SMR의 절벽은 리빌드급 지속 쓰기에서만 드러난다(최악의 순간에만 보이는 결함) ③ 커뮤니티 집단 검증(Backblaze 통계·서브레딧 조사)이 제조사 마케팅보다 신뢰할 만한 데이터 소스다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/storage-workloads-and-recovery-boundaries.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `references/evidence.md` — WD SMR 사태 · RAID5 리빌드 수학 · Backblaze 통계 활용 (코어스펙 1겹)
 - `references/evidence-checklist.md` — 출처 색인(OpenZFS 2.3·Backblaze 2025) + 출고 전 체크리스트 + 점검 주기

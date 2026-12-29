@@ -1,0 +1,5 @@
+# 서비스 경계와 분리의 경제성
+[Monolith First](https://martinfowler.com/bliki/MonolithFirst.html), [Microservice Trade-Offs](https://martinfowler.com/articles/microservice-trade-offs.html), [Don't start with a monolith](https://martinfowler.com/articles/dont-start-monolith.html) 상충 관점을 함께 사용. 모놀리스가 항상 우수하거나 팀 1개면 분리 이득이 없다는 절대화 금지. 보안/권한·물리적 환경·상시 수집 vs 자동 투자처럼 실행 격리 요구, CPU/GPU 및 배포 수명 차이만으로도 작은 팀에서 분리 이유가 생길 수 있다. 예시는 합성, 실제 프로젝트 감사 아님.
+경계: 업무 데이터의 writer/owner, 계약·read model, 실패/시간축·변경 주기·SLO·팀 책임. 별도 process/repo/deployment/service를 같은 결정으로 취급하지 않는다. 모듈러 monolith에서도 interface 및 dependency graph를 enforce. 분리 시 network/identity/version compatibility, observability, consistency/retry, DB migration·운영/배포 비용. 분산 transaction은 가능한 선택지이며 원자성 요구와 비용을 확인; saga의 보상은 rollback과 동일하지 않다.
+추출 후보의 실제 evidence: 변경 동시성/결합 빈도, 비용/격리·개별 확장 필요, 실패 영향, 서비스 간 호출량/latency budget, 공유 DB migration. 가장 작은 경계를 만들고 contract test, shadow read/비교, 데이터 소유 이동과 cutover/rollback 계획. 복잡도 증가 대비 개선을 측정.
+검증: 동일 workload에서 단일 프로세스/분리 구조의 배포·실패·복구와 변경 작업 비교; 실제 시스템 없이 보장 주장 금지.

@@ -11,3 +11,4 @@ All fixtures are independently authored synthetic examples, not production code 
 
 Run in an isolated environment; record actual version and output. No external media, model weights, user data or credentials.
 - `python contract_fixtures.py`: four synthetic unit-test groups (fixed tick, state rehydration, SDK old consumer, release decisions). Not actual Android, engine, package, or product evidence.
+- `python data_contract_fixtures.py`: SQLite revision/coverage/replay, join grain/NULL, independent restore. No actual PostgreSQL, Redis, MongoDB, Kafka, distributed fault injection or production benchmark.
