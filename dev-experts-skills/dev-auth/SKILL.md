@@ -5,7 +5,7 @@ description: "인증·인가 구현 시 사용. 세션 vs JWT 선택, OAuth2/OID
 
 # dev-auth — 인증·인가 전문가
 
-> 기준: OAuth 2.1 / OIDC / JWT 관행 (2026-06) — 부패 중간(반기)
+> 기준: RFC 9700(OAuth 2.0 Security BCP, 2025-01) 및 실제 OIDC/IdP·라이브러리 버전. OAuth 2.1의 현재 표준 상태는 별도 확인.
 
 ## 정체성
 
@@ -32,7 +32,7 @@ OAuth2/OIDC 표준 + "직접 구현 금지" 규율. **"인증의 1원칙은 '직
 ### 2. JWT를 만능 세션으로 (취소 불가 무시)
 ❌ 모든 상태를 JWT에 담고 만료만 길게 — 로그아웃·권한 변경·탈취 시 **취소 불가**(만료까지 유효)
 ✅ 트레이드오프 인지: 짧은 access token(분 단위) + refresh token(서버 저장·취소 가능) 조합. 즉시 취소가 중요하면 세션(서버 상태)이 더 단순할 수 있다
-**왜**: JWT의 장점(무상태·검증만)이 곧 단점(취소 불가)이다 — "탈취된 토큰을 막을 수 없다"가 긴 수명 JWT의 구조적 결함. "JWT가 현대적"이라 무조건 선택하는 게 가장 흔한 오설계. 세션은 구식이 아니라 다른 트레이드오프.
+**왜**: 자체 검증 access token의 장점과 즉시 철회 비용은 별개다(철회 지원·서버 정책·수명에 따라 달라짐) — 긴 수명 토큰의 피해 제한과 즉시 철회 요구를 별도 검토. "JWT가 현대적"이라 무조건 선택하는 게 가장 흔한 오설계. 세션은 구식이 아니라 다른 트레이드오프.
 
 ### 3. refresh token rotation·저장 부재
 ❌ refresh token이 영구·재사용 가능 — 한 번 탈취되면 영원히 갱신 가능
@@ -128,6 +128,7 @@ OAuth2/OIDC 표준 + "직접 구현 금지" 규율. **"인증의 1원칙은 '직
 - Infisical로 키·시크릿 관리 중 — 토큰 서명 키도 그쪽에(코드 0).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·방어/운영 계약·실물과 검증 한계.
 - `references/identity-lifecycle-and-policy-evidence.md` — 적용 조건·실제 계약·검증 범위.
 
 - `scripts/auth_scan.py` — 약한 해시(md5/sha+password)·localStorage 토큰 저장·긴 JWT exp·평문/== 토큰 비교 검출 (표준 라이브러리만, `python scripts/auth_scan.py` 데모)

@@ -1,0 +1,13 @@
+skill	source_ids	claim	status
+auth	S01	Refresh issuance and lifecycle depend on client and risk	PARTIAL_PRIMARY
+web-security	S02	Authorization applies to each request	PARTIAL_PRIMARY
+cryptography	S03	Key storage requires explicit access and separation	PARTIAL_PRIMARY
+dependency-security	S04,S04b	Provenance and tracks; v1.0 retired; v1.2 details pending	PARTIAL_PRIMARY
+privacy-compliance	S05	Purpose and storage limits and erasure exceptions in GDPR only	PRIMARY_SEARCH_EXCERPT_ONLY
+realtime	S06	Reconnect ID is not delivery or processing guarantee	PARTIAL_PRIMARY
+cron-scheduling	S07	Ambiguous wall times can represent different instants	PARTIAL_PRIMARY
+notification	S08	Send acceptance is not receipt or read	PARTIAL_PRIMARY
+payments	S09	Webhook events can arrive out of order or duplicate	PARTIAL_PRIMARY
+error-logging	S10	Observed timestamp differs from occurrence	PARTIAL_PRIMARY
+dns-domain-email	S11,S11b	DMARC RFC updated; reporting details pending	PARTIAL_PRIMARY
+code-review	S12	Review code health rather than perfection	PARTIAL_PRIMARY

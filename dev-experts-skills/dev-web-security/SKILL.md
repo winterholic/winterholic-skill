@@ -5,7 +5,7 @@ description: "웹 애플리케이션 보안 작업 시 사용. OWASP Top 10 점�
 
 # dev-web-security — 웹 보안 전문가
 
-> 기준: OWASP Top 10:2025 (Global AppSec 2025-11 공개 → 2026-01 최종 확정) + OWASP Cheat Sheet Series — 부패 중간(반기, 위협 추세) · 공식 출처: owasp.org/Top10/2025
+> 기준: OWASP Authorization Cheat Sheet 및 적용 가능한 보안 표준. 현재 Top 10/ASVS 버전 및 적용 범위는 별도 확인.
 >
 > 2025판 핵심 변경(2021→2025): **A01 Broken Access Control** #1 유지(SSRF가 여기로 통합) · **A02 Security Misconfiguration** #5→#2 급상승 · **A03 Software Supply Chain Failures**(신설 — 기존 "취약·구식 컴포넌트" 확장: 의존성+빌드+배포 인프라) · **A05 Cryptographic Failures**(#2→#5 하락) · **A10 Mishandling of Exceptional Conditions**(신설 — 부실 에러 처리·fail-open). 본 스킬의 안티패턴·신뢰 경계 원칙은 판번호와 무관하게 유효하며, 아래 매핑만 2025 기준으로 갱신.
 
@@ -66,7 +66,7 @@ OWASP + 실제 침해 사례 전통. **"보안의 제1원리는 '입력을 신�
 | 항목 | 기준값 | 근거 |
 |---|---|---|
 | 입력 검증 | 100% 서버측 + 허용 목록(allowlist) 우선 | 클라 검증은 UX |
-| 쿼리 | 파라미터 바인딩 100%, 문자열 조립 0 | 안티패턴 1 |
+| 쿼리 | 값은 파라미터 바인딩; 구조는 검증된 query builder/허용된 정의 사용 | 값과 구조의 계약 분리 |
 | 인가 | 모든 리소스 접근에 소유권/역할 확인 | 안티패턴 3 |
 | 보안 헤더 | CSP·HSTS·X-Content-Type-Options·X-Frame-Options 기본 | 안티패턴 6 |
 | 비밀 | 코드·로그·URL 0, 노출 시 즉시 회전 | 안티패턴 4 |
@@ -133,6 +133,7 @@ Equifax는 알려진 취약점(Apache Struts CVE-2017-5638, 패치 공개 후 �
 - 협업 프로젝트(tour-data)·공모전 제출물은 공개 노출되므로 이 스킬 점검이 출품 전 필수 — 특히 비밀 커밋·디버그 모드.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·방어/운영 계약·실물과 검증 한계.
 - `references/defensive-requirements-and-release-evidence.md` — 적용 조건·실제 계약·검증 범위.
 
 - `scripts/sec_scan.py` — 문자열 조립 쿼리·shell=True·innerHTML/dangerouslySetInnerHTML·하드코딩 비밀 패턴 검출 (표준 라이브러리만, `python scripts/sec_scan.py` 데모)

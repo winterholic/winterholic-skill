@@ -59,7 +59,7 @@ description: "구조적 로깅·에러 추적 구현 시 사용. 로그 레벨 �
 | 항목 | 기준값 | 근거 |
 |---|---|---|
 | 포맷 | 운영 JSON 구조적, 개발 사람이 읽는 형식 | 안티패턴 1 |
-| 레벨 운영 임계 | INFO+ (DEBUG는 개발·일시 활성) | 안티패턴 2 |
+| 레벨 운영 임계 | 진단 가치·민감정보·비용·보존 요구에 따라 설정 | 중요 사건 관측 보존 |
 | 상관 ID | 전 요청 + 서비스 간 헤더 전파 | 안티패턴 4 |
 | 마스킹 | 비밀·PII 필드 자동 redaction | 안티패턴 3 |
 | 에러 | logger.exception(스택 포함) + 도메인 필드 | 안티패턴 5 |
@@ -132,6 +132,7 @@ WARNING/ERROR 경계나 "이 필드가 PII인가(마스킹 대상)"가 스킬만
 - run_id(dev-data-engineering)를 correlation_id로 재사용하면 로그·runs 테이블·알림이 한 ID로 연결된다 — 추적 일원화.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·방어/운영 계약·실물과 검증 한계.
 - `references/event-semantics-and-observability-cost.md` — 적용 조건·실제 계약·검증 범위.
 
 - `scripts/log_scan.py` — 민감 필드 로깅·str(e) 에러 로그·f-string 비구조 로그·print 잔재 검출 (표준 라이브러리만, `python scripts/log_scan.py` 데모)

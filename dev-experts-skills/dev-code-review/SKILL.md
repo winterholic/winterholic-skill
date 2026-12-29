@@ -141,6 +141,7 @@ iOS/macOS의 TLS 서명 검증이 **중복된 `goto fail;` 한 줄** 때문에 �
 - 1인 개발의 리뷰는 ① 셀프 리뷰(올리기 전 diff 통독 — 정량 기준) ② Claude 리뷰(글로벌 code-review 스킬 — 그 실행 시 이 스킬의 관점 우선순위·등급 라벨을 출력 형식으로) ③ 협업 프로젝트(tour-data)에서는 친구와 이 등급 규약 합의가 첫 단추.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·방어/운영 계약·실물과 검증 한계.
 - `references/risk-based-review-and-finding-quality.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/pr_size_gate.py` — diff 규모 측정 + 분할 후보 제안(파일 그룹별) (표준 라이브러리만, `python scripts/pr_size_gate.py` 데모)

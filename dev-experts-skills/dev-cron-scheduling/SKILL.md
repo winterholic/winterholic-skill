@@ -62,7 +62,7 @@ description: "주기 작업·스케줄러 설계 시 사용. 중복 실행 방�
 |---|---|---|
 | 3정책 | 작업마다 중복·누락·침묵 답 명시 (표로) | 정체성 |
 | 중복 | max_instances=1/flock + 멱등 이중 방어 | 안티패턴 1 |
-| 생존 확인 | 핵심 작업 100% dead man's switch (기한 = 주기 × 1.5) | 안티패턴 4 |
+| 생존 확인 | 업무 deadline·원천 지연·실행시간·실제 수신 coverage에 맞게 경보 | 실행 성공과 데이터 성공 분리 |
 | 타임존 | 스케줄 정의에 100% 명시 | 안티패턴 3 |
 | crontab | 호출 1줄 — 로직 0 | 안티패턴 5 |
 | 백필 | 날짜 인자 실행 지원 (멱등 전제) | 안티패턴 2 |
@@ -121,6 +121,7 @@ description: "주기 작업·스케줄러 설계 시 사용. 중복 실행 방�
 GitLab.com 엔지니어가 운영 DB를 실수로 삭제(rm -rf — 피로 속 호스트 착오)했을 때 드러난 진짜 공포는 삭제가 아니라 복구였다 — **5가지 백업 메커니즘이 전부 작동하지 않는 상태**였다: 정기 pg_dump는 버전 불일치로 빈 산출물(에러는 아무에게도 안 감), S3 업로드는 비어 있었고, 디스크 스냅샷·복제도 각각 구멍. 결국 우연히 6시간 전 수동 스냅샷으로 복구(6시간 데이터 유실). 교훈: ① 백업·배치의 "성공 로그"가 아니라 **산출물 검증 + 침묵 감지**가 신뢰의 단위(pg_dump가 돌았다 ≠ 덤프가 쓸 만하다) ② 알림은 실패 시가 아니라 "성공 신호 부재 시" 울려야 한다(dead man's switch) ③ 복구 리허설 없는 백업은 백업이 아니라 희망이다(→ dev-backup-dr). 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·방어/운영 계약·실물과 검증 한계.
 - `references/calendar-coverage-and-recovery.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — GitLab 5중 침묵 · cron 환경 함정 · 시각 의존 연쇄 (코어스펙 1겹) + 검증된 1차 출처 4종(GitLab 포스트모템·healthchecks.io·systemd.timer·APScheduler 3.x)

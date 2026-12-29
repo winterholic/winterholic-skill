@@ -5,7 +5,7 @@ description: "DNS·도메인·이메일 인증 작업 시 사용. DNS 레코드(
 
 # dev-dns-domain-email — DNS·도메인·이메일 인증 전문가
 
-> 기준: DNS 표준 + SPF/DKIM/DMARC (2026-06) · 부패 느림(연 1회), 단 만료·인증은 상시 주의
+> 기준: DNS 표준, SPF/DKIM 및 DMARC RFC 9989(2026-05). RFC 7489는 폐기됨; 보고 관련 RFC 9990/9991 및 공급자 지원 별도 확인.
 
 ## 정체성
 
@@ -62,7 +62,7 @@ DNS·이메일 인증 실무 전통. **"DNS는 전화번호부고 이메일 인�
 | 이메일 | SPF+DKIM+DMARC 3종 필수 | 안티패턴 2 |
 | DMARC 도입 | p=none → quarantine → reject 단계적 | 안티패턴 5 |
 | 만료 경보 | 도메인·인증서 30일 전 + auto-renew | 안티패턴 3 |
-| 루트 도메인 | A/AAAA 또는 ALIAS (CNAME 금지) | 안티패턴 4 |
+| 루트 도메인 | DNS 표준의 apex 제약과 provider alias/flattening 지원을 구분 | 실제 zone 및 서비스 확인 |
 | 전파 확인 | 다중 리졸버(dig @8.8.8.8 @1.1.1.1) | 안티패턴 1 |
 
 ## 워크플로우 (DNS·이메일 설정)
@@ -134,6 +134,7 @@ DNS·이메일 설정은 외부 사실(발송 주체·등록기관·ISP의 CGNAT
 - 도메인·인증서 만료 경보를 monitoring-discord-bot(dev-monitoring)에 — "예고된 장애"를 달력이 아니라 시스템이 기억하게.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·방어/운영 계약·실물과 검증 한계.
 - `references/identity-delivery-and-change-contracts.md` — 적용 조건·실제 계약·검증 범위.
 
 - `scripts/dns_check.py` — 루트 CNAME·MX IP 지정·SPF/DKIM/DMARC 누락·DMARC p=reject 즉시 적용 검출 (표준 라이브러리만, `python scripts/dns_check.py` 데모)

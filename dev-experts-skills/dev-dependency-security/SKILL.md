@@ -60,7 +60,7 @@ description: "의존성·공급망 보안 점검 시 사용. 버전 고정(lockf
 
 | 항목 | 기준값 | 근거 |
 |---|---|---|
-| lockfile | 100% 커밋 + CI 고정 설치 | 안티패턴 1 |
+| lockfile | 앱/빌드 재현 요구와 라이브러리 consumer 계약에 맞게 관리 | 실제 배포 artifact와 연결 |
 | 스캔 | CI 상시 + critical = 빌드 게이트 | 안티패턴 2 |
 | 신규 도입 | 면접 5항 통과 후 — 1줄짜리는 자체 작성 우선 | 안티패턴 3 |
 | 버전 유예 | 신규 출시 후 ~수일 관찰(긴급 보안 패치 제외) | 안티패턴 4 |
@@ -95,7 +95,7 @@ description: "의존성·공급망 보안 점검 시 사용. 버전 고정(lockf
 
 ### 산출물 위치·갱신 규칙
 
-- **lockfile**: 레포 루트(패키지 매니페스트와 같은 위치) — `package-lock.json`·`uv.lock`·`requirements.txt`(해시 고정판). 항상 커밋, 매니페스트와 **같은 커밋에 동봉**(둘이 어긋나면 재현성이 깨진다). 직접 수동 편집 금지 — 매니저 명령으로만 갱신(diff에 의도한 패키지만 들었는지 확인).
+- **lockfile**: 레포 루트(패키지 매니페스트와 같은 위치) — `package-lock.json`·`uv.lock`·`requirements.txt`(해시 고정판). 프로젝트의 lockfile 정책에 따라 매니페스트와 **일관되게 갱신**(둘이 어긋나면 재현성이 깨진다). 직접 수동 편집 금지 — 매니저 명령으로만 갱신(diff에 의도한 패키지만 들었는지 확인).
 - **SBOM/영향 조회 스크립트**: 개인은 `scripts/dep-scan.*`(레포 순회), 조직은 SBOM 도구 산출물을 `sbom/` 또는 CI 아티팩트로. append가 아니라 **매 빌드 overwrite**(SBOM은 현재 상태의 스냅샷이지 누적 로그가 아니다).
 - **공지 대응 기록(ledger)**: append-only 1행씩 누적(공통 README ledger 규칙) — 과거 대응 이력은 지우지 않는다.
 
@@ -144,6 +144,7 @@ description: "의존성·공급망 보안 점검 시 사용. 버전 고정(lockf
 Java 로깅 표준 log4j의 JNDI 조회 기능이 **로그에 찍히는 문자열만으로 원격 코드 실행**을 허용(CVSS 10.0) — 전 세계가 동시에 "우리 어디에 log4j가 있지?"를 묻는 데서 대응이 시작됐다. 직접 의존보다 **전이 의존**(다른 라이브러리 속)이 많아 grep으로는 못 찾았고, SBOM·lockfile 조회 체계가 있던 조직과 없던 조직의 대응 속도가 며칠 단위로 갈렸다. 여기에 패치 자체도 수차례 재패치(2.15→2.16→2.17)돼 "한 번 올리고 끝"이 아니라 추적 체계가 필요했다. 교훈: ① 영향 파악 속도가 곧 방어력(안티패턴 6) ② 평소 업데이트가 밀린 프로젝트는 긴급 패치 경로 자체가 막혀 있었다(메이저 2개 점프 불가 — 안티패턴 2) ③ "로깅 라이브러리가 RCE"라는 의외성 — 의존성의 위험은 기능 중요도와 무관하다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·방어/운영 계약·실물과 검증 한계.
 - `references/provenance-and-remediation-evidence.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — Log4Shell · event-stream·xz(인적 공급망) · Codecov(CI 경로) (코어스펙 1겹)

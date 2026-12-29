@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-30",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "command": "python operational_contracts.py",
+  "exit_code": 0,
+  "git_blob": "d993452d0495d82cc347a79710c4fedf4c93fc68",
+  "checks": [
+    {
+      "name": "fold_distinct_instants",
+      "actual": 3600,
+      "expected": 3600,
+      "scope": "Python zoneinfo",
+      "status": "PASS"
+    },
+    {
+      "name": "spring_gap_roundtrip",
+      "actual": 3,
+      "expected": 3,
+      "scope": "Python zoneinfo",
+      "status": "PASS"
+    },
+    {
+      "name": "gap_detected",
+      "actual": "gap",
+      "expected": "gap",
+      "scope": "synthetic",
+      "status": "PASS"
+    },
+    {
+      "name": "gap_does_not_advance",
+      "actual": [
+        1,
+        10
+      ],
+      "expected": [
+        1,
+        10
+      ],
+      "scope": "synthetic",
+      "status": "PASS"
+    },
+    {
+      "name": "contiguous_replay",
+      "actual": [
+        "applied",
+        "applied",
+        16
+      ],
+      "expected": [
+        "applied",
+        "applied",
+        16
+      ],
+      "scope": "synthetic",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate_has_no_effect",
+      "actual": [
+        "duplicate",
+        16
+      ],
+      "expected": [
+        "duplicate",
+        16
+      ],
+      "scope": "synthetic",
+      "status": "PASS"
+    },
+    {
+      "name": "receipt_and_effect_rollback",
+      "actual": "rolled_back",
+      "expected": "rolled_back",
+      "scope": "SQLite",
+      "status": "PASS"
+    },
+    {
+      "name": "receipt_rollback_count",
+      "actual": 0,
+      "expected": 0,
+      "scope": "SQLite",
+      "status": "PASS"
+    },
+    {
+      "name": "receipt_retry_success",
+      "actual": "recorded",
+      "expected": "recorded",
+      "scope": "SQLite",
+      "status": "PASS"
+    },
+    {
+      "name": "receipt_duplicate",
+      "actual": "duplicate",
+      "expected": "duplicate",
+      "scope": "SQLite",
+      "status": "PASS"
+    },
+    {
+      "name": "ledger_single_effect",
+      "actual": 100,
+      "expected": 100,
+      "scope": "SQLite",
+      "status": "PASS"
+    },
+    {
+      "name": "accepted_not_delivered",
+      "actual": null,
+      "expected": null,
+      "scope": "synthetic",
+      "status": "PASS"
+    },
+    {
+      "name": "log_projection",
+      "actual": [
+        "event",
+        "outcome"
+      ],
+      "expected": [
+        "event",
+        "outcome"
+      ],
+      "scope": "synthetic",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Actual zoneinfo conversion and SQLite local transaction only; remaining checks are synthetic. No real credentials, payment, delivery, DNS, OAuth, cryptography, web-security or third-party testing."
+}

@@ -1,0 +1,13 @@
+skill	question	next_action
+auth	Refresh issuance and lifecycle depend on client and risk — what are the boundaries?	target-specific defensive verification, full prior-reference audit and independent ABC pending
+web-security	Authorization applies to each request — what are the boundaries?	target-specific defensive verification, full prior-reference audit and independent ABC pending
+cryptography	Key storage requires explicit access and separation — what are the boundaries?	target-specific defensive verification, full prior-reference audit and independent ABC pending
+dependency-security	Provenance and tracks; v1.0 retired; v1.2 details pending — what are the boundaries?	target-specific defensive verification, full prior-reference audit and independent ABC pending
+privacy-compliance	Purpose and storage limits and erasure exceptions in GDPR only — what are the boundaries?	target-specific defensive verification, full prior-reference audit and independent ABC pending
+realtime	Reconnect ID is not delivery or processing guarantee — what are the boundaries?	target-specific defensive verification, full prior-reference audit and independent ABC pending
+cron-scheduling	Ambiguous wall times can represent different instants — what are the boundaries?	target-specific defensive verification, full prior-reference audit and independent ABC pending
+notification	Send acceptance is not receipt or read — what are the boundaries?	target-specific defensive verification, full prior-reference audit and independent ABC pending
+payments	Webhook events can arrive out of order or duplicate — what are the boundaries?	target-specific defensive verification, full prior-reference audit and independent ABC pending
+error-logging	Observed timestamp differs from occurrence — what are the boundaries?	target-specific defensive verification, full prior-reference audit and independent ABC pending
+dns-domain-email	DMARC RFC updated; reporting details pending — what are the boundaries?	target-specific defensive verification, full prior-reference audit and independent ABC pending
+code-review	Review code health rather than perfection — what are the boundaries?	target-specific defensive verification, full prior-reference audit and independent ABC pending
