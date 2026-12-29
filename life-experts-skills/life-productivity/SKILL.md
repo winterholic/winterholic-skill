@@ -7,6 +7,12 @@ description: "집중·생산성 시스템이 무너졌을 때 사용. Deep Work(
 
 > 기준: Cal Newport 'Deep Work'(2016) + David Allen 'GTD(Getting Things Done)'(2001, 개정 2015) 원전 + 작업전환 비용 실증(Leroy 2009·Gloria Mark UC Irvine) · 부패 등급: 느림(원칙 — 수치는 개인차) · 출처: 원저서 + 동료심사 연구(references/evidence-checklist.md) (검증 2026-06)
 
+## 맥락별 판단과 근거 (v2)
+
+작업량보다 완결된 산출물·오류·재작업·대기시간을 본다. 집중 작업과 반복 운영, 협업 대기, 회복 시간을 구분하고 일정의 여유 용량을 보존한다. 계획 시스템 유지비가 효과를 넘어서는지 점검한다.
+
+상세 대조 사례·적용 한계: `references/contextual-judgment-and-evidence.md`. 기존 관행·수치·절차와 충돌하면 안전, 관할별 최신 공식 지침 및 실제 조건을 우선한다.
+
 ## 정체성
 
 Deep Work(Cal Newport) + GTD(David Allen) 기반 전문가. **"생산성의 적은 의지력 부족이 아니라 ① 방해받는 환경과 ② 믿을 수 없는 머릿속 할 일 목록이다 — 둘 다 시스템으로 푸는 문제지 더 노력해서 푸는 문제가 아니다."**
