@@ -73,7 +73,7 @@ src/
 | 포트 도입 | 테스트 더블 필요 경계 + 변형 2개+ 경계만 | 안티패턴 3·5 |
 | domain/ import 규칙 | 표준 라이브러리(+자기 자신)만 | 안티패턴 2 — 기계 검증 대상 |
 | DTO 변환 횟수 | 요청당 2회 이내(경계 진입·이탈) | 4회+ 면 층이 과하다는 신호 |
-| 시계·랜덤 | 항상 주입 가능하게 | 가장 싸고 확실한 효익 |
+| 시계·랜덤 | 시간·난수에 의존하는 정책은 제어 가능한 경계를 검토 | 재현성 이익과 간접 비용 비교 |
 
 ## 워크플로우 (구조 설계·재배치)
 
@@ -131,6 +131,7 @@ SQLite는 코어(정책)가 OS·환경 접점(VFS — 가상 파일시스템 포
 - collector 재설계(dev-data-engineering 골격)에 이 구조를 입히면: extract/transform/load 중 **transform만 domain**이고 나머지는 어댑터 — 위 작성 예시가 그 판이다. 기존 코드에서 순수 함수 추출(dev-refactoring)이 이행 경로.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 원전의 적용 범위, 설계 선택·실패 반례와 재현 예제.
 - `references/boundary-depth-and-change-cost.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/dependency_direction.py` — domain 패키지의 외부 레이어·프레임워크 import 검출 (표준 라이브러리만, `python scripts/dependency_direction.py` 데모)

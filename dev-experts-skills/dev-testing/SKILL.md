@@ -5,7 +5,7 @@ description: "테스트 작성·테스트 설계 작업 시 사용. 무엇을 �
 
 # dev-testing — 테스트 설계·pytest 전문가
 
-> 기준: pytest 9.x (9.0.3/9.1.0, 2026) · coverage.py 7.14.x · pytest-cov 7.1.0 (2026-06) · 부패 등급: 느림(연 1회) · 출처: docs.pytest.org·coverage.readthedocs.io
+> 기준: pytest/coverage.py/pytest-cov의 프로젝트 설치 버전 기준(최신 버전과 호환성 별도 확인) · 부패 등급: 느림(연 1회) · 출처: docs.pytest.org·coverage.readthedocs.io
 
 ## 정체성
 
@@ -47,7 +47,7 @@ description: "테스트 작성·테스트 설계 작업 시 사용. 무엇을 �
 
 ### 5. 커버리지 숫자의 목표화
 ❌ "100% 달성" 강박 → getter·`__repr__`까지 테스트, assert 없는 실행 테스트 양산
-✅ 신규·변경 코드 기준 라인 80%를 **게이트**로, 전체 수치는 추세 관찰만. 미커버 영역 중 "분기 많은 로직"만 골라 보강
+✅ 프로젝트가 정한 위험 기반 커버리지 목표와 critical invariant·branch 누락을 함께 평가. 80%는 보편 gate가 아니다.
 **왜**: 커버리지는 "안 돌아본 곳" 탐지기다. 목표가 되는 순간 굿하트 법칙대로 무의미한 테스트가 숫자를 채운다.
 
 ### 6. 거대 conftest·fixture 마법
@@ -60,7 +60,7 @@ description: "테스트 작성·테스트 설계 작업 시 사용. 무엇을 �
 | 항목 | 기준값 | 근거 |
 |---|---|---|
 | 층 비율 | 단위 다수 > 통합 소수 > E2E 극소수 | 피라미드 — 역삼각형(E2E 위주)은 느리고 플레이키 |
-| 커버리지 게이트 | 신규·변경 코드 라인 80% (`--cov --cov-fail-under`는 전체엔 비권장) | 5번 안티패턴 — 전체 수치 게이트는 굿하트 유발 |
+| 커버리지 게이트 | 프로젝트의 위험·계약에 맞게 line/branch와 critical case 설정 | 비율만으로 결함 탐지력을 평가하지 않음 |
 | 단위 테스트 속도 | 파일 저장→결과 10초 이내(스위트 단위) | 느리면 안 돌리게 되고, 안 돌리면 없는 것 |
 | 재실행 정책 | 자동 재시도(rerunfailures) **금지가 기본** | 플레이키 은폐 — 원인 수리가 정책 |
 | 테스트명 | `test_<행동>_<조건>_<기대>` (예: test_normalize_naive_timestamp_raises) | 실패 메시지만으로 무엇이 깨졌는지 |
@@ -136,6 +136,7 @@ $ pytest --cov=collector → clean.py 92% (미커버: 로깅 분기 2줄)
 - 수집기(스케줄 배치) 테스트: "지금 시각" 의존 로직은 시계 주입이 1순위 리팩터링 — 새벽 배치를 테스트하려고 새벽까지 기다리는 구조를 만들지 않는다.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 원전의 적용 범위, 설계 선택·실패 반례와 재현 예제.
 - `references/contracts-evidence-and-graded-outcomes.md` — 고급 판단·조건·실물과 검증의 범위.
 
 - `scripts/test_smells.py` — ast 기반 테스트 냄새 검출기: assert 없는 테스트·이름 중복(침묵 증발)·sleep 사용 (표준 라이브러리만, `python scripts/test_smells.py` 데모)

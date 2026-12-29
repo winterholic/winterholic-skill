@@ -1,0 +1,244 @@
+{
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "execution": "local container: python architecture_evolution.py, exit 0",
+  "fixture_sha256": "25c1f98a92187f0b723d064864a0a207ff1ccbf561e0394ec605efa8587f7899",
+  "git_blob": "3b99aa7b5554d2989118643c6939972f232e6c98",
+  "results": [
+    {
+      "name": "accepted_price_snapshot",
+      "actual": 2400,
+      "expected": 2400,
+      "passed": true
+    },
+    {
+      "name": "catalog_changes_independently",
+      "actual": 1800,
+      "expected": 1800,
+      "passed": true
+    },
+    {
+      "name": "legacy_characterization_against_oracle",
+      "actual": [
+        [
+          "ok",
+          0
+        ],
+        [
+          "ok",
+          9
+        ],
+        [
+          "ok",
+          9
+        ],
+        [
+          "ok",
+          90
+        ],
+        [
+          "ok",
+          1200
+        ],
+        [
+          "error",
+          "negative price"
+        ]
+      ],
+      "expected": [
+        [
+          "ok",
+          0
+        ],
+        [
+          "ok",
+          9
+        ],
+        [
+          "ok",
+          9
+        ],
+        [
+          "ok",
+          90
+        ],
+        [
+          "ok",
+          1200
+        ],
+        [
+          "error",
+          "negative price"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "refactor_parity_against_oracle",
+      "actual": [
+        [
+          "ok",
+          0
+        ],
+        [
+          "ok",
+          9
+        ],
+        [
+          "ok",
+          9
+        ],
+        [
+          "ok",
+          90
+        ],
+        [
+          "ok",
+          1200
+        ],
+        [
+          "error",
+          "negative price"
+        ]
+      ],
+      "expected": [
+        [
+          "ok",
+          0
+        ],
+        [
+          "ok",
+          9
+        ],
+        [
+          "ok",
+          9
+        ],
+        [
+          "ok",
+          90
+        ],
+        [
+          "ok",
+          1200
+        ],
+        [
+          "error",
+          "negative price"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "new_strategy_without_old_change",
+      "actual": 1125,
+      "expected": 1125,
+      "passed": true
+    },
+    {
+      "name": "explicit_entry_regular",
+      "actual": 1200,
+      "expected": 1200,
+      "passed": true
+    },
+    {
+      "name": "explicit_entry_member",
+      "actual": 1080,
+      "expected": 1080,
+      "passed": true
+    },
+    {
+      "name": "rounding_mutation_detected",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "api_adapter",
+      "actual": {
+        "total": 90
+      },
+      "expected": {
+        "total": 90
+      },
+      "passed": true
+    },
+    {
+      "name": "batch_adapter",
+      "actual": "90",
+      "expected": "90",
+      "passed": true
+    },
+    {
+      "name": "shadow_pure_compare_single_effect",
+      "actual": [
+        90
+      ],
+      "expected": [
+        90
+      ],
+      "passed": true
+    },
+    {
+      "name": "rollback_business_and_outbox",
+      "actual": [
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "name": "commit_business_and_outbox",
+      "actual": [
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "name": "relay_duplicate_after_crash",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "consumer_rollback_inbox_and_projection",
+      "actual": [
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "name": "redelivery_one_local_effect",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "same_id_different_payload_rejected",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "conflict_preserves_projection",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    }
+  ],
+  "limitations": "In-memory SQLite, simulated relay crash, local consumer, no actual broker, multi-process or service deployment; synthetic arithmetic/contract checks."
+}

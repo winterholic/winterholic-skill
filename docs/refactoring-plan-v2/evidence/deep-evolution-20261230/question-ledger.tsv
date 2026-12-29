@@ -1,0 +1,9 @@
+question_id	skill	question	source_ids	decision	next_action
+Q01	ddd	When does one business word denote distinct models?	S01	semantic boundary and snapshots	full legacy audit, target runtime/consumer and independent ABC pending
+Q02	clean-architecture	Which dependencies justify a port?	S02	policy vs technical adapter	full legacy audit, target runtime/consumer and independent ABC pending
+Q03	msa	What evidence warrants early service split?	S03	separate module/process/deployment/data boundaries	full legacy audit, target runtime/consumer and independent ABC pending
+Q04	design-patterns	Does a variable number of variants justify an interface?	S04	caller intent and actual variation	full legacy audit, target runtime/consumer and independent ABC pending
+Q05	refactoring	How can a large replacement preserve behavior?	S05	coexistence, comparison, migration and checkpoint	full legacy audit, target runtime/consumer and independent ABC pending
+Q06	legacy-code	What does a characterization test establish?	S06	seam enabling point and observed vs intended behavior	full legacy audit, target runtime/consumer and independent ABC pending
+Q07	event-driven	Which transaction covers which effects?	S07	local atomicity, duplicate delivery, local consumer effect	full legacy audit, target runtime/consumer and independent ABC pending
+Q08	testing	What does coverage establish?	S08,S09	granularity, branch gaps and independent oracle	full legacy audit, target runtime/consumer and independent ABC pending
