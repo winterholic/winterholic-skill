@@ -5,7 +5,7 @@ description: "Rust 코드 작성·리뷰 시 사용. 소유권·차용 설계(cl
 
 # dev-rust — Rust 언어 전문가
 
-> 기준: Rust 1.96 stable(2026-05-28 릴리스), edition 2024(1.85부터 기본) (2026-06) · 부패 등급: 느림(연 1회)
+> 기준: 프로젝트 toolchain/edition 기준. 최신 stable·MSRV는 공식 release 및 실제 rust-toolchain/Cargo 설정 확인.
 
 ## 정체성
 
@@ -124,6 +124,7 @@ description: "Rust 코드 작성·리뷰 시 사용. 소유권·차용 설계(cl
 Cloudflare 네트워크가 수 시간 동안 광범위 5xx를 반환한 글로벌 장애. ClickHouse 권한 변경이 중복 행을 만들어 Bot Management의 feature 파일이 한도(200개)를 초과했고, 이를 읽는 Rust 코드의 **`.unwrap()`이 panic** → 코어 프록시가 요청마다 죽었다. 세계 최고 수준 Rust 조직에서도 "한도는 절대 안 넘는다"는 가정이 unwrap으로 박제되면 전 세계 장애가 된다. 교훈: ① 외부에서 오는 모든 데이터(설정 파일 포함 — "우리가 만든 파일"도 외부다)는 Result로 ② panic의 폭발 반경은 스레드가 아니라 그 프로세스가 감당하던 트래픽 전체 ③ 한도 초과의 올바른 동작은 "거부 + 이전 정상본 유지"지 죽음이 아니다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·실패 조건·실행 가능한 검증 및 적용 범위.
 - `references/ownership-boundaries-and-async-cost.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — Cloudflare 2025-11-18 · RefCell·async 블로킹 실증 (코어스펙 1겹)

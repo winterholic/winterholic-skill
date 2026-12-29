@@ -128,9 +128,10 @@ async 경계·런타임 환경이 불명이면 데드락 가능 여부 자체가
 
 ## 실전 케이스 — "재현 안 되는 간헐 행(hang)" — sync-over-async 데드락 장르 (Cleary 문서화)
 
-ASP.NET(클래식)·UI 앱에서 10년 넘게 반복된 표준 장애: 평소엔 멀쩡하다 부하·타이밍에 따라 요청이 영원히 응답 없음 — 덤프를 떠보면 스레드들이 Task 완료를 기다리고, 그 Task는 점유된 컨텍스트 복귀를 기다리는 상호 대기. Stephen Cleary의 "Don't Block on Async Code"가 이 장르의 공식 해부서로, 마이크로소프트 문서·분석기 규칙(CA 시리즈)까지 이어졌다. 교훈: ① 데드락 조건(컨텍스트 점유 + 복귀 대기)을 이해하면 "가끔"이 아니라 "구조"임이 보인다 ② 현대 ASP.NET Core는 컨텍스트가 없어 데드락은 안 나지만 스레드풀 고갈이라는 다른 청구서가 온다 — "Core니까 .Result 괜찮다"는 절반만 맞는 위험한 지식 ③ 해법은 완화(ConfigureAwait)가 아니라 구조(끝까지 async)다. 상세: `references/evidence.md`
+ASP.NET(클래식)·UI 앱에서 10년 넘게 반복된 표준 장애: 평소엔 멀쩡하다 부하·타이밍에 따라 요청이 영원히 응답 없음 — 덤프를 떠보면 스레드들이 Task 완료를 기다리고, 그 Task는 점유된 컨텍스트 복귀를 기다리는 상호 대기. Stephen Cleary의 "Don't Block on Async Code"가 이 장르의 공식 해부서로, 마이크로소프트 문서·분석기 규칙(CA 시리즈)까지 이어졌다. 교훈: ① 데드락 조건(컨텍스트 점유 + 복귀 대기)을 이해하면 "가끔"이 아니라 "구조"임이 보인다 ② 현대 ASP.NET Core는 동일한 context 복귀 교착의 전형적인 조건이 다르지만 일반 데드락과 스레드풀 고갈 가능성이 있다 — "Core니까 .Result 괜찮다"는 절반만 맞는 위험한 지식 ③ async 전파와 작업·락·context 수명의 검토가 기본이며 ConfigureAwait의 효과는 실행 환경에 따라 판단한다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·실패 조건·실행 가능한 검증 및 적용 범위.
 - `references/async-enumeration-and-resource-lifetimes.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — async 데드락 해부 · HttpClient 소켓 고갈 · LINQ 재열거 사고 (코어스펙 1겹)

@@ -1,0 +1,11 @@
+id	title	url	access_level	observed_scope
+S01	Kotlin cancellation	https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/cancel.html	snippet	cooperative cancellation; direct guide yielded no readable text; tutorial snippet also inspected https://kotlinlang.org/docs/coroutines-tutorial-cancel-coroutines.html
+S02	Go Pipelines and cancellation	https://go.dev/blog/pipelines	partial	220–264: early exit and fragile fixed buffer
+S03	Rust Book Shared-State Concurrency	https://doc.rust-lang.org/book/ch16-03-shared-state.html	partial	15–26, 213: shared state, mutex, deadlock
+S04	C++ Core Guidelines	https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines	partial	8112–8116,8519–8523: owning smart pointers, unique ownership preference
+S05	HttpClient guidelines	https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines	partial	33–45,59–61: connection lifetime/DNS and factory pooling
+S06	Django 5.2 database transactions	https://docs.djangoproject.com/en/5.2/topics/db/transactions/	partial	55–69,232–258,260–270: transaction and on_commit scope, tests
+S07	NestJS injection scopes	https://docs.nestjs.com/v8/fundamentals/injection-scopes	snippet	v8 search excerpt: dependency scope propagation; current direct page blocked
+S08	Vue Watchers	https://vuejs.org/guide/essentials/watchers.html	partial	455–457,494–525,528–534: cleanup registration and flush
+S09	Flutter Concurrency and isolates	https://docs.flutter.dev/perf/isolates	partial	33–41,148–152: isolate and web compute behavior
+S10	React Native Performance Overview	https://reactnative.dev/docs/performance	partial	63–80: JS vs UI thread, release build measurement

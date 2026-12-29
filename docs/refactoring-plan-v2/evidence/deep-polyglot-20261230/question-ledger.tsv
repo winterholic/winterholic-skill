@@ -1,0 +1,11 @@
+skill	question	next_action
+kotlin	cooperative cancellation and cleanup — what actually holds?	full legacy audit and target-specific integration / independent ABC pending
+go	producer termination after consumer exits — what actually holds?	full legacy audit and target-specific integration / independent ABC pending
+rust	ownership is not liveness or business atomicity — what actually holds?	full legacy audit and target-specific integration / independent ABC pending
+c-cpp	RAII and explicit shared lifetime — what actually holds?	full legacy audit and target-specific integration / independent ABC pending
+csharp-dotnet	pool and DNS lifetime — what actually holds?	full legacy audit and target-specific integration / independent ABC pending
+django	post-commit callback not atomic delivery — what actually holds?	full legacy audit and target-specific integration / independent ABC pending
+nestjs	request scope propagation and singleton isolation — what actually holds?	full legacy audit and target-specific integration / independent ABC pending
+vue	watcher cleanup timing and stale result — what actually holds?	full legacy audit and target-specific integration / independent ABC pending
+mobile-flutter	native and web offload differ — what actually holds?	full legacy audit and target-specific integration / independent ABC pending
+mobile-react-native	JS/UI costs measured separately — what actually holds?	full legacy audit and target-specific integration / independent ABC pending

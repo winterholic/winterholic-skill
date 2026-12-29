@@ -77,7 +77,7 @@ description: "Go 코드 작성·리뷰 시 사용. 고루틴 수명 관리(누�
    go test -race ./...
    golangci-lint run            # 미설치 시: go vet + errcheck(go install)로 대체, 둘 다 불가면 "확인 필요" 보고
    ```
-   도구 의존성(없으면 대체): `go vet`·`go test -race`는 Go 툴체인 내장이라 항상 가능. `golangci-lint`(errcheck·govet 묶음)는 별도 설치 — 없으면 최소한 `go vet`만이라도 의무, 누수 점검의 `goleak`(uber-go/goleak)도 없으면 `runtime.NumGoroutine()` 전후 비교로 대체.
+   도구 의존성(없으면 대체): `go vet`·`go test -race`는 툴체인 기능이지만 race는 대상 OS/arch·CGO/컴파일러 지원 확인. `golangci-lint`(errcheck·govet 묶음)는 별도 설치 — 없으면 최소한 `go vet`만이라도 의무, 누수 점검의 `goleak`(uber-go/goleak)도 없으면 `runtime.NumGoroutine()` 전후 비교로 대체.
 4. **누수 점검(동시성 코드)** — 테스트에 goleak(uber-go/goleak) 또는 `runtime.NumGoroutine()` 전후 비교:
    ```
    go test -race -run TestWorker -count=3 ./...
@@ -126,6 +126,7 @@ race·누수는 "재현이 곧 진단"이라, 재현이 안 되면 추측 수정
 Discord는 초당 수백만 갱신을 받는 Read States 서비스에서 **2분마다 규칙적인 레이턴시 스파이크**를 겪었다 — 원인은 코드 버그가 아니라 거대 LRU 캐시의 GC 스캔 비용. 캐시를 줄이면 GC는 빨라지지만 miss로 다시 느려지는 구조적 딜레마였고, 결국 해당 서비스를 Rust로 이식했다. 교훈: ① Go의 GC는 대부분의 서비스에 충분하지만 **거대 힙 + 일정 레이턴시 요구**가 겹치면 언어 선택 문제로 승격된다(1.26 Green Tea GC로 개선됐어도 원리는 유효 — 측정 먼저) ② "Go가 느리다"가 아니라 워크로드-런타임 부정합이 결론 — 이식 전 pprof로 GC 비중을 실측하는 게 이 사례의 진짜 절차다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·실패 조건·실행 가능한 검증 및 적용 범위.
 - `references/goroutine-lifetime-and-workload-design.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — Discord Read States · 고루틴 누수 실증(Uber goleak) (코어스펙 1겹)

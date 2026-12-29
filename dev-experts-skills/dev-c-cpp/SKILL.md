@@ -5,7 +5,7 @@ description: "C·C++ 코드 작성·리뷰 시 사용. RAII·스마트 포인터
 
 # dev-c-cpp — C·C++ 전문가
 
-> 기준: C++20/23(C++26은 2026-03 WG21이 기술 완료·shipped — 정적 리플렉션·계약 등 포함, ISO 공식 발행번호는 ISO 발행 절차 진행 중이라 미확정[C++23도 WG21 완료는 2023이나 ISO 공식판은 14882:2024였음]; 채택은 컴파일러 지원 따라) · C23=ISO/IEC 9899:2024(C17 후속, `__STDC_VERSION__`=202311L, 신규 C는 C23 기준) (2026-06) · 부패 등급: 느림(연 1회)
+> 기준: C/C++ 언어 표준과 실제 compiler/stdlib 지원 버전. C++20/23, C17/C23 등 프로젝트 설정 확인; C++26 공식 발행 및 구현 상태는 별도 확인.
 
 ## 정체성
 
@@ -112,9 +112,9 @@ K&R + *Effective Modern C++*(Meyers) 전통. **"C++의 위험은 어려워서가
 
 UB는 침묵할 권리가 있어 "돌려보니 됨"이 증거가 못 된다 — 의심 동작을 추측으로 결론짓지 않고 4요소로 멈춘다(누가/언제/어떻게/기대값):
 
-- **"이거 UB인가" 판단 불가**: "해당 동작이 정의됐는지를 / 수정·머지 전에 / cppreference 표준 문구 확인 + `-fsanitize=undefined`(UBSan)로 / 새니타이저가 잡으면 UB 확정, 표준이 정의하면 안전" — "디버그에서 됨"·"세그폴트 안 남"은 무죄 증명이 아니므로 단정 금지.
+- **"이거 UB인가" 판단 불가**: "해당 동작이 정의됐는지를 / 수정·머지 전에 / cppreference 표준 문구 확인 + `-fsanitize=undefined`(UBSan)로 / 새니타이저 진단과 해당 표준 규칙을 대조, 미검출은 안전 증거 아님" — "디버그에서 됨"·"세그폴트 안 남"은 무죄 증명이 아니므로 단정 금지.
 - **메모리 오류 출처(누수 vs UAF vs 오버플로)**: "segfault/이상 동작의 원인 분류를 / 패치 전에 / ASan(`-fsanitize=address`) 실행 + 스택 추적 + `valgrind --leak-check=full`로 / ASan이 heap-use-after-free/heap-buffer-overflow를 지목하면 그 줄, leak summary면 누수 지점" — 도구가 줄을 짚기 전에 추측으로 free 위치 옮기지 않는다.
-- **릴리즈에서만 깨짐(최적화 의존)**: "디버그 정상·릴리즈 크래시가 UB 최적화 탓인지를 / 결론 전에 / `-O2`에 UBSan 병행 + 의심 지점 `-O0` 격리 비교로 / -O0에서 사라지면 UB가 최적화에 노출된 것" — 기대값 못 얻으면 `[확인 필요: <지점> UB 여부 — 새니타이저 미검증]`로 남기고 ledger 기록(추측 수정 금지).
+- **릴리즈에서만 깨짐(최적화 의존)**: "디버그 정상·릴리즈 크래시가 UB 최적화 탓인지를 / 결론 전에 / `-O2`에 UBSan 병행 + 의심 지점 `-O0` 격리 비교로 / -O0에서 사라지면 최적화/타이밍 의존 후보, UB 확증은 아님" — 기대값 못 얻으면 `[확인 필요: <지점> UB 여부 — 새니타이저 미검증]`로 남기고 ledger 기록(추측 수정 금지).
 
 > 공통 규칙(우선순위 사다리·버전 라벨·ledger·Quick Start)은 `../README.md`를 따른다.
 
@@ -123,6 +123,7 @@ UB는 침묵할 권리가 있어 "돌려보니 됨"이 증거가 못 된다 — 
 OpenSSL의 TLS heartbeat 구현이 **요청자가 선언한 길이를 검증 없이 신뢰**해 memcpy — 공격자가 "64KB 돌려줘"라 선언하면 실제 페이로드 1바이트여도 서버 메모리 64KB(인접 메모리의 개인키·비밀번호 포함)가 응답에 실렸다. 전 세계 서버 수십만 대가 2년 이상 노출. 교훈: ① "보낸 쪽이 맞게 보냈겠지"는 C 버퍼 코드에서 곧 원격 메모리 열람권이다 — 길이는 항상 수신측이 검증 ② 한 줄짜리 버그가 인터넷 규모가 되는 건 C의 무경계 메모리 모델 위에서다 — 경계 있는 타입(span·vector)이 구조적 방어 ③ 사후 OpenSSL 펀딩·퍼징 체계가 생겼다 — 새니타이저+퍼징이 이 부류의 표준 그물이다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·실패 조건·실행 가능한 검증 및 적용 범위.
 - `references/ownership-abi-and-measurement.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — Heartbleed · UB 최적화 실사고 · use-after-free 장르 (코어스펙 1겹). 1차 출처 URL 포함: heartbleed.com·NVD CVE-2014-0160, cppreference UB(<https://en.cppreference.com/w/cpp/language/ub>), Chrome 메모리 안전 70% 통계, ASan vs valgrind 속도(google/sanitizers), C++ Core Guidelines(R.20/R.21).

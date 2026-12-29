@@ -68,7 +68,7 @@ description: "Django 작업 시 사용. 모델·ORM 쿼리 최적화(select_rela
 
 1. **모델·마이그레이션 먼저** — 모델 변경 → `makemigrations` → **산출물 읽기 + sqlmigrate** → 위험 분류.
 2. **쿼리셋 설계** — 용도별 이름 있는 메서드(매니저), select/prefetch 명시.
-3. **뷰는 얇게** — 폼/DRF 직렬화기가 검증(수동 파싱 금지 — dev-fastapi #4 동일).
+3. **뷰는 얇게** — 폼/DRF 직렬화기를 검증 후보로 사용(커스텀 파서도 명시 계약 검증 — dev-fastapi #4 동일).
 4. **검증 (피드백 루프)**:
    ```
    python scripts/django_check.py <프로젝트>   # DEBUG·시크릿·N+1 모양 검출, exit 0이 통과
@@ -132,6 +132,7 @@ Django 디버그 페이지는 예외 시 설정·환경변수·쿼리를 응답�
 - 신규 API는 FastAPI가 기본값(기존 결정) — Django 출동은 admin이 필요한 운영 도구·CRUD 백오피스(예: 수집 데이터 검수 화면을 admin 공짜로). 그 경우 모델은 collector DB를 `managed=False`로 읽기 전용 매핑하는 경로가 자연스럽다.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·실패 조건·실행 가능한 검증 및 적용 범위.
 - `references/queryset-evaluation-and-transaction-scope.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/django_check.py` — DEBUG=True·하드코딩 SECRET_KEY·루프 내 관계 접근 모양 검출 (표준 라이브러리만, `python scripts/django_check.py` 데모)

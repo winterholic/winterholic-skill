@@ -5,7 +5,7 @@ description: "NestJS 작업 시 사용. 모듈 설계·의존성 주입(프로�
 
 # dev-nestjs — NestJS 전문가
 
-> 기준: NestJS 11 (2026-06) · 부패 등급: 중간(반기)
+> 기준: 프로젝트 설치 NestJS/adapter 버전과 transport 기준. DI scope 및 pipeline의 실제 버전 문서 확인.
 
 ## 정체성
 
@@ -130,6 +130,7 @@ $ npm test → 11 passed (e2e 스모크 1 포함)
 - 주력 Python — NestJS 접점은 협업·기존 코드·TS 백엔드 선택지. 대응표: 모듈↔FastAPI 라우터+컨테이너, ValidationPipe↔Pydantic, 가드↔Depends(인증), 인터셉터↔미들웨어, 필터↔exception_handler — dev-fastapi의 결정들이 1:1 번역된다.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·실패 조건·실행 가능한 검증 및 적용 범위.
 - `references/provider-scopes-and-request-semantics.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/nest_check.py` — forwardRef·REQUEST 스코프·핸들러 수동 검증 모양 검출 (표준 라이브러리만, `python scripts/nest_check.py` 데모)

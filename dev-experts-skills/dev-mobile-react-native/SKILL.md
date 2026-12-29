@@ -5,7 +5,7 @@ description: "React Native·Expo 모바일 앱 개발 시 사용. Expo 우선 �
 
 # dev-mobile-react-native — React Native·Expo 전문가
 
-> 기준: React Native 0.85+ / Expo SDK 56 / React 19.2 (2026-06) · 부패 등급: 빠름(분기)
+> 기준: 프로젝트 설치 RN/Expo/React 및 실제 native architecture·OS·build artifact. 지원 matrix와 최신 release는 별도 확인.
 
 ## 정체성
 
@@ -123,9 +123,10 @@ RN 공식 문서 + Expo 공식 전통. **"RN의 함정은 '웹처럼 보이는�
 
 ## 실전 케이스 — Airbnb의 RN 철수 (2018) 와 그 후 — 교훈의 양면 (공개 기술 블로그)
 
-Airbnb는 2년 RN 운용 후 철수를 5부작 블로그로 공개 — 사유는 브리지 성능, 네이티브·JS 이중 전문성 요구, 버전 업그레이드 비용. 단, 이를 "RN은 안 된다"로 읽는 건 절반만 읽은 것: 이후 New Architecture(JSI — 브리지 직렬화 제거)·Expo 성숙·Hermes 기본화로 당시 사유의 상당수가 구조적으로 해소됐고, Microsoft(Office)·Shopify·Discord는 대규모 RN을 계속 운용한다. 교훈: ① 스택 평가는 시점 명시 없이는 무의미(2018 RN ≠ 2026 RN — 본 스킬 버전 라벨의 존재 이유) ② Airbnb가 치른 비용의 현재 잔존분은 "네이티브 경계를 넘는 순간의 복잡성"(안티패턴 6) — Expo가 그 관리를 대행하는 게 현 표준 답. 상세: `references/evidence.md`
+Airbnb는 2년 RN 운용 후 철수를 5부작 블로그로 공개 — 사유는 브리지 성능, 네이티브·JS 이중 전문성 요구, 버전 업그레이드 비용. 단, 이를 "RN은 안 된다"로 읽는 건 절반만 읽은 것: 이후 New Architecture(JSI — 브리지 직렬화 제거)·Expo 성숙·Hermes 기본화로 당시 사유의 상당수가 구조적으로 해소됐고, Microsoft(Office)·Shopify·Discord는 대규모 RN을 계속 운용한다. 교훈: ① 스택 평가는 시점 명시 없이는 무의미(2018 RN ≠ 2026 RN — 본 스킬 버전 라벨의 존재 이유) ② Airbnb가 치른 비용의 현재 잔존분은 "네이티브 경계를 넘는 순간의 복잡성"(안티패턴 6) — Expo는 관리 비용을 줄이는 후보이며 필요한 native 기능·운영 지원 및 직접 구축 비용으로 판단. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·실패 조건·실행 가능한 검증 및 적용 범위.
 - `references/native-boundary-and-frame-evidence.md` — 고급 판단·조건·실물과 검증의 범위.
 
 - `references/evidence.md` — Airbnb 철수 분석 · 목록 OOM · 버전 부정합 크래시 실증 (코어스펙 1겹)

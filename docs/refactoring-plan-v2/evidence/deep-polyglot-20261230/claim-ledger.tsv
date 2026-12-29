@@ -1,0 +1,11 @@
+skill	source	decision	verification_scope
+kotlin	S01	cooperative cancellation and cleanup	SNIPPET_ONLY_VERSION_LIMITED
+go	S02	producer termination after consumer exits	PARTIAL_SOURCE_ONLY
+rust	S03	ownership is not liveness or business atomicity	PARTIAL_SOURCE_ONLY
+c-cpp	S04	RAII and explicit shared lifetime	PARTIAL_SOURCE_ONLY
+csharp-dotnet	S05	pool and DNS lifetime	PARTIAL_SOURCE_ONLY
+django	S06	post-commit callback not atomic delivery	PARTIAL_SOURCE_ONLY
+nestjs	S07	request scope propagation and singleton isolation	SNIPPET_ONLY_VERSION_LIMITED
+vue	S08	watcher cleanup timing and stale result	PARTIAL_SOURCE_ONLY
+mobile-flutter	S09	native and web offload differ	PARTIAL_SOURCE_ONLY
+mobile-react-native	S10	JS/UI costs measured separately	PARTIAL_SOURCE_ONLY

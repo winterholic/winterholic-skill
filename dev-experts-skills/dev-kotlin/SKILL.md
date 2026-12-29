@@ -64,7 +64,7 @@ Kotlin 공식 문서 + *Kotlin in Action* 전통. **"Kotlin의 가치는 짧아�
 | GlobalScope | 0건 — detekt/lint 규칙 활성 | 안티패턴 3 |
 | runBlocking | 진입점·테스트 외 0건 | 안티패턴 4 |
 | val 비율 | 기본 val — var는 근거 있을 때만 | 안티패턴 5 |
-| scope 함수 | 중첩 2단 이상 금지 | 안티패턴 6 |
+| scope 함수 | receiver/it의 의미와 부수효과가 명확하도록 중첩 비용 판단 | 고정 깊이 금지 대신 가독성·책임 |
 | 정적 분석 | detekt + ktlint CI 의무 | 위 규칙 기계화 |
 
 ## 워크플로우 (Kotlin 작업 1건)
@@ -125,6 +125,7 @@ Kotlin 공식 문서 + *Kotlin in Action* 전통. **"Kotlin의 가치는 짧아�
 Kotlin 도입 팀의 표준 환멸 곡선: "NPE가 사라진다더니 크래시 리포트에 여전히 NPE" — 진범은 ① 자바 상호운용 경계의 **플랫폼 타입**(`String!` — 자바에서 온 값은 널 검사가 강제되지 않음)을 무검사 통과시킨 것 ② 컴파일 에러를 !!로 막은 것 ③ lateinit 미초기화 접근. 즉 Kotlin이 약속을 어긴 게 아니라 검사를 우회한 지점들에서만 정확히 터진 것이다. 교훈: ① 자바 API 경계에서 널 계약을 즉시 명시(어노테이션 있는 라이브러리 우선·수신 즉시 검증) ② !!·lateinit·플랫폼 타입이 NPE의 3대 잔존 통로 — grep 가능한 목록이라는 게 희망 ③ 언어 전환의 이득은 기본값을 따를 때만 — 우회 습관과 함께면 문법 비용만 낸다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·실패 조건·실행 가능한 검증 및 적용 범위.
 - `references/ownership-cancellation-and-interop.md` — 고급 판단·조건·실패/복구·검증 계약.
 
 - `references/evidence.md` — 플랫폼 타입 NPE · GlobalScope 누수 · runBlocking ANR (코어스펙 1겹)

@@ -69,7 +69,7 @@ Flutter 공식 문서·성능 가이드 전통. **"Flutter의 60fps는 공짜가
 | jsonDecode isolate 문턱 | 응답 ~100KB+ 또는 파싱 수십 ms+ 면 compute() | 안티패턴 3, 정확 문턱 실측 |
 | 목록 | 동적 데이터는 항목 수 무관 .builder 기본 | 안티패턴 4 |
 | lint | `flutter_lints` 기본셋 + prefer_const·use_build_context_synchronously 의무 | 안티패턴 1·6 기계 검출 |
-| 이미지 | 표시 크기로 리사이즈(cacheWidth/Height) — 원본 디코딩 금지 | 메모리 OOM 단골 |
+| 이미지 | 표시 크기·확대/편집 요구와 메모리 예산으로 decode 크기 결정 | 메모리 OOM 단골 |
 
 ## 워크플로우 (Flutter 작업 1건)
 
@@ -131,6 +131,7 @@ Flutter 공식 문서·성능 가이드 전통. **"Flutter의 60fps는 공짜가
 Flutter 커뮤니티에 반복 보고되는 표준 사고: 개발 중엔 작은 mock 데이터라 매끈하던 앱이, 운영 API의 수 MB 응답을 받자 목록 진입마다 0.5~1초 멈칫. 로그엔 `Skipped 47 frames!`. 원인은 메인 isolate의 jsonDecode + ListView(children:) 콤보(안티패턴 3+4) — 디버그에선 "원래 느리니까"로 넘기고 릴리즈에서 사용자 리뷰로 발견된다. 교훈: ① 성능 판단은 profile 모드 + 운영 규모 데이터로만 ② "await 했으니 안 막힌다"는 Dart에선 거짓(단일 isolate) ③ 데이터 크기는 항상 운영 기준으로 테스트. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·실패 조건·실행 가능한 검증 및 적용 범위.
 - `references/frame-pipeline-and-platform-lifecycle.md` — 고급 판단·조건·실물과 검증의 범위.
 
 - `references/evidence.md` — jank 산식 · dispose 누수 · async context 크래시 실증 (코어스펙 1겹)

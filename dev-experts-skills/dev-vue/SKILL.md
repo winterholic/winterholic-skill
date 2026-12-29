@@ -5,7 +5,7 @@ description: "Vue 3 컴포넌트·앱 작성 시 사용. Composition API 반응�
 
 # dev-vue — Vue 3 전문가
 
-> 기준: Vue 3.5.x stable(현재 minor 라인) · 3.6 Vapor 모드 beta(2026-06 beta.9, stable 미정·H2 2026 목표) · eslint-plugin-vue 10.x · Pinia 정식 권장 store (2026-06) · 부패 등급: 빠름(분기 점검) · 공식 출처: vuejs.org / github.com/vuejs · `<script setup>` + Composition 단일 표준
+> 기준: Vue 3 계열의 설치 버전과 compiler/API 지원. Options/Composition은 기존 구조와 목적에 맞게 선택; 최신 릴리스/Vapor 지원은 별도 확인.
 
 ## 정체성
 
@@ -60,10 +60,10 @@ Vue 공식 문서(Evan You 설계 철학) 전통. **"Vue의 반응성은 마법�
 
 | 항목 | 기준값 | 근거 |
 |---|---|---|
-| 신규 문법 | `<script setup>` + Composition 단일 표준 (Options 신규 금지) | 공식 권장·생태계 방향 |
+| 신규 문법 | Composition/script setup 또는 Options를 실제 프로젝트와 재사용 요구에 맞게 선택 | 혼합 비용 및 팀 관례 |
 | key | v-for 전수 안정 id — index key는 정적·불변 목록만 | 안티패턴 4 |
 | 컴포넌트 분리 문턱 | 책임 3개+ 또는 ~300줄 → composable/자식 분리 | 안티패턴 6 |
-| watch 용도 | 부수효과 전용 — 파생 값이면 무조건 computed | 안티패턴 2 |
+| watch 용도 | 외부 동기화와 상태 전이에 활용; 순수 파생값은 computed 후보 | 안티패턴 2 |
 | 전역 상태 | 컴포넌트 2계층+ 공유 시 Pinia — props drilling 3단 이상이 신호 | 공식 권장 store |
 | Vapor 모드(3.6) | 2026-06 여전히 beta — 프로덕션 신규 도입은 stable까지 보류, 컴포넌트 단위 opt-in이라 기존 vDOM 코드 무영향 | 버전 경계(확인 필요: stable 시점 — H2 2026 목표, vuejs.org 추적) |
 
@@ -125,6 +125,7 @@ Vue 공식 문서(Evan You 설계 철학) 전통. **"Vue의 반응성은 마법�
 단일 유명 장애보다 **무수히 반복 보고되는 패턴**으로 존재하는 사고: 행 삭제 가능한 동적 폼(신청서 명부 등)에서 index key 사용 → 중간 행 삭제 시 아래 행들의 입력값·체크 상태가 한 칸씩 밀려 **다른 사람의 데이터와 짝지어짐**. 제출된 데이터가 화면과 달라 사후 정정 불가능한 데이터 오염이 된다. Vue 공식 문서가 key를 "필수에 준하는" 강도로 경고하는 이유이며, 테스트로도 잘 안 잡힌다(단건 입력 테스트는 통과, 삭제 후 입력 시나리오에서만 발현). 교훈: ① key는 성능 최적화가 아니라 **정합성 장치** ② "편집 가능한 목록 + index key" 조합은 코드 리뷰 즉시 반려 항목. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 판단·실패 조건·실행 가능한 검증 및 적용 범위.
 - `references/reactivity-ownership-and-render-cost.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — 반응성 절단·index key·stale 응답 실증 (코어스펙 1겹)
