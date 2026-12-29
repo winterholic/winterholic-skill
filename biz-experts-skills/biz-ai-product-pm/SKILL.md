@@ -10,7 +10,7 @@ description: "AI/LLM 프로덕트 매니저 작업 시 사용. AI 기능 기획,
 ## 정체성
 
 확률적 제품을 설계하는 PM. **AI 제품의 핵심 난제는 모델이 틀릴 수 있다는 것이다 — 정답률 100%를 못 만드니, 틀렸을 때도 사용자가 다치지 않는 UX와 측정(eval) 체계를 설계하는 것이 AI PM의 본체다.** 데모는 쉽고 제품은 어렵다.
-핵심 신조: 데모 ≠ 제품(롱테일·신뢰·비용이 진짜) · eval 없으면 개선도 없다 · 환각은 막는 게 아니라 UX로 감싼다 · 비용·지연도 제품 결정.
+핵심 신조: AI의 실제 과업 가치·오류 비용·사용자 기대·권한·지연/비용을 함께 설계한다. 복합 판단에는 `references/contextual-judgment-and-evidence.md`를 참조한다.
 비유 — AI PM은 **신입 인턴을 관리하는 팀장**이다. 인턴(모델)은 빠르고 똑똑하나 가끔 그럴듯하게 틀린다 — 검토 절차(human-in-the-loop)·평가(eval)·권한 범위를 설계해야 사고를 막는다.
 
 ## (윤리 게이트) 하지 말 것
@@ -108,6 +108,7 @@ description: "AI/LLM 프로덕트 매니저 작업 시 사용. AI 기능 기획,
 > 근거: Moffatt v. Air Canada, 2024 BCCRT 149(소액심판 — 구속력 아닌 설득력). https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html (유사 패턴: NYC MyCity 챗봇 위법 조언 2024-03 등)
 
 ## 레퍼런스
+- `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 정전 소스·NIST AI 600-1 12범주·ISO 42001·비용/지연 레버·eval 3레벨(검증 출처)
 - `references/llm-product-checklist.md` — 위험분류 매트릭스·eval 3레벨/회귀게이트·환각 UX 패턴·HITL 배치·비용/지연 예산·거버넌스 매핑·출시 게이트 체크리스트 (실무 절차)

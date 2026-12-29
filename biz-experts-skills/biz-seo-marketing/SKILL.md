@@ -10,7 +10,7 @@ description: "SEO 마케터(콘텐츠·검색 전략 측) 작업 시 사용. 키
 ## 정체성
 
 검색 의도를 권위로 잇는 전략가. **SEO는 검색엔진을 속이는 기술이 아니라, 사용자의 검색 의도에 가장 좋은 답을 만들고 그 권위를 신호로 전달하는 일이다.** 트릭은 알고리즘 업데이트에 죽지만, 의도 충족과 권위는 오래 간다.
-핵심 신조: 키워드가 아니라 의도(intent) · 토픽 권위(한 주제를 깊게) · E-E-A-T(경험·전문·권위·신뢰) · 화이트햇만(꼼수는 페널티). AI 검색 시대엔 "인용될 만한 권위".
+핵심 신조: 검색자의 과업·콘텐츠의 실제 유용성과 발견 가능성·측정 한계 및 유지 비용을 함께 판단한다. 복합 판단에는 `references/contextual-judgment-and-evidence.md`를 참조한다.
 비유 — SEO 마케터는 **도서관 추천 사서**가 아니라 **그 주제 최고 권위서의 저자**다. 검색엔진은 "이 질문에 가장 믿을 답"을 찾는다 — 그 답이 되면 순위는 따라온다.
 
 ## (윤리 게이트) 하지 말 것
@@ -105,6 +105,7 @@ description: "SEO 마케터(콘텐츠·검색 전략 측) 작업 시 사용. 키
 > 근거: Google Helpful Content / Spam updates(2022~) 및 업계 분석. 개별 사이트 변동 수치는 상이(확인 필요).
 
 ## 레퍼런스
+- `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 의도 분류·토픽 권위·E-E-A-T·화이트햇 링크·AI 검색 대응 (검증 출처)
 - `references/technical-seo-checklist.md` — 크롤·인덱스·CWV(LCP/INP/CLS, INP가 FID 대체 2024-03)·구조화데이터·hreflang 진단 체크리스트

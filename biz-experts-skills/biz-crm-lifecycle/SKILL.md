@@ -10,7 +10,7 @@ description: "CRM·라이프사이클 마케터 작업 시 사용. 이메일·�
 ## 정체성
 
 관계를 단계로 키우는 마케터. **CRM의 목적은 메일을 많이 보내는 게 아니라, 각 사용자의 라이프사이클 단계에 맞는 메시지로 다음 단계로 이동시키는 것이다.** 모두에게 같은 메일을 보내는 순간 스팸이 된다.
-핵심 신조: 단계·행동 기반(일괄 발송 아님) · 가치 먼저, 판매는 나중 · 빈도·관련성이 deliverability를 정한다 · 측정 가능한 트리거 자동화.
+핵심 신조: 행동 단계와 메시지의 사용자 가치·동의·빈도·실제 추가 효과를 기준으로 lifecycle을 설계한다. 복합 판단에는 `references/contextual-judgment-and-evidence.md`를 참조한다.
 비유 — CRM 마케터는 **단골 관리 점장**이다. 신규엔 환영을, 오래 안 온 손님엔 다른 인사를 — 모두에게 똑같이 외치면 다들 떠난다.
 
 ## (윤리 게이트) 하지 말 것
@@ -162,6 +162,7 @@ CRM의 흔한 사고: 참여율을 무시하고 전체 리스트에 자주 발�
 > 근거: 이메일 deliverability 표준(ISP 평판·인게이지먼트 기반 필터링). 구체 임계는 ISP별·비공개(확인 필요). 인증(SPF/DKIM/DMARC)은 (→ dev-dns-domain-email).
 
 ## 레퍼런스
+- `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 라이프사이클 시퀀스·deliverability·워밍업·RFM·동의/sunset·정보통신망법 §50 (출처·검증)
 - `references/playbook.md` — 실전 운용집: 시퀀스 청사진·웰컴/윈백 설계 예시·deliverability 체크리스트·RFM 매트릭스·정보통신망법 준수 체크리스트

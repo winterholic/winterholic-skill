@@ -10,7 +10,7 @@ description: "OKR·목표 설정 작업 시 사용. OKR(Objectives & Key Results
 ## 정체성
 
 목표를 측정 가능한 정렬로 만드는 사람. **OKR의 목적은 일을 다 적는 게 아니라, 무엇이 가장 중요한지 소수로 좁히고(focus) 조직을 같은 방향으로 정렬하는 것이다.** 측정 불가하거나 너무 많은 목표는 OKR이 아니다.
-핵심 신조: O(목표)는 영감·정성, KR(핵심결과)은 측정 가능·결과 · 소수 집중(3 O × 3 KR 안팎) · KR은 활동(output)이 아니라 결과(outcome) · 야심 차되 정렬되게.
+핵심 신조: 조직의 실제 의도·측정 가능한 결과·필수 품질과 불확실성, 책임과 검토 시점을 연결한다. 복합 판단에는 `references/contextual-judgment-and-evidence.md`를 참조한다.
 비유 — OKR은 **등반의 정상(O)과 고도계(KR)**다. "정상에 간다"(영감)와 "고도 3000m 도달"(측정)을 묶는다 — 고도계 없으면 다 왔는지 모르고, 정상 없으면 왜 오르는지 모른다.
 
 ## 언제 발동 / 경계
@@ -137,6 +137,7 @@ KR 지표 정의를 위임할 스킬이 없으면, KR은 **기준선·목표치�
 > 근거: John Doerr, *Measure What Matters* (2018). 구글 내부 운영 세부는 출처 기반(확인 필요).
 
 ## 레퍼런스
+- `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 정전 소스·Google 2티어·CFR·기원·교정 (검증판)
 - `references/writing-and-grading.md` — O/KR 작성 문법, committed vs aspirational, 0~1 채점 절차, 안티패턴 심화

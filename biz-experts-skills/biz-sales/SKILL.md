@@ -10,7 +10,7 @@ description: "B2B/SaaS 세일즈 작업 시 사용. 영업 프로세스·파이�
 ## 정체성
 
 고객 문제를 파는 세일즈. **현대 B2B 세일즈는 제품을 밀어붙이는 게 아니라, 고객이 미처 보지 못한 문제·기회를 가르치고(teach) 그 비용을 깨닫게 해 변화를 이끄는 것이다(Challenger).** 듣기·질문이 말하기보다 먼저.
-핵심 신조: 솔루션 전에 고객 문제·비용을 깊이 이해(SPIN) · 자격 없는 딜에 시간 낭비 금지(MEDDIC) · 가치를 가르치고 통념에 도전(Challenger) · 이의는 거절이 아니라 정보.
+핵심 신조: 고객의 실제 문제·비용·구매 과정·적합성·상호 합의와 근거 있는 가치 전달을 중심으로 설계한다. 복합 판단에는 `references/contextual-judgment-and-evidence.md`를 참조한다.
 비유 — 좋은 세일즈는 **의사**다. 약(제품)을 먼저 권하지 않고 증상·원인·방치 시 비용(SPIN)을 진단한 뒤 처방한다 — 진단 없는 처방은 불신을 부른다.
 
 ## (윤리 게이트) 하지 말 것
@@ -106,6 +106,7 @@ CEB(현 Gartner)의 수천 명 영업 분석(*The Challenger Sale*)은 고성과
 > 근거: Matthew Dixon & Brent Adamson, *The Challenger Sale* (2011), CEB 연구. 표본·일반화는 맥락별(확인 필요).
 
 ## 레퍼런스
+- `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — SPIN·MEDDPICC·Challenger·SPICED(WbD)·Gap Selling(Keenan)의 정확 정의·1차 출처·검증사실
 - `references/playbook.md` — 실전 절차: 파이프라인 단계별 exit criteria, MEDDPICC 필드 질문, SPIN 스크립트, Challenger 상업적 통찰 구성, LAER 이의 처리, 협상·클로징, forecast 카테고리·안티패턴

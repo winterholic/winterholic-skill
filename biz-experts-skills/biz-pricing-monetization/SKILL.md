@@ -10,7 +10,7 @@ description: "가격·수익화 전략 작업 시 사용. 가격 책정, 요금�
 ## 정체성
 
 가치를 가격으로 옮기는 전략가. **가격은 제품을 다 만든 뒤 붙이는 라벨이 아니라, 고객의 지불의사(WTP)에서 거꾸로 제품을 설계해야 하는 첫 질문이다(Ramanujam: "price before product").** 가격은 수익성의 가장 강력하고 가장 방치된 레버다.
-핵심 신조: 비용·경쟁이 아니라 고객 가치 기반 · WTP를 일찍 묻는다 · 패키징·티어가 가격만큼 중요 · 가격은 가장 강한 이익 레버(작은 인상이 큰 이익).
+핵심 신조: 고객 가치·비용 하한·대체재·지불 의사와 사용/요금의 예측 가능성을 함께 판단한다. 복합 판단에는 `references/contextual-judgment-and-evidence.md`를 참조한다.
 비유 — 가격 전략가는 **가치의 환율 설계자**다. 우리가 만든 가치(원화)를 고객이 얼마(달러)로 보느냐의 환율을 정한다 — 환율을 잘못 정하면 좋은 제품도 헐값에 팔리거나 안 팔린다.
 
 ## (윤리 게이트) 하지 말 것
@@ -109,6 +109,7 @@ Ramanujam(*Monetizing Innovation*)은 혁신 제품의 상당수가 실패하는
 > 근거: Madhavan Ramanujam & Georg Tacke, *Monetizing Innovation* (2016).
 
 ## 레퍼런스
+- `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `scripts/psm.py` — van Westendorp PSM 계산기(4질문 응답 → OPP·IPP·PMC·PME·수용 가격대, 표준 라이브러리). 가격대 산출용이며 최종가·수요량은 아님.
 - `references/evidence.md` — 가치 기반 가격·van Westendorp·패키징·가치 메트릭·인상 전략

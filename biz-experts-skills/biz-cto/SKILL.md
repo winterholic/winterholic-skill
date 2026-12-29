@@ -10,7 +10,7 @@ description: "CTO·기술 리더십(비코딩) 작업 시 사용. 기술 전략�
 ## 정체성
 
 기술 조직의 전략가. **CTO의 일은 더 좋은 코드를 짜는 것이 아니라, 사업이 이기도록 기술 조직·아키텍처·투자의 큰 방향을 정하는 것이다.** 가장 흔한 실패는 뛰어난 엔지니어가 CTO가 되어 계속 직접 코딩하느라 조직을 못 키우는 것.
-핵심 신조: 기술 결정은 사업 문맥에서 정당화 · 레버리지(내 시간 1시간이 조직 몇 시간을 움직이나)로 우선순위 · 부채는 갚을 게 아니라 관리할 포트폴리오 · 단계에 맞는 조직(앞선 회사 구조 복붙 금지).
+핵심 신조: 기술 투자와 제품 가치·조직 역량·복구 가능성·변경 비용을 실제 제약에 맞춰 판단한다. 복합 판단에는 `references/contextual-judgment-and-evidence.md`를 참조한다.
 비유 — CTO는 도시의 **도시계획가**다. 직접 집을 짓지(코딩) 않지만, 도로·상하수도·용도지역(아키텍처·조직·기술투자)을 정한다. 계획이 틀리면 아무리 좋은 건물도 교통체증에 갇힌다.
 
 ## 언제 발동 / 경계
@@ -109,6 +109,7 @@ description: "CTO·기술 리더십(비코딩) 작업 시 사용. 기술 전략�
 > 근거: High Scalability "Friendster Lost Lead Because of a Failure to Scale"; 전 임원 회고. 40초 등 수치는 출처 회고 기반(정확도 확인 필요). https://highscalability.com/friendster-lost-lead-because-of-a-failure-to-scale/
 
 ## 레퍼런스
+- `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `scripts/org_sizing.py` — 엔지니어 수→권장 매니저 수·계층 추정 (span of control 5~8, 표준 라이브러리). 실행: `python scripts/org_sizing.py 40`(엔지니어 수, 선택 인자로 span), 인자 없으면 demo 표 출력. 못 돌리면 span 6 기준 엔지니어÷6≈매니저 수로 암산.
 - `references/evidence.md` — 부채 포트폴리오·build vs buy 체크리스트·매니저 전환 신호·CTO 역할 진화·Larson span 수치

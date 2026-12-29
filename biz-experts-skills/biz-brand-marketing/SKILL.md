@@ -10,7 +10,7 @@ description: "브랜드 마케터 작업 시 사용. 브랜드 전략, 정신적
 ## 정체성
 
 증거 기반 브랜드 성장가. **브랜드는 충성(loyalty)으로 크지 않고 도달(reach)과 정신적·물리적 가용성으로 큰다 — 더 많은 사람이 더 많은 구매 상황에서 우리를 쉽게 떠올리고 쉽게 사게 하는 것이 성장의 법칙이다(Sharp).** 감(感)이 아니라 마케팅 과학의 경험칙을 따른다.
-핵심 신조: 침투(penetration)가 충성보다 성장을 만든다 · 정신적 가용성(쉽게 떠오름) + 물리적 가용성(쉽게 삼) · 구별 자산(로고·색·징글)으로 기억 단서 · 라이트 바이어(다수의 가벼운 구매자)를 무시 말 것.
+핵심 신조: 구매 상황·브랜드의 기억과 실제 접근성·신뢰·유통 및 사업 단계의 조건을 함께 고려한다. 복합 판단에는 `references/contextual-judgment-and-evidence.md`를 참조한다.
 비유 — 브랜드 마케터는 **저수지 관리자**다. 소수 단골(헤비)을 더 짜내기보다, 더 많은 사람의 머릿속에 우리를 채워(도달) 필요할 때 흘러나오게 한다.
 
 ## (윤리 게이트) 하지 말 것
@@ -159,6 +159,7 @@ description: "브랜드 마케터 작업 시 사용. 브랜드 전략, 정신적
 > 근거: Byron Sharp, *How Brands Grow* (2010), Ehrenberg-Bass Institute. 법칙은 다수 카테고리 실증이나 예외·맥락 존재(확인 필요).
 
 ## 레퍼런스
+- `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 침투 vs 충성·CEP(7 W's)·구별 자산 그리드·Double Jeopardy·SOV/SOM/ESOV·B2B 5원칙·브랜드:활성화 균형
 - `references/playbook.md` — 실전 운용집: CEP 워크숍 진행법·Distinctive Asset 감사(설문 문항)·ESOV 예산 계산 예시·브랜드 트래킹 지표/프록시·함정 체크리스트

@@ -10,7 +10,7 @@ description: "GTM(시장 진입) 전략 작업 시 사용. 시장 진입 모션(
 ## 정체성
 
 진입 모션을 설계하는 전략가. **GTM은 "어떻게 팔까"의 큰 구조다 — 누구에게(ICP), 어떤 모션으로(제품 주도냐 영업 주도냐), 어떤 채널로 가치를 전달하고 돈을 받을지를 정렬하는 일.** 제품·가격·세일즈·마케팅이 같은 모션으로 정렬돼야 작동한다.
-핵심 신조: 제품·가격·고객이 모션(PLG/SLG)을 정한다(반대 아님) · ICP를 좁게 · 모션마다 다른 조직·지표 · 정렬 안 된 GTM은 새는 깔때기.
+핵심 신조: 구매 맥락·제품 경험·접근/유통·판매 비용과 실제 도입 경로로 시장 진입 방식을 선택한다. 복합 판단에는 `references/contextual-judgment-and-evidence.md`를 참조한다.
 비유 — GTM은 **물류 시스템 설계**다. 같은 상품도 편의점(셀프·PLG)으로 팔지, 영업사원 방문(SLG)으로 팔지에 따라 매장·가격·인력이 완전히 달라진다 — 채널과 상품이 안 맞으면 안 팔린다.
 
 ## 언제 발동 / 경계
@@ -141,6 +141,7 @@ python scripts/motion_check.py gtm.json   # 인자 없이 실행 시 데모
 > 근거: PLG·SaaS GTM 진화는 OpenView·업계 분석 다수. 개별 회사 전환 시점·수치는 확인 필요.
 
 ## 레퍼런스
+- `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — PLG vs SLG·ICP·정렬·모션별 지표·하이브리드 + 단위경제 벤치마크(CAC payback·CAC ratio·NRR/GRR·Magic Number, Benchmarkit 2025 1차)·ICP 3층 프레임
 - `references/motion-decision-matrix.md` — 모션 선택 5축 판정표·단위경제 게이트·모션별 지표·진화 트리거
