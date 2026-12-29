@@ -1,0 +1,73 @@
+{
+  "execution": "JavaScript tool environment, same function and fixture; repository Node CLI not executed",
+  "results": [
+    {
+      "name": "base_document_subset",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "independent_palette_cardinality",
+      "pass": true,
+      "detail": {
+        "main": 3,
+        "support": 6
+      }
+    },
+    {
+      "name": "alias_resolves_type",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "light_body",
+      "pass": true,
+      "detail": 14.607
+    },
+    {
+      "name": "light_action",
+      "pass": true,
+      "detail": 8.389
+    },
+    {
+      "name": "light_warning",
+      "pass": true,
+      "detail": 7.652
+    },
+    {
+      "name": "dark_body",
+      "pass": true,
+      "detail": 14.607
+    },
+    {
+      "name": "dark_action",
+      "pass": true,
+      "detail": 11.653
+    },
+    {
+      "name": "dark_warning",
+      "pass": true,
+      "detail": 15.283
+    },
+    {
+      "name": "missing_alias_rejected",
+      "pass": true,
+      "detail": "missing:unknown"
+    },
+    {
+      "name": "cycle_rejected",
+      "pass": true,
+      "detail": "cycle:loop.a"
+    },
+    {
+      "name": "legacy_hex_rejected",
+      "pass": true,
+      "detail": "bad color:old.color"
+    },
+    {
+      "name": "legacy_dimension_rejected",
+      "pass": true,
+      "detail": "bad dimension:old.dimension"
+    }
+  ]
+}

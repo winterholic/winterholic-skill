@@ -61,7 +61,7 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
 
 ## 3. DTCG 포맷 모듈 구조 상세 (Design Tokens Format Module 2025.10)
 
-출처(1차): [designtokens.org/tr/drafts/format](https://www.designtokens.org/tr/drafts/format/)
+출처(1차): [designtokens.org/tr/drafts/format](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/)
 
 ### 3.1 지위 (불변 사실)
 스펙 본문 원문 그대로: **"This is not a W3C Standard nor is it on the W3C Standards Track."** → W3C **Community Group** 산출물(정식 표준 아님). 2025.10이 첫 안정판(2025-10-28 발표).
@@ -70,7 +70,7 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
 ```jsonc
 {
   "token-name": {
-    "$value": "#3B82F6",        // 필수 — 실제 값
+    "$value": { "colorSpace": "srgb", "components": [0.23, 0.51, 0.96] }, // 구조화된 색 값
     "$type": "color",            // 선택 — 카테고리(생략 시 그룹에서 상속)
     "$description": "…",         // 선택 — 목적 설명(plain text)
     "$deprecated": true,         // 선택 — 폐기 표시(문자열로 사유·대체 안내 가능)
@@ -86,7 +86,7 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
 그룹은 토큰을 계층으로 묶는다. 그룹의 `$type`은 자식 토큰의 **기본값**이 된다.
 - `$extends`: JSON Schema 방식 그룹 상속
 - `$description`, `$deprecated`: 그룹 단위로도 적용
-- **타입 해석 순서**: 토큰의 명시 `$type` → 상속된 그룹 `$type` → 상위 그룹 `$type` → 없으면 invalid
+- **타입 해석 순서**: 토큰의 명시 `$type` → 별칭 대상의 해결된 타입(별칭일 때) → 가장 가까운 상위 그룹 `$type` → 없으면 invalid
 
 ### 3.4 별칭(Alias) — DTCG의 핵심 가치
 "DTCG가 중요한 가장 큰 이유는 alias다."([tasteprofile](https://tasteprofile.io/blog/w3c-dtcg-design-tokens-practical-guide))
@@ -97,7 +97,7 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
 여러 하위 값을 묶는 구조 토큰:
 | 타입 | 하위 필드 |
 |---|---|
-| `typography` | fontFamily, fontSize, fontWeight, lineHeight |
+| `typography` | fontFamily, fontSize, fontWeight, letterSpacing, lineHeight |
 | `shadow` | color, offsetX, offsetY, blur, spread (단일 또는 배열=다중 그림자) |
 | `gradient` | color stops + 방향 |
 | `border` | color, width, style |
@@ -109,18 +109,18 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
 {
   "color": {
     "$type": "color",                                  // 그룹 기본 타입
-    "blue": { "500": { "$value": "#3B82F6" } },        // 원시(타입 상속)
+    "blue": { "500": { "$value": { "colorSpace": "srgb", "components": [0.23, 0.51, 0.96] } } }, // 원시(타입 상속)
     "action": {
       "primary":   { "$value": "{color.blue.500}", "$description": "주 액션 배경" },
       "primary-old": { "$value": "{color.blue.500}", "$deprecated": "action.primary로 이관" }
     }
   },
   "space": {
-    "4": { "$value": "16px", "$type": "dimension" }
+    "4": { "$value": { "value": 16, "unit": "px" }, "$type": "dimension" }
   },
   "typography": {
     "heading": { "$type": "typography", "$value": {
-      "fontFamily": "Inter", "fontSize": "24px", "fontWeight": 700, "lineHeight": 1.3
+      "fontFamily": "Inter", "fontSize": { "value": 24, "unit": "px" }, "fontWeight": 700, "letterSpacing": { "value": 0, "unit": "px" }, "lineHeight": 1.3
     }}
   }
 }
@@ -130,7 +130,7 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
 
 ## 4. 다크모드·멀티브랜드 토큰 전략 (시맨틱에서만 분기)
 
-**철칙: 원시는 고정, 분기는 시맨틱에서만.** 컴포넌트·원시는 무수정.
+**일반적 시작점: 의미 계약은 유지하고 테마별 값을 분기한다.** 브랜드별 원시 팔레트나 의도적인 컴포넌트 변형도 가능하며 영향과 호환성을 확인한다.
 
 - **다크모드**: `md.ref.*`(원시)는 그대로, `md.sys.color.surface`(시맨틱)가 light/dark 각각 다른 원시를 참조. "컴포넌트 토큰이 리터럴 원시가 아니라 시맨틱 시스템 토큰을 가리키므로 UI 전체가 자동 갱신."([MD3 overview](https://m3.material.io/foundations/design-tokens/overview))
   - 구현: `md` 모드 축 또는 CSS `:root` / `[data-theme=dark]` 스코프 오버라이드 + `prefers-color-scheme`.

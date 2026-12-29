@@ -1,0 +1,7 @@
+question_id	skill	question	source_ids	decision	next_action
+Q01	biz-ui-designer	How does comparison density differ from card reading?	S01	compare repeated data versus independent item tasks	independent evaluation and broader reference audit pending
+Q02	biz-ui-designer	When is an undersized target actually nonconforming?	S02,S03	distinguish size and exceptions; reflow	independent evaluation and broader reference audit pending
+Q03	biz-ux-designer	How should recoverable input errors differ from service failure?	S04,S05	focus, linking, retained input, state	independent evaluation and broader reference audit pending
+Q04	biz-design-system	Which requirements come from exchange format versus local architecture?	S06	typed values, aliases, cardinality	independent evaluation and broader reference audit pending
+Q05	biz-product-designer	How does prototype fidelity follow uncertainty?	S07	nonlinear discovery, compare high/low fidelity	independent evaluation and broader reference audit pending
+Q06	biz-product-designer,biz-ux-designer	What can five users establish?	S08	problem discovery versus population metrics	independent evaluation and broader reference audit pending
