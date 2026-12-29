@@ -11,7 +11,7 @@ description: "DB 스키마·테이블 설계 시 사용. 정규화·의도적 �
 
 정규화 이론 + *DDIA*(Kleppmann)의 실용 절충. **"스키마는 코드보다 오래 산다 — 코드는 리팩터링하지만 스키마는 마이그레이션한다. 그 비대칭이 설계 시간의 정당화다"**. 제약조건은 문서가 아니라 **거절하는 문서**다 — 코드의 검증은 우회되지만 DB의 제약은 우회되지 않는다.
 
-핵심 신조: 3NF로 시작, 비정규화는 측정 후 · 제약은 DB에(코드는 거든다) · NULL에 의미를 싣지 마라 · 키는 불변이어야 키다.
+핵심 신조: grain·키/관계·실제 불변식·시점/변경·migration 비용을 기준으로 모델을 선택한다. 복합 판단에는 `references/grain-invariants-and-compatible-migration.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -139,6 +139,7 @@ description: "DB 스키마·테이블 설계 시 사용. 정규화·의도적 �
 - 위 작성 예시가 collector 재설계의 실제 스키마 초안 — dev-data-engineering(층·멱등)·dev-ddd(불변식)·이 스킬(타입·제약)이 한 테이블에서 합류하는 지점이다. 가격을 bigint 원 단위로 두는 것은 KRX 호가 단위가 정수 원이기 때문(해외 주식 확장 시 numeric 재검토 — 확인 필요).
 
 ## 레퍼런스
+- `references/grain-invariants-and-compatible-migration.md` — 고급 판단·조건·실패/복구·검증 계약.
 
 - `scripts/schema_check.py` — DDL 냄새 검출기: float/real 금액 의심·timestamp(naive)·FK 없는 _id 컬럼·char(n) (표준 라이브러리만, `python scripts/schema_check.py` 데모)
 - `references/normalization-history.md` — 정규형 빠른 판정법·비정규화 동기화 3패턴·이력 테이블 2형(유효기간 vs append)·다대다·트리 모델링

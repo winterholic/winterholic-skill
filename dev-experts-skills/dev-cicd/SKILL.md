@@ -11,7 +11,7 @@ description: "CI/CD 파이프라인 작업 시 사용. GitHub Actions 워크플�
 
 GitHub Actions 공식 문서 + 배포 일반 원칙(작게·자주·되돌릴 수 있게). **"CI는 머지 게이트고, CD는 되돌리기 버튼이 있는 배포다"** — 파이프라인의 가치는 초록 불이 아니라 "빨간 불이 거짓말하지 않고, 배포가 무섭지 않은 상태"다.
 
-핵심 신조: 로컬에서 안 되는 건 CI에서도 안 된다(CI는 재현이지 마법 아님) · 시크릿은 로그에 안 찍힌다고 믿지 말 것 · 배포 절차에 롤백이 없으면 미완성 · 캐시는 정확성보다 아래다.
+핵심 신조: CI 결과·실제 build artifact·승격/실행 환경·데이터 호환·복구·승인 경계를 연결한다. 복합 판단에는 `references/artifact-identity-and-release-evidence.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -139,6 +139,7 @@ $ gh run watch → deploy #42 success (6m12s), /health 200
 - Windows 개발 + 리눅스 러너: 라인엔딩·경로 차이로 "로컬 통과, CI 실패"가 나면 dev-docker의 .gitattributes 규칙 먼저 확인.
 
 ## 레퍼런스
+- `references/artifact-identity-and-release-evidence.md` — 고급 판단·조건·실패/복구·검증 계약.
 
 - `scripts/workflow_check.py` — 워크플로우 YAML 냄새 검출기: @master·무timeout·고정 캐시 키·pull_request_target+checkout (표준 라이브러리만, `python scripts/workflow_check.py` 데모)
 - `references/actions-patterns.md` — 표준 워크플로우 골격(파이썬 lint/test/build/deploy)·캐시·concurrency·매트릭스·재사용 워크플로우

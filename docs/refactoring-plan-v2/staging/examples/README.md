@@ -10,3 +10,4 @@ All fixtures are independently authored synthetic examples, not production code 
 - [creative-comparison.svg](creative-comparison.svg): geometric shape/variation study from W1, visual assessment pending.
 
 Run in an isolated environment; record actual version and output. No external media, model weights, user data or credentials.
+- `python contract_fixtures.py`: four synthetic unit-test groups (fixed tick, state rehydration, SDK old consumer, release decisions). Not actual Android, engine, package, or product evidence.

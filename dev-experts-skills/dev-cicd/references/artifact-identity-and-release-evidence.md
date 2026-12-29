@@ -1,0 +1,4 @@
+# 아티팩트 정체성과 배포 증거
+CI는 소스/테스트 환경의 증거, CD는 실제 배포 버전과 사용자-facing 상태의 증거. 로컬 성공/실패와 CI 결과가 다르면 환경·toolchain·dependency·fixture·secret/권한·매트릭스 차이를 조사. 빌드한 commit과 실제 deploy digest·환경·config를 연결한다. Git tag나 컨테이너 태그는 mutable일 수 있어 immutable digest/정확한 build ID와 비교. [GitHub artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations)는 build provenance 확인 수단이며 정상 기능/무취약을 보장하지 않는다.
+캐시 key/lockfile·cold/warm·실패/재시도·취소·stale artifact를 검증. 운영 배포 권한과 승인 분리. canary/blue-green/rolling 선택은 실제 사용자 영향·지원 환경·데이터 migration·용량·관측과 함께. 코드 rollback이 DB schema/외부 부수효과까지 복구하는 것은 아니다. expand/contract·복구 가능성·backup restore 또는 forward fix를 확인.
+release audit에는 동일 commit/digest의 실제 핵심 사용자 흐름, smoke/E2E·운영 관측·중단 조건을 제공. [SRE Launch](https://sre.google/sre-book/reliable-product-launches/)의 위험별 launch 접근 일부 확인. 체크리스트/green만으로 출시 가능 선언 금지.

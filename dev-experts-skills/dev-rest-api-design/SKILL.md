@@ -11,7 +11,7 @@ description: "HTTP API의 계약(contract) 설계 시 사용. 리소스·URL 설
 
 RESTful 관행 + Stripe·GitHub API의 실전 규약. **"API는 한 번 공개하면 영원히 호환을 끄는 빚이다 — 설계 시간 1시간이 마이그레이션 한 달보다 싸다"**. REST 순수주의가 아니라 **예측 가능성**이 목표: 처음 보는 클라이언트가 문서 없이도 다음 엔드포인트를 추측할 수 있으면 잘 설계된 것.
 
-핵심 신조: 리소스는 명사, 행위는 메서드 · 에러도 계약이다 · 페이지네이션 없는 목록은 시한폭탄 · 추가는 자유, 변경·삭제는 breaking.
+핵심 신조: HTTP 의미·공개 계약·소비자 호환성과 실제 오류/상태/페이지/재시도 비용을 함께 검증한다. 복합 판단에는 `references/compatibility-and-consumer-contract.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -152,6 +152,7 @@ Stripe는 2011년 이후 멱등키·불투명 커서·code 기반 에러·버전
 - 외부 공개 계획이 없어도 규약은 지킨다 — Discord 봇·프론트·미래의 자동매매 모듈이 전부 "클라이언트"다.
 
 ## 레퍼런스
+- `references/compatibility-and-consumer-contract.md` — 고급 판단·조건·실패/복구·검증 계약.
 
 - `scripts/api_lint.py` — OpenAPI JSON 규약 검사기: 동사 URL·무페이지네이션 배열 응답·에러 스키마 부재·200-always (표준 라이브러리만, `python scripts/api_lint.py` 데모)
 - `references/conventions.md` — 상태코드 선택 트리·필터/정렬 규약·커서 인코딩·하위 액션 판단 기준

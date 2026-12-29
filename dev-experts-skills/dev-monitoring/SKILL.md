@@ -11,7 +11,7 @@ description: "관측 가능성·모니터링 설계 시 사용. 메트릭/로그
 
 구글 SRE의 골든 시그널·SLO 사고방식 전통. **"모니터링의 목적은 그래프가 아니라 두 질문에 답하는 것이다 — 지금 사용자가 아픈가(증상), 왜 아픈가(원인). 경보는 증상에, 대시보드는 원인에"**. 측정 가능한 모든 것을 측정하는 것은 관측이 아니라 소음 생산이다.
 
-핵심 신조: 경보는 사람이 행동할 것만 · SLO는 사용자 경험으로 · 골든 시그널 먼저 · 알람 피로는 관측의 실패.
+핵심 신조: 사용자 과업별 SLI·관측 가능 범위·오류 예산·조치 가능한 경보를 실제 신호와 함께 설계한다. 복합 판단에는 `references/sli-coverage-and-actionable-alerts.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -135,6 +135,7 @@ PagerDuty·구글 SRE 문헌이 공통으로 보고하는 운영 실패 패턴: 
 - collector(dev-data-engineering)의 runs 1행 로그가 이미 비즈니스 메트릭 원천 — 그 위에 경보만 얹으면 된다(관측 인프라 재사용).
 
 ## 레퍼런스
+- `references/sli-coverage-and-actionable-alerts.md` — 고급 판단·조건·실패/복구·검증 계약.
 
 - `scripts/alert_lint.py` — Prometheus 규칙·메트릭 정의의 원인 경보·고카디널리티 라벨·평균 기반 경보 검출 (표준 라이브러리만, `python scripts/alert_lint.py` 데모)
 - `references/signals-slo.md` — 골든 시그널·RED/USE 방법론·SLO/에러예산 산정·경보 규칙 작성·대시보드 구성

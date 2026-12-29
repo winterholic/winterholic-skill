@@ -1,0 +1,4 @@
+# 동시성 불변식과 실패 순서
+간헐 실패는 동시성의 후보 원인이지 확증이 아니다. 공유 상태의 불변식, linearization point, happens-before, ownership, atomicity 범위와 external side effect를 명시. 단일 소유자/queue, immutable snapshot, mutex, atomic, transaction의 비용/보호 범위를 비교. atomic counter 하나로 여러 필드의 불변식이 보장되지 않는다. lock 내부 blocking I/O 및 await는 환경별 문제를 검토. 락 순서를 정하는 것 외에 lock-free/메시지 구조는 starvation·livelock·fairness를 확인.
+취소는 요청 중단 신호와 실제 종료/cleanup을 분리. 외부 저장/응답은 이미 적용됐을 수 있어 idempotency/commit 상태/최신 generation을 확인. bounded queue의 정책(block/drop/coalesce/reject)과 소비자 느림·종료 시 drain/abort의 의미를 결정.
+fixture: 두 요청의 완료 순서를 역전하고 최신 값 보존, 취소와 commit 경합, 동일 요청 중복, queue full/close, 자원 회수. schedule 통제·model/property test와 실제 stress/race detector의 역할 분리. [Kotlin coroutine basics](https://kotlinlang.org/docs/coroutines-basics.html) 및 [async](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/async.html)의 scoped task 사례 일부 확인. 특정 언어/DB의 memory model은 해당 버전 원문 확인.

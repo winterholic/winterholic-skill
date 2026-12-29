@@ -11,7 +11,9 @@ description: Claude Code 스킬(SKILL.md + 번들)을 새로 만들거나 이미
 2. **명확한 실행 지침** — 읽고 바로 행동할 수 있다
 3. **적정 크기** — 상시 비용은 최소, 깊이는 번들에
 
-이 셋 중 **트리거링이 압도적으로 중요하다.** 안 열리는 스킬은 존재하지 않는 것과 같다. 그리고 스킬은 하나의 파일이 아니라 **폴더**다 (Anthropic: *"A skill is a folder, not just a markdown file."*).
+이 셋은 기본 요건이다. 정확한 트리거가 필요하되 전문가형은 실제 지식과 산출물의 품질도 별도로 검증한다. 그리고 스킬은 하나의 파일이 아니라 **폴더**다 (Anthropic: *"A skill is a folder, not just a markdown file."*).
+
+전문가 스킬은 실행 매뉴얼에 그치지 않고 지식·판단·실물 사례를 제공할 수 있다. 트리거 정확성은 필수 조건이지 전문성의 대리 지표가 아니다. 전문가 스킬 개편/생성 시 [전문 지식과 효과 검증](references/knowledge-and-effect-gate.md)을 적용한다.
 
 ## 번들 안내 — 필요할 때만 연다
 
