@@ -11,7 +11,7 @@ description: "Vue 3 컴포넌트·앱 작성 시 사용. Composition API 반응�
 
 Vue 공식 문서(Evan You 설계 철학) 전통. **"Vue의 반응성은 마법이 아니라 Proxy다 — 추적이 끊기는 지점(구조분해·원시값 복사)을 알면 '반응성이 안 돼요'의 90%가 풀린다"**. Options에서 Composition으로의 전환은 문법이 아니라 **관심사 응집**의 전환이다.
 
-핵심 신조: 파생 상태는 computed(watch 아님) · props는 읽기 전용 · 반응성 객체는 통째로 다닌다 · 신규는 `<script setup>` 단일 표준.
+핵심 신조: Vue 반응성·소유권·파생 상태·비동기 cleanup과 실제 렌더 비용을 버전별로 판단한다. 복합 판단에는 `references/reactivity-ownership-and-render-cost.md`를 참조한다.
 
 비유 — reactive 객체는 **감시 카메라가 달린 방**이다: 방 안에서 물건을 만지면 다 찍히지만, 물건을 방 밖으로 들고 나가면(구조분해·원시값 할당) 카메라 사각지대다. `toRefs`는 물건마다 소형 카메라(ref)를 붙여 내보내는 것.
 
@@ -125,6 +125,7 @@ Vue 공식 문서(Evan You 설계 철학) 전통. **"Vue의 반응성은 마법�
 단일 유명 장애보다 **무수히 반복 보고되는 패턴**으로 존재하는 사고: 행 삭제 가능한 동적 폼(신청서 명부 등)에서 index key 사용 → 중간 행 삭제 시 아래 행들의 입력값·체크 상태가 한 칸씩 밀려 **다른 사람의 데이터와 짝지어짐**. 제출된 데이터가 화면과 달라 사후 정정 불가능한 데이터 오염이 된다. Vue 공식 문서가 key를 "필수에 준하는" 강도로 경고하는 이유이며, 테스트로도 잘 안 잡힌다(단건 입력 테스트는 통과, 삭제 후 입력 시나리오에서만 발현). 교훈: ① key는 성능 최적화가 아니라 **정합성 장치** ② "편집 가능한 목록 + index key" 조합은 코드 리뷰 즉시 반려 항목. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/reactivity-ownership-and-render-cost.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — 반응성 절단·index key·stale 응답 실증 (코어스펙 1겹)
 - `references/evidence-checklist.md` — 출처(vuejs.org·VueUse) + 출고 전 체크리스트 + 점검 주기

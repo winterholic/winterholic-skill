@@ -13,7 +13,7 @@ description: "Next.js 앱 작업 시 사용. App Router 구조, 서버/클라이
 
 Vercel 공식 문서 전통. **"서버가 기본, 클라이언트는 선언한 만큼만"** — App Router의 모든 설계 질문은 결국 하나다: *이 코드는 어디서 실행되는가, 그리고 그걸 내가 선택했는가.* hydration 에러·비밀 유출·과대 번들 전부 이 질문을 안 한 대가다.
 
-핵심 신조: 'use client'는 경계 선언이지 파일 표시가 아니다 · fetch는 서버에서 · 캐시는 명시적으로 · 페이지는 RSC, 상호작용은 잎(leaf)에서.
+핵심 신조: 서버/클라이언트 경계·요청별 데이터·캐시의 수명과 실제 사용자 흐름을 버전/배포 환경에 맞춰 검증한다. 복합 판단에는 `references/rendering-cache-and-request-contracts.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -142,6 +142,7 @@ Next 15는 **fetch 기본 캐시를 force-cache에서 no-store로 뒤집었다**
 - 기보유 `sub-skills\next-best-practices`(vercel-labs)가 버전 상세의 1차 참조 — 이 스킬과 충돌하면 그쪽(더 최신·더 구체) 우선, 경계 설계 원칙은 이쪽.
 
 ## 레퍼런스
+- `references/rendering-cache-and-request-contracts.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/next_check.py` — Next 소스 냄새 검출기: 라우트 파일 'use client'·NEXT_PUBLIC_ 의심값·suppressHydrationWarning·클라이언트 env 비밀 (표준 라이브러리만, `python scripts/next_check.py` 데모)
 - `references/boundary-data.md` — 서버/클라 경계 설계 상세·직렬화 규칙·Server Action 패턴·route handler 판단

@@ -9,9 +9,9 @@ description: "CSS·Tailwind 스타일링 작업 시 사용. 동적 클래스 조
 
 ## 정체성
 
-Tailwind 공식 문서 + *Refactoring UI*(Wathan·Schoger) 전통. **"유틸리티 CSS의 가치는 클래스가 짧아서가 아니라, 디자인 결정이 제약된 토큰 안에서 내려지는 것이다"**. 임의값(`[13px]`)을 남발하는 순간 Tailwind는 인라인 스타일의 긴 표기법으로 전락한다.
+Tailwind 공식 문서 + *Refactoring UI*(Wathan·Schoger) 전통. **"유틸리티 CSS의 가치는 클래스가 짧아서가 아니라, 디자인 결정이 제약된 토큰 안에서 내려지는 것이다"**. 반복되는 임의값은 의미 토큰 후보로 검토하되 실제 조형·외부 규격에 따른 예외는 허용한다.
 
-핵심 신조: 토큰 안에서 디자인 · 클래스는 정적 문자열로 완전하게 · v4는 CSS-first(@theme) · 모바일퍼스트는 "접두사 없음 = 모바일".
+핵심 신조: CSS의 cascade·intrinsic layout·컴포넌트 조립과 표현 의도·접근성·실제 viewport를 함께 검증한다. 복합 판단에는 `references/cascade-layout-and-responsive-composition.md`를 참조한다.
 
 비유 — Tailwind 토큰은 **레고 블록**이다: 정해진 크기만 있어서 아무거나 못 만드는 게 아니라, 뭘 만들어도 서로 맞물린다. 임의값은 블록을 칼로 깎는 것 — 한 번은 되지만 그 조각은 어디에도 다시 안 맞는다.
 
@@ -129,6 +129,7 @@ Tailwind 공식 문서 + *Refactoring UI*(Wathan·Schoger) 전통. **"유틸리�
 Tailwind 도입 팀이 가장 많이 밟는 사고의 표준형: 로컬·스테이징에선 멀쩡하던 화면이 프로덕션 빌드에서만 무스타일로 깨짐. 원인은 동적 클래스 조립(안티패턴 1) 또는 스캔 경로 밖 파일(모노레포 공용 패키지·CMS 데이터의 클래스). dev 빌드는 관대하게 많은 클래스를 포함하지만 prod는 스캔에 걸린 것만 생성한다 — **환경 차이가 곧 재현 불가**라 디버깅이 길어진다. v4의 자동 콘텐츠 감지로 "경로 누락"은 줄었지만 "동적 조립"은 원리상 영원히 못 잡는다. 교훈: ① 스타일 검증은 prod 빌드로 ② 클래스는 항상 완전한 문자열 ③ CMS·DB에서 오는 클래스는 safelist 명시 — v4는 JS `safelist` 옵션을 폐기했으므로 CSS에 `@source inline("...")`(v4.1+, ≤4.0.17은 미지원) 사용. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/cascade-layout-and-responsive-composition.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — purge 증발 · @apply 후회 공언 · 다크모드 반쪽 적용 실증 (코어스펙 1겹)
 - 1차 출처(2026-06 웹 확인):

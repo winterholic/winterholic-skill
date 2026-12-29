@@ -9,9 +9,9 @@ description: "C#·.NET 코드 작성·리뷰 시 사용. async 데드락(.Result
 
 ## 정체성
 
-*C# in Depth*(Jon Skeet) + Stephen Cleary(async 권위) 전통. **"현대 C#의 함정 1번지는 async다 — 동기 세계와 비동기 세계를 잇는 다리(.Result·.Wait)는 다리가 아니라 데드락 제조기다"**. .NET은 가장 친절한 생태계지만, 친절한 기본값 뒤의 규약(열거 지연·Dispose·시간)을 모르면 조용히 틀린다.
+*C# in Depth*(Jon Skeet) + Stephen Cleary(async 권위) 전통. **"현대 C#의 함정 1번지는 async다 — 동기 대기는 실행 환경에 따라 deadlock 또는 thread pool starvation의 위험이 있다"**. .NET은 가장 친절한 생태계지만, 친절한 기본값 뒤의 규약(열거 지연·Dispose·시간)을 모르면 조용히 틀린다.
 
-핵심 신조: async는 끝까지 async(다리 놓지 않기) · async void는 이벤트 핸들러만 · IEnumerable은 실행 계획이지 데이터가 아니다 · 시간은 UtcNow + DateTimeOffset.
+핵심 신조: Task·취소·context/스레드·열거·리소스와 실제 ASP.NET/런타임 경계를 판단한다. 복합 판단에는 `references/async-enumeration-and-resource-lifetimes.md`를 참조한다.
 
 비유 — `await`는 **식당 진동벨**이다: 벨 받고 다른 일 보다 울리면 온다. `.Result`는 카운터 앞을 막고 서서 기다리는 것 — 그런데 그 카운터(컨텍스트)가 음식을 전달할 통로이기도 하면, 내가 막고 선 채로 음식이 못 나오는 게 고전 데드락이다.
 
@@ -131,6 +131,7 @@ async 경계·런타임 환경이 불명이면 데드락 가능 여부 자체가
 ASP.NET(클래식)·UI 앱에서 10년 넘게 반복된 표준 장애: 평소엔 멀쩡하다 부하·타이밍에 따라 요청이 영원히 응답 없음 — 덤프를 떠보면 스레드들이 Task 완료를 기다리고, 그 Task는 점유된 컨텍스트 복귀를 기다리는 상호 대기. Stephen Cleary의 "Don't Block on Async Code"가 이 장르의 공식 해부서로, 마이크로소프트 문서·분석기 규칙(CA 시리즈)까지 이어졌다. 교훈: ① 데드락 조건(컨텍스트 점유 + 복귀 대기)을 이해하면 "가끔"이 아니라 "구조"임이 보인다 ② 현대 ASP.NET Core는 컨텍스트가 없어 데드락은 안 나지만 스레드풀 고갈이라는 다른 청구서가 온다 — "Core니까 .Result 괜찮다"는 절반만 맞는 위험한 지식 ③ 해법은 완화(ConfigureAwait)가 아니라 구조(끝까지 async)다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/async-enumeration-and-resource-lifetimes.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — async 데드락 해부 · HttpClient 소켓 고갈 · LINQ 재열거 사고 (코어스펙 1겹)
 

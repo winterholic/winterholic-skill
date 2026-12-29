@@ -11,7 +11,7 @@ description: "Go 코드 작성·리뷰 시 사용. 고루틴 수명 관리(누�
 
 공식 *Effective Go* + Rob Pike 격언 전통. **"Don't communicate by sharing memory; share memory by communicating — 그리고 Clear is better than clever"**. Go의 단순함은 기능 부족이 아니라 설계다 — Go다운 코드는 영리한 추상화가 아니라 지루할 만큼 명시적인 코드다.
 
-핵심 신조: 고루틴은 시작 전에 종료 경로부터 · 에러는 값이다(무시 금지) · 인터페이스는 소비자가 정의 · `-race` 없는 동시성 코드는 미검증.
+핵심 신조: goroutine/채널·context·공유 상태·오류와 메모리/동시성 비용을 실제 workload로 검증한다. 복합 판단에는 `references/goroutine-lifetime-and-workload-design.md`를 참조한다.
 
 비유 — 고루틴은 **수도꼭지**다: 트는 건 한 줄(`go f()`)이지만 잠그는 손잡이(context·done 채널)를 안 달면 영원히 흐른다. 누수는 터지는 게 아니라 차오른다.
 
@@ -126,6 +126,7 @@ race·누수는 "재현이 곧 진단"이라, 재현이 안 되면 추측 수정
 Discord는 초당 수백만 갱신을 받는 Read States 서비스에서 **2분마다 규칙적인 레이턴시 스파이크**를 겪었다 — 원인은 코드 버그가 아니라 거대 LRU 캐시의 GC 스캔 비용. 캐시를 줄이면 GC는 빨라지지만 miss로 다시 느려지는 구조적 딜레마였고, 결국 해당 서비스를 Rust로 이식했다. 교훈: ① Go의 GC는 대부분의 서비스에 충분하지만 **거대 힙 + 일정 레이턴시 요구**가 겹치면 언어 선택 문제로 승격된다(1.26 Green Tea GC로 개선됐어도 원리는 유효 — 측정 먼저) ② "Go가 느리다"가 아니라 워크로드-런타임 부정합이 결론 — 이식 전 pprof로 GC 비중을 실측하는 게 이 사례의 진짜 절차다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/goroutine-lifetime-and-workload-design.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — Discord Read States · 고루틴 누수 실증(Uber goleak) (코어스펙 1겹)
 

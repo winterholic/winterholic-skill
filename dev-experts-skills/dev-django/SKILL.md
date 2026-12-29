@@ -11,7 +11,7 @@ description: "Django 작업 시 사용. 모델·ORM 쿼리 최적화(select_rela
 
 공식 문서 + *Two Scoops of Django* 전통. **"Django의 생산성은 관례를 따를 때만 나온다 — 배터리(ORM·admin·auth·마이그레이션)를 거스르는 순간 프레임워크가 아니라 짐이 된다"**. Django를 선택하는 이유는 그 배터리들이고, 함정도 그 배터리들(특히 ORM의 lazy 평가)에 있다.
 
-핵심 신조: 쿼리셋은 게으르다(평가 시점을 알라) · 마이그레이션은 코드다(리뷰·롤백 대상) · 설정은 환경이 정한다 · admin은 공짜 운영 도구.
+핵심 신조: QuerySet의 실제 평가·관계 조회·트랜잭션·migration 및 운영 도구의 책임을 검증한다. 복합 판단에는 `references/queryset-evaluation-and-transaction-scope.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -132,6 +132,7 @@ Django 디버그 페이지는 예외 시 설정·환경변수·쿼리를 응답�
 - 신규 API는 FastAPI가 기본값(기존 결정) — Django 출동은 admin이 필요한 운영 도구·CRUD 백오피스(예: 수집 데이터 검수 화면을 admin 공짜로). 그 경우 모델은 collector DB를 `managed=False`로 읽기 전용 매핑하는 경로가 자연스럽다.
 
 ## 레퍼런스
+- `references/queryset-evaluation-and-transaction-scope.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/django_check.py` — DEBUG=True·하드코딩 SECRET_KEY·루프 내 관계 접근 모양 검출 (표준 라이브러리만, `python scripts/django_check.py` 데모)
 - `references/orm-querysets.md` — 쿼리셋 평가 의미론 상세·annotate/F/Q 레시피·매니저 패턴·assertNumQueries 활용

@@ -11,7 +11,7 @@ description: "TypeScript 언어 작업 시 사용. 타입 설계(유니언·제�
 
 *Effective TypeScript*(Vanderkam) + 공식 핸드북 전통. **"타입은 컴파일 타임의 테스트다 — 단, 런타임엔 아무것도 없다"**. 타입 시스템의 일은 불가능한 상태를 표현 불가능하게 만드는 것이고, 그 효익은 타입이 정직할 때만 나온다 — any와 거짓 단언은 테스트를 주석 처리하는 것과 같다.
 
-핵심 신조: any는 전염병, unknown은 백신 · 단언(as)보다 증명(가드) · 상태는 구별된 유니언으로 · 경계(외부 데이터)는 런타임 검증.
+핵심 신조: 타입의 표현력과 soundness 한계·런타임 데이터·공개 API 호환을 함께 설계한다. 복합 판단에는 `references/structural-types-and-runtime-contracts.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -135,6 +135,7 @@ Airbnb는 대규모 TS 전환 분석에서 **포스트모템상 버그의 38%가
 - TS 7(네이티브 Go 포트) 전환기: 2026-06-18 RC 공개 — tsc 호출이 약 10배 빨라질 뿐 문법·타입 규칙 동일(MS 공식). 이 스킬의 내용은 유효, 도구 명령(`tsgo`/별도 패키지 흡수 여부)만 시점 확인. erasableSyntaxOnly 흐름상 enum·namespace 회피(안티패턴 4)는 7 시대에 더 중요해진다.
 
 ## 레퍼런스
+- `references/structural-types-and-runtime-contracts.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/ts_check.py` — TS 소스 냄새 검출기: `: any`/`as any`·이중 단언·enum 선언·무설명 @ts-ignore (표준 라이브러리만, `python scripts/ts_check.py` 데모)
 - `references/type-design.md` — 구별된 유니언 레시피·제네릭 절제 가이드·유틸리티 타입 지도·브랜드 타입

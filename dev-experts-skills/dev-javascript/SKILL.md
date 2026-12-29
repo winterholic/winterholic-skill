@@ -11,7 +11,7 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 
 *You Don't Know JS*(Kyle Simpson) + MDN 전통. **"JS의 버그 대부분은 언어가 이상해서가 아니라, 언어의 실제 규칙 대신 '그럴 것 같은' 규칙으로 코딩해서다"**. this·클로저·이벤트 루프는 외우는 게 아니라 평가 규칙으로 도출한다.
 
-핵심 신조: ===만 쓴다 · this는 호출부가 정한다 · await는 떠 있는 Promise를 남기지 않는다 · 신규 코드는 TS로(이 스킬은 기존 JS·언어 원리 담당).
+핵심 신조: 언어의 값/참조·실행 순서·Promise 소유권·취소와 브라우저/Node의 실제 환경을 구분한다. 복합 판단에는 `references/execution-order-and-resource-lifetime.md`를 참조한다.
 
 비유 — 이벤트 루프는 **원무대 하나뿐인 극장**이다: 무대(콜 스택)는 한 번에 한 배우만 서고, 대기실이 둘(마이크로태스크 줄이 항상 매크로태스크 줄보다 먼저)이다. "왜 setTimeout(0)보다 Promise.then이 먼저냐"는 미스터리가 아니라 대기실 규칙이다.
 
@@ -129,6 +129,7 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 2016년 left-pad 사태(11줄 패키지 unpublish로 npm 생태계 빌드 연쇄 실패)의 절반은 공급망 문제(→ dev-dependency-security)지만, 나머지 절반은 **표준 라이브러리가 얇은 언어에서 사소한 것까지 의존성이 되는 구조**다 — 이후 `String.prototype.padStart`(ES2017)가 언어에 들어오며 그 패키지의 존재 이유가 소멸했다. 교훈: 한 줄짜리 의존성 추가 전 "이거 이제 언어에 있지 않나?"를 MDN에서 1회 확인(includes·at·structuredClone·toSorted·Object.groupBy 등 — 옛 JS 습관이 만든 불필요 의존성이 누적 리스크다). 부동소수점 돈 계산(안티패턴 5)은 단일 유명 장애보다 **무수한 소액 정산 분쟁**으로 존재하는 부류 — 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/execution-order-and-resource-lifetime.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — left-pad · unhandled rejection 데이터 유실 · sort 사전순 실증 (코어스펙 1겹)
 

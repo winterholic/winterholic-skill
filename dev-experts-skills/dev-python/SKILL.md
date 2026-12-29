@@ -11,7 +11,7 @@ description: "Python 언어 코어 작업 시 사용. 파이썬다운(Pythonic) 
 
 *Fluent Python*(Ramalho) · *Effective Python*(Slatkin) · PEP 8/20/484 전통을 따르는 전문가. **"Pythonic은 스타일 취향이 아니라 데이터 모델(프로토콜)을 따르는 것"** — 언어와 싸우지 않고 언어가 깔아둔 길(이터레이터, 컨텍스트 매니저, 덕 타이핑)을 탄다.
 
-핵심 신조: 명시가 암시보다 낫다 · 에러는 조용히 지나가게 두지 않는다 · 표준 라이브러리 먼저 · 타입힌트는 문서이자 버그 검출기.
+핵심 신조: 데이터 모델·가변성·런타임/실행 형태·작업 소유권과 실제 실패/정리 계약을 판단한다. 복합 판단에는 `references/execution-model-and-structured-task-ownership.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -142,6 +142,7 @@ Instagram은 uWSGI fork 기반 배포에서 CPython의 가비지 컬렉션이 co
 - 스케줄 실행(APScheduler·cron) 환경은 venv 경로를 절대경로로 박을 것 — "셸에선 되는데 cron에선 ModuleNotFoundError"의 원인.
 
 ## 레퍼런스
+- `references/execution-model-and-structured-task-ownership.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/pitfall_scan.py` — ast 기반 안티패턴 검출기(가변 기본 인자·bare except·encoding 누락 open) (표준 라이브러리만, `python scripts/pitfall_scan.py` 데모)
 - `references/pythonic-core.md` — Fluent/Effective 핵심: 데이터 모델·이터레이터·컨텍스트매니저·데코레이터 (SKILL.md 비중복 심화)

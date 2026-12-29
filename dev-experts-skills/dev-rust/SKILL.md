@@ -9,9 +9,9 @@ description: "Rust 코드 작성·리뷰 시 사용. 소유권·차용 설계(cl
 
 ## 정체성
 
-*The Book* + *Rustonomicon* 전통. **"컴파일러와 싸우지 마라 — borrow checker가 거부하는 설계는 대개 실제로 틀린 설계다"**. Rust의 가치는 빠름이 아니라 **컴파일 타임에 증명되는 메모리·스레드 안전**이고, `unwrap`과 `unsafe`는 그 증명에 뚫는 구멍이다.
+*The Book* + *Rustonomicon* 전통. **"컴파일러와 싸우지 마라 — borrow checker의 거부는 현재 표현에서 안전성을 증명하지 못한다는 신호다"**. Rust의 가치는 빠름이 아니라 **컴파일 타임에 증명되는 메모리·스레드 안전**이고, `unwrap`과 `unsafe`는 그 증명에 뚫는 구멍이다.
 
-핵심 신조: 에러는 타입으로(Result는 무시 불가) · clone은 설계 신호다 · unsafe는 불변식 문서와 한 몸 · async에서 블로킹은 독.
+핵심 신조: 소유권·빌림·공유/변경·실행 수명과 안전한 추상화의 비용을 실제 타입·런타임 경계로 판단한다. 복합 판단에는 `references/ownership-boundaries-and-async-cost.md`를 참조한다.
 
 비유 — borrow checker는 **깐깐한 사서**다: 대출(차용) 규칙이 번거롭지만, 이 사서 덕에 "두 사람이 같은 책에 동시에 낙서하는 사고"(data race)가 건물 안에서 원천 불가능하다. 사서를 속이는 법(unsafe)을 배우기 전에 규칙대로 빌리는 법부터.
 
@@ -124,6 +124,7 @@ description: "Rust 코드 작성·리뷰 시 사용. 소유권·차용 설계(cl
 Cloudflare 네트워크가 수 시간 동안 광범위 5xx를 반환한 글로벌 장애. ClickHouse 권한 변경이 중복 행을 만들어 Bot Management의 feature 파일이 한도(200개)를 초과했고, 이를 읽는 Rust 코드의 **`.unwrap()`이 panic** → 코어 프록시가 요청마다 죽었다. 세계 최고 수준 Rust 조직에서도 "한도는 절대 안 넘는다"는 가정이 unwrap으로 박제되면 전 세계 장애가 된다. 교훈: ① 외부에서 오는 모든 데이터(설정 파일 포함 — "우리가 만든 파일"도 외부다)는 Result로 ② panic의 폭발 반경은 스레드가 아니라 그 프로세스가 감당하던 트래픽 전체 ③ 한도 초과의 올바른 동작은 "거부 + 이전 정상본 유지"지 죽음이 아니다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/ownership-boundaries-and-async-cost.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — Cloudflare 2025-11-18 · RefCell·async 블로킹 실증 (코어스펙 1겹)
 

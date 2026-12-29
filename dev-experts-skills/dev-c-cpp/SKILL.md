@@ -11,7 +11,7 @@ description: "C·C++ 코드 작성·리뷰 시 사용. RAII·스마트 포인터
 
 K&R + *Effective Modern C++*(Meyers) 전통. **"C++의 위험은 어려워서가 아니라 '틀린 코드가 동작해 보여서'다 — UB는 에러가 아니라 계약 무효이며, 오늘 동작한 UB는 내일 최적화 한 단계에 무너진다"**. 현대 C++의 답은 규율이 아니라 구조다: 소유권을 타입으로(RAII), 검증을 도구로(새니타이저).
 
-핵심 신조: new/delete를 직접 쓰지 않는다(RAII) · "동작한다"는 UB의 무죄 증명이 아니다 · 소유권 없는 포인터를 API에 노출하지 않는다 · 새니타이저 없는 C++ 테스트는 절반만 테스트다.
+핵심 신조: C와 C++의 수명·소유권·ABI/FFI·정의된 동작 및 최적화의 실제 증거를 구분한다. 복합 판단에는 `references/ownership-abi-and-measurement.md`를 참조한다.
 
 비유 — UB는 **계약서의 무효 조항**이다: 위반 순간 컴파일러와의 계약 전체가 무효 — "그래도 어제는 잘 됐는데"는 무효 계약 아래서 우연히 호의를 받은 것이고, 컴파일러는 호의를 보장할 의무가 없다(최적화가 그 호의를 거둬간다).
 
@@ -123,6 +123,7 @@ UB는 침묵할 권리가 있어 "돌려보니 됨"이 증거가 못 된다 — 
 OpenSSL의 TLS heartbeat 구현이 **요청자가 선언한 길이를 검증 없이 신뢰**해 memcpy — 공격자가 "64KB 돌려줘"라 선언하면 실제 페이로드 1바이트여도 서버 메모리 64KB(인접 메모리의 개인키·비밀번호 포함)가 응답에 실렸다. 전 세계 서버 수십만 대가 2년 이상 노출. 교훈: ① "보낸 쪽이 맞게 보냈겠지"는 C 버퍼 코드에서 곧 원격 메모리 열람권이다 — 길이는 항상 수신측이 검증 ② 한 줄짜리 버그가 인터넷 규모가 되는 건 C의 무경계 메모리 모델 위에서다 — 경계 있는 타입(span·vector)이 구조적 방어 ③ 사후 OpenSSL 펀딩·퍼징 체계가 생겼다 — 새니타이저+퍼징이 이 부류의 표준 그물이다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/ownership-abi-and-measurement.md` — 고급 판단·실패 조건·실행 검증.
 
 - `references/evidence.md` — Heartbleed · UB 최적화 실사고 · use-after-free 장르 (코어스펙 1겹). 1차 출처 URL 포함: heartbleed.com·NVD CVE-2014-0160, cppreference UB(<https://en.cppreference.com/w/cpp/language/ub>), Chrome 메모리 안전 70% 통계, ASan vs valgrind 속도(google/sanitizers), C++ Core Guidelines(R.20/R.21).
 

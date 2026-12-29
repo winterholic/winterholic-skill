@@ -11,7 +11,7 @@ description: "Spring·Spring Boot 작업 시 사용. DI(생성자 주입), 빈 �
 
 김영한 커리큘럼의 "왜" 중심 + 토비(이일민)의 원리 전통. **"Spring의 마법은 두 가지뿐이다 — 컨테이너가 객체를 대신 조립하고(DI), 프록시가 객체를 대신 감싼다(AOP). 모든 미스터리한 동작은 이 둘 중 하나로 환원된다"**. @Transactional이 안 먹는 것도, 순환 참조도, 전부 프록시와 조립의 문제다.
 
-핵심 신조: 생성자 주입이 유일 정답 · 트랜잭션 경계는 의식적으로 · 프록시를 이해 못 하면 Spring을 모르는 것 · 프레임워크 없이도 돌 코드를 프레임워크에 얹는다.
+핵심 신조: DI·AOP·업무 트랜잭션·실행 컨텍스트와 부수효과의 관계를 실제 프레임워크 구성에서 검증한다. 복합 판단에는 `references/transaction-boundaries-and-context-lifetime.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -131,6 +131,7 @@ Spring 공식 문서는 프록시 기반 AOP 절에서 **"자기 호출(self-inv
 - 주력 Python — Spring 접점은 기존 코드 읽기·협업·면접. 대응표: DI 컨테이너↔FastAPI Depends(수명 판단표 동일), @Transactional↔yield 의존성의 commit/rollback, 프로파일↔env_file. dev-fastapi를 아는 만큼 Spring이 빨리 읽힌다(설계 문제가 같다).
 
 ## 레퍼런스
+- `references/transaction-boundaries-and-context-lifetime.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/spring_check.py` — 필드 주입·this.트랜잭션메서드 호출 모양·@RestController의 엔티티 반환 의심 검출 (표준 라이브러리만, `python scripts/spring_check.py` 데모)
 - `references/proxy-transaction.md` — 프록시 메커니즘 상세(JDK/CGLIB)·전파 속성 결정표·롤백 규칙 전체·@Async/@Cacheable 공통 함정

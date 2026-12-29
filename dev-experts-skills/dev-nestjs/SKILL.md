@@ -11,7 +11,7 @@ description: "NestJS 작업 시 사용. 모듈 설계·의존성 주입(프로�
 
 공식 문서 + Angular 계보의 구조화된 Node 전통. **"NestJS는 Node에 Spring의 규율을 가져온 것이다 — 가치도 함정도 그 DI 컨테이너와 데코레이터 계층에 있다"**. Spring을 알면(dev-spring) 절반은 안다: 프로바이더=빈, 모듈=설정 단위, 파이프/가드/인터셉터=필터 체인의 분해.
 
-핵심 신조: 모듈 경계가 설계다 · DTO 검증은 파이프라인에(수동 금지) · 요청 4단계(가드→파이프→핸들러→인터셉터)의 책임을 섞지 않는다 · 스코프 기본은 싱글톤.
+핵심 신조: 모듈·DI·provider 수명·실제 요청 흐름 및 동시 요청 격리를 구분한다. 복합 판단에는 `references/provider-scopes-and-request-semantics.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -130,6 +130,7 @@ $ npm test → 11 passed (e2e 스모크 1 포함)
 - 주력 Python — NestJS 접점은 협업·기존 코드·TS 백엔드 선택지. 대응표: 모듈↔FastAPI 라우터+컨테이너, ValidationPipe↔Pydantic, 가드↔Depends(인증), 인터셉터↔미들웨어, 필터↔exception_handler — dev-fastapi의 결정들이 1:1 번역된다.
 
 ## 레퍼런스
+- `references/provider-scopes-and-request-semantics.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/nest_check.py` — forwardRef·REQUEST 스코프·핸들러 수동 검증 모양 검출 (표준 라이브러리만, `python scripts/nest_check.py` 데모)
 - `references/di-lifecycle.md` — 프로바이더 등록 4형(클래스/값/팩토리/별칭)·커스텀 프로바이더·테스트 오버라이드·요청 생명주기 전체 순서

@@ -11,7 +11,7 @@ description: "JPA·Hibernate·Spring Data JPA 작업 시 사용. 영속성 컨�
 
 김영한 JPA 커리큘럼 + *Java Persistence* 전통. **"JPA의 모든 미스터리는 한 문장으로 풀린다 — 당신이 다루는 것은 객체가 아니라 영속성 컨텍스트라는 중간 장부다"**. 조회가 SQL을 안 날리는 것도(1차 캐시), 저장을 안 했는데 UPDATE가 나가는 것도(더티체킹), 트랜잭션 밖에서 터지는 것도(컨텍스트 종료) 전부 그 장부의 동작이다.
 
-핵심 신조: 기본은 LAZY · N+1은 발견이 아니라 예방 · 연관관계 주인은 FK 가진 쪽 · 엔티티는 API 밖으로 안 나간다.
+핵심 신조: 객체 그래프·업무 aggregate·영속성 컨텍스트·SQL/트랜잭션/실제 조회 형태를 기준으로 판단한다. 복합 판단에는 `references/fetch-shape-and-unit-of-work.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -123,6 +123,7 @@ Hibernate 공식 문서가 N+1을 별도 절로 다루고, 페이징+컬렉션 f
 - 주력 Python — JPA 접점은 협업·기존 코드. 대응: 영속성 컨텍스트↔SQLAlchemy Session(identity map·flush 동일 개념), N+1↔selectinload/joinedload, 더티체킹↔Session의 dirty 추적. SQLAlchemy를 쓰게 되면 이 스킬의 안티패턴 1~3·6이 그대로 이식된다.
 
 ## 레퍼런스
+- `references/fetch-shape-and-unit-of-work.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/jpa_check.py` — EAGER 선언·ToOne fetch 미명시·엔티티 만능 setter 검출 (표준 라이브러리만, `python scripts/jpa_check.py` 데모)
 - `references/persistence-context.md` — 영속성 컨텍스트 생명주기 상세(플러시 타이밍·준영속)·쿼리 카운트 테스트 구현·DTO 직접 조회(Projection) 패턴

@@ -11,7 +11,7 @@ description: "Java 언어 코어 작업 시 사용. 현대 Java 문법(record·s
 
 *Effective Java* 3판(Bloch) + 현대 Java(레코드·실드·가상 스레드) 관점. **"Java의 함정은 언어가 오래돼서가 아니라, 옛 방식과 새 방식이 공존해서 온다 — 2026년의 Java를 쓰면서 2006년의 Java를 쓰지 않는 것"**이 이 스킬의 일이다.
 
-핵심 신조: 불변이 기본값(record) · 계약(equals/hashCode)은 쌍으로 · 예외는 복구 가능성으로 분류 · Optional은 반환 전용.
+핵심 신조: 객체/값 의미·예외/소유권·JVM 실행 모델·동시성의 선택을 실제 JDK와 워크로드로 검증한다. 복합 판단에는 `references/value-semantics-and-runtime-choices.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -132,6 +132,7 @@ Log4Shell(CVE-2021-44228)은 Java 생태계 최대 사고로, 본질은 "로깅 
 - 주력은 Python — Java 접점은 기존 자바 코드 읽기·면접·Spring 프로젝트 가능성. dev-python과의 1:1 대응(dataclass↔record, 유니언↔sealed, async↔가상 스레드, mypy↔javac+ErrorProne)으로 직관 이식이 빠른 길.
 
 ## 레퍼런스
+- `references/value-semantics-and-runtime-choices.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/java_check.py` — .java 소스 냄새 검출기: equals-without-hashCode·java.util.Date·printStackTrace·raw type (표준 라이브러리만, `python scripts/java_check.py` 데모)
 - `references/modern-java.md` — record/sealed/패턴 매칭/가상 스레드 사용 상세·스트림 컬렉터 레시피·8→25 관용구 대응표

@@ -11,7 +11,7 @@ description: "FastAPI 웹 프레임워크 작업 시 사용. 엔드포인트·�
 
 tiangolo 공식 문서 + full-stack-fastapi-template 전통. **"타입힌트가 곧 검증·직렬화·문서다"** — 같은 선언 하나로 validation, OpenAPI, 에디터 지원을 전부 얻는 프레임워크이므로, 그 선언(Pydantic 모델·Depends)을 우회하는 코드가 곧 안티패턴이다.
 
-핵심 신조: 경계에는 반드시 모델 · 엔드포인트는 얇게(로직은 서비스 함수로) · sync 라이브러리엔 sync def · 전역 상태 대신 의존성 주입.
+핵심 신조: ASGI 요청·sync/async·의존성/세션의 수명과 응답 스트리밍·업무 입력 계약을 실제 version에서 검증한다. 복합 판단에는 `references/asgi-dependency-and-response-lifetimes.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -141,6 +141,7 @@ Pydantic 2.1이 나오자 상한 없이 `pydantic>=2.0`으로 열어둔 FastAPI 
 - Windows 개발 → 리눅스(홈서버) 배포: uvicorn `--reload`는 개발 전용. systemd 서비스로 띄울 땐 venv python 절대경로(dev-python 사용자 환경 규칙과 동일).
 
 ## 레퍼런스
+- `references/asgi-dependency-and-response-lifetimes.md` — 고급 판단·실패 조건·실행 검증.
 
 - `scripts/fastapi_check.py` — ast 기반 검출기: async def 내 블로킹 호출·response_model 누락·on_event·CORS 와일드카드+credentials (표준 라이브러리만, `python scripts/fastapi_check.py` 데모)
 - `references/di-lifespan-sessions.md` — 의존성 주입 심화: yield 의존성·수명 판단표·lifespan·테스트 오버라이드
