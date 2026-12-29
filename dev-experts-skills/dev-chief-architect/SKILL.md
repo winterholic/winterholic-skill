@@ -138,6 +138,7 @@ description: "개발 전문가 스킬군의 수석 아키텍트 라우터. 스�
 > 근거: Knight Capital Group SEC Form 8-K (2012) — 발행사 본인의 공시로 손실 규모·자본확충의 1차 출처. https://www.sec.gov/Archives/edgar/data/0001060749/000119312512332176/d391111dex991.htm
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 원전의 적용 범위, 기술적 반례, 측정·정합 계약 및 재현 예제.
 - `references/routing-by-decision-and-evidence.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `evals/routing-cases.json` — 기계 검증 가능한 라우팅 회귀 픽스처의 SSOT. Markdown 표는 설명용이며 새 실패는 JSON에 append한다.

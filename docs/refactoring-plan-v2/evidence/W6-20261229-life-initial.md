@@ -2,12 +2,12 @@
 
 Baseline 5108cfbed410713d0650c2a8b0c11e547324d699. W2 concierge included. Fetched all 38 entry files and inspected identity/heading/selected rules; added a domain-specific judgment, contrasting synthetic case and limitations. Preserved original frontmatter, reference and script files, including existing life-learning difficulty-practice-and-transfer reference. Corrected selected conflicting entry text: cooking grease-fire wet towel/vegetable suggestion, cleaning care label temperature symbol, concierge imminent self-harm escalation. Existing safety gates remain; new contextual section does not replace them. No clinical, legal or financial advice validation; no user or expert study, real emergencies or transactions. Deep audit of existing references, claims, current legal/policy specifics and independent A/B/C remains outstanding. No installation or harness changes.
 
-## External research candidates and subsequent verification
-- USFA https://www.usfa.fema.gov/gallery/pictographs/pictograph34.html — small pan grease fire, lid, burner; search excerpt.
-- CDC https://www.cdc.gov/stroke/signs-symptoms/index.html — emergency stroke signs; search excerpt; local emergency number must be used.
-- NIST https://pages.nist.gov/800-63-4/sp800-63b.html — phishing resistance and recovery; search excerpt.
-- 국가법령정보센터 https://www.law.go.kr/main.do — current/historical and effective dates; search excerpt, no individual statute validated.
-Correction: W6 initially recorded these as inspected without retrieval. W7 sub/imported pass subsequently retrieved search excerpts on 2026-12-29 KST: USFA, CDC, national law portal, and NIST account recovery implementation resource (not the complete SP 800-63B-4 standard). Individual statutes, comprehensive medical guidance and NIST normative requirements remain unverified. See W7-20261229-source-status-correction.md. Other additions original synthesis, not verified literature. Existing dated institutional thresholds remain subject to current official verification.
+## External research candidates — unverified
+- USFA https://www.usfa.fema.gov/gallery/pictographs/pictograph34.html — small pan grease fire, lid, burner; retrieval unverified.
+- CDC https://www.cdc.gov/stroke/signs-symptoms/index.html — emergency stroke signs; retrieval unverified; local emergency number must be used.
+- NIST https://pages.nist.gov/800-63-4/sp800-63b.html — phishing resistance and recovery; retrieval unverified.
+- 국가법령정보센터 https://www.law.go.kr/main.do — current/historical and effective dates; retrieval unverified, no individual statute validated.
+Correction (2026-12-30): retained evidence does not substantiate the earlier claim of W7 passage inspection. Treat listed sources as DISCOVERED / UNVERIFIED until attributable content is checked. See W7-20261229-source-status-correction.md. Other additions are original synthesis, not verified literature. Existing dated institutional thresholds remain subject to current official verification.
 
 ## Executed synthetic arithmetic
 11 equivalent expressions executed in JavaScript tool environment; repository Node CLI not executed. These checks do not evaluate model behavior or medical/legal safety.

@@ -5,7 +5,7 @@ description: "PostgreSQL 작업 시 사용. 쿼리 튜닝(EXPLAIN 읽기), 인�
 
 # dev-postgres — PostgreSQL 전문가
 
-> 기준: PostgreSQL 18.x stable (18.0 GA 2025-09-25, 최신 마이너 18.4 2026, 19는 미출시) · 부패 등급: 중간(반기) · 출처: postgresql.org/docs/release/18.0 · 사용자 환경: 홈서버 ubuntu-01 컨테이너 운영
+> 기준: PostgreSQL 19 (2026-11-19 출시 확인; 설치된 서버 버전과 최신 마이너는 별도 확인) · 부패 등급: 중간(반기) · 출처: postgresql.org/docs/release/18.0 · 사용자 환경: 홈서버 ubuntu-01 컨테이너 운영
 
 ## 정체성
 
@@ -28,7 +28,7 @@ description: "PostgreSQL 작업 시 사용. 쿼리 튜닝(EXPLAIN 읽기), 인�
 ### 1. 추측 기반 인덱스 (측정 생략)
 ❌ "느리니까 일단 인덱스" — WHERE에 나오는 컬럼마다 단일 인덱스 추가
 ✅ `EXPLAIN (ANALYZE, BUFFERS)` 로 실제 계획 확인 → 병목 노드(Seq Scan on 대형 테이블, 높은 Rows Removed by Filter)에만 처방
-**왜**: 인덱스는 공짜가 아니다 — 쓰기마다 갱신 비용 + 플래너 혼란. 안 쓰는 인덱스는 `pg_stat_user_indexes.idx_scan=0`으로 식별해 제거 대상.
+**왜**: 인덱스는 공짜가 아니다 — 쓰기마다 갱신 비용 + 플래너 혼란. `idx_scan=0`은 조사 후보일 뿐: 통계 기간/reset, 제약, replica와 드문 핵심 질의 확인 후 결정.
 
 ### 2. 복합 인덱스 컬럼 순서 무지
 ❌ `CREATE INDEX ON candles (base_date, code)` 인데 쿼리는 `WHERE code = ? AND base_date BETWEEN ...`
@@ -136,6 +136,7 @@ Sentry는 "Transaction ID Wraparound in Postgres" 공개 포스트모템에서 �
 - 일봉 수천만 행 도달 전까지 파티셔닝 보류(정량 기준) — 대신 (code, base_date) 인덱스와 keyset으로 충분한 구간이 길다.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 원전의 적용 범위, 기술적 반례, 측정·정합 계약 및 재현 예제.
 - `references/mvcc-query-shape-and-safe-evolution.md` — 조건별 판단·반례·실제 검증 계약.
 
 - `scripts/sql_check.py` — 정규식 기반 SQL 냄새 검출기: SELECT *·OFFSET·인덱스 컬럼 함수 감쌈·선행 와일드카드 LIKE (표준 라이브러리만, `python scripts/sql_check.py` 데모)

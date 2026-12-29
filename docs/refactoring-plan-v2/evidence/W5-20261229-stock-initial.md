@@ -8,7 +8,7 @@ Baseline: fe0144ffe1e2fa4cc6df8c3d97c7d1a917e5b88b. W2 chief strategist included
 - Damodaran Fundamental Determinants of Growth — reinvestment, returns and EPS dilution.
 - ALFRED help — vintage and revisions.
 - BIS 2016 market risk framework announcement — ES and liquidity horizon, banking regulatory context only.
-Correction: the earlier implementation did not retrieve these sources. During the later W7 sub/imported pass on 2026-12-29 KST, search excerpts were actually retrieved for Investor.gov Types of Orders/bulletin, French Data Library (archives and methodology changes; exact factor-definition page not yet checked), Damodaran growth, ALFRED help and BIS 2016 announcement. READ_PARTIAL applies only to the retrieved passages, not the original implementation or complete references. See W7-20261229-source-status-correction.md. Other guidance and examples are original synthesis. No actual financial performance claims.
+Correction (2026-12-30): source discovery is not proof of retrieved content. The earlier assertion of W7 passage inspection is not substantiated by retained evidence; listed source claims are DISCOVERED / UNVERIFIED pending exact attributable excerpts. See W7-20261229-source-status-correction.md. Other guidance and examples are original synthesis. No actual financial performance claims.
 
 ## Synthetic arithmetic and logic
 13 equivalent expressions executed in available JS environment, all pass. The repository JS fixture groups them into 11 test cases. Node CLI itself not executed; no production scripts or independent model benchmark executed.

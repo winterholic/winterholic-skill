@@ -5,7 +5,7 @@ description: "성능 문제 진단·최적화 시 사용(스택 불문 방법론
 
 # dev-performance — 성능 방법론 전문가
 
-> 기준: 방법론(스택 불문) + Brendan Gregg *Systems Performance* 2판(2020, 현행 최신 — 3판 미출시) · 부패 등급: 느림(연 1회) · 출처: brendangregg.com
+> 기준: 방법론(스택 불문) + Brendan Gregg *Systems Performance* 2판(2020; 최신 판 여부 별도 확인) · 부패 등급: 느림(연 1회) · 출처: brendangregg.com
 
 ## 정체성
 
@@ -29,7 +29,7 @@ Brendan Gregg(*Systems Performance*·USE Method) 전통. **"측정 없는 최적
 ### 1. 추측 → 수술
 ❌ "아마 DB겠지" 하며 캐시부터 / "루프가 느릴 거야" 하며 코드 골프
 ✅ 고정 순서: **재현 → 프로파일(플레임그래프·EXPLAIN·트레이싱) → 최대 기여 지점 확인 → 그곳만 수정 → 재측정**. 프로파일 없이 코드를 만지지 않는다
-**왜**: 개발자의 병목 직감 적중률은 낮다는 게 반복 실증된 사실이다(GTA V 사례 — 수년간 방치된 로딩이 JSON 파싱이었다, evidence). 추측 수술은 코드만 복잡하게 하고 문제는 그대로인 최악의 결과를 낳는다.
+**왜**: 병목의 직감은 실제 관측으로 확인해야 한다(GTA V 사례 — 수년간 방치된 로딩이 JSON 파싱이었다, evidence). 추측 수술은 코드만 복잡하게 하고 문제는 그대로인 최악의 결과를 낳는다.
 
 ### 2. 평균 신앙
 ❌ "평균 응답 80ms니까 빠르네" — p99가 4초인 건 안 보임
@@ -130,6 +130,7 @@ Brendan Gregg(*Systems Performance*·USE Method) 전통. **"측정 없는 최적
 출시 7년간 악명 높던 GTA Online 로딩 ~6분을 익명 개발자(t0st)가 디스어셈블·프로파일링으로 진단 — 원인은 ① 10MB JSON을 sscanf로 파싱하는데 sscanf가 호출마다 strlen 수행(O(n²)) ② 중복 검사를 배열 선형 탐색으로(O(n²)). 수정 PoC로 **로딩 70% 단축**, R*가 공식 패치 + 포상. 교훈: ① 수백억 매출 게임도 프로파일 한 번이면 보였을 병목을 7년 방치 — "측정 안 하면 그 회사도 모른다" ② 병목은 화려한 곳이 아니라 시시한 곳(JSON 파싱)에 있었다 — 직감 무용의 실증 ③ O(n²)는 데이터가 자라기 전엔 침묵한다(출시 초 아이템 수백 개 → 수만 개). 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 원전의 적용 범위, 기술적 반례, 측정·정합 계약 및 재현 예제.
 - `references/measurement-contract-and-quality-parity.md` — 고급 판단·조건·실물과 검증의 범위.
 
 - `references/evidence.md` — GTA V 로딩 · 테일 레이턴시 · 마이크로벤치 무효 측정 (코어스펙 1겹)

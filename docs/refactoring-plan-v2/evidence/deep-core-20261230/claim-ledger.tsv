@@ -1,0 +1,10 @@
+claim_id	question_id	source_ids	exact_locator	statement	claim_type	applicability	uncertainty	decision_impact	verification_status
+C01	Q01,Q02	S01	Pitfalls of QPS	Request resource costs vary; QPS alone can be misleading	fact	service load	measure actual cost distribution	resource budget	SUPPORTED_WITHIN_READ_SCOPE
+C02	Q03	S02	Retries/Jitter	Independent retries may multiply load; side-effect retries need suitable idempotency	fact	AWS guidance, redirected excerpt	actual retry semantics and remote contract vary	budget and operation scope	SUPPORTED_WITHIN_READ_SCOPE
+C03	Q04	S03	§5.5.1	CHECK can pass NULL; cross-row CHECK is not a maintained invariant	fact	PostgreSQL 19	SQLite tests not PG proof	choose constraints and transactions	SUPPORTED_WITHIN_READ_SCOPE
+C04	Q05	S04	Requirement 2/3	Go defines happens-before and DRF-SC; logical invariants require further design	fact+interpretation	Go memory model; Python logical example separate	no Go execution	guard entire invariant	SUPPORTED_WITHIN_READ_SCOPE
+C05	Q06	S05	Summary and low utilization	Long interval average can hide saturation	fact	resource performance methodology	no real service measurement	measure queue and errors	SUPPORTED_WITHIN_READ_SCOPE
+C06	Q07	S06	When and when not	Prefer appropriate simplicity; agentic complexity adds cost/latency	recommendation	2024 article, updated tooling caveat	no current model or evaluation run	task-specific selection	SUPPORTED_WITHIN_READ_SCOPE
+C07	Q08	S07	Release date	PG19 released 2026-11-19	fact	official release 19	minor version not checked	correct stale header	SUPPORTED_WITHIN_READ_SCOPE
+C08	Q08	S08	§13.2.3	Repeatable Read may admit serialization anomalies; Serializable can abort	fact	PostgreSQL 19	no actual server run	whole-transaction retry and external effects	SUPPORTED_WITHIN_READ_SCOPE
+C09	Q08	S09	§14.1.2	Per-loop/per-worker average rows and time need appropriate interpretation	fact	PostgreSQL 19	parallel time sum not elapsed	read plan with loops and wall time	SUPPORTED_WITHIN_READ_SCOPE

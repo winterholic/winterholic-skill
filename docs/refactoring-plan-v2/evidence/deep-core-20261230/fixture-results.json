@@ -1,0 +1,125 @@
+{
+  "execution": "Actual local Python 3.13.5 / SQLite 3.46.1, one run, exit 0",
+  "local_fixture_sha256": "f80a3955a112e9a257816421088b9438bb1712cae0ff8b6aa22e104ce2e64a7f",
+  "results": [
+    {
+      "name": "capacity_mix",
+      "actual": 3.8,
+      "expected": 3.8,
+      "passed": true
+    },
+    {
+      "name": "capacity_mix_shift",
+      "actual": 18.2,
+      "expected": 18.2,
+      "passed": true
+    },
+    {
+      "name": "retry_amplification",
+      "actual": 243,
+      "expected": 243,
+      "passed": true
+    },
+    {
+      "name": "single_retry_owner",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "check_allows_null",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "unique_grain",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "not_null",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "check_negative",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "foreign_key",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "revision_retained",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "split_check_act_fails",
+      "actual": [
+        2,
+        -1
+      ],
+      "expected": [
+        2,
+        -1
+      ],
+      "passed": true
+    },
+    {
+      "name": "whole_invariant_lock",
+      "actual": [
+        1,
+        0
+      ],
+      "expected": [
+        1,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "name": "duplicate_permutations",
+      "actual": [
+        7
+      ],
+      "expected": [
+        7
+      ],
+      "passed": true
+    },
+    {
+      "name": "idempotency_payload_conflict",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "fast_failure_not_speed_win",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "critical_slice_regression",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "successful_latency_separate",
+      "actual": 50,
+      "expected": 50,
+      "passed": true
+    }
+  ],
+  "limitations": "No PostgreSQL, network, load, model, or independent evaluator."
+}

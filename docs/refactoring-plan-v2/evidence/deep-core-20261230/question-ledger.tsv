@@ -1,0 +1,9 @@
+question_id	skill	question	source_ids	decision	next_action
+Q01	chief-architect	What are the decision boundaries for mixed workload failures?	S01,S02	invariants and evidence determine expert scope	full legacy audit and real target evaluation pending
+Q02	system-design	Why is QPS insufficient for capacity?	S01	resource demand and measured change thresholds	full legacy audit and real target evaluation pending
+Q03	distributed-systems	How can retries worsen overload and when is retry safe?	S02	single retry owner, idempotency, bounded retry	full legacy audit and real target evaluation pending
+Q04	database-modeling	What does CHECK actually guarantee?	S03	NULL and cross-row restrictions	full legacy audit and real target evaluation pending
+Q05	concurrency	How is data race freedom different from invariant safety?	S04	synchronization and protected logical operation	full legacy audit and real target evaluation pending
+Q06	performance	What does average utilization hide?	S05	saturation and errors, short interval	full legacy audit and real target evaluation pending
+Q07	llm-engineering	When does agentic complexity pay for itself?	S06	task evaluation vs cost and latency	full legacy audit and real target evaluation pending
+Q08	postgres	What is current major and what are isolation/EXPLAIN semantics?	S07,S08,S09	versioned diagnosis and transaction retries	full legacy audit and real target evaluation pending

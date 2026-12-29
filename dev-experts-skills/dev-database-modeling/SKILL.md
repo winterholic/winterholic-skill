@@ -31,7 +31,7 @@ description: "DB 스키마·테이블 설계 시 사용. 정규화·의도적 �
 
 ### 2. 의미 실린 자연키를 PK로
 ❌ 주민번호·이메일·종목코드를 PK로 — 바뀌는 날(개명·재상장·코드 개편) FK 연쇄 갱신 지옥
-✅ PK는 무의미 대리키(bigint identity 또는 UUIDv7류 — 시간순 정렬 가능) + 자연키는 **UNIQUE 제약**으로 별도 보장 — 둘 다 갖는 게 정답
+✅ PK는 무의미 대리키(bigint identity 또는 UUIDv7류 — 시간순 정렬 가능) + 자연키는 **UNIQUE 제약**으로 별도 보장 — 변경 가능한 자연키라면 유용한 선택; 불변이고 적절한 자연키/복합키는 PK로도 검토
 **왜**: 키의 자격은 불변성이다 — 의미가 있는 값은 의미가 바뀔 때 같이 바뀐다. 단, 자연키 UNIQUE를 빼먹으면 중복 실데이터가 생긴다(대리키만 있으면 같은 종목이 두 행) — 대리키 PK + 자연키 UNIQUE 쌍이 완성형.
 
 ### 3. NULL에 의미 싣기 / NULL 회피 매직값
@@ -139,6 +139,7 @@ description: "DB 스키마·테이블 설계 시 사용. 정규화·의도적 �
 - 위 작성 예시가 collector 재설계의 실제 스키마 초안 — dev-data-engineering(층·멱등)·dev-ddd(불변식)·이 스킬(타입·제약)이 한 테이블에서 합류하는 지점이다. 가격을 bigint 원 단위로 두는 것은 KRX 호가 단위가 정수 원이기 때문(해외 주식 확장 시 numeric 재검토 — 확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 원전의 적용 범위, 기술적 반례, 측정·정합 계약 및 재현 예제.
 - `references/grain-invariants-and-compatible-migration.md` — 고급 판단·조건·실패/복구·검증 계약.
 
 - `scripts/schema_check.py` — DDL 냄새 검출기: float/real 금액 의심·timestamp(naive)·FK 없는 _id 컬럼·char(n) (표준 라이브러리만, `python scripts/schema_check.py` 데모)
