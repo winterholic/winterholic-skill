@@ -6,6 +6,12 @@ license: Complete terms in LICENSE.txt
 
 # MCP Server Development Guide
 
+## 맥락별 판단 (v2, 선택적 심화)
+
+툴의 책임을 조회·계획·변경으로 구분한다. 입력 스키마에서 의미·단위·선택 범위·필수값을 명확히 하고, 정상·빈 결과·부분 성공·검증 오류·권한 부족·일시 오류를 기계가 구별할 수 있게 설계한다. 페이지네이션과 결과 크기 상한을 둔다. 변경 도구는 명시적 권한과 중복 방지 정책을 갖춘다.
+
+비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청일 때만 로드하며 기존 책임·검증·권한 계약을 보존한다. 이 절의 안전·사용자 작업 보존 원칙은 상충하는 구형 문구보다 우선한다.
+
 ## Overview
 
 Create MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. The quality of an MCP server is measured by how well it enables LLMs to accomplish real-world tasks.

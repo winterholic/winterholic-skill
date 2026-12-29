@@ -21,6 +21,12 @@ If validation or delivery fails, preserve the last known-good output, report the
 
 ---
 
+## 맥락별 판단 (v2, 선택적 심화)
+
+먼저 독자가 어떤 관계를 알아야 하는지 정한다. 구조·흐름·시간·상태·포함 관계는 다른 시각 문법이 필요하다. 의미가 동일한 관계에 동일한 인코딩을 쓰되 강조는 의도에 따라 선택한다. 모든 노드에 카드를 강제하거나 모든 상자를 제거하지 않는다.
+
+비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청일 때만 로드하며 기존 책임·검증·권한 계약을 보존한다.
+
 ## 0. First-time setup — style guide gate
 
 **Before generating your first diagram in a new project, verify the style guide has been customized.**

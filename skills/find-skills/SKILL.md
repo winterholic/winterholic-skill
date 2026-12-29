@@ -7,6 +7,12 @@ description: Helps users discover and install agent skills when they ask questio
 
 This skill helps you discover and install skills from the open agent skills ecosystem.
 
+## 맥락별 판단 (v2, 선택적 심화)
+
+후보의 원본 저장소·관리자·릴리스 또는 커밋·라이선스·설치 경로·필요 권한·스크립트·외부 호출·기존 기능 중복을 확인한다. 인기도는 후보 탐색 신호일 뿐 신뢰성 증거가 아니다. 검색/검토와 설치/갱신/실행을 분리한다.
+
+비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청일 때만 로드하며 기존 책임·검증·권한 계약을 보존한다.
+
 ## When to Use This Skill
 
 Use this skill when the user:
@@ -27,7 +33,7 @@ The Skills CLI (`npx skills`) is the package manager for the open agent skills e
 - `npx skills find [query]` - Search for skills interactively or by keyword
 - `npx skills add <package>` - Install a skill from GitHub or other sources
 - `npx skills check` - Check for skill updates
-- `npx skills update` - Update all installed skills
+- `npx skills update` - Update installed skills only after user-authorized scope and provenance checks
 
 **Browse skills at:** https://skills.sh/
 
@@ -67,7 +73,7 @@ For example:
 
 **Do not recommend a skill based solely on search results.** Always verify:
 
-1. **Install count** — Prefer skills with 1K+ installs. Be cautious with anything under 100.
+1. **Install count** — Discovery signal only; verify provenance, maintenance, license, and requested permissions separately.
 2. **Source reputation** — Official sources (`vercel-labs`, `anthropics`, `microsoft`) are more trustworthy than unknown authors.
 3. **GitHub stars** — Check the source repository. A skill from a repo with <100 stars should be treated with skepticism.
 
@@ -98,10 +104,10 @@ Learn more: https://skills.sh/vercel-labs/agent-skills/react-best-practices
 If the user wants to proceed, you can install the skill for them:
 
 ```bash
-npx skills add <owner/repo@skill> -g -y
+npx skills add <owner/repo@skill>
 ```
 
-The `-g` flag installs globally (user-level) and `-y` skips confirmation prompts.
+Choose the smallest authorized scope. Do not use global installation or skip interactive confirmation by default.
 
 ## Common Skill Categories
 

@@ -5,6 +5,12 @@ description: Use when implementing any feature or bugfix, before writing impleme
 
 # Test-Driven Development (TDD)
 
+## 맥락별 판단 (v2, 선택적 심화)
+
+TDD를 선택한 작업에서는 구현 전 실패 원인 검증, 최소 수정, 회귀를 사용한다. 테스트의 목표는 공개 행위·불변식·오류 계약이며 내부 구현 순서나 mock 호출 수만 고정하지 않는다. 기존 코드·사용자 WIP를 삭제하지 않고 characterization test로 현재 행위를 먼저 기록할 수 있다.
+
+비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청일 때만 로드하며 기존 책임·검증·권한 계약을 보존한다. 이 절의 안전·사용자 작업 보존 원칙은 상충하는 구형 문구보다 우선한다.
+
 ## Overview
 
 Write the test first. Watch it fail. Write minimal code to pass.
@@ -34,15 +40,7 @@ Thinking "skip TDD just this once"? Stop. That's rationalization.
 NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
 ```
 
-Write code before the test? Delete it. Start over.
-
-**No exceptions:**
-- Don't keep it as "reference"
-- Don't "adapt" it while writing tests
-- Don't look at it
-- Delete means delete
-
-Implement fresh from tests. Period.
+If implementation already exists, preserve existing code and user work. Write a characterization or regression test, verify it fails for the intended behavior, then make a minimal change. Never delete existing work merely to satisfy test-first order.
 
 ## Red-Green-Refactor
 
@@ -262,7 +260,7 @@ Tests-first force edge case discovery before implementing. Tests-after verify yo
 | "Tests after achieve same goals" | Tests-after = "what does this do?" Tests-first = "what should this do?" |
 | "Already manually tested" | Ad-hoc ≠ systematic. No record, can't re-run. |
 | "Deleting X hours is wasteful" | Sunk cost fallacy. Keeping unverified code is technical debt. |
-| "Keep as reference, write tests first" | You'll adapt it. That's testing after. Delete means delete. |
+| Existing implementation | Preserve it; write a characterization or regression test. Report test-after honestly. |
 | "Need to explore first" | Fine. Throw away exploration, start with TDD. |
 | "Test hard = design unclear" | Listen to test. Hard to test = hard to use. |
 | "TDD will slow me down" | TDD faster than debugging. Pragmatic = test-first. |
@@ -281,7 +279,7 @@ Tests-first force edge case discovery before implementing. Tests-after verify yo
 - "Tests after achieve the same purpose"
 - "It's about spirit not ritual"
 - "Keep as reference" or "adapt existing code"
-- "Already spent X hours, deleting is wasteful"
+- A real behavior test is missing; preserve existing work and add a regression check.
 - "TDD is dogmatic, I'm being pragmatic"
 - "This is different because..."
 
@@ -368,4 +366,4 @@ Production code → test exists and failed first
 Otherwise → not TDD
 ```
 
-No exceptions without your human partner's permission.
+Honor the requested/project test strategy. Report deviations and unverified checks; do not block unrelated tasks merely because TDD is not applicable.

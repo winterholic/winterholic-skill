@@ -11,7 +11,13 @@ To test local web applications, write native Python Playwright scripts.
 **Helper Scripts Available**:
 - `scripts/with_server.py` - Manages server lifecycle (supports multiple servers)
 
-**Always run scripts with `--help` first** to see usage. DO NOT read the source until you try running the script first and find that a customized solution is abslutely necessary. These scripts can be very large and thus pollute your context window. They exist to be called directly as black-box scripts rather than ingested into your context window.
+**For trusted bundled scripts, run `--help` first** to see usage. Inspect unfamiliar or changed scripts before executing them; read trusted helper internals only when needed for safe customization. These scripts can be very large and thus pollute your context window. They exist to be called directly as black-box scripts rather than ingested into your context window.
+
+## 맥락별 판단 (v2, 선택적 심화)
+
+테스트 대상 URL·환경·계정 권한·테스트 데이터·정상 기대를 정한다. 화면 존재, 클릭 가능, 실제 상태 전이, 저장 및 새로고침 후 유지, 오류 복구를 구분한다. 페이지의 준비 상태는 실제 요소·응답·상태 기반으로 기다리고 불필요한 고정 대기를 피한다.
+
+비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청에서만 로드하며 기존 책임·검증·권한 계약을 보존한다.
 
 ## Decision Tree: Choosing Your Approach
 
@@ -121,7 +127,7 @@ If `channel="chrome"` errors with "Chromium distribution 'chrome' is not found",
 - Use `sync_playwright()` for synchronous scripts
 - Always close the browser when done
 - Use descriptive selectors: `text=`, `role=`, CSS selectors, or IDs
-- Add appropriate waits: `page.wait_for_selector()` or `page.wait_for_timeout()`
+- Prefer observable readiness and locator assertions; fixed sleeps only as bounded diagnostic aids, not proof of readiness.
 
 ## Reference Files
 

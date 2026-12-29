@@ -5,11 +5,17 @@ description: "WebFetch가 빈 껍데기만 가져오는 JS 렌더링 페이지(S
 
 # web-browse — JS 렌더링 페이지 fetch
 
+## 맥락별 판단 (v2, 선택적 심화)
+
+정적 원문 접근을 먼저 사용하고 JS 렌더가 필요한 허가된 공개/사용자 승인 페이지에만 브라우저를 쓴다. 렌더 완료 여부, 기대 본문 선택자, 빈 상태, 오류, 로그인·접근 제한을 구분한다. 접근 제한이 확인되면 공식 API나 공개 자료, 사용자 제공 내용으로 전환한다.
+
+비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청일 때만 로드하며 기존 책임·검증·권한 계약을 보존한다. 이 절의 안전·사용자 작업 보존 원칙은 상충하는 구형 문구보다 우선한다.
+
 ## 언제 쓰는가
 
 내장 `WebFetch`는 정적 HTML만 가져온다. React/Vue/Svelte/Next(CSR) 같은 SPA는 `<div id="root"></div>`만 받아오고 실제 콘텐츠는 빈 상태로 돌아온다. 이때 이 스킬을 사용해 헤드리스 브라우저로 페이지를 실제 렌더링한 뒤 본문을 추출한다.
 
-**기본 브라우저는 실제 설치된 Google Chrome다 (적극 권장).** `fetch.py`는 `--channel chrome`이 기본값이라 번들 Chromium이 아니라 사용자가 실제로 쓰는 Chrome 바이너리로 렌더링한다. 실제 Chrome은 봇 차단·렌더링 차이가 사용자 환경과 가장 가깝고, 번들 Chromium보다 우회 탐지에 덜 걸린다. Chrome이 설치돼 있지 않으면 자동으로 번들 Chromium으로 폴백한다(stderr에 `[web-browse] channel 'chrome' unavailable; falling back...` 경고). 번들 Chromium을 강제하려면 `--channel chromium`.
+**기본 브라우저는 실제 설치된 Google Chrome다 (적극 권장).** `fetch.py`는 `--channel chrome`이 기본값이라 번들 Chromium이 아니라 사용자가 실제로 쓰는 Chrome 바이너리로 렌더링한다. 실제 Chrome은 사용자 환경의 렌더링 특성과 가까울 수 있다. 접근 통제 또는 봇 차단 우회 용도로 사용하지 않는다. Chrome이 설치돼 있지 않으면 자동으로 번들 Chromium으로 폴백한다(stderr에 `[web-browse] channel 'chrome' unavailable; falling back...` 경고). 번들 Chromium을 강제하려면 `--channel chromium`.
 
 **전형적인 신호:**
 - WebFetch 결과에 본문 텍스트가 거의 없고 `<script>` 태그만 잔뜩 보임
@@ -20,7 +26,7 @@ description: "WebFetch가 빈 껍데기만 가져오는 JS 렌더링 페이지(S
 **쓰지 말아야 할 때:**
 - 정적 HTML/마크다운 문서, GitHub README, MDN 같이 WebFetch로 충분한 경우 (속도 차이가 10배 이상)
 - 검색 결과 자체가 필요할 때 → 내장 `WebSearch` 사용. 그 결과의 링크 본문 추출에만 이 스킬을 합쳐 쓴다.
-- 로그인이 필요한 페이지, Cloudflare/Akamai 챌린지가 떠 있는 페이지 → 한계 있음. 시도는 가능하나 막히면 사용자에게 알리고 다른 방법(공식 API, RSS, 사용자가 직접 복붙) 제안.
+- 로그인이 필요한 페이지, Cloudflare/Akamai 챌린지가 떠 있는 페이지 → 접근 권한 없이는 시도하지 않는다. 제한이 확인되면 사용자에게 알리고 다른 방법(공식 API, RSS, 사용자가 직접 복붙) 제안.
 
 ## 실행 방법
 
