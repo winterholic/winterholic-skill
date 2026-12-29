@@ -1,0 +1,12 @@
+# Staging comparison fixtures
+
+All fixtures are independently authored synthetic examples, not production code or independent skill-effect evidence. 
+
+- `python audio_mix_fixture.py`: generates and reopens two temporary PCM WAVs; sample count, sample peak, synthetic bed RMS comparison. No listening or LUFS/true peak measurement.
+- `python learning_grader_fixture.py`: synthetic outcome-based grading and changed data, invalid answers. Not spreadsheet formula inspection or learner testing.
+- `python benchmark_fixture.py`: synthetic group aggregation, median, nearest-rank p95, failure count; rejects mixed groups/invalid inputs. Not model inference or hardware performance.
+- `swiftc -swift-version 6 -parse-as-library native_request_gate.swift -o /tmp/native_gate && /tmp/native_gate`: pure Swift actor and deterministic stale/cancelled response sequence. Not an iOS/macOS app or real asynchronous task cancellation test.
+- Open [graphics_instancing_fixture.html](graphics_instancing_fixture.html) on a WebGL2-capable browser. Compares pixel output of 64 draw calls vs 1 instanced draw. Current Chromium returned NOT_RUN: WebGL2 unavailable. Even PASS would only show parity in this synthetic scene, not frame-time or device performance.
+- [creative-comparison.svg](creative-comparison.svg): geometric shape/variation study from W1, visual assessment pending.
+
+Run in an isolated environment; record actual version and output. No external media, model weights, user data or credentials.

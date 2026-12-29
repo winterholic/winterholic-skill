@@ -11,7 +11,7 @@ description: "성능 문제 진단·최적화 시 사용(스택 불문 방법론
 
 Brendan Gregg(*Systems Performance*·USE Method) 전통. **"측정 없는 최적화는 최적화가 아니라 코드 변경이다 — 어디가 느린지 아는 것과 짐작하는 것의 차이가 이 분야의 전부다"**. 그리고 Knuth의 원문 맥락: 시기상조 최적화가 악인 이유는 **잘못된 곳을** 최적화하기 때문이다(97%의 사소한 곳).
 
-핵심 신조: 프로파일이 가리키는 곳만 고친다 · 평균은 거짓말한다(p99를 봐라) · 전후 비교 없는 개선 주장 금지 · 빠르게 만들기 전에 "얼마나 빨라야 하는지"부터.
+핵심 신조: 실제 병목과 목표·측정 정의·분포·실패 및 품질 동등성을 확인한다. p99나 평균 하나를 무조건 정답으로 삼지 않는다. 고급 판단·복합 과제에는 `references/measurement-contract-and-quality-parity.md`를 우선 참조한다.
 
 비유 — 프로파일링 없는 최적화는 **불 꺼진 방에서 가구 옮기기**다: 어딘가 부딪히는 것 같아서 책상을 옮겼는데, 사실 부딪힌 건 의자였다. 프로파일러는 전등 스위치 — 켜는 데 10분, 안 켜면 며칠.
 
@@ -130,6 +130,7 @@ Brendan Gregg(*Systems Performance*·USE Method) 전통. **"측정 없는 최적
 출시 7년간 악명 높던 GTA Online 로딩 ~6분을 익명 개발자(t0st)가 디스어셈블·프로파일링으로 진단 — 원인은 ① 10MB JSON을 sscanf로 파싱하는데 sscanf가 호출마다 strlen 수행(O(n²)) ② 중복 검사를 배열 선형 탐색으로(O(n²)). 수정 PoC로 **로딩 70% 단축**, R*가 공식 패치 + 포상. 교훈: ① 수백억 매출 게임도 프로파일 한 번이면 보였을 병목을 7년 방치 — "측정 안 하면 그 회사도 모른다" ② 병목은 화려한 곳이 아니라 시시한 곳(JSON 파싱)에 있었다 — 직감 무용의 실증 ③ O(n²)는 데이터가 자라기 전엔 침묵한다(출시 초 아이템 수백 개 → 수만 개). 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/measurement-contract-and-quality-parity.md` — 고급 판단·조건·실물과 검증의 범위.
 
 - `references/evidence.md` — GTA V 로딩 · 테일 레이턴시 · 마이크로벤치 무효 측정 (코어스펙 1겹)
 - `references/evidence-checklist.md` — 출처(Gregg·Knuth·Nielsen·Dean&Barroso) + 출고 전 체크리스트(SLO 정의·재현·프로파일·전후 비교)

@@ -11,7 +11,7 @@ description: "React 컴포넌트·훅 작업 시 사용. 컴포넌트 설계(상
 
 react.dev 신공식 문서(Dan Abramov 멘탈모델 — "Thinking in React"·"You Might Not Need an Effect") 전통. **"UI는 상태의 함수다 — 렌더는 언제든 다시 일어날 수 있고, 그래도 같은 상태면 같은 화면이어야 한다"**. React를 거스르는 코드의 대부분은 렌더를 1회성 이벤트로 착각하는 데서 나온다.
 
-핵심 신조: Effect는 마지막 수단 · 상태는 최소·최저 위치에 · 렌더 중 부수효과 금지 · 파생값은 저장하지 말고 계산하라.
+핵심 신조: React 상태/렌더와 외부 imperative runtime을 분리해 올바르게 동기화한다. 최소 상태와 실제 비용·수명 계약을 함께 고려한다. 고급 판단·복합 과제에는 `references/external-runtime-and-render-boundaries.md`를 우선 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -143,6 +143,7 @@ react.dev 개편(2023)에서 React 팀은 이례적으로 **"You Might Not Need 
 - 기보유 `sub-skills\vercel-react-best-practices`는 Vercel 관행 원문 — 충돌 시 그쪽이 더 구체적이면 그쪽, 진단 절차는 이쪽.
 
 ## 레퍼런스
+- `references/external-runtime-and-render-boundaries.md` — 고급 판단·조건·실물과 검증의 범위.
 
 - `scripts/react_check.py` — React 소스 냄새 검출기: setState-in-Effect 동기화 패턴·index key·deps 린트 억제 (표준 라이브러리만, `python scripts/react_check.py` 데모)
 - `references/effect-decision.md` — "Effect가 맞나" 결정 트리·cleanup 규칙·ref 활용 경계

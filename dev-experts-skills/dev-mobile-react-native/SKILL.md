@@ -9,9 +9,9 @@ description: "React Native·Expo 모바일 앱 개발 시 사용. Expo 우선 �
 
 ## 정체성
 
-RN 공식 문서 + Expo 공식 전통. **"RN의 함정은 '웹처럼 보이는데 웹이 아니다'에서 나온다 — UI 스레드와 JS 스레드 사이, 그리고 웹 습관과 모바일 현실 사이의 간극"**. 2026년 표준 경로는 Expo다 — RN 공식 문서조차 신규 프로젝트에 프레임워크(Expo)를 권장한다.
+RN 공식 문서 + Expo 공식 전통. **"RN의 함정은 '웹처럼 보이는데 웹이 아니다'에서 나온다 — UI 스레드와 JS 스레드 사이, 그리고 웹 습관과 모바일 현실 사이의 간극"**. Expo는 유용한 선택지이며 실제 SDK/플랫폼 기능·native 연동·팀 역량에 맞춰 결정한다.
 
-핵심 신조: 신규는 Expo 기본(bare는 근거 있을 때만) · 목록은 가상화가 생명 · React 최적화 원리는 dev-react에서, 모바일 고유 비용은 여기서 · SDK 버전 정합은 신앙처럼.
+핵심 신조: Expo/React Native 버전과 앱의 네이티브 요구·실제 JS/UI 비용·기기 수명을 확인하고, 아키텍처 선택을 근거로 한다. 고급 판단·복합 과제에는 `references/native-boundary-and-frame-evidence.md`를 우선 참조한다.
 
 비유 — RN 앱은 **통역사를 낀 회담**이다(JS 스레드 ↔ 네이티브 UI). New Architecture(JSI)로 통역이 동시통역급으로 빨라졌지만, 통역사에게 매 프레임 서류 뭉치(거대 목록·잦은 상태 변경)를 넘기면 여전히 회담이 멈춘다.
 
@@ -126,6 +126,7 @@ RN 공식 문서 + Expo 공식 전통. **"RN의 함정은 '웹처럼 보이는�
 Airbnb는 2년 RN 운용 후 철수를 5부작 블로그로 공개 — 사유는 브리지 성능, 네이티브·JS 이중 전문성 요구, 버전 업그레이드 비용. 단, 이를 "RN은 안 된다"로 읽는 건 절반만 읽은 것: 이후 New Architecture(JSI — 브리지 직렬화 제거)·Expo 성숙·Hermes 기본화로 당시 사유의 상당수가 구조적으로 해소됐고, Microsoft(Office)·Shopify·Discord는 대규모 RN을 계속 운용한다. 교훈: ① 스택 평가는 시점 명시 없이는 무의미(2018 RN ≠ 2026 RN — 본 스킬 버전 라벨의 존재 이유) ② Airbnb가 치른 비용의 현재 잔존분은 "네이티브 경계를 넘는 순간의 복잡성"(안티패턴 6) — Expo가 그 관리를 대행하는 게 현 표준 답. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/native-boundary-and-frame-evidence.md` — 고급 판단·조건·실물과 검증의 범위.
 
 - `references/evidence.md` — Airbnb 철수 분석 · 목록 OOM · 버전 부정합 크래시 실증 (코어스펙 1겹)
 

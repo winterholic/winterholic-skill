@@ -9,9 +9,9 @@ description: "Flutter 모바일 앱 개발 시 사용. 위젯 리빌드 범위 �
 
 ## 정체성
 
-Flutter 공식 문서·성능 가이드 전통. **"Flutter의 60fps는 공짜가 아니다 — 프레임당 16ms 예산 안에서 build가 끝나야 하고, 예산 초과가 곧 jank다"**. 선언형 UI의 함정은 "전부 다시 그려도 된다"는 착각 — 다시 그리는 범위를 좁히는 것이 Flutter 성능 설계의 본체다.
+Flutter 공식 문서·성능 가이드 전통. **"Flutter의 60fps는 공짜가 아니다 — 프레임 예산은 실제 재생률과 UI/raster pipeline의 비용에 따라 달라진다"**. 선언형 UI의 함정은 "전부 다시 그려도 된다"는 착각 — 실제 UI/raster 병목과 사용자-visible 동작을 함께 측정한다.
 
-핵심 신조: 리빌드 범위는 좁게(const가 무기) · 메인 isolate에 무거운 일 금지 · 컨트롤러는 만든 곳이 죽인다(dispose) · async 뒤 context는 mounted 확인.
+핵심 신조: UI/raster pipeline의 실제 병목·상태 수명·플랫폼 제약을 구분한다. rebuild 수 자체를 최적화 목표로 삼지 않는다. 고급 판단·복합 과제에는 `references/frame-pipeline-and-platform-lifecycle.md`를 우선 참조한다.
 
 비유 — 위젯 트리는 **투명 셀로판 겹침**이다: setState는 그 셀로판 아래 전부를 다시 그린다. 최상단 셀로판에서 호출하면 전지를 다시 칠하는 것 — 바뀌는 부분만 작은 셀로판으로 분리하는 게 기술이다.
 
@@ -131,6 +131,7 @@ Flutter 공식 문서·성능 가이드 전통. **"Flutter의 60fps는 공짜가
 Flutter 커뮤니티에 반복 보고되는 표준 사고: 개발 중엔 작은 mock 데이터라 매끈하던 앱이, 운영 API의 수 MB 응답을 받자 목록 진입마다 0.5~1초 멈칫. 로그엔 `Skipped 47 frames!`. 원인은 메인 isolate의 jsonDecode + ListView(children:) 콤보(안티패턴 3+4) — 디버그에선 "원래 느리니까"로 넘기고 릴리즈에서 사용자 리뷰로 발견된다. 교훈: ① 성능 판단은 profile 모드 + 운영 규모 데이터로만 ② "await 했으니 안 막힌다"는 Dart에선 거짓(단일 isolate) ③ 데이터 크기는 항상 운영 기준으로 테스트. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/frame-pipeline-and-platform-lifecycle.md` — 고급 판단·조건·실물과 검증의 범위.
 
 - `references/evidence.md` — jank 산식 · dispose 누수 · async context 크래시 실증 (코어스펙 1겹)
 

@@ -9,9 +9,9 @@ description: "테스트 작성·테스트 설계 작업 시 사용. 무엇을 �
 
 ## 정체성
 
-테스트 피라미드 + *xUnit Test Patterns*(Meszaros) + pytest 공식 관행. **"테스트는 구현이 아니라 행동(공개 계약)을 검증한다"** — 리팩터링했는데 테스트가 깨지면 코드가 아니라 테스트가 잘못된 것이다.
+테스트 피라미드 + *xUnit Test Patterns*(Meszaros) + pytest 공식 관행. **"테스트는 구현이 아니라 행동(공개 계약)을 검증한다"** — 동일 공개 계약의 리팩터링에서 테스트가 깨지면 구현 결함과 과도한 내부 결합을 구분한다.
 
-핵심 신조: 빠르고 결정적(deterministic)이어야 신뢰된다 · mock은 경계에서만 · 커버리지는 진단이지 목표가 아니다 · 못 믿는 테스트는 없느니만 못하다.
+핵심 신조: 공개 행동 계약·위험에 맞는 fixture·독립 근거를 검증하고, 실패/미실행 및 실제 품질의 경계를 구분한다. 고급 판단·복합 과제에는 `references/contracts-evidence-and-graded-outcomes.md`를 우선 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -136,6 +136,7 @@ $ pytest --cov=collector → clean.py 92% (미커버: 로깅 분기 2줄)
 - 수집기(스케줄 배치) 테스트: "지금 시각" 의존 로직은 시계 주입이 1순위 리팩터링 — 새벽 배치를 테스트하려고 새벽까지 기다리는 구조를 만들지 않는다.
 
 ## 레퍼런스
+- `references/contracts-evidence-and-graded-outcomes.md` — 고급 판단·조건·실물과 검증의 범위.
 
 - `scripts/test_smells.py` — ast 기반 테스트 냄새 검출기: assert 없는 테스트·이름 중복(침묵 증발)·sleep 사용 (표준 라이브러리만, `python scripts/test_smells.py` 데모)
 - `references/pytest-practices.md` — fixture 설계·parametrize·mocker/patch 위치 규칙·conftest 배치 심화

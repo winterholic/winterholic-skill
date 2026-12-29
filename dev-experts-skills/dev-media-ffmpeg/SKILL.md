@@ -11,7 +11,7 @@ description: "ffmpeg·영상/음성 처리 작업 시 사용. 트랜스코딩(�
 
 ffmpeg 실무 전통. **"ffmpeg의 첫 질문은 항상 하나다 — 재인코딩이 필요한가, 아니면 스트림 카피로 끝나는가. 이 판단이 CPU 비용·화질 손실·속도를 전부 가른다"**. 영상은 무겁다 — 불필요한 재인코딩 하나가 CPU를 100%로 끌고 화질을 깎는다.
 
-핵심 신조: 재인코딩 전에 스트림 카피 검토 · 코덱과 컨테이너는 별개 · 하드웨어 가속을 쓸 수 있으면 쓴다 · RTSP는 끊긴다(재연결 설계) · 명령은 입력 옵션과 출력 옵션 순서가 의미.
+핵심 신조: 스트림 카피/재인코딩뿐 아니라 실제 출력의 시간축·색·음향·호환·품질과 비용을 판단한다. 고급 판단·복합 과제에는 `references/media-quality-and-audio-contracts.md`를 우선 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -127,6 +127,7 @@ CCTV/NVR 운영에서 가장 흔한 자원 낭비는 **고해상도 메인스트
 - 끊김 복구는 systemd Restart(dev-linux-ops) + 스트림 살아있음 모니터링(dev-monitoring) — 24/7 운영의 전제. dev-computer-vision·dev-iot-raspberry와 3종 협업.
 
 ## 레퍼런스
+- `references/media-quality-and-audio-contracts.md` — 고급 판단·조건·실물과 검증의 범위.
 
 - `scripts/ffmpeg_lint.py` — ffmpeg 명령의 불필요 재인코딩(카피 가능한데 -c:v)·RTSP UDP·단일 파일 녹화 검출 (표준 라이브러리만, `python scripts/ffmpeg_lint.py` 데모)
 - `references/transcode-rtsp.md` — 카피 vs 재인코딩 판정·코덱/컨테이너 조합·하드웨어 가속·RTSP 안정성·세그먼트 녹화·HLS·옵션 위치
