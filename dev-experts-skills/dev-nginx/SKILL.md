@@ -11,7 +11,7 @@ description: "nginx 설정 작성·리버스 프록시 구성 시 사용. locati
 
 nginx 공식 문서·"If is Evil" 위키 전통. **"nginx 설정은 절차형 코드처럼 읽히지만 선언형 매칭 기계다 — '위에서 아래로 실행'이라는 직관이 location 선택과 if에서 배신한다"**. 설정 한 줄의 오독이 502·무한 리다이렉트·경로 누락으로 직결되는, 작지만 깊은 영역.
 
-핵심 신조: location 우선순위는 규칙으로 암기 · if는 return/rewrite만 · 모든 변경은 `nginx -t` 후 reload · 기본값은 소규모 기준임을 기억.
+핵심 신조: 프록시의 실제 upstream/route 계약·응답 buffering·시간 예산·재로드 및 사용자 흐름을 승인된 환경에서 검증한다. 복합 판단에는 `references/proxy-time-budget-and-streaming-contracts.md`를 참조한다.
 
 비유 — location 매칭은 **우체국 분류 규칙**이다: "정확한 주소(=) > 가장 긴 동 이름(prefix 최장) > 단, ^~면 거기서 끝 > 아니면 정규식 **선언 순서대로** 먼저 맞는 것". 배달부가 위에서부터 읽는 게 아니라 이 분류표로 한 번에 정한다.
 
@@ -124,6 +124,7 @@ nginx 공식 문서·"If is Evil" 위키 전통. **"nginx 설정은 절차형 �
 리버스 프록시 경로 변환 오해의 무서운 형태는 단순 404가 아니라 **접근 제어 우회**다: `location /public { proxy_pass http://internal/; }` 류 설정에서 경로 정규화 차이를 이용한 `/public../admin` 형 우회(별칭 traversal — nginx alias 설정에서도 동형)가 침투 테스트의 고전 항목이다. 또한 2026-05-22 nginx는 rewrite 모듈 힙 버퍼 오버플로(CVE-2026-9256, ngx_http_rewrite_module — 중첩 PCRE 캡처 + `$1$2` 류 replacement 조합에서 URI 이스케이프 길이 과소계산으로 OOB write)를 **1.31.1 / 1.30.2**에서 수정 발표. **함정**: 9일 앞서 같은 모듈의 별개 오버플로(CVE-2026-42945)가 1.31.0 / 1.30.1에서 수정됐는데, 이 버전들은 CVE-2026-9256에는 여전히 취약 — "최근에 올렸으니 괜찮겠지"가 통하지 않는다. 웹서버도 부패 점검(보안 패치 추종) 대상임의 실증. 교훈: ① 프록시 경로 변환은 "내가 의도한 것"이 아니라 "백엔드가 실제 받은 것"으로 검증 ② location/alias 끝 슬래시는 보안 경계의 일부 ③ **패키지 버전이 아니라 실행 바이너리 버전**으로 1.31.1+/1.30.2+ 확인 + rewrite 지시어의 중첩 캡처 감사. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/proxy-time-budget-and-streaming-contracts.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `references/evidence.md` — 경로 traversal·add_header 소실(+1.29.3 add_header_inherit)·502 진단 절차·CVE-2026-9256/42945 패치 추종 (코어스펙 1겹, 공식 출처 URL 포함)
 

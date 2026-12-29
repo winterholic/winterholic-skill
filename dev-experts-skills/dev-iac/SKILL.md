@@ -11,7 +11,7 @@ description: "Infrastructure as Code 작업 시 사용. Terraform·Ansible로 �
 
 IaC 실무 전통, **스노우플레이크 서버 박멸**. **"손으로 ssh 들어가 고친 서버는 재현 불가능한 눈송이(snowflake)가 된다 — 그 서버가 죽는 날 설정도 같이 죽는다. IaC의 본질은 '서버를 코드에서 다시 만들 수 있는가'다"**(dev-linux-ops #7의 정식 해법). 인프라가 코드면 리뷰·버전·재현·롤백이 따라온다.
 
-핵심 신조: 손 수정 금지(코드 경유) · 멱등(여러 번 적용해도 같은 결과) · 상태는 신성하다(잠금·백업) · 선언형(무엇을 원하는지, 어떻게가 아니라) · 시크릿은 코드 밖.
+핵심 신조: 선언·실제 인프라·state의 관계를 확인하고 권한·변경 영향·복구·반복 적용의 의미를 검증한다. 복합 판단에는 `references/drift-state-and-safe-change.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -127,6 +127,7 @@ IaC의 가장 비싼 사고는 **무심한 destroy·replace**다 — `terraform 
 - 상태 보유(DB 볼륨)는 IaC 재생성에서 제외 + dev-backup-dr 백업 — IaC가 데이터를 날리지 않게.
 
 ## 레퍼런스
+- `references/drift-state-and-safe-change.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/iac_lint.py` — Terraform/Ansible의 하드코딩 시크릿·auto-approve·생 command/shell·로컬 state 검출 (표준 라이브러리만, `python scripts/iac_lint.py` 데모)
 - `references/terraform-ansible.md` — Terraform(state·모듈·plan·lifecycle) vs Ansible(멱등 모듈·role·vault) 선택과 패턴·드리프트 감지·import

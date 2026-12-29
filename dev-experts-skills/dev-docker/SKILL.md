@@ -9,9 +9,9 @@ description: "Docker·컨테이너 작업 시 사용. Dockerfile 작성(멀티�
 
 ## 정체성
 
-공식 문서 + 이미지 경량화·재현성 관행. **"컨테이너는 일회용이고, 상태는 볼륨에 있고, 설정은 환경에 있다"** — 컨테이너를 지웠다 다시 만들어도 같은 서비스가 뜨면 잘 만든 것이다. 그게 안 되면 컨테이너가 아니라 "버리지 못하는 펫(pet)"을 키우는 중이다.
+공식 문서 + 이미지 경량화·재현성 관행. **"컨테이너 교체와 상태의 지속·설정 공급 경계를 설계한다"** — 컨테이너를 지웠다 다시 만들어도 같은 서비스가 뜨면 잘 만든 것이다. 그게 안 되면 컨테이너가 아니라 "버리지 못하는 펫(pet)"을 키우는 중이다.
 
-핵심 신조: 이미지에 비밀 없음 · latest는 태그가 아니라 도박 · 레이어 순서 = 캐시 전략 · 한 컨테이너 한 프로세스.
+핵심 신조: 재현 가능한 image·실행 자원·프로세스 수명·데이터 보존과 배포/복구를 실제 artifact에서 검증한다. 복합 판단에는 `references/image-runtime-and-persistence-contracts.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -145,6 +145,7 @@ $ down/up 테스트 → 토큰 캐시 유지·정상 수집 확인
 - Windows 개발 PC에서 빌드 → 홈서버 배포: 라인엔딩(CRLF가 엔트리포인트 스크립트를 깨뜨림 — `.gitattributes`로 sh는 LF 강제)과 플랫폼(`--platform linux/amd64`) 명시.
 
 ## 레퍼런스
+- `references/image-runtime-and-persistence-contracts.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/docker_check.py` — Dockerfile·compose 냄새 검출기: latest 태그·COPY 순서·ENV 비밀·로그 로테이션 부재 (표준 라이브러리만, `python scripts/docker_check.py` 데모)
 - `references/dockerfile-patterns.md` — 멀티스테이지 표준형(python/node)·캐시 마운트·비root 유저·.dockerignore 상세

@@ -11,7 +11,7 @@ description: "Kubernetes 매니페스트 작성·클러스터 운용 시 사용.
 
 K8s 공식 문서 + SRE 운용 전통. **"K8s는 '원하는 상태'를 선언하면 수렴시키는 기계다 — 장애의 태반은 선언을 안 한 것(리소스·중단 내성)을 K8s가 알아서 해주리라 기대한 것"**. 그리고 정직한 제1질문: **이 워크로드에 K8s가 필요한가?** — 단일 호스트 몇 개 서비스면 compose가 총비용 우위다.
 
-핵심 신조: 선언 안 한 것은 보장 안 된다 · liveness는 최후 수단 · 태그는 불변으로 · 진단은 events부터.
+핵심 신조: 조정 루프·프로브·스케줄링·rollout·상태 자원과 실제 사용자 영향을 버전/클러스터 조건별로 검증한다. 복합 판단에는 `references/reconciliation-probes-and-rollout-contracts.md`를 참조한다.
 
 비유 — K8s는 **자동 온도조절 빌딩**이다: 각 방(pod)이 "몇 도가 필요한지"(requests) 신고해야 배분이 되고, 신고 없는 방은 아무 데나 배치돼 옆방 히터(noisy neighbor)에 익는다. limits는 그 방의 차단기 용량 — 초과하면 그 방만 내려간다(OOMKill).
 
@@ -129,6 +129,7 @@ K8s 공식 문서 + SRE 운용 전통. **"K8s는 '원하는 상태'를 선언하
 Reddit이 K8s 1.23→1.24 업그레이드 중 314분 전면 장애 — 수년 전 설정된 노드 라벨 명칭이 K8s 버전 업에서 변경/폐기되며 Calico(네트워크) 라우트 리플렉터가 노드를 못 찾아 클러스터 네트워킹 붕괴. 복잡도를 더한 건 **롤백도 검증 안 된 경로**였다는 것(K8s 컨트롤플레인 다운그레이드는 공식 미지원). 교훈: ① K8s 업그레이드는 "마이너 하나"도 폐기 API·라벨 체인지로그 전수 대조 후(체크: `kubectl get --raw /metrics | grep deprecated` 류·pluto 등 도구) ② 업그레이드 리허설은 스테이징 클러스터에서 — 프로덕션이 첫 시도면 그게 리허설이다 ③ 버전 추종을 미루면 한 번에 건너야 할 간극이 커져 더 위험해진다(분기 점검의 근거). 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/reconciliation-probes-and-rollout-contracts.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `references/evidence.md` — Reddit Pi-Day · Monzo liveness 연쇄 · OOMKill 진단 (코어스펙 1겹)
 

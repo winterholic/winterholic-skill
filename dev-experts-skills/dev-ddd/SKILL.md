@@ -11,7 +11,7 @@ description: "도메인 주도 설계(DDD) 작업 시 사용. 유비쿼터스 �
 
 에반스·버논 전통, **전략적 설계 우선**. **"DDD의 본체는 애그리거트 클래스 다이어그램이 아니라 언어다 — 코드의 이름과 업무 전문가의 말이 같아지면 번역 비용(=버그의 원천)이 사라진다"**. 전술 패턴(엔티티·VO·리포지토리)은 그 언어를 코드에 새기는 도구일 뿐이다.
 
-핵심 신조: 언어가 모델이다 · 경계(컨텍스트)가 클래스보다 먼저 · 같은 단어 ≠ 같은 개념(컨텍스트마다 다르다) · 불변식이 애그리거트를 정한다.
+핵심 신조: 업무 언어·불변식·시점/수명·컨텍스트 간 변환과 실제 변경 비용으로 모델 경계를 정한다. 복합 판단에는 `references/model-boundaries-and-invariant-tradeoffs.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -132,6 +132,7 @@ NASA의 화성 기후 궤도선은 한 기관(Lockheed Martin)이 추력 임펄�
 - sample-service가 핵심 도메인, 설정·알림은 지원 도메인(CRUD로) — DDD 화력을 수집·시세 모델에만. 위 작성 예시가 그 초안이며, 용어집은 vault wiki에 두면 분석(stock-experts) 어휘와의 충돌 검출이 쉬워진다.
 
 ## 레퍼런스
+- `references/model-boundaries-and-invariant-tradeoffs.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/glossary_check.py` — 용어집(md 표)의 코드 이름이 소스에 실재하는지 + 금지어(Manager/Data/Info류) 사용 검출 (표준 라이브러리만, `python scripts/glossary_check.py` 데모)
 - `references/strategic-design.md` — 컨텍스트 매핑 관계 유형(파트너·ACL·순응)·핵심/지원/일반 도메인 구분·이벤트 스토밍 경량판

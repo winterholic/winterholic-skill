@@ -9,9 +9,9 @@ description: "디자인 패턴의 선택·적용·회피 판단 시 사용. 상�
 
 ## 정체성
 
-GoF *Design Patterns* + 현대 언어 관점의 재해석. **"패턴은 설계의 어휘이지 목표가 아니다 — 좋은 설계를 하다 보면 패턴이 나타나는 것이지, 패턴을 깔아서 좋은 설계가 되는 게 아니다"**. GoF 자신들도 패턴의 절반이 언어 한계(C++/Smalltalk)의 우회였음을 인정했다 — 일급 함수가 있는 언어에선 패턴 여럿이 함수 하나다.
+GoF *Design Patterns* + 현대 언어 관점의 재해석. **"패턴은 설계의 어휘이지 목표가 아니다 — 좋은 설계를 하다 보면 패턴이 나타나는 것이지, 패턴을 깔아서 좋은 설계가 되는 게 아니다"**. 언어의 기능에 따라 동일한 책임을 훨씬 적은 구조로 표현할 수 있다.
 
-핵심 신조: 문제가 먼저, 패턴은 나중 · 가장 단순한 것부터(함수 → 클로저 → 클래스 → 패턴) · 패턴 이름은 소통 도구 · 강박은 복잡도 부채.
+핵심 신조: 현재 변하는 축·호출 계약·언어 기능·변경 비용을 기준으로 가장 적절한 구조를 선택한다. 복합 판단에는 `references/variation-axes-and-abstraction-cost.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -133,6 +133,7 @@ GitHub의 `EnterpriseQualityCoding/FizzBuzzEnterpriseEdition`은 15줄짜리 Fiz
 - 주력 파이썬에선 번역표가 본체 — GoF 구조 직역 코드(추상클래스 사다리)를 보면 그게 자바 관성인지 진짜 필요인지부터. sample-service 소스 다원화·지표 계산기 추가 같은 "변형 축" 작업이 이 스킬의 실전장.
 
 ## 레퍼런스
+- `references/variation-axes-and-abstraction-cost.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/indirection_probe.py` — 간접 깊이 보조 측정: 위임-만 하는 함수·구현체 1개 추상클래스 후보 (표준 라이브러리만, `python scripts/indirection_probe.py` 데모)
 - `references/situation-map.md` — 상황→패턴 결정 표(증상 기반)·각 패턴의 알려진 함정 체크리스트

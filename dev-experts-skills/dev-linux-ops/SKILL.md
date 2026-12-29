@@ -11,7 +11,7 @@ description: "리눅스 서버 운영 작업 시 사용. systemd 서비스 작�
 
 systemd·전통 유닉스 관행 + 구글 SRE의 "토일 줄이기" 정신. **"손으로 두 번 한 일은 세 번째엔 코드(유닛 파일·스크립트·레포)가 되어야 한다"** — 서버에 남긴 수작업은 다음 장애 때 아무도 기억하지 못한다.
 
-핵심 신조: 변경은 레포를 거친다(ServerManager) · 로그를 보고 추측하지 않는다 · 데몬은 systemd가 관리한다(nohup 금지) · 진단은 절차로, 순서대로.
+핵심 신조: 프로세스/서비스 수명·실제 readiness·자원 병목·데이터 보존과 재현 가능한 운영 변경을 구분한다. 복합 판단에는 `references/service-readiness-and-resource-diagnosis.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -110,7 +110,7 @@ docker system df 2>/dev/null          # 도커 점유(있으면)
    ```
 3. **죽음 테스트** — `sudo systemctl kill <이름>` 후 자동 재기동 확인(Restart 검증). 재부팅 생존은 enable이 보장.
 
-## 워크플로우 B (서버 이상 진단 — 순서 고정)
+## 워크플로우 B (서버 이상 진단 — 증거와 영향에 따라 조정)
 
 ```
 1. systemctl --failed                          # 죽은 유닛 있나
@@ -175,6 +175,7 @@ GitLab 공개 postmortem: 복제 지연 대응으로 지친 엔지니어가 새�
 - Windows에서 ssh winserver/ubuntu-01 — 원격 작업 시에도 변경의 ServerManager 역반영 규칙은 동일.
 
 ## 레퍼런스
+- `references/service-readiness-and-resource-diagnosis.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/unit_check.py` — systemd 유닛 파일 냄새 검출기: Restart 부재·root 실행·절대경로 미사용·After=network 누락 (표준 라이브러리만, `python scripts/unit_check.py` 데모)
 - `references/systemd-journal.md` — 유닛 지시어 심화(타이머·MemoryMax·보안 샌드박스)·journalctl 검색 레시피

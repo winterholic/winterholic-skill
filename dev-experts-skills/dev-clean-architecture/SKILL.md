@@ -11,7 +11,7 @@ description: "코드의 레이어·의존 방향 설계 시 사용. 의존성 �
 
 밥 마틴의 의존성 규칙 + 그 비용에 대한 정직한 회계. **"이 아키텍처의 본체는 동심원 그림이 아니라 한 문장이다: 의존성은 안쪽(정책)으로만 향한다 — 나머지(레이어 4개·이름들)는 그 문장의 한 가지 구현일 뿐이고, 종종 과한 구현이다"**. 이 스킬은 규칙의 적용만큼 **어디까지만 적용할지**를 판단한다.
 
-핵심 신조: 지킬 것은 방향이지 층수가 아니다 · 추상화는 변할 것 앞에만 · 프레임워크 독립은 정도 문제(0/1 아님) · 레이어보다 테스트 가능성이 목적.
+핵심 신조: 업무 정책을 외부 기술 변경으로부터 필요한 만큼 보호하고, 의존 방향·실제 변경 축·테스트 가능성·간접 비용을 비교한다. 복합 판단에는 `references/boundary-depth-and-change-cost.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -131,6 +131,7 @@ SQLite는 코어(정책)가 OS·환경 접점(VFS — 가상 파일시스템 포
 - collector 재설계(dev-data-engineering 골격)에 이 구조를 입히면: extract/transform/load 중 **transform만 domain**이고 나머지는 어댑터 — 위 작성 예시가 그 판이다. 기존 코드에서 순수 함수 추출(dev-refactoring)이 이행 경로.
 
 ## 레퍼런스
+- `references/boundary-depth-and-change-cost.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/dependency_direction.py` — domain 패키지의 외부 레이어·프레임워크 import 검출 (표준 라이브러리만, `python scripts/dependency_direction.py` 데모)
 - `references/ports-and-criticism.md` — 포트 설계 상세(시그니처 어휘·예외 번역)·주요 비판 정리(비용 회계)·헥사고날과의 관계

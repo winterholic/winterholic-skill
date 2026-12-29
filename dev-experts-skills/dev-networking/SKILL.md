@@ -11,7 +11,7 @@ description: "네트워크 작업 시 사용. HTTP/1.1·2·3 동작, TLS·인증
 
 *TCP/IP Illustrated*(Stevens) + 홈 네트워크 실무 전통. **"네트워크 문제는 계층으로 분해하면 풀린다 — DNS가 안 되는가(이름), 연결이 안 되는가(경로·방화벽), 핸드셰이크가 안 되는가(TLS), 응답이 느린가(앱). 한 계층씩 배제하라"**. "인터넷이 안 돼요"는 진단이 아니라 증상이다.
 
-핵심 신조: 계층으로 분해 진단 · 타임아웃은 항상(dev-python·dev-fastapi) · TLS는 기본 · 홈 노출은 최소(VPN 우선) · DNS는 캐시된다(전파 지연 존재).
+핵심 신조: DNS·연결·TLS·HTTP·애플리케이션 및 실제 경로·시간 예산·관측 지점별 실패를 안전한 진단으로 구분한다. 복합 판단에는 `references/connection-stages-and-user-visible-failures.md`를 참조한다.
 
 ## 언제 발동 / 경계
 
@@ -131,6 +131,7 @@ description: "네트워크 작업 시 사용. HTTP/1.1·2·3 동작, TLS·인증
 - 인증서는 Let's Encrypt 자동 갱신 + 만료 경보를 monitoring-discord-bot에 연결(dev-monitoring).
 
 ## 레퍼런스
+- `references/connection-stages-and-user-visible-failures.md` — 고급 판단·적용 조건·근접 반례·실제 검증 계약.
 
 - `scripts/net_check.py` — 소스의 verify=False·타임아웃 없는 요청·http:// 평문 URL 검출 (표준 라이브러리만, `python scripts/net_check.py` 데모)
 - `references/diagnosis-home-net.md` — 계층별 진단 명령 상세·HTTP 버전 비교·TLS 핸드셰이크·홈 네트워크(NAT·VPN·DDNS·CGNAT) 구성
