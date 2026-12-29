@@ -1,0 +1,7 @@
+question_id	skill	question	source_ids	decision	next_action
+Q01	brand	How do common rules coexist with individual marks?	S01,S02	fixed vs variable; test family recognition	actual artifact review, broader audit and independent ABC pending
+Q02	graphic	What is production readiness beyond composition?	S03,S04	output size, proof, preflight	actual artifact review, broader audit and independent ABC pending
+Q03	creative	What makes distinct media/places coherent?	S05	shared grammar, independent variation	actual artifact review, broader audit and independent ABC pending
+Q04	game	How can navigation and discovery themselves be valuable?	S06,S07	movement loop, route and activity spacing	actual artifact review, broader audit and independent ABC pending
+Q05	video	How do cuts preserve or deliberately disrupt meaning?	S08,S09	spatial/action continuity and captions	actual artifact review, broader audit and independent ABC pending
+Q06	sound	How are technical metrics separated from experience?	S10,S11	bus roles, target delivery, listening	actual artifact review, broader audit and independent ABC pending

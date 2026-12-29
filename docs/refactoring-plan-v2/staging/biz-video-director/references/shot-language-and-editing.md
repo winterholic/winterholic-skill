@@ -15,3 +15,6 @@ establishing shot은 공간/관계, medium은 행동·상호작용, close-up은 
 [Blender Studio Sprite Fright Lighting & Rendering](https://studio.blender.org/blog/Sprite-Fright-Master-Class-Lighting-Rendering/): 제작자가 캐릭터의 포즈와 조명/구도 조합을 설명. [Production Logs](https://studio.blender.org/blog/introducing-sprite-fright-production-logs/): 탐색/컨셉/애니메이션 실험/렌더의 공개 기록. 검색 결과 및 제작자 서술 부분 확인, 실제 영상 전체 재생·프레임 분석 미실행. 3D 영화 사례를 짧은 제품 영상에 전이할 때는 관객의 이해/제품 사실을 우선한다.
 ## 4. 품질 판단
 타임코드별 샷 의도/시선·정보·감정/구도·공간/컷 연결·텍스트 가독/음성/음악·재생 결함을 기록. 같은 메시지를 빠른 컷/느린 hold/불필요한 효과의 근접 대조로 제작. 1=기능적 컷 나열, 2=명확한 장면 목적·연속성, 3=장르에 맞는 정교한 리듬과 감정/정보의 전개. 장면의 정적 특성을 자동으로 실패로 간주하지 않는다. 실제 영상·청취 없으면 미검증. VD-01~03 및 기존 motion/content/ffmpeg 조합 대비 검증 필수.
+
+## 심층 판단과 실물 과제
+[evidence-deep-dive.md](evidence-deep-dive.md) — 이번 원문 대조에서 보강한 판단, 조건, 가까운 반례와 실행 가능한 비교 과제. 관련 질문에만 참조. 신규 후보는 staging 유지.

@@ -23,3 +23,6 @@ cue sheet: event_id, trigger, sound role, priority, bus, spatial/nonspatial, con
 - [EBU R128](https://tech.ebu.ch/publications/r128): 프로그램 loudness 및 true peak descriptor, 방송 범위. 공개 소개 확인.
 - [Godot Audio buses](https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html), [AudioEffectCompressor](https://docs.godotengine.org/en/stable/classes/class_audioeffectcompressor.html): bus 분리·clipping·sidechain ducking. 공식 설명 일부 확인.
 - 후속 연구: Wwise/FMOD 구현·공개 게임 사운드 breakdown, 청각 masking/공간 연구, 실제 서로 다른 장르의 청취와 비교. 본 문서의 합성 과제는 효과 입증이 아니다.
+
+## 심층 판단과 실물 과제
+[evidence-deep-dive.md](evidence-deep-dive.md) — 이번 원문 대조에서 보강한 판단, 조건, 가까운 반례와 실행 가능한 비교 과제. 관련 질문에만 참조. 신규 후보는 staging 유지.

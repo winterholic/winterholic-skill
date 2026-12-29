@@ -1,0 +1,134 @@
+{
+  "execution": "Same JS functions executed in tool isolate, Node CLI and HTML not run",
+  "results": [
+    {
+      "id": "linear_reachable",
+      "pass": true,
+      "actual": [
+        "harbor",
+        "grove",
+        "ridge",
+        "lantern",
+        "summit"
+      ]
+    },
+    {
+      "id": "linear_shortcut_locked",
+      "pass": true,
+      "actual": [
+        "grove"
+      ]
+    },
+    {
+      "id": "linear_greet",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "id": "linear_dismiss",
+      "pass": true,
+      "actual": false
+    },
+    {
+      "id": "linear_invalid_move",
+      "pass": true,
+      "actual": "grove"
+    },
+    {
+      "id": "linear_shortcut_return",
+      "pass": true,
+      "actual": "harbor"
+    },
+    {
+      "id": "branch_reachable",
+      "pass": true,
+      "actual": [
+        "harbor",
+        "grove",
+        "ridge",
+        "lantern",
+        "summit"
+      ]
+    },
+    {
+      "id": "branch_shortcut_locked",
+      "pass": true,
+      "actual": [
+        "grove"
+      ]
+    },
+    {
+      "id": "branch_greet",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "id": "branch_dismiss",
+      "pass": true,
+      "actual": false
+    },
+    {
+      "id": "branch_invalid_move",
+      "pass": true,
+      "actual": "grove"
+    },
+    {
+      "id": "branch_shortcut_return",
+      "pass": true,
+      "actual": "harbor"
+    },
+    {
+      "id": "short_coverage",
+      "pass": true,
+      "actual": 20
+    },
+    {
+      "id": "short_facts",
+      "pass": true,
+      "actual": [
+        "compose",
+        "preview",
+        "private",
+        "share-choice"
+      ]
+    },
+    {
+      "id": "short_text_windows",
+      "pass": true,
+      "actual": "minimum 3s for this synthetic copy, not universal"
+    },
+    {
+      "id": "explain_coverage",
+      "pass": true,
+      "actual": 50
+    },
+    {
+      "id": "explain_facts",
+      "pass": true,
+      "actual": [
+        "compose",
+        "preview",
+        "private",
+        "share-choice"
+      ]
+    },
+    {
+      "id": "explain_text_windows",
+      "pass": true,
+      "actual": "minimum 3s for this synthetic copy, not universal"
+    },
+    {
+      "id": "background_rms_reduction",
+      "pass": true,
+      "actual": -13.97940008672033
+    },
+    {
+      "id": "sample_peak_bounds",
+      "pass": true,
+      "actual": {
+        "peakA": 0.5489152497209546,
+        "peakB": 0.35
+      }
+    }
+  ]
+}

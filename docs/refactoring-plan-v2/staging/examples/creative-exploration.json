@@ -1,0 +1,57 @@
+{
+  "nodes": {
+    "harbor": "Harbor",
+    "grove": "Grove",
+    "ridge": "Ridge",
+    "lantern": "Lantern",
+    "summit": "Summit"
+  },
+  "modes": {
+    "linear": [
+      [
+        "harbor",
+        "grove"
+      ],
+      [
+        "grove",
+        "ridge"
+      ],
+      [
+        "ridge",
+        "lantern"
+      ],
+      [
+        "lantern",
+        "summit"
+      ]
+    ],
+    "branch": [
+      [
+        "harbor",
+        "grove"
+      ],
+      [
+        "grove",
+        "ridge"
+      ],
+      [
+        "grove",
+        "lantern"
+      ],
+      [
+        "ridge",
+        "summit"
+      ],
+      [
+        "lantern",
+        "summit"
+      ]
+    ]
+  },
+  "shortcut": [
+    "summit",
+    "harbor"
+  ],
+  "npc": "grove",
+  "discovery": "lantern"
+}
