@@ -1,0 +1,186 @@
+{
+  "rice": {
+    "a": {
+      "reach": 1000,
+      "impact": 1,
+      "confidence": 0.8,
+      "effort": 2
+    },
+    "b": {
+      "reach": 500,
+      "impact": 2,
+      "confidence": 0.8,
+      "effort": 2
+    },
+    "expected": 400,
+    "required": "recovery",
+    "tasks": [
+      {
+        "id": "recovery",
+        "mandatory": true
+      },
+      {
+        "id": "theme",
+        "mandatory": false
+      }
+    ]
+  },
+  "funnel": {
+    "cohort": [
+      "u1",
+      "u2",
+      "u3",
+      "u4"
+    ],
+    "events": [
+      [
+        "u1",
+        "start"
+      ],
+      [
+        "u1",
+        "start"
+      ],
+      [
+        "u2",
+        "start"
+      ],
+      [
+        "u2",
+        "success"
+      ],
+      [
+        "outside",
+        "success"
+      ],
+      [
+        "u3",
+        "success"
+      ]
+    ],
+    "expectedStart": 2,
+    "expectedSuccess": 1
+  },
+  "simpson": {
+    "groups": [
+      {
+        "a": [
+          9,
+          10
+        ],
+        "b": [
+          80,
+          100
+        ]
+      },
+      {
+        "a": [
+          20,
+          100
+        ],
+        "b": [
+          1,
+          10
+        ]
+      }
+    ]
+  },
+  "retention": {
+    "start": 100,
+    "expansion": 20,
+    "contraction": 10,
+    "churn": 15,
+    "newRevenue": 40,
+    "nrr": 0.95,
+    "grr": 0.75
+  },
+  "orders": {
+    "orders": [
+      {
+        "id": "a",
+        "amount": 100
+      },
+      {
+        "id": "b",
+        "amount": 200
+      }
+    ],
+    "items": [
+      {
+        "order": "a"
+      },
+      {
+        "order": "a"
+      },
+      {
+        "order": "b"
+      }
+    ],
+    "expected": 300,
+    "wrongJoin": 400
+  },
+  "decomposition": {
+    "q0": 100,
+    "p0": 10,
+    "q1": 120,
+    "p1": 12,
+    "expected": 440
+  },
+  "ai": {
+    "cases": [
+      {
+        "pass": true,
+        "critical": false
+      },
+      {
+        "pass": true,
+        "critical": false
+      },
+      {
+        "pass": false,
+        "critical": true
+      }
+    ],
+    "expected": "BLOCK"
+  },
+  "research": {
+    "notes": [
+      {
+        "id": "P1",
+        "type": "observation",
+        "result": "failed"
+      },
+      {
+        "id": "P1",
+        "type": "statement",
+        "result": "easy"
+      },
+      {
+        "id": "P2",
+        "type": "observation",
+        "result": "pass"
+      }
+    ],
+    "expectedObserved": 2
+  },
+  "service": {
+    "transfers": [
+      {
+        "id": "case1",
+        "from": "web",
+        "to": "support",
+        "accepted": true,
+        "owner": "support",
+        "consent": true
+      }
+    ],
+    "expected": true
+  },
+  "growth": {
+    "n": 1000,
+    "a": 0.4,
+    "i": 0.5,
+    "c": 0.2,
+    "expected": 40
+  }
+}
