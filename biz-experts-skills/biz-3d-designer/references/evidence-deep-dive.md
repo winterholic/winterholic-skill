@@ -15,3 +15,6 @@
 - https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html — Materials / metallic-roughness material; texture encoding. SEARCH_EXCERPT_ONLY: glTF의 base color RGB는 sRGB로 해석하며 metallic-roughness 텍스처는 선형으로 해석한다.
 - 원문 전체 정독/실제 창작 효과 재현은 아님. Blender 원문 열람 실패 후 버전별 검색 발췌를 사용; 3D에 한해 명시된 검색 발췌 범위만 확인.
 - [실습 안내](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/README.md), [실행 가능한 HTML 비교물](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/comparison.html), [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/contracts.cjs), [Blender 비교 렌더 시작점](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/render_study.py). 실제 브라우저 시각 검토/3D 렌더/실제 사용자 및 독립 A/B/C는 미수행.
+
+## 2차 실물/실행 검증 (2026-12-30)
+기존 조명 3변형 스크립트는 Blender/bpy가 없어 실제 미실행. 환경이 확보되면 동일 카메라와 메시, 실제 Cycles 출력에서 그림자·깊이·재질을 대조하고 GPU/CPU 조건과 비용을 분리 기록한다. [실행 증거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-creative-artifacts-20261230/audit.md). 기존 원전 기록은 독립 재확인 정책에 따르며 A/B/C와 최종 승인 대기.

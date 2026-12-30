@@ -17,3 +17,6 @@ A Short Hike 개발자 인터뷰(S07, 56–92행)에서 제작자는 이동·경
 
 ## 근거 범위
 2026-12-29 KST 관련 HTML 본문/초록 부분 열람. 출처 ID와 관찰 범위는 docs/refactoring-plan-v2/evidence/deep-creative-20261229/source-registry.tsv. 이전 reference 전체를 재검증한 것은 아니다. 독자 해석과 합성 예제는 효과 입증이 아님.
+
+## 2차 실물/실행 검증 (2026-12-30)
+두 경로의 도달/단축로/동료 상태 계약을 실제 JS 함수로 재실행했다. 이는 graph 상태 기계이지 플레이어 행동 또는 재미 실험이 아니다. 실제 플레이 환경에서 발견 동기, 길찾기, 이동/복귀, NPC 피드백과 중단 복구를 평가한다. [실행 증거와 제한](../../../evidence/phase2-creative-artifacts-20261230/audit.md). 기존 원전 기록은 독립 재확인 정책에 따르며 A/B/C와 최종 승인 대기.

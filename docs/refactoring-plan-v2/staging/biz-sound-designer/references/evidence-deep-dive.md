@@ -15,3 +15,6 @@ creative-timeline.json의 cue 구간과 dialogue-like 합성 신호의 중첩 �
 
 ## 근거 범위
 2026-12-29 KST 관련 HTML 본문/초록 부분 열람. 출처 ID와 관찰 범위는 docs/refactoring-plan-v2/evidence/deep-creative-20261229/source-registry.tsv. 이전 reference 전체를 재검증한 것은 아니다. 독자 해석과 합성 예제는 효과 입증이 아님.
+
+## 2차 실물/실행 검증 (2026-12-30)
+기존 6초 합성 WAV 2종의 실제 생성/재읽기, RMS 및 sample peak 확인 완료. 신호 수준 결과이며 speech intelligibility·LUFS·true peak·음향 의도·루프 피로는 아직 검증하지 않았다. [실행 증거와 제한](../../../evidence/phase2-creative-artifacts-20261230/audit.md). 기존 원전 기록은 독립 재확인 정책에 따르며 A/B/C와 최종 승인 대기.

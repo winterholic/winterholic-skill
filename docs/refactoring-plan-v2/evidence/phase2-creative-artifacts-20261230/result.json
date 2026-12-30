@@ -1,0 +1,121 @@
+{
+  "baseline": "acdd67dd1f501f5328f03d9c9fa6155dbe016a6d",
+  "originals": [
+    {
+      "file": "docs/refactoring-plan-v2/staging/examples/audio_mix_fixture.py",
+      "blob": "785cf6c8e8ac56e968cdce0b5de726543b1d2050",
+      "localGitHashMatched": true
+    },
+    {
+      "file": "docs/refactoring-plan-v2/staging/examples/creative-timeline.json",
+      "blob": "b1b763ef8c9e77282091cbac9137a864156d7f2a",
+      "localGitHashMatched": true
+    },
+    {
+      "file": "docs/refactoring-plan-v2/staging/examples/creative-learning-lab/silhouette-study.svg",
+      "blob": "650e74d624cfc6f6d4f32e6cd6b690064daf169e",
+      "localGitHashMatched": true
+    }
+  ],
+  "renderScriptLocalBlob": "ced070c5c73cf21110feb4ea1cfbcf16273a4790",
+  "environment": {
+    "ffmpeg": "7.1.5",
+    "pillow": "12.3.0",
+    "cairosvg": "2.8.2",
+    "numpy": "2.3.5",
+    "font": "Lato Medium local system font (not distributed)"
+  },
+  "audio": {
+    "executedOriginal": true,
+    "samplesPerMix": 96000,
+    "sampleRate": 16000,
+    "seconds": 6,
+    "bedRmsRatio": 0.25,
+    "samplePeaks": [
+      0.414,
+      0.3
+    ],
+    "listening": "NOT_RUN",
+    "truePeak": "NOT_RUN",
+    "lufs": "NOT_RUN"
+  },
+  "video": [
+    {
+      "id": "short",
+      "seconds": 20,
+      "frames": 480,
+      "fps": 24,
+      "dimensions": [
+        720,
+        480
+      ],
+      "silent": true,
+      "midpointRgbMAE": [
+        1.6967,
+        1.7953,
+        1.6473,
+        1.921,
+        1.6653
+      ],
+      "sha256": "569ddf6587165495750182002d477c4b3cd2d2974c72101c47fc078a7123a7f9"
+    },
+    {
+      "id": "explain",
+      "seconds": 50,
+      "frames": 1200,
+      "fps": 24,
+      "dimensions": [
+        720,
+        480
+      ],
+      "silent": true,
+      "midpointRgbMAE": [
+        1.7025,
+        1.796,
+        1.6528,
+        1.8052,
+        1.855,
+        1.6622
+      ],
+      "sha256": "d4410a024e6f0baa28adc6431a0cece52e43f4aceb9883a96d2ecf43935faf17"
+    }
+  ],
+  "svg": [
+    {
+      "width": 660,
+      "height": 360,
+      "sha256": "067ac02430505a5341e93222799858767fd5d972de3087c37565d8f7042794ac"
+    },
+    {
+      "width": 330,
+      "height": 180,
+      "sha256": "602054d5f4ad946ef72d9e709acf0e93cc805e697b9ffd6ff6db28c518e55232"
+    },
+    {
+      "width": 132,
+      "height": 72,
+      "sha256": "28504c024295caced7f57af8e92a52fd92318c24229d0e93ba6df5de7f4d068c"
+    }
+  ],
+  "js": {
+    "graphTimeline": {
+      "passed": 20,
+      "total": 20
+    },
+    "creativeLearning": {
+      "passed": 16,
+      "total": 16
+    },
+    "runtime": "V8, actual retrieved function body with parsed fixture data; CLI wrapper not executed"
+  },
+  "threeD": {
+    "status": "NOT_RUN",
+    "reason": "Blender executable and bpy unavailable"
+  },
+  "browser": {
+    "status": "NOT_RUN",
+    "reason": "previous phase local navigation blocked; not retried"
+  },
+  "independentABC": "NOT_RUN",
+  "acceptance": "NOT_DECIDED"
+}

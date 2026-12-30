@@ -15,3 +15,6 @@
 - https://www.adobe.com/learn/illustrator/web/layout-basics — Use white space; focal point; hierarchy (lines 161–195). SECTION_READ: 여백·반복·대비·초점의 관계를 목적에 맞게 설계한다.
 - 원문 전체 정독/실제 창작 효과 재현은 아님. Blender 원문 열람 실패 후 버전별 검색 발췌를 사용; 3D에 한해 명시된 검색 발췌 범위만 확인.
 - [실습 안내](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/README.md), [실행 가능한 HTML 비교물](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/comparison.html), [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/contracts.cjs), [Blender 비교 렌더 시작점](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/render_study.py). 실제 브라우저 시각 검토/3D 렌더/실제 사용자 및 독립 A/B/C는 미수행.
+
+## 2차 실물/실행 검증 (2026-12-30)
+실제 SVG 축소 렌더에서 서로 다른 실루엣은 확인됐지만, 작은 크기에서 얇은 부위의 세부가 줄어든다. 개별 캐릭터 크기와 전체 시트 너비를 구분하고, 낯선 사용자에게 정체성/역할 인지 및 실제 매체별 가독성을 확인해야 한다. [실행 증거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-creative-artifacts-20261230/audit.md). 기존 원전 기록은 독립 재확인 정책에 따르며 A/B/C와 최종 승인 대기.

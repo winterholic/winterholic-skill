@@ -15,3 +15,6 @@
 - https://docs.blender.org/manual/en/4.5/modeling/modifiers/deform/armature.html — Armature Modifier / Preserve Volume and Vertex Groups. SEARCH_EXCERPT_ONLY: Armature 변형은 정점 그룹 가중치로 뼈의 영향을 조절하고 Preserve Volume은 회전에 따른 부피 손실을 완화하는 선택지다.
 - 원문 전체 정독/실제 창작 효과 재현은 아님. Blender 원문 열람 실패 후 버전별 검색 발췌를 사용; 3D에 한해 명시된 검색 발췌 범위만 확인.
 - [실습 안내](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/README.md), [실행 가능한 HTML 비교물](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/comparison.html), [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/contracts.cjs), [Blender 비교 렌더 시작점](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/render_study.py). 실제 브라우저 시각 검토/3D 렌더/실제 사용자 및 독립 A/B/C는 미수행.
+
+## 2차 실물/실행 검증 (2026-12-30)
+2D 실루엣 렌더는 조형 대조의 일부 증거다. Blender/bpy 부재로 실제 3D 렌더·리깅·관절 deformation·보행과 발 접촉은 검증하지 못했다. 2D 결과를 3D 완성도로 승격하지 않는다. [실행 증거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-creative-artifacts-20261230/audit.md). 기존 원전 기록은 독립 재확인 정책에 따르며 A/B/C와 최종 승인 대기.
