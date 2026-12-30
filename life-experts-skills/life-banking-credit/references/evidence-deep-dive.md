@@ -16,3 +16,6 @@
 - https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/ — Interest rate vs APR. 2026-12-30 공개 검색 결과에서 확인한 제한적 범위: 미국 CFPB는 이자율과 추가 수수료를 포함하는 APR을 구분한다. 한국 상품의 공시 방식과 규제는 별도 확인.
 - 원문 전체 및 기존 수치의 현행성은 검토하지 않았다. 수치·사례는 합성. 응급 상황에서 실시간 공인 안내를 우선하며 실제 전문가의 판단을 대체하지 않는다.
 - [합성 실습](../../../docs/refactoring-plan-v2/staging/examples/life-critical-lab.md), [산술·우선순위 모형](../../../docs/refactoring-plan-v2/staging/examples/life_critical_contracts.cjs). 실제 고객/환자/계약, 독립 전문가 및 A/B/C 미검증.
+
+## 2차 판단 반례 실행 (2026-12-30)
+같은 가상 원금 1200만원의 12개월 6%와 24개월 4.5%+비용 20만원을 계산해 월액 1032797원→523774원 감소에도 총납입 12393566원→12770570원 증가를 확인했다. 고정금리·월말납부·단순 비용 가정; 실제 상품 조건이나 권유 아님. [검증 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토 및 독립 A/B/C 대기.

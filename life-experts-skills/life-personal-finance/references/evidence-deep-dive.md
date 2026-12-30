@@ -15,3 +15,6 @@
 - https://www.investor.gov/build-wealth-over-time-through-saving-and-investing — Budget, emergency fund and debt. 2026-12-30 공개 검색 결과에서 확인한 제한적 범위: SEC 투자자 교육 자료는 소득과 청구액 파악, 비상자금 및 부채 관리를 장기 저축과 구분해 다룬다.
 - 원문 전체 및 기존 수치의 현행성은 검토하지 않았다. 수치·사례는 합성. 응급 상황에서 실시간 공인 안내를 우선하며 실제 전문가의 판단을 대체하지 않는다.
 - [합성 실습](../../../docs/refactoring-plan-v2/staging/examples/life-critical-lab.md), [산술·우선순위 모형](../../../docs/refactoring-plan-v2/staging/examples/life_critical_contracts.cjs). 실제 고객/환자/계약, 독립 전문가 및 A/B/C 미검증.
+
+## 2차 판단 반례 실행 (2026-12-30)
+비정기 지출을 월평균으로 계산한 잉여와 실제 발생 월의 현금 부족을 분리했다. 가상 첫 달 -20, 이후 60/140(만원 단위); 대출·자산 매각 등 실제 행동을 추천하지 않는다. [검증 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토 및 독립 A/B/C 대기.

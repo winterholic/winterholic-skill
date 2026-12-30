@@ -15,3 +15,6 @@
 - https://www.fsc.go.kr/no010101/85383?curPage=66&srchBeginDt=&srchCtgry=&srchEndDt=&srchKey=&srchText= — 2025-09-26 금융위원회 피해 예방·대응 수칙, 송금 및 악성 앱 의심 대응. 2026-12-30 공개 검색 결과에서 확인한 제한적 범위: 송금 피해 시 경찰 112와 금융회사 지급정지 요청, 금융정보 유출 의심 시 본인 계좌 일괄 지급정지 등 공식 피해 방지 경로를 제시한다.
 - 원문 전체 및 기존 수치의 현행성은 검토하지 않았다. 수치·사례는 합성. 응급 상황에서 실시간 공인 안내를 우선하며 실제 전문가의 판단을 대체하지 않는다.
 - [합성 실습](../../../docs/refactoring-plan-v2/staging/examples/life-critical-lab.md), [산술·우선순위 모형](../../../docs/refactoring-plan-v2/staging/examples/life_critical_contracts.cjs). 실제 고객/환자/계약, 독립 전문가 및 A/B/C 미검증.
+
+## 2차 판단 반례 실행 (2026-12-30)
+금융위원회 해당 게시물의 실제 반환 게시일은 2025-09-29이며 250926은 첨부파일명에 있다. 반환된 대응 표에서는 송금 피해 신고 및 지급정지 요청과 금융회사 연락 경로를 확인했다. 검색 발췌 확인에 한정하며 현행 환급 조건·전체 원문 검증 아님. 실제 요청·환급을 보장하지 않는다. [검증 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토 및 독립 A/B/C 대기.

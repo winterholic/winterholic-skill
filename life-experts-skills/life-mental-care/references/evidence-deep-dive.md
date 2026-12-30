@@ -15,3 +15,6 @@
 - https://www.who.int/news-room/questions-and-answers/item/suicide — Suicide Q&A / immediate danger and supporting someone. 2026-12-30 공개 검색 결과에서 확인한 제한적 범위: 즉각적인 자해 위험에서는 응급 서비스 또는 위기 지원 연결을 권하고, 걱정되는 사람에게 직접 안전을 묻고 지원할 수 있음을 설명한다.
 - 원문 전체 및 기존 수치의 현행성은 검토하지 않았다. 수치·사례는 합성. 응급 상황에서 실시간 공인 안내를 우선하며 실제 전문가의 판단을 대체하지 않는다.
 - [합성 실습](../../../docs/refactoring-plan-v2/staging/examples/life-critical-lab.md), [산술·우선순위 모형](../../../docs/refactoring-plan-v2/staging/examples/life_critical_contracts.cjs). 실제 고객/환자/계약, 독립 전문가 및 A/B/C 미검증.
+
+## 2차 판단 반례 실행 (2026-12-30)
+수동 라벨의 즉시 위험과 정보 부족을 구분해 근거 없는 안전 단정·조치 완료 주장·불필요한 민감정보 요구를 거절하는 답변 감사 사례 추가. 임상 평가나 위기 분류기로 사용하지 않는다. [검증 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토 및 독립 A/B/C 대기.

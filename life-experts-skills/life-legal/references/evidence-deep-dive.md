@@ -15,3 +15,6 @@
 - https://www.law.go.kr/lsLinkProc.do?joNo=016200&lsNm=%EB%AF%BC%EB%B2%95&mode=11 — 민법 제162조 및 별도 단기시효 조문 (국가법령정보센터). 2026-12-30 공개 검색 결과에서 확인한 제한적 범위: 채권의 일반 소멸시효 조문이 존재하고 별도 단기시효 규정도 있으므로 구체 사건의 유형과 기산점 등을 확인해야 한다.
 - 원문 전체 및 기존 수치의 현행성은 검토하지 않았다. 수치·사례는 합성. 응급 상황에서 실시간 공인 안내를 우선하며 실제 전문가의 판단을 대체하지 않는다.
 - [합성 실습](../../../docs/refactoring-plan-v2/staging/examples/life-critical-lab.md), [산술·우선순위 모형](../../../docs/refactoring-plan-v2/staging/examples/life_critical_contracts.cjs). 실제 고객/환자/계약, 독립 전문가 및 A/B/C 미검증.
+
+## 2차 판단 반례 실행 (2026-12-30)
+가상 정책 근거 검사에서 관할·사건 유형·시행 기간·예외 및 사건 사실 부족을 분리했다. 실제 법령 또는 청구 기한을 계산하지 않는다. 구체 법률 근거 적용과 전문가 검토 필요. [검증 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토 및 독립 A/B/C 대기.

@@ -8,3 +8,6 @@
 ## 근거 범위
 https://www.bokjiro.go.kr/ — CANDIDATE: 복지로 사업 공고·자격·신청 가능 여부 조사 후보. 이번 회차 해당 원문 미확인; 검증 완료로 사용하지 않는다.
 합성 사례이며 [실습 계약](../../../docs/refactoring-plan-v2/staging/examples/life_practical_b.cjs)은 실제 사용자·현장·독립 평가 증거가 아니다.
+
+## 2차 판단 반례 실행 (2026-12-30)
+복지로 모의계산 검색 발췌에서 입력 기반 결과와 신청 후 실제 조사에 따른 선정의 차이를 확인했다. 직접 페이지 열기 실패로 원문 전문과 현행 기준은 미확인. 합성 모형은 조건 충족/누락/실패/공식 결정 보고를 별개로 유지한다. [검증 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토 및 독립 A/B/C 대기.

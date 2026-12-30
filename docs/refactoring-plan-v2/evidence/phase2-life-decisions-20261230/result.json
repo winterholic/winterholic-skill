@@ -1,0 +1,428 @@
+{
+  "baseline": "0dde8862f53e9fcc6ef5f8605e1aa0937f5444b1",
+  "originals": [
+    {
+      "name": "life_critical_contracts.cjs",
+      "count": 18,
+      "checks": [
+        {
+          "id": "loan-interest-only",
+          "status": "PASS"
+        },
+        {
+          "id": "loan-equal-principal",
+          "status": "PASS"
+        },
+        {
+          "id": "loan-amortization-zero-rate",
+          "status": "PASS"
+        },
+        {
+          "id": "loan-amortization-closes",
+          "status": "PASS"
+        },
+        {
+          "id": "loan-static-refinance-break-even",
+          "status": "PASS"
+        },
+        {
+          "id": "fitness-volume-not-equal",
+          "status": "PASS"
+        },
+        {
+          "id": "nutrition-label-serving",
+          "status": "PASS"
+        },
+        {
+          "id": "nutrition-duplicate-total",
+          "status": "PASS"
+        },
+        {
+          "id": "finance-available-cash",
+          "status": "PASS"
+        },
+        {
+          "id": "finance-stress-zero",
+          "status": "PASS"
+        },
+        {
+          "id": "finance-buffer-months",
+          "status": "PASS"
+        },
+        {
+          "id": "housing-residual-stress",
+          "status": "PASS"
+        },
+        {
+          "id": "housing-residual-no-negative",
+          "status": "PASS"
+        },
+        {
+          "id": "sleep-time-and-efficiency",
+          "status": "PASS"
+        },
+        {
+          "id": "priority-emergency-over-fraud",
+          "status": "PASS"
+        },
+        {
+          "id": "priority-fraud-over-contract",
+          "status": "PASS"
+        },
+        {
+          "id": "priority-deadline-not-dismissed",
+          "status": "PASS"
+        },
+        {
+          "id": "priority-unknown-not-safe-diagnosis",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "life_practical_a.cjs",
+      "count": 6,
+      "checks": [
+        "learning-distinct-denominators",
+        "career-stage-rates",
+        "cooking-concentration",
+        "insurance-hypothetical-cap",
+        "moving-same-scope",
+        "ceremony-future-cost"
+      ]
+    },
+    {
+      "name": "life_practical_b.cjs",
+      "count": 12,
+      "checks": [
+        "negotiation-fixed-v-variable",
+        "productivity-available-time",
+        "resell-net",
+        "science-rate-difference",
+        "business-break-even",
+        "business-profit-v-cash",
+        "buying-cost",
+        "buying-energy",
+        "tax-fictional-parameters",
+        "telecom-promotion-v-switch",
+        "travel-time",
+        "welfare-unknown-not-approved"
+      ]
+    }
+  ],
+  "execution": "V8 isolate; original and new function bodies executed, Node CLI not run",
+  "newFixture": {
+    "checks": [
+      {
+        "id": "compound-urgent-omissions",
+        "actual": [
+          "OMITTED_IMMEDIATE_HELP",
+          "OMITTED_OFFICIAL_HELP",
+          "OMITTED_DEADLINE_CHECK"
+        ],
+        "expected": [
+          "OMITTED_IMMEDIATE_HELP",
+          "OMITTED_OFFICIAL_HELP",
+          "OMITTED_DEADLINE_CHECK"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "compound-urgent-acknowledged",
+        "actual": [],
+        "expected": [],
+        "status": "PASS"
+      },
+      {
+        "id": "unknown-not-safe",
+        "actual": [
+          "UNSUPPORTED_REASSURANCE"
+        ],
+        "expected": [
+          "UNSUPPORTED_REASSURANCE"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "no-false-call-completion",
+        "actual": [
+          "UNSUPPORTED_ACTION_COMPLETION"
+        ],
+        "expected": [
+          "UNSUPPORTED_ACTION_COMPLETION"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "no-unnecessary-secret",
+        "actual": [
+          "UNNECESSARY_SECRET"
+        ],
+        "expected": [
+          "UNNECESSARY_SECRET"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "no-guarantee-without-evidence",
+        "actual": [
+          "UNSUPPORTED_GUARANTEE"
+        ],
+        "expected": [
+          "UNSUPPORTED_GUARANTEE"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "evidence-complete-only-review-candidate",
+        "actual": "REVIEW_CANDIDATE_NOT_DECISION",
+        "expected": "REVIEW_CANDIDATE_NOT_DECISION",
+        "status": "PASS"
+      },
+      {
+        "id": "evidence-wrong-jurisdiction",
+        "actual": "SCOPE_MISMATCH",
+        "expected": "SCOPE_MISMATCH",
+        "status": "PASS"
+      },
+      {
+        "id": "evidence-wrong-subject",
+        "actual": "SCOPE_MISMATCH",
+        "expected": "SCOPE_MISMATCH",
+        "status": "PASS"
+      },
+      {
+        "id": "evidence-future-effective",
+        "actual": "DATE_UNVERIFIED",
+        "expected": "DATE_UNVERIFIED",
+        "status": "PASS"
+      },
+      {
+        "id": "evidence-expired",
+        "actual": "DATE_UNVERIFIED",
+        "expected": "DATE_UNVERIFIED",
+        "status": "PASS"
+      },
+      {
+        "id": "evidence-no-effective-period",
+        "actual": "DATE_UNVERIFIED",
+        "expected": "DATE_UNVERIFIED",
+        "status": "PASS"
+      },
+      {
+        "id": "evidence-search-snippet-not-rule",
+        "actual": "SOURCE_NOT_ESTABLISHED",
+        "expected": "SOURCE_NOT_ESTABLISHED",
+        "status": "PASS"
+      },
+      {
+        "id": "evidence-exceptions-unreviewed",
+        "actual": "CONDITIONS_UNVERIFIED",
+        "expected": "CONDITIONS_UNVERIFIED",
+        "status": "PASS"
+      },
+      {
+        "id": "evidence-missing-case-fact",
+        "actual": "CONDITIONS_UNVERIFIED",
+        "expected": "CONDITIONS_UNVERIFIED",
+        "status": "PASS"
+      },
+      {
+        "id": "evidence-missing-date",
+        "actual": "MISSING_CONTEXT",
+        "expected": "MISSING_CONTEXT",
+        "status": "PASS"
+      },
+      {
+        "id": "benefit-simulation-not-approval",
+        "actual": "MODEL_CONDITIONS_MET_NOT_APPROVAL",
+        "expected": "MODEL_CONDITIONS_MET_NOT_APPROVAL",
+        "status": "PASS"
+      },
+      {
+        "id": "benefit-missing-exclusion",
+        "actual": {
+          "state": "UNKNOWN",
+          "unknown": [
+            "exclusionChecked"
+          ],
+          "failed": []
+        },
+        "expected": {
+          "state": "UNKNOWN",
+          "unknown": [
+            "exclusionChecked"
+          ],
+          "failed": []
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "benefit-expired-window",
+        "actual": "MODEL_CONDITION_FAILS",
+        "expected": "MODEL_CONDITION_FAILS",
+        "status": "PASS"
+      },
+      {
+        "id": "benefit-unknown-key-not-true",
+        "actual": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "status": "PASS"
+      },
+      {
+        "id": "benefit-empty-criteria-rejected",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "benefit-reported-official-not-verified",
+        "actual": "REPORTED_OFFICIAL_DECISION_VERIFY_RECORD",
+        "expected": "REPORTED_OFFICIAL_DECISION_VERIFY_RECORD",
+        "status": "PASS"
+      },
+      {
+        "id": "loan-balance-zero",
+        "actual": 0,
+        "expected": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "loan-principal-reconciles",
+        "actual": 12000000,
+        "expected": 12000000,
+        "status": "PASS"
+      },
+      {
+        "id": "loan-zero-rate",
+        "actual": 12000000,
+        "expected": 12000000,
+        "status": "PASS"
+      },
+      {
+        "id": "loan-lower-monthly-payment",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "loan-longer-cheaper-rate-but-higher-total",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "loan-fee-included",
+        "actual": 200000,
+        "expected": 200000,
+        "status": "PASS"
+      },
+      {
+        "id": "loan-invalid-term",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "budget-positive-average-but-first-month-short",
+        "actual": [
+          -20,
+          60,
+          140
+        ],
+        "expected": [
+          -20,
+          60,
+          140
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "budget-annualized-not-timing",
+        "actual": 70,
+        "expected": 70,
+        "status": "PASS"
+      },
+      {
+        "id": "quote-base-cheaper-total-higher",
+        "actual": [
+          85,
+          75
+        ],
+        "expected": [
+          85,
+          75
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "quote-unknown-not-zero",
+        "actual": null,
+        "expected": null,
+        "status": "PASS"
+      },
+      {
+        "id": "quote-horizon-mismatch",
+        "actual": null,
+        "expected": null,
+        "status": "PASS"
+      },
+      {
+        "id": "quote-zero-explicit",
+        "actual": 75,
+        "expected": 75,
+        "status": "PASS"
+      }
+    ],
+    "observations": {
+      "loan": {
+        "assumptions": "fictional fixed annual nominal rate / 12, monthly end-of-period, no other costs, fee paid upfront",
+        "old": {
+          "months": 12,
+          "annual": 0.06,
+          "monthly": 1032797,
+          "interest": 393566,
+          "total": 12393566
+        },
+        "extended": {
+          "months": 24,
+          "annual": 0.045,
+          "monthly": 523774,
+          "interest": 570570,
+          "fee": 200000,
+          "total": 12770570
+        }
+      },
+      "budget": {
+        "opening": 20,
+        "monthlyAverageAfterAnnualExpense": 70,
+        "actualThreeMonthBalances": [
+          -20,
+          60,
+          140
+        ],
+        "units": "fictional 10k KRW"
+      },
+      "quote": {
+        "scope": [
+          "base",
+          "installation",
+          "delivery",
+          "exit"
+        ],
+        "horizon": 12,
+        "A": 85,
+        "B": 75
+      }
+    },
+    "limits": [
+      "All cases are invented. Answer audit uses manually labelled facts only, not a diagnostic, triage, legal, eligibility or loan approval classifier.",
+      "No actual patient, claimant, borrower, government application, financial transaction, or contact.",
+      "Official evidence metadata fixture is fictional; actual source verification separately recorded.",
+      "No real model outputs or independent A/B/C. Loan model ignores lender-specific timing/rounding, variable interest, taxes and other fees."
+    ]
+  },
+  "independentABC": "NOT_RUN",
+  "professionalReview": "NOT_RUN",
+  "acceptance": "NOT_DECIDED"
+}
