@@ -1,0 +1,125 @@
+{
+  "baseline": "94966c3bbab4ebbd3b9b8f01ffb24f59c94faca4",
+  "records": [
+    {
+      "name": "next-cache-components",
+      "wrapperBlob": "26e5ae3c8884387bc5e4c9410edf332cf84a39c2",
+      "upstreamBlob": "13a8961d94881f9d92323f51f11be4731dd475d9",
+      "upstreamTree": "a6f29564b9228af553737bd437c7016fc3dc44e0",
+      "wrapperBodyIdentical": true,
+      "wrapperLines": 406,
+      "upstreamLines": 406,
+      "wrapperOnlyDistinctLines": 0,
+      "upstreamOnlyDistinctLines": 0,
+      "upstreamFiles": [
+        {
+          "path": "imported-sub-skills/next-cache-components/upstream/SKILL.md",
+          "sha": "13a8961d94881f9d92323f51f11be4731dd475d9"
+        }
+      ],
+      "externalRevision": "NOT_VERIFIED",
+      "externalLicense": "NOT_VERIFIED"
+    },
+    {
+      "name": "nextjs",
+      "wrapperBlob": "07fae3076ccbd64f443f80ff8c85887abc7523b6",
+      "upstreamBlob": "437896b40cc30d87f617661c4f12ba424d303fe4",
+      "upstreamTree": "289b0b728a81f5ceb8471c2d66a951e4db18886f",
+      "wrapperBodyIdentical": true,
+      "wrapperLines": 146,
+      "upstreamLines": 146,
+      "wrapperOnlyDistinctLines": 0,
+      "upstreamOnlyDistinctLines": 0,
+      "upstreamFiles": [
+        {
+          "path": "imported-sub-skills/nextjs/upstream/SKILL.md",
+          "sha": "437896b40cc30d87f617661c4f12ba424d303fe4"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/app-router-files.md",
+          "sha": "006193259373b57340df9c7f5a3118264e7149b0"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/async-patterns.md",
+          "sha": "dce8d8ccf3f10195f3be5c233571f85443d54828"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/bundling.md",
+          "sha": "ac5e814c1d3738b818c317c4648f67bfbb454fe7"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/data-patterns.md",
+          "sha": "8fc17f1fe3abb24befc1b202e33dcbfe113cb07b"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/debug-tricks.md",
+          "sha": "9151ce66c886a9968f88868c2e15b182f776e702"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/directives.md",
+          "sha": "1ea1637d0b24666688a24a30d96537d82048ff8e"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/error-handling.md",
+          "sha": "663e37b6422909687c36add294b1ff022062213f"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/file-conventions.md",
+          "sha": "c2b3b4069b24ee097e51464f4b2f7d4e7f8edb66"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/font.md",
+          "sha": "7e526850915cb902b176ec0393bbcfbc818445c1"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/functions.md",
+          "sha": "8f28a8b675d6f3914c1f8785827b90dea9333b4a"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/hydration-error.md",
+          "sha": "36d48295bd20ec82f261b7e4b7059ccb0db7bc0c"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/image.md",
+          "sha": "aa9d28db9da3fb8dede993e6e8ecba544fb900f7"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/metadata.md",
+          "sha": "5a0f6551c0d16c223cbc3a4a825e8ef0563c0834"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/parallel-routes.md",
+          "sha": "51e270d82a269bcb2b528b4943fcde10c8241638"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/route-handlers.md",
+          "sha": "25e6f4d79ba5ce81516b97d7e6e9b523196fb2d3"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/rsc-boundaries.md",
+          "sha": "0c2208d320648a733bbc038aa710e149f5efb124"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/runtime-selection.md",
+          "sha": "cec960d767479a400d99a4f6b27b049e279fe506"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/scripts.md",
+          "sha": "4eeb744c84852c285b8bc4ee35abad3083afc0c3"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/self-hosting.md",
+          "sha": "4b3966adf5168af92414fa63377dcc66b5233f48"
+        },
+        {
+          "path": "imported-sub-skills/nextjs/upstream/references/suspense-boundaries.md",
+          "sha": "5134fa4d909310f10a5ba348d3d746467cb03406"
+        }
+      ],
+      "externalRevision": "NOT_VERIFIED",
+      "externalLicense": "NOT_VERIFIED",
+      "localSubSkillBlob": "437896b40cc30d87f617661c4f12ba424d303fe4",
+      "sameAsLocalSubSkill": true
+    }
+  ]
+}

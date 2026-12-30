@@ -1,0 +1,23 @@
+skill	url	locator	scope
+brainstorming		No new external verification	LOCAL_ANALYSIS_ONLY
+gemini-agents-api	https://docs.cloud.google.com/gemini/platform/build/managed-agents	Managed Agents overview / Pre-GA terms, execution environment, network allowlists	SEARCH_EXCERPT_ONLY
+gemini-api	https://docs.cloud.google.com/gemini/platform/models/sdks?hl=en	Google Gen AI SDK / Developer API vs Gemini platform	SEARCH_EXCERPT_ONLY
+gemini-api	https://docs.cloud.google.com/gemini/platform/models/capabilities/control-generated-output	Structured output / supported schema and propertyOrdering	SEARCH_EXCERPT_ONLY
+gemini-interactions-api	https://docs.cloud.google.com/gemini/platform/models/capabilities/interactions	Interactions overview / previous_interaction_id, steps, background	SEARCH_EXCERPT_ONLY
+gemini-interactions-api	https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api	REST reference / get and response metadata	SEARCH_EXCERPT_ONLY
+next-cache-components	https://nextjs.org/docs/app/api-reference/directives/use-cache	Runtime API restrictions, cache scope	SEARCH_EXCERPT_ONLY
+next-cache-components	https://nextjs.org/docs/app/api-reference/functions/updateTag	Server Actions and read-your-own-writes	SEARCH_EXCERPT_ONLY
+next-cache-components	https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheComponents	Cache Components runtime conditions	SEARCH_EXCERPT_ONLY
+nextjs	https://nextjs.org/docs/app/getting-started/server-and-client-components	RSC payload, Client props serialization and composition	SEARCH_EXCERPT_ONLY
+nextjs	https://nextjs.org/docs/app/guides/upgrading/version-16	version 16 upgrade constraints and build configuration	SEARCH_EXCERPT_ONLY
+pr-review	https://google.github.io/eng-practices/review/reviewer/looking-for	Review correctness, context, tests and nonblocking style nits	SEARCH_EXCERPT_ONLY
+self-review	https://google.github.io/eng-practices/review/	Review by someone other than author; code health	SEARCH_EXCERPT_ONLY
+self-review	https://google.github.io/eng-practices/review/reviewer/looking-for	Tests and edge cases	SEARCH_EXCERPT_ONLY
+session-distill		No new external verification	LOCAL_ANALYSIS_ONLY
+shadcn	https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default	2026-07 new-project default Base UI	SEARCH_EXCERPT_ONLY
+shadcn	https://ui.shadcn.com/docs/theming	Semantic surface and foreground tokens	SEARCH_EXCERPT_ONLY
+shadcn	https://ui.shadcn.com/docs/registry	Registry distribution model	SEARCH_EXCERPT_ONLY
+supabase-postgres-best-practices	https://www.postgresql.org/docs/current/using-explain.htm	Plan estimates, scans and node tree	SEARCH_EXCERPT_ONLY
+supabase-postgres-best-practices	https://www.postgresql.org/docs/current/ddl-rowsecurity.html	RLS and privileges, policy conditions	SEARCH_EXCERPT_ONLY
+turbopack	https://nextjs.org/docs/app/api-reference/turbopack	Supported features and webpack plugin limitations	SEARCH_EXCERPT_ONLY
+turbopack	https://nextjs.org/docs/app/guides/migrating/turbopack	Migration compatibility and isolated production artifact checks	SEARCH_EXCERPT_ONLY

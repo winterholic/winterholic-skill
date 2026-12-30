@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "skill": "brainstorming",
+      "baselineBlob": "06cd0a21ee771f6bb7aaba9341a77ca09a8c7d04",
+      "mode": "COMPANION_ONLY",
+      "sourceEntries": 0
+    },
+    {
+      "skill": "gemini-agents-api",
+      "baselineBlob": "42a280b48f3d6d3202da5298b1ae2ed690e97643",
+      "mode": "COMPANION_ONLY",
+      "sourceEntries": 1
+    },
+    {
+      "skill": "gemini-api",
+      "baselineBlob": "6862f816f630f1b24d0731ac89e90b4c84ed0845",
+      "mode": "COMPANION_ONLY",
+      "sourceEntries": 2
+    },
+    {
+      "skill": "gemini-interactions-api",
+      "baselineBlob": "e985c8c49c8af0014f6bf3d1110e173fa57f6f16",
+      "mode": "COMPANION_ONLY",
+      "sourceEntries": 2
+    },
+    {
+      "skill": "next-cache-components",
+      "baselineBlob": "26e5ae3c8884387bc5e4c9410edf332cf84a39c2",
+      "mode": "COMPANION_ONLY",
+      "sourceEntries": 3
+    },
+    {
+      "skill": "nextjs",
+      "baselineBlob": "07fae3076ccbd64f443f80ff8c85887abc7523b6",
+      "mode": "COMPANION_ONLY",
+      "sourceEntries": 2
+    },
+    {
+      "skill": "pr-review",
+      "baselineBlob": "3b9fe07686eec9ab9575186368136441db33a48c",
+      "mode": "COMPANION_ONLY",
+      "sourceEntries": 1
+    },
+    {
+      "skill": "self-review",
+      "baselineBlob": "039bc6a849bb9808c67cb03d1d64eb990270b79d",
+      "mode": "COMPANION_ONLY",
+      "sourceEntries": 2
+    },
+    {
+      "skill": "session-distill",
+      "baselineBlob": "5fdec065f92c8a03735e957c21c2f2b28f53511b",
+      "mode": "COMPANION_ONLY",
+      "sourceEntries": 0
+    },
+    {
+      "skill": "shadcn",
+      "baselineBlob": "25cad97b3668ea846253e514bd6baf2cfe5c3797",
+      "mode": "COMPANION_ONLY",
+      "sourceEntries": 3
+    },
+    {
+      "skill": "supabase-postgres-best-practices",
+      "baselineBlob": "d9ef1949f807d0b41ca85d9a0837ad78bf1c58de",
+      "mode": "COMPANION_ONLY",
+      "sourceEntries": 2
+    },
+    {
+      "skill": "turbopack",
+      "baselineBlob": "0cad1fdf74f9969f08eaf1202377eb67337acb89",
+      "mode": "COMPANION_ONLY",
+      "sourceEntries": 2
+    }
+  ],
+  "executed": [
+    "managed-resource-unknown",
+    "managed-execution-separate",
+    "gemini-schema-valid-not-grounded",
+    "gemini-invalid-shape",
+    "gemini-valid-fixture",
+    "interactions-disconnect-not-terminal",
+    "interactions-explicit-terminal",
+    "cache-isolated-explicit-model",
+    "cache-versioned-refresh-model",
+    "next-explicit-public-projection",
+    "self-review-happy-path-false-green",
+    "review-public-contract-fixed",
+    "distill-distinct-session-count",
+    "database-expected-role-fixture",
+    "bundler-reject-incomparable",
+    "bundler-matched-median"
+  ],
+  "upstreamSnapshot": [
+    {
+      "name": "next-cache-components",
+      "files": 1,
+      "bodyIdentical": true
+    },
+    {
+      "name": "nextjs",
+      "files": 21,
+      "bodyIdentical": true
+    }
+  ],
+  "realSDK": "NOT_RUN",
+  "frameworkBuild": "NOT_RUN",
+  "database": "NOT_RUN",
+  "independentABC": "NOT_RUN",
+  "runtimeIntegration": "NOT_RUN"
+}
