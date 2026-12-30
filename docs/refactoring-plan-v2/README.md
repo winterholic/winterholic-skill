@@ -68,3 +68,5 @@
 - [32-dev-release-wave4.md](32-dev-release-wave4.md): 신규 DEV 6종·출시 감사 1종 후보 구현, 12/12 후보 및 합성 검증. 자동 채택/설치/실측 미확정.
 
 - [33-product-research-analysis-wave5.md](33-product-research-analysis-wave5.md): 기존 BIZ 제품·리서치·분석 10개 전문 판단 지식 개정 및 합성 계약 검증.
+
+- [34-marketing-gtm-wave6.md](34-marketing-gtm-wave6.md): 기존 마케팅 12종+GTM 전문 지식 개정, 합성 계약 검증.

@@ -1,0 +1,169 @@
+{
+  "growth": {
+    "baseCost": 100,
+    "baseCustomers": 100,
+    "extraCost": 50,
+    "extraCustomers": 20,
+    "expectedMarginal": 2.5
+  },
+  "ads": {
+    "spend": 100,
+    "attributed": 400,
+    "incremental": 150,
+    "margin": 0.6,
+    "expectedProfit": -10,
+    "extraSpend": 50,
+    "extraRevenue": 60,
+    "expectedExtra": -14
+  },
+  "lift": {
+    "testN": 1000,
+    "testY": 100,
+    "controlN": 500,
+    "controlY": 40,
+    "expected": 20
+  },
+  "search": {
+    "impressions": 10000,
+    "clicks": 300,
+    "expected": 0.03
+  },
+  "crm": {
+    "messages": [
+      {
+        "id": "a",
+        "consent": true,
+        "state": "inactive",
+        "kind": "activation"
+      },
+      {
+        "id": "a",
+        "consent": true,
+        "state": "inactive",
+        "kind": "activation"
+      },
+      {
+        "id": "b",
+        "consent": false,
+        "state": "inactive",
+        "kind": "activation"
+      },
+      {
+        "id": "c",
+        "consent": true,
+        "state": "active",
+        "kind": "activation"
+      }
+    ],
+    "expected": [
+      "a"
+    ]
+  },
+  "claims": {
+    "facts": [
+      "csv",
+      "team-record"
+    ],
+    "draft": [
+      "csv",
+      "team-record"
+    ],
+    "expected": true
+  },
+  "pr": {
+    "facts": [
+      {
+        "id": "failure",
+        "status": "confirmed"
+      },
+      {
+        "id": "loss",
+        "status": "unknown"
+      }
+    ],
+    "assertions": [
+      "failure"
+    ],
+    "expected": true
+  },
+  "aso": {
+    "a": [
+      120,
+      1000
+    ],
+    "b": [
+      75,
+      500
+    ],
+    "expected": 0.25
+  },
+  "gtm": {
+    "monthlyContribution": 10,
+    "cac": 120,
+    "expected": 12
+  },
+  "attribution": {
+    "events": [
+      {
+        "id": "a",
+        "value": 100
+      },
+      {
+        "id": "a",
+        "value": 100
+      },
+      {
+        "id": "b",
+        "value": 200
+      }
+    ],
+    "expected": 300
+  },
+  "brand": {
+    "assets": [
+      {
+        "name": "mark",
+        "recognition": true,
+        "unique": true
+      },
+      {
+        "name": "color",
+        "recognition": true,
+        "unique": false
+      }
+    ],
+    "expected": [
+      "mark"
+    ]
+  },
+  "social": {
+    "posts": [
+      {
+        "views": 10000,
+        "qualified": 5
+      },
+      {
+        "views": 3000,
+        "qualified": 30
+      }
+    ],
+    "expected": 1
+  },
+  "content": {
+    "pieces": [
+      {
+        "facts": [
+          "csv"
+        ],
+        "source": true
+      },
+      {
+        "facts": [
+          "team-record"
+        ],
+        "source": true
+      }
+    ],
+    "expected": true
+  }
+}

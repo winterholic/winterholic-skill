@@ -25,6 +25,10 @@ description: "CRM·라이프사이클 마케터 작업 시 사용. 이메일·�
 | 시퀀스 설계 | 카피 문장 (→ biz-copywriter) |
 | 전환·리스트 위생 | 발송 인프라·SPF/DKIM (→ dev-notification/dev-dns-domain-email) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/stateful-messaging-v2.md` — 이벤트·상태·동의·빈도와 캠페인 충돌. 기존 수치·프레임은 적용 조건에 맞는 출발점이다. 실제 사용자/시장/제품 증거와 프로젝트 불변식을 우선한다. 플랫폼 정책·지원 기능·법적 요건은 현재 공식 자료로 확인. 합성 사례는 실제 성과가 아니다.
+
 ## 안티패턴 카탈로그 (❌/✅)
 
 ### 1. 일괄 발송(batch and blast)
