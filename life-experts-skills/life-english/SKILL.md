@@ -201,6 +201,7 @@ Add retry to API client
 - 시험 점수 기준·응시료 등 제도 수치는 변동값 — 본 스킬은 수치를 단정하지 않으며, 필요 시 공식 주관처 확인. (본 스킬은 실무 영어 중심이라 점수 기준을 다루지 않음.)
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 조건별 판단, 대조 사례 및 근거 범위.
 
 - `references/evidence.md` — 개발 영어 관용표현집(리뷰/이슈/PR/회의) · 콩글리시 직역 함정 · 인풋/아웃풋 학습 루프 설계 · 입력원 추천 (코어스펙 1겹)
 - `references/sources.md` — SLA 습득론 원전 출처표(Krashen 1985, Swain 1985) + URL·조회일

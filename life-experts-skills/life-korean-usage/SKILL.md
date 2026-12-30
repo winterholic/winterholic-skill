@@ -193,3 +193,7 @@ WebFetch  url="https://korean.go.kr/kornorms"  prompt="<규범명> 제<N>항 원
 ```
 
 > 저장·거부 처리는 위 「출력물 저장 규칙」·「사용자가 교정을 거부할 때」를 따른다.
+
+
+## 심화 참고
+- `references/evidence-deep-dive.md` — 실제 조건별 판단, 대조 사례 및 근거 범위.

@@ -228,3 +228,7 @@ WebFetch  url="https://books.google.com/ngrams/graph?content=<A>%2C<B>&year_end=
 ```
 
 > 저장·거부 처리는 위 「출력물 저장 규칙」·「사용자가 교정을 거부할 때」를 따른다. 대외 발송 문안은 발송 전 사용자가 격식 전제를 재확인한다.
+
+
+## 심화 참고
+- `references/evidence-deep-dive.md` — 실제 조건별 판단, 대조 사례 및 근거 범위.

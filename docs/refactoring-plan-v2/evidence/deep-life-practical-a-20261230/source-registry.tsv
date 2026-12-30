@@ -1,0 +1,14 @@
+skill	url	scope	locator
+learning	https://ies.ed.gov/ncee/wwc/PracticeGuide/1	EXCERPT	지연된 학습 판단 및 깊은 질문 권고
+career	https://www.work24.go.kr/	CANDIDATE	고용24 실제 공고·직업정보 및 공시 시점 조사 후보
+ceremony	https://www.law.go.kr/LSW/lsInfoP.do?efYd=20260908&lsiSeq=289407	EXCERPT	할부거래법 선불식 계약 해제·선수금 보호 관련 조문
+cleaning-laundry	https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html?verify=20261015	SECTION	세정·소독 구분, 세정제 혼합 금지, 환기 및 제품 표시
+cooking	https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures	EXCERPT	식품별 중심 온도와 온도계, 일부 식품의 휴지 시간
+digital-security	https://pages.nist.gov/800-63-4/sp800-63b.html	CANDIDATE	기존 참조의 인증·복구 원문 재검토 후보
+english-usage	https://dictionary.cambridge.org/us/grammar/british-grammar/present-perfect-simple-or-past-simple-i-have-worked-or-i-worked	EXCERPT	과거의 특정 시점과 현재까지 이어지는 시간의 구분
+english	https://www.coe.int/en/web/common-european-framework-reference-languages	CANDIDATE	CEFR 실제 과업과 상호작용 descriptors 조사 후보
+insurance	https://fine.fss.or.kr/	CANDIDATE	상품별 약관·비교공시·금융감독원 분쟁조정 공식 경로 조사 후보
+interior-repair	https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home	CANDIDATE	습기 원인 제거 및 곰팡이 대응 가이드 조사 후보
+japanese-usage	https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/	CANDIDATE	문화청 경어 지침 원문·상황별 사례 확인 후보
+korean-usage	https://korean.go.kr/kornorms/m/m_regltn.do	EXCERPT	제42항 의존 명사 띄어쓰기 및 동일 형태의 조사·어미 구분
+moving	https://www.consumer.go.kr/	CANDIDATE	이사화물 소비자 피해 사례·표준약관 공식 조사 후보

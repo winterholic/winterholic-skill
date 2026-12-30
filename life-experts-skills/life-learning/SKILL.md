@@ -171,6 +171,7 @@ description: "공부법·학습 효율 상황에 사용. 인출 연습(retrieval
 - 운동 기능·악기 등 절차적 학습은 교차·간격 원리는 같으나 물리 연습량이 별도 변수.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 조건별 판단, 대조 사례 및 근거 범위.
 - `references/difficulty-practice-and-transfer.md` — 고급 판단·조건·실물과 검증의 범위.
 
 - `references/evidence.md` — 학습 연구 요약(인출·간격·교차·유창성 착각) · 통념 vs 실증 대조표 · 학습 설계 체크리스트 (코어스펙 1겹)

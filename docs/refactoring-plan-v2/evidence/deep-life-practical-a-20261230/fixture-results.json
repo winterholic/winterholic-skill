@@ -1,0 +1,27 @@
+{
+  "checked": [
+    "learning",
+    "career",
+    "ceremony",
+    "cleaning-laundry",
+    "cooking",
+    "digital-security",
+    "english-usage",
+    "english",
+    "insurance",
+    "interior-repair",
+    "japanese-usage",
+    "korean-usage",
+    "moving"
+  ],
+  "executed": [
+    "learning-distinct-denominators",
+    "career-stage-rates",
+    "cooking-concentration",
+    "insurance-hypothetical-cap",
+    "moving-same-scope",
+    "ceremony-future-cost"
+  ],
+  "realArtifact": "NOT_RUN",
+  "independentABC": "NOT_RUN"
+}

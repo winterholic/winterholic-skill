@@ -1,0 +1,2 @@
+# LIFE practical A
+Baseline 1298bc3d5a9439d2667a9b9632e05bcdfe7afebc. 13 entrypoints and contextual references read. 6 bounded public source entries; 7 unverified research candidates. No whole-source review. Frontmatter unchanged; 13 reference links; status updates; 6 executed synthetic arithmetic assertions. Real artifacts, professional review and independent A/B/C pending. No security operations or live actions.
