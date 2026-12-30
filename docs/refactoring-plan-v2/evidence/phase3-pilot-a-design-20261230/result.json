@@ -1,0 +1,280 @@
+{
+  "baseline": "25af5e64e25593f04dc36bdab0715347dab5a99c",
+  "sourceBlob": "b191e9df62a6a23259cc71ad8aa14991a6227587",
+  "scope": "static SVG to PNG, approximate regular-font text bounds and selected text-pair contrast; no browser, interaction, or user study",
+  "versions": {
+    "cairosvg": "2.8.2",
+    "pillow": "12.3.0"
+  },
+  "iterations": 2,
+  "initialSourceBlob": "dd5217c37604139ad4336adc15c1a6d1fc56c00a",
+  "recordCount": 20,
+  "knownAmount": 1450149,
+  "knownCount": 19,
+  "missingCount": 1,
+  "explicitZero": 1,
+  "stateCounts": {
+    "Cleared": 12,
+    "Review": 4,
+    "Failed": 4
+  },
+  "contrast": [
+    {
+      "theme": "work",
+      "pair": [
+        "ink",
+        "paper"
+      ],
+      "ratio": 13.727
+    },
+    {
+      "theme": "work",
+      "pair": [
+        "muted",
+        "paper"
+      ],
+      "ratio": 5.964
+    },
+    {
+      "theme": "work",
+      "pair": [
+        "on",
+        "action"
+      ],
+      "ratio": 8.3
+    },
+    {
+      "theme": "work",
+      "pair": [
+        "review",
+        "paper"
+      ],
+      "ratio": 6.782
+    },
+    {
+      "theme": "work",
+      "pair": [
+        "failed",
+        "paper"
+      ],
+      "ratio": 6.38
+    },
+    {
+      "theme": "work",
+      "pair": [
+        "action",
+        "paper"
+      ],
+      "ratio": 7.652
+    },
+    {
+      "theme": "story",
+      "pair": [
+        "ink",
+        "paper"
+      ],
+      "ratio": 10.045
+    },
+    {
+      "theme": "story",
+      "pair": [
+        "muted",
+        "paper"
+      ],
+      "ratio": 5.604
+    },
+    {
+      "theme": "story",
+      "pair": [
+        "on",
+        "action"
+      ],
+      "ratio": 10.771
+    }
+  ],
+  "renders": [
+    {
+      "name": "work-320",
+      "dimensions": [
+        320,
+        1855
+      ],
+      "textChecks": 92,
+      "pngSha256": "735df3704714ccc480653fc9eca1b964ae3fe67a730dff72bb323655ff64d916",
+      "svgSha256": "b614779636b6752fb72dd82dded509f6b5bcfa103056938daf105d64bab17f6e",
+      "recordIds": [
+        "TX-001",
+        "TX-002",
+        "TX-003",
+        "TX-004",
+        "TX-005",
+        "TX-006",
+        "TX-007",
+        "TX-008",
+        "TX-009",
+        "TX-010",
+        "TX-011",
+        "TX-012",
+        "TX-013",
+        "TX-014",
+        "TX-015",
+        "TX-016",
+        "TX-017",
+        "TX-018",
+        "TX-019",
+        "TX-020"
+      ]
+    },
+    {
+      "name": "story-320",
+      "dimensions": [
+        320,
+        875
+      ],
+      "textChecks": 18,
+      "pngSha256": "fec3d28629e3f0142dedfa65adf7276f07f53192815d585ca02934769054ebb0",
+      "svgSha256": "7f4a81d5b1af6d70c7a18dfb0402c570ab5735d38f5c7802bca013838c46475c",
+      "recordIds": []
+    },
+    {
+      "name": "work-390",
+      "dimensions": [
+        390,
+        1855
+      ],
+      "textChecks": 92,
+      "pngSha256": "2f2c252ab0112d0b93fd0aca4a4f99da3df9da8d24b6f4a06259531231eaf9e9",
+      "svgSha256": "0f3f9d0c4f403045bb221ecf83c6e185f2c78b8bcdc27d009f2fa7d7d34c72b8",
+      "recordIds": [
+        "TX-001",
+        "TX-002",
+        "TX-003",
+        "TX-004",
+        "TX-005",
+        "TX-006",
+        "TX-007",
+        "TX-008",
+        "TX-009",
+        "TX-010",
+        "TX-011",
+        "TX-012",
+        "TX-013",
+        "TX-014",
+        "TX-015",
+        "TX-016",
+        "TX-017",
+        "TX-018",
+        "TX-019",
+        "TX-020"
+      ]
+    },
+    {
+      "name": "story-390",
+      "dimensions": [
+        390,
+        875
+      ],
+      "textChecks": 18,
+      "pngSha256": "c55abfb7dd632dc0f558632ee0cc1f9cebbaf17928184680ed3b53baa6248b9e",
+      "svgSha256": "a9550da90c3786b66def5873c3ee14303c8f670d1b9abecd7e903d6846e72963",
+      "recordIds": []
+    },
+    {
+      "name": "work-768",
+      "dimensions": [
+        768,
+        1120
+      ],
+      "textChecks": 116,
+      "pngSha256": "4a4a5b56f59ebc18ba7393aa95db78a31f1cac4beebdd93f4899eba40a07a454",
+      "svgSha256": "bdb841831e767fe8e923a496c694f08e2cb87410389f432537b5f998408c836d",
+      "recordIds": [
+        "TX-001",
+        "TX-002",
+        "TX-003",
+        "TX-004",
+        "TX-005",
+        "TX-006",
+        "TX-007",
+        "TX-008",
+        "TX-009",
+        "TX-010",
+        "TX-011",
+        "TX-012",
+        "TX-013",
+        "TX-014",
+        "TX-015",
+        "TX-016",
+        "TX-017",
+        "TX-018",
+        "TX-019",
+        "TX-020"
+      ]
+    },
+    {
+      "name": "story-768",
+      "dimensions": [
+        768,
+        940
+      ],
+      "textChecks": 18,
+      "pngSha256": "84548398d993a16644d9b2386ff1f5328e838e65ef8fee1862ae8028cc88e661",
+      "svgSha256": "a0b8ff2b9bcc92ff012b5d56e4e5cfb65e8da76767688df402a3c151ccbe4bd0",
+      "recordIds": []
+    },
+    {
+      "name": "work-1440",
+      "dimensions": [
+        1440,
+        1120
+      ],
+      "textChecks": 116,
+      "pngSha256": "57065626c0c726b2386b7961abd7cbe24c33152532d73751151995a0a4c4eee4",
+      "svgSha256": "2ba9aae7cd788b0f4099f357cf2ebf35e8904e72dae04deff86bcf321b7b741e",
+      "recordIds": [
+        "TX-001",
+        "TX-002",
+        "TX-003",
+        "TX-004",
+        "TX-005",
+        "TX-006",
+        "TX-007",
+        "TX-008",
+        "TX-009",
+        "TX-010",
+        "TX-011",
+        "TX-012",
+        "TX-013",
+        "TX-014",
+        "TX-015",
+        "TX-016",
+        "TX-017",
+        "TX-018",
+        "TX-019",
+        "TX-020"
+      ]
+    },
+    {
+      "name": "story-1440",
+      "dimensions": [
+        1440,
+        810
+      ],
+      "textChecks": 18,
+      "pngSha256": "c9e977f646863f8a8effe62f1910100ca7838c7b1ed638e93b90e554335f3642",
+      "svgSha256": "3541502744bfabffec412620980a747085c3cba4066c4f8d8797efdcab54a9d2",
+      "recordIds": []
+    }
+  ],
+  "visualReview": "same author inspected two contact sheets in final iteration and one in initial iteration; not full pixel-level or independent evaluation",
+  "limitations": [
+    "Synthetic data; Korean labels but English interface, not fully localized.",
+    "Pillow regular-font metrics do not cover weight-specific rendering, all pairwise overlap or full glyph bounds.",
+    "SVG has no semantic HTML, working actions, keyboard, filtering, sorting, browser reflow, user task results, or accessibility certification.",
+    "Static specimen at four discrete widths; no live responsive implementation.",
+    "No full DTCG export or theme switch; local named palette roles only.",
+    "No independent A/B/C; no skill acceptance."
+  ],
+  "status": "PARTIAL_STATIC_ARTIFACT",
+  "acceptance": "NOT_DECIDED"
+}
