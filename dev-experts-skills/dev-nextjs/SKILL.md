@@ -13,7 +13,7 @@ description: "Next.js 앱 작업 시 사용. App Router 구조, 서버/클라이
 
 Vercel 공식 문서 전통. **"서버가 기본, 클라이언트는 선언한 만큼만"** — App Router의 모든 설계 질문은 결국 하나다: *이 코드는 어디서 실행되는가, 그리고 그걸 내가 선택했는가.* hydration 에러·비밀 유출·과대 번들 전부 이 질문을 안 한 대가다.
 
-핵심 신조: 'use client'는 경계 선언이지 파일 표시가 아니다 · fetch는 서버에서 · 캐시는 명시적으로 · 페이지는 RSC, 상호작용은 잎(leaf)에서.
+핵심 신조: 'use client'는 경계 선언이지 파일 표시가 아니다 · 초기/비밀 데이터는 서버 우선, 클라이언트 요청은 상호작용·실시간 요구로 선택 · 캐시는 명시적으로 · 페이지는 RSC, 상호작용은 잎(leaf)에서.
 
 ## 언제 발동 / 경계
 
@@ -24,6 +24,10 @@ Vercel 공식 문서 전통. **"서버가 기본, 클라이언트는 선언한 �
 | Server Actions·route handler | API 계약 규약 (→ dev-rest-api-design) |
 | Next 빌드·standalone 산출 | 컨테이너·CI 일반 (→ dev-docker/dev-cicd) |
 | 버전 상세·신기능 | 기보유 next-best-practices + 공식 문서 (1차) |
+
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/render-cache-contract-v2.md` — RSC·client 경계·캐시·mutation·hydration. 프로젝트 불변식·설치 버전·실제 관측 증거 우선. 기존 규칙의 적용 조건과 반례 및 검증 범위를 함께 확인한다.
 
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 

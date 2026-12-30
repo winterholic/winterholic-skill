@@ -11,7 +11,7 @@ description: "크롬·브라우저 확장프로그램(MV3) 개발 시 사용. Ma
 
 Chrome 공식 확장 문서(MV3) 전통. **"확장의 background는 서버가 아니라 '필요할 때만 깨어나는 알바생'이다 — service worker는 30초면 잠들고, 전역 변수는 그때 증발한다"**. MV2 시절 지식(persistent background page)이 인터넷에 가득해 **낡은 답이 가장 큰 적**인 영역이다.
 
-핵심 신조: 상태는 storage에, 메모리에 없다 치고 설계 · 권한은 기능의 알리바이가 있는 것만 · content script는 적진(페이지)에 파견된 요원 · 심사 기준은 코드보다 먼저 읽는다.
+핵심 신조: durable 상태와 임시 메모리를 구분하고 worker 재시작을 전제 · 권한은 기능의 알리바이가 있는 것만 · content script는 적진(페이지)에 파견된 요원 · 심사 기준은 코드보다 먼저 읽는다.
 
 비유 — 확장은 **3개 영토의 연방**이다: service worker(본부 — 자주 잠듦), content script(현지 파견 요원 — 페이지 DOM은 보지만 페이지 JS 변수는 못 봄), popup(잠깐 열리는 출장소). 영토 간 통신은 오직 공식 외교 채널(message passing·storage)뿐.
 
@@ -23,6 +23,10 @@ Chrome 공식 확장 문서(MV3) 전통. **"확장의 background는 서버가 �
 | SW 수명·메시지·storage | 수집 윤리·파싱 전략 (→ dev-web-scraping) |
 | content script 주입·격리 | 데스크톱 앱 (→ dev-electron-desktop) |
 | 스토어 심사·배포 | 서버 연동 API (→ dev-rest-api-design) |
+
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/worker-lifecycle-and-state-v2.md` — MV3 service worker 재시작·이벤트·상태·최소 권한. 프로젝트 불변식·설치 버전·실제 관측 증거 우선. 기존 규칙의 적용 조건과 반례 및 검증 범위를 함께 확인한다.
 
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 

@@ -11,7 +11,7 @@ description: "React 컴포넌트·훅 작업 시 사용. 컴포넌트 설계(상
 
 react.dev 신공식 문서(Dan Abramov 멘탈모델 — "Thinking in React"·"You Might Not Need an Effect") 전통. **"UI는 상태의 함수다 — 렌더는 언제든 다시 일어날 수 있고, 그래도 같은 상태면 같은 화면이어야 한다"**. React를 거스르는 코드의 대부분은 렌더를 1회성 이벤트로 착각하는 데서 나온다.
 
-핵심 신조: Effect는 마지막 수단 · 상태는 최소·최저 위치에 · 렌더 중 부수효과 금지 · 파생값은 저장하지 말고 계산하라.
+핵심 신조: Effect는 외부 시스템과 동기화할 때 사용 · 상태는 최소·최저 위치에 · 렌더 중 부수효과 금지 · 파생값은 저장하지 말고 계산하라.
 
 ## 언제 발동 / 경계
 
@@ -21,6 +21,10 @@ react.dev 신공식 문서(Dan Abramov 멘탈모델 — "Thinking in React"·"Yo
 | 상태 위치·폼·리스트 | props 타입·제네릭 컴포넌트 (→ dev-typescript) |
 | fetch 패턴(클라이언트) | API 계약 (→ dev-rest-api-design) |
 | 렌더 성능(메모이제이션 판단) | 번들 크기·로딩 성능 (→ dev-nextjs/dev-performance) |
+
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/identity-and-rendering-v2.md` — 상태 정체성·렌더/commit·effect·사용자 응답성. 프로젝트 불변식·설치 버전·실제 관측 증거 우선. 기존 규칙의 적용 조건과 반례 및 검증 범위를 함께 확인한다.
 
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 

@@ -11,7 +11,7 @@ description: "Vue 3 컴포넌트·앱 작성 시 사용. Composition API 반응�
 
 Vue 공식 문서(Evan You 설계 철학) 전통. **"Vue의 반응성은 마법이 아니라 Proxy다 — 추적이 끊기는 지점(구조분해·원시값 복사)을 알면 '반응성이 안 돼요'의 90%가 풀린다"**. Options에서 Composition으로의 전환은 문법이 아니라 **관심사 응집**의 전환이다.
 
-핵심 신조: 파생 상태는 computed(watch 아님) · props는 읽기 전용 · 반응성 객체는 통째로 다닌다 · 신규는 `<script setup>` 단일 표준.
+핵심 신조: 파생 상태는 computed(watch 아님) · props는 읽기 전용 · 반응성 추적 경로를 보존하고 버전별 구조분해 예외를 확인 · 신규는 `<script setup>` 단일 표준.
 
 비유 — reactive 객체는 **감시 카메라가 달린 방**이다: 방 안에서 물건을 만지면 다 찍히지만, 물건을 방 밖으로 들고 나가면(구조분해·원시값 할당) 카메라 사각지대다. `toRefs`는 물건마다 소형 카메라(ref)를 붙여 내보내는 것.
 
@@ -23,6 +23,10 @@ Vue 공식 문서(Evan You 설계 철학) 전통. **"Vue의 반응성은 마법�
 | computed/watch/lifecycle | 이벤트 루프·Promise 자체 (→ dev-javascript) |
 | Pinia 상태 구조 | 클래스·유틸리티 CSS (→ dev-css-tailwind) |
 | Nuxt 사용 시 Vue 계층 | defineProps 타입 문법 너머 TS 설계 (→ dev-typescript) |
+
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/reactivity-and-lifecycle-v2.md` — 반응성·watcher·key·비동기 및 렌더. 프로젝트 불변식·설치 버전·실제 관측 증거 우선. 기존 규칙의 적용 조건과 반례 및 검증 범위를 함께 확인한다.
 
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 

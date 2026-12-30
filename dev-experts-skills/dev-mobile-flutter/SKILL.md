@@ -24,6 +24,10 @@ Flutter 공식 문서·성능 가이드 전통. **"Flutter의 60fps는 공짜가
 | 상태관리 선택·구조 | 서버 API 설계 (→ dev-rest-api-design) |
 | pub 패키지·빌드 이슈 | 스토어 배포 자동화 (→ dev-cicd) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/frame-and-widget-lifecycle-v2.md` — widget/element/render·프레임 비용·isolate·복원. 프로젝트 불변식·설치 버전·실제 관측 증거 우선. 기존 규칙의 적용 조건과 반례 및 검증 범위를 함께 확인한다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. 최상위 setState — 전체 리빌드
