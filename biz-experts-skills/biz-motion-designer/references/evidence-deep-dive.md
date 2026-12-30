@@ -15,3 +15,6 @@ UI에서 카드 저장은 눌렀다는 즉시 피드백→실제 저장 중→�
 - https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions — SC 2.3.3 Level AAA, Intent (lines 21–43). SECTION_READ: 상호작용으로 발생한 비필수 움직임은 비활성화할 수 있게 하며 자동 재생의 2.2.2 기준과 구분한다.
 - 원문 전체 정독/실제 창작 효과 재현은 아님. Blender 원문 열람 실패 후 버전별 검색 발췌를 사용; 3D에 한해 명시된 검색 발췌 범위만 확인.
 - [실습 안내](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/README.md), [실행 가능한 HTML 비교물](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/comparison.html), [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/contracts.cjs), [Blender 비교 렌더 시작점](../../../docs/refactoring-plan-v2/staging/examples/creative-learning-lab/render_study.py). 실제 브라우저 시각 검토/3D 렌더/실제 사용자 및 독립 A/B/C는 미수행.
+
+## 2차 원전 재검토
+2026-12-30 재확인: W3C WCAG 2.2 Understanding SC 2.3.3 (AAA), 본문 21–43 및 83–93. 비필수 상호작용 모션의 비활성화와 자동 애니메이션의 2.2.2 기준을 구분. 모든 전환을 금지하는 규칙이 아니며 필수 모션과 위치·크기·형태를 바꾸지 않는 표현은 구분한다. WCAG 전체 준수나 실물 품질의 증거가 아니다.

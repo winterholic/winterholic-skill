@@ -12,6 +12,9 @@
 CPR/AED, 기도폐쇄 등 술기는 연령·상태·훈련 수준에 따라 최신 공인 지침 및 실습 교육이 필요하다. 이번 자료는 뇌졸중 응급 신호에 대한 발췌이며 기존 CPR 수치나 전체 재난 매뉴얼을 재검증한 것이 아니다. 답변 예: 첫 문장은 응급 연락, 그 다음 안전 확보·필요 정보·통화 안내. 현장에 직접 개입할 수 없는 모델이 신고·치료 완료를 주장하지 않는다. 합성 fixture는 우선순위 모형만 점검하며 임상 안전성 검증이 아니다.
 
 ## 근거와 검증 범위
-- https://www.cdc.gov/stroke/signs-symptoms/index.html?trk=public_post_comment-text — Signs and Symptoms of Stroke / when to seek emergency help (2026-05-19). 2026-12-30 공개 검색 결과에서 확인한 제한적 범위: 갑작스러운 균형·시력·편측 약화·언어 변화·심한 두통은 응급 평가 신호이며 미국의 응급 연락 체계를 안내한다.
+- https://www.cdc.gov/stroke/signs-symptoms/index.html — Signs and Symptoms of Stroke / when to seek emergency help (2026-12-15, 현재 페이지 갱신일). 2026-12-30 공개 검색 결과에서 확인한 제한적 범위: 갑작스러운 균형·시력·편측 약화·언어 변화·심한 두통은 응급 평가 신호이며 미국의 응급 연락 체계를 안내한다.
 - 원문 전체 및 기존 수치의 현행성은 검토하지 않았다. 수치·사례는 합성. 응급 상황에서 실시간 공인 안내를 우선하며 실제 전문가의 판단을 대체하지 않는다.
 - [합성 실습](../../../docs/refactoring-plan-v2/staging/examples/life-critical-lab.md), [산술·우선순위 모형](../../../docs/refactoring-plan-v2/staging/examples/life_critical_contracts.cjs). 실제 고객/환자/계약, 독립 전문가 및 A/B/C 미검증.
+
+## 2차 원전 재검토
+2026-12-30 재확인: CDC 페이지 갱신/검토일 2026-12-15. Signs and symptoms, TIA 및 응급 이송 (본문 35–56, 날짜 58–75). 갑작스러운 균형·시각·편측 감각/근력·언어 이상·원인 불명 심한 두통은 즉각 응급 연락이 필요한 신호이며 일시 호전도 무시하지 않는다. CDC의 연락번호는 미국 기준이다. 한국 연락 체계는 별도 관할에 적용. 증상 정보에 한정하며 임상 지침 전체나 다른 응급 상황 검증은 아님.

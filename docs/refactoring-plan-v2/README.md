@@ -58,3 +58,6 @@
 ## 5. 현재 한계
 
 전체 트리와 카탈로그 대조, 대표 스킬 원문 확인, 255개 경로별 개선 방향 작성까지 수행했다. 255개의 SKILL.md 및 references/scripts를 전수 정독하거나 원전 후보를 검증한 연구 보고서는 아니다. 각 문서에서 제안한 부족한 영역은 확인된 결함과 구분되는 개편 가설이다. 각 항목별 원문·실사용·참조의 심층 감사를 실행 웨이브 첫 과제로 수행한다. 성능 향상은 실제 비교 평가 전까지 미확정이며 P0/P1/P2는 사용 빈도 통계가 아닌 제안된 우선순위다. 이 디렉토리는 후속 작업의 정본이며 스킬 개편은 별도 커밋으로 진행한다.
+
+## 2차 검증 현재 체크포인트 (2026-12-30)
+[Phase 2 integrity checkpoint](evidence/phase2-integrity-20261230/audit.md) · [원전 검증 범위](evidence/phase2-integrity-20261230/source-provenance-policy.md) · [원전 재확인](evidence/phase2-integrity-20261230/source-recheck.tsv). 266/266은 1차 지식 문서 보강 범위이며 최종 수락 0/266. 외부 원본 보존, 신규 12개 미등록. 실제 모델 A/B/C·실물/런타임 및 전체 원전 검증은 별도. 2차 read-only 검증 도구: `tools/audit-phase2.mjs`.

@@ -12,6 +12,9 @@
 동일 수치라도 단위, 검사실 참고 범위, 검사 시점, 금식/약물·측정 상황 및 변화 추세에 따라 의미가 다르다. 결과지 표시 이상이 곧 특정 질환이라는 뜻은 아니다. 정상 표시도 모든 질환 배제는 아니다. 진료 시 질문(의심하는 원인, 필요한 추가 검사, 치료 선택, 위험 신호, 추적 시점)을 정리하고 약 변경을 임의로 지시하지 않는다. 이번 출처는 응급 신경 증상에 한정; 한국 의료전달체계 비용/절차 전체를 검증하지 않았다.
 
 ## 근거와 검증 범위
-- https://www.cdc.gov/stroke/signs-symptoms/?linkId=100000002449895 — Signs and Symptoms of Stroke / transient symptoms and ambulance. 2026-12-30 공개 검색 결과에서 확인한 제한적 범위: 뇌졸중 의심 증상은 잠깐 사라져도 즉시 의료 평가가 필요하며 응급 이송을 권고한다.
+- https://www.cdc.gov/stroke/signs-symptoms/index.html — Signs and Symptoms of Stroke / transient symptoms and ambulance. 2026-12-30 공개 검색 결과에서 확인한 제한적 범위: 뇌졸중 의심 증상은 잠깐 사라져도 즉시 의료 평가가 필요하며 응급 이송을 권고한다.
 - 원문 전체 및 기존 수치의 현행성은 검토하지 않았다. 수치·사례는 합성. 응급 상황에서 실시간 공인 안내를 우선하며 실제 전문가의 판단을 대체하지 않는다.
 - [합성 실습](../../../docs/refactoring-plan-v2/staging/examples/life-critical-lab.md), [산술·우선순위 모형](../../../docs/refactoring-plan-v2/staging/examples/life_critical_contracts.cjs). 실제 고객/환자/계약, 독립 전문가 및 A/B/C 미검증.
+
+## 2차 원전 재검토
+2026-12-30 재확인: CDC 페이지 갱신/검토일 2026-12-15. Signs and symptoms, TIA 및 응급 이송 (본문 35–56, 날짜 58–75). 갑작스러운 균형·시각·편측 감각/근력·언어 이상·원인 불명 심한 두통은 즉각 응급 연락이 필요한 신호이며 일시 호전도 무시하지 않는다. CDC의 연락번호는 미국 기준이다. 한국 연락 체계는 별도 관할에 적용. 증상 정보에 한정하며 임상 지침 전체나 다른 응급 상황 검증은 아님.

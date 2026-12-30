@@ -14,3 +14,6 @@
 - https://nextjs.org/docs/app/api-reference/functions/updateTag — Server Actions and read-your-own-writes. SEARCH_EXCERPT_ONLY (2026-12-30).
 - https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheComponents — Cache Components runtime conditions. SEARCH_EXCERPT_ONLY (2026-12-30).
 위 발췌는 해당 조건에만 관련되며 전문 열람 또는 실제 SDK·앱 실행의 증거가 아니다. [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/imported-contract-lab/contracts.cjs), [검증 과제](../../../docs/refactoring-plan-v2/staging/examples/imported-contract-lab/README.md).
+
+## 2차 원전 재검토
+2026-12-30 재확인: Next.js updateTag API 본문 237–253, App Router v16.5.3 표시. Server Action 전용이며 Route Handler에서는 revalidateTag를 검토한다. 문서상 updateTag는 현재 route 재렌더와 클라이언트 prefetched/back-forward route cache 정리를 유발하며 서버의 해당 태그 없는 캐시까지 모두 무효화하는 뜻은 아니다. 설치 버전에서 실제 갱신·부하·캐시 범위를 검증해야 한다. 실제 빌드 미실행.

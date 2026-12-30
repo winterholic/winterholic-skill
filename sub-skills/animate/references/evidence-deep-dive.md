@@ -12,3 +12,6 @@
 ## 근거 및 검증 범위
 https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions — EXCERPT: 상호작용에 의한 비필수 모션을 끌 수 있게 하는 AAA 기준과 자동 재생 기준의 구별. 이번 회차 공개 검색 발췌만 확인. 전문 검토 아님.
 [실습 안내](../../../docs/refactoring-plan-v2/staging/examples/sub-skill-studio-lab/README.md), [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/sub-skill-studio-lab/contracts.cjs). 실물 렌더·대상 앱/버전 실행 및 독립 A/B/C는 미검증.
+
+## 2차 원전 재검토
+2026-12-30 재확인: W3C WCAG 2.2 Understanding SC 2.3.3 (AAA), 본문 21–43 및 83–93. 비필수 상호작용 모션의 비활성화와 자동 애니메이션의 2.2.2 기준을 구분. 모든 전환을 금지하는 규칙이 아니며 필수 모션과 위치·크기·형태를 바꾸지 않는 표현은 구분한다. WCAG 전체 준수나 실물 품질의 증거가 아니다.

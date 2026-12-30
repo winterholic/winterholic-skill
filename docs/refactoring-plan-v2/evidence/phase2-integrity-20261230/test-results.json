@@ -1,0 +1,28 @@
+{
+  "executed": [
+    "static-happy",
+    "static-missing-deep",
+    "static-premature-registration",
+    "static-broken-relative-link",
+    "static-unplanned-status",
+    "receipt-eligible-not-accepted",
+    "receipt-artifact-not-present",
+    "receipt-cross-arm-author",
+    "receipt-unrun-judged",
+    "receipt-unjustified-na",
+    "receipt-critical-block",
+    "receipt-failed-axis"
+  ],
+  "runner": "V8 JS isolate; same pure functions embedded in local CLI",
+  "browser": {
+    "path": "docs/refactoring-plan-v2/staging/examples/global-studies/state-study.html",
+    "expectedGitBlob": "a7f4e4fdcd04d1667c5862fd638a349e13c1552f",
+    "observedGitBlob": "a7f4e4fdcd04d1667c5862fd638a349e13c1552f",
+    "browserVersion": "Chromium 144.0.7559.96",
+    "status": "BLOCKED",
+    "reason": "file navigation ERR_BLOCKED_BY_ADMINISTRATOR; no browser interaction assertions executed; restriction respected"
+  },
+  "allTextScan": "NOT_RUN",
+  "independentABC": "NOT_RUN",
+  "accepted": 0
+}

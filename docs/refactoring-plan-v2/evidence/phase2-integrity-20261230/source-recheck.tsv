@@ -1,0 +1,4 @@
+id	url	locator	checked_on	status	skill_refs	bounded_claim
+RC-01	https://www.cdc.gov/stroke/signs-symptoms/index.html	35–56; 58–75; updated/reviewed 2026-12-15	2026-12-30	SECTION_RECHECKED	life-emergency;life-medical-navigation	Sudden neurologic warning signs and transient symptoms require urgent evaluation; US ambulance guidance, not a Korean jurisdiction source.
+RC-02	https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions	21–43;83–93	2026-12-30	SECTION_RECHECKED	biz-motion-designer;animate	AAA nonessential interaction motion can be disabled; automatic animation and essential movement distinguished.
+RC-03	https://nextjs.org/docs/app/api-reference/functions/updateTag	237–253; current docs v16.5.3	2026-12-30	SECTION_RECHECKED	next-cache-components	Server Actions only; current route rerender and client prefetched/history route cache clearing; untagged server caches reused.
