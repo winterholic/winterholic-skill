@@ -80,3 +80,5 @@
 - [38-dev-client-quality-wave10.md](38-dev-client-quality-wave10.md): DEV 프론트/클라이언트 8종+테스트/품질 8종 개정 및 실제 브라우저 fixture.
 
 - [39-dev-infrastructure-operations-wave11.md](39-dev-infrastructure-operations-wave11.md): 인프라·운영 및 스케줄 15종 개정, 로컬 복원/프로세스/시간 계약 fixture.
+
+- [40-dev-ai-data-tools-wave12.md](40-dev-ai-data-tools-wave12.md): AI·데이터·CS·개발 도구 16종 개정 및 9개 실행 fixture.

@@ -5,4 +5,4 @@
 ## 파일
 write가 반환된 것, OS page cache, fsync, 파일 시스템·장치의 실제 durable guarantee 구분. 같은 파일시스템의 rename/replace 원자적 namespace 변경과 전원 장애 후 내구성은 별개. 필요한 데이터와 디렉터리 sync·플랫폼/FS 보장 확인. buffered I/O, partial read/write, EOF.
 ## 검증
-격리된 로컬 파일·subprocess·메모리/시간 관측을 사용. fixture는 atomic replacement의 정상 상태, stream/파일 크기 등 일부; power loss/실제 커널/장치 병목은 별도. 추정과 측정 결과를 구분.
+격리된 로컬 파일·subprocess·메모리/시간 관측을 사용. wave11 fixture는 local atomic replacement와 stream 일부를 확인했으며 wave12에서는 별도 OS 내구성 시험 없음; power loss/실제 커널/장치 병목은 별도. 추정과 측정 결과를 구분.

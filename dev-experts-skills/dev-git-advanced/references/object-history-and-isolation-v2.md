@@ -5,4 +5,4 @@ commit은 tree/parent/metadata를 가진 불변 객체, branch는 이동하는 r
 ## 작업 격리와 회귀
 worktree는 working directory/index를 분리하지만 객체/일부 설정/ref를 공유. 동일 branch의 동시 checkout 제한, untracked 파일·환경·캐시 격리를 확인. bisect에는 known good/bad, 동일 환경·결정적 test oracle 필요. 빌드 불가 revision은 skip, 여러 결함/비단조 동작이면 결과 모호. 원인 commit과 실제 원인 코드를 구분.
 ## 검증
-임시 repo만 사용하여 commit·branch/worktree·bisect·revert를 실행. 실제 사용자 repo의 이력 변경이나 자격 정보 작업은 하지 않음. 비밀 유출 대응은 권한 회수·회전 및 운영 정책 우선.
+임시 repo에서 commit·bisect·bisect reset 실행. worktree/revert는 미실행. 실제 사용자 repo의 이력 변경이나 자격 정보 작업은 하지 않음. 비밀 유출 대응은 권한 회수·회전 및 운영 정책 우선.

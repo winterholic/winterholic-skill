@@ -5,4 +5,4 @@ CRS/단위/축 순서·좌표 정확도/출처를 명시. EPSG:4326의 axis conv
 ## 제품
 geocoding의 ambiguity/precision, 결과 후보·사용자 확인, 위치 권한·보존 최소화. map marker clustering과 viewport query·pagination, 좌표 캐시/지도 tile 정책 및 공급자 이용 조건. 네트워크 오류 시 대체 목록 및 접근성.
 ## 검증
-합성 좌표의 forward/inverse transform, 경위도 순서와 거리 대조. 실제 공급자 API·경로/요금·한국 국가 좌표계 통합·실사용 UX는 미검증.
+합성 좌표의 실제 CRS forward/inverse transform 및 명시적 xy 순서를 확인. 거리 대조는 미실행. 실제 공급자 API·경로/요금·한국 국가 좌표계 통합·실사용 UX는 미검증.

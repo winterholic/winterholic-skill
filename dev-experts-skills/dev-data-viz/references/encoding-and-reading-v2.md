@@ -5,4 +5,4 @@ Vega-Lite [Encoding](https://vega.github.io/vega-lite/docs/encoding.html), [Scal
 ## 정보
 단위·분모·기간·결측·불확실성, 표본 수, aggregate와 raw 관계. 집계·binning·downsample은 패턴을 바꿀 수 있음. dual-axis의 임의 관계·3D 면적 왜곡, pie 과다 범주 주의. 탐색에는 filter/brush 및 선택 상태·reset·empty/loading; 설명에는 주장과 근거 표시.
 ## 검증
-원본 값/합계와 mark 대조, scale/domain 및 missing policy, 좁은 화면·키보드·대체 표. fixture는 encoding/수치 의미의 축소 검증이며 실제 사용자의 오독/렌더 성능은 미검증.
+원본 값/합계와 mark 대조, scale/domain 및 missing policy, 좁은 화면·키보드·대체 표. wave12는 비율과 %p 산술만 검증. 실제 chart encoding/rendering·오독/렌더 성능은 미검증.

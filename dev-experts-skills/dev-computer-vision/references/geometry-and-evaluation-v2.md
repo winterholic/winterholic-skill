@@ -5,4 +5,4 @@ pixel/normalized, crop/resize/letterbox, 원본과 모델 입력, 렌즈 distort
 ## 평가
 detection precision/recall, IoU matching, class별·조명/가림/거리별 성능. confidence는 자동으로 보정된 확률이 아니다. tracking ID switch/occlusion·시간 간격. 프레임 skip/motion gate는 비용 절감과 짧은 이벤트 누락의 교환; 모든 프레임이 필요한 요구도 있다. latency는 capture→decode→infer→결과, fps/queue age와 dropped frames 구분. 영상 접근·보존·개인정보 정책.
 ## 검증
-합성 이미지 좌표 역변환과 IoU, 실제 OpenCV 변환의 일부. 실제 카메라/데이터셋/모델/추적/장치 부하는 별도.
+합성 이미지의 실제 OpenCV padding 및 좌표 산술 검증. IoU fixture는 미실행. 실제 카메라/데이터셋/모델/추적/장치 부하는 별도.
