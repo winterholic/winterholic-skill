@@ -1,0 +1,100 @@
+{
+  "baseline": "607da630a00665dfe7a10cfb7624120e7cb16cee",
+  "generator": {
+    "path": "docs/refactoring-plan-v2/staging/examples/sub-skill-studio-lab/generate_office_examples.py",
+    "git_blob": "cc289c1e5eccd8608e27ca443d28dd5cf5efd4c6",
+    "local_reproduction_blob": "cc289c1e5eccd8608e27ca443d28dd5cf5efd4c6",
+    "execution": "PASS"
+  },
+  "environment": {
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "openpyxl": "3.1.5",
+    "reportlab": "4.4.9",
+    "PyMuPDF": "1.26.7"
+  },
+  "outputs": {
+    "columns.pdf": {
+      "size": 1461,
+      "sha256": "e9ec005aa776d3408a34c804b2ee8e89e285ac6806e58f4810b40f04baa33514"
+    },
+    "structure.docx": {
+      "size": 37460,
+      "sha256": "b2fb561c62e53134bbee0c71ae68ebd3ea3af530c6040c6b3d261199dd8831ea"
+    },
+    "comparison.pptx": {
+      "size": 30219,
+      "sha256": "9611c7e131bc20bf3c5f52b672020c2d0b3644f9120003e3952b084093974876"
+    },
+    "formula.xlsx": {
+      "size": 5439,
+      "sha256": "d8624a536e1974b2c028178d40ac102dfe6cc340ce779f22f84ac3bfb568999b"
+    }
+  },
+  "checks": {
+    "docx": {
+      "headings": 2,
+      "table_value": "100",
+      "header": "Studio sample",
+      "rendered_pages": 2,
+      "montage_review": "NO_OBVIOUS_CLIPPING_AT_MONTAGE_SCALE"
+    },
+    "pptx": {
+      "slides": 3,
+      "table_value": "100",
+      "rendered_slides": 3,
+      "montage_review": "NO_OBVIOUS_CLIPPING_AT_MONTAGE_SCALE"
+    },
+    "pdf": {
+      "pages": 1,
+      "rendered_pages": 1,
+      "extraction": "Synthetic two-column study\nLeft A\nRight A\nLeft B\nRight B\nMetric    Value\nOrders    100\n",
+      "column_major_match": false
+    },
+    "xlsx": {
+      "input_numeric": [
+        10,
+        0
+      ],
+      "formula_strings": [
+        "SUM(Inputs!B2:B4)",
+        "AVERAGE(Inputs!B2:B4)"
+      ],
+      "original_cached_values": [
+        "",
+        ""
+      ],
+      "imported_values": [
+        [
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "reentered_formula_values": [
+        [
+          10
+        ],
+        [
+          5
+        ]
+      ],
+      "independent_expected": [
+        10,
+        5
+      ],
+      "native_excel": "NOT_RUN",
+      "sheet_render": "CREATED_UNREVIEWED"
+    }
+  },
+  "limitations": [
+    "Locally executed exact generator and equivalent inline verification statements; newly packaged verifier not yet independently rerun.",
+    "Rendered six pages/slides inspected at montage scale, not full-resolution independent visual evaluation.",
+    "Binary artifacts are not committed; output digests document this run, not deterministic regeneration.",
+    "Spreadsheet engine results from re-entering identical formulas in memory; original file not modified, native Excel not run.",
+    "PDF extraction illustrates an intentionally constructed reading order issue, not a generator crash.",
+    "No editing preservation test, runtime companion integration, professional quality judgment or independent A/B/C."
+  ],
+  "acceptance": "NOT_DECIDED"
+}
