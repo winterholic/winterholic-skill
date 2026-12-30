@@ -1,0 +1,8 @@
+id	skill	url	locator	status	checked_on
+S1	biz-illustrator	https://www.adobe.com/learn/illustrator/web/layout-basics	Use white space; focal point; hierarchy (lines 161–195)	SECTION_READ	2026-12-30
+S2	biz-motion-designer	https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions	SC 2.3.3 Level AAA, Intent (lines 21–43)	SECTION_READ	2026-12-30
+S3	biz-3d-designer	https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html	Materials / metallic-roughness material; texture encoding	SEARCH_EXCERPT_ONLY	2026-12-30
+S4	biz-3d-character-artist	https://docs.blender.org/manual/en/4.5/modeling/modifiers/deform/armature.html	Armature Modifier / Preserve Volume and Vertex Groups	SEARCH_EXCERPT_ONLY	2026-12-30
+S5	biz-copywriter	https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation	The Reasonable Basis Requirement / Standards for Prior Substantiation (lines 30–38)	SECTION_READ	2026-12-30
+S6	biz-ux-writer	https://design-system.service.gov.uk/components/error-message/	Validation guidance (line 59), recent changes (lines 408–411)	SECTION_READ	2026-12-30
+S7	biz-instructional-designer	https://educationendowmentfoundation.org.uk/news/eef-blog-working-with-worked-examples-simple-techniques-to-enhance-their-effectiveness	Fading, Alternating, Mistakes (lines 21–46)	SECTION_READ	2026-12-30

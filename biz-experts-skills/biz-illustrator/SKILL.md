@@ -132,6 +132,7 @@ description: "일러스트레이터 작업 시 사용. 일러스트레이션 스
 > 근거: 브랜드 일러스트 시스템 실무 트렌드(흔한 무료 에셋의 동질화 문제). 구체 사례 평가는 관점별(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 표현·제작 판단, 근접 반례와 재현 가능한 실습.
 - `references/shape-language-and-variation.md` — 캐릭터·삽화의 조형/스타일·독창성과 시리즈 변주를 판단할 때의 고급 판단·조건·반례·실물 과제.
 
 - `references/evidence.md` — 스타일 시스템·재현성·컬러(Albers/Itten)·구성·포맷/접근성

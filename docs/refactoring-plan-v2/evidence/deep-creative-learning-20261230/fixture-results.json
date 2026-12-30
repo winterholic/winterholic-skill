@@ -1,0 +1,150 @@
+{
+  "scope": "Static entrypoint/status/source locator and asset text assertions; synthetic JS calculations/decision functions executed",
+  "checks": [
+    {
+      "skill": "illustrator",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true,
+      "stagingPreserved": null
+    },
+    {
+      "skill": "motion-designer",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true,
+      "stagingPreserved": null
+    },
+    {
+      "skill": "3d-designer",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true,
+      "stagingPreserved": null
+    },
+    {
+      "skill": "3d-character-artist",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true,
+      "stagingPreserved": null
+    },
+    {
+      "skill": "copywriter",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true,
+      "stagingPreserved": null
+    },
+    {
+      "skill": "ux-writer",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true,
+      "stagingPreserved": null
+    },
+    {
+      "skill": "instructional-designer",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true,
+      "stagingPreserved": true
+    }
+  ],
+  "assetChecks": [
+    {
+      "id": "svg-title-and-3-rows",
+      "status": "PASS"
+    },
+    {
+      "id": "html-reduced-motion",
+      "status": "PASS"
+    },
+    {
+      "id": "html-user-start",
+      "status": "PASS"
+    },
+    {
+      "id": "html-feedback-live",
+      "status": "PASS"
+    }
+  ],
+  "results": [
+    {
+      "id": "motion-frame-budget",
+      "status": "PASS"
+    },
+    {
+      "id": "motion-final-state",
+      "status": "PASS"
+    },
+    {
+      "id": "motion-ease-spacing",
+      "status": "PASS"
+    },
+    {
+      "id": "3d-texture-base",
+      "status": "PASS"
+    },
+    {
+      "id": "3d-mip-approx",
+      "status": "PASS"
+    },
+    {
+      "id": "3d-color-v-data",
+      "status": "PASS"
+    },
+    {
+      "id": "character-speed",
+      "status": "PASS"
+    },
+    {
+      "id": "character-stride-mismatch",
+      "status": "PASS"
+    },
+    {
+      "id": "copy-proof-gate",
+      "status": "PASS"
+    },
+    {
+      "id": "ux-pending-not-retry",
+      "status": "PASS"
+    },
+    {
+      "id": "ux-no-false-preservation",
+      "status": "PASS"
+    },
+    {
+      "id": "ux-confirmed-success",
+      "status": "PASS"
+    },
+    {
+      "id": "learning-new-data",
+      "status": "PASS"
+    },
+    {
+      "id": "learning-hardcode-rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "learning-system-error-not-wrong-answer",
+      "status": "PASS"
+    },
+    {
+      "id": "learning-nonnumeric",
+      "status": "PASS"
+    }
+  ],
+  "browserRuntime": "NOT_RUN",
+  "visualReview": "NOT_RUN",
+  "blenderRuntime": "NOT_RUN",
+  "realLearner": "NOT_RUN",
+  "independentABC": "NOT_RUN"
+}

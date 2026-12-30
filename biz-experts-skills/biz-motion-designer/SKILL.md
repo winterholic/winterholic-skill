@@ -122,6 +122,7 @@ M3 명명 토큰(short/medium/long, 50~1000ms)은 evidence 참조. 길이·곡�
 > 근거: Material Design Motion 가이드 등 UI 모션 원리. 타이밍 수치는 플랫폼·맥락별(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 표현·제작 판단, 근접 반례와 재현 가능한 실습.
 - `references/motion-language-and-choreography.md` — 표현적 모션, 실제 타이밍·이징·연속성 및 창작 연출을 판단할 때의 고급 판단·조건·반례·실물 과제.
 
 - `references/evidence.md` — 디즈니 12원칙(UI 응용)·타이밍·이징·성능(compositor)·접근성

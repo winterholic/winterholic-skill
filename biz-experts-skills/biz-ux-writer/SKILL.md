@@ -169,6 +169,7 @@ description: "UX 라이터 작업 시 사용. 마이크로카피(버튼·라벨�
 > 근거: Kinneret Yifrah *Microcopy*, NN/g 다수 사례. 구체 전환율 수치는 사례별 상이(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 표현·제작 판단, 근접 반례와 재현 가능한 실습.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 정전 소스·NN/g 에러 저자·다크패턴 관할권(검증 사실 인덱스)

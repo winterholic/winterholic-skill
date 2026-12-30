@@ -12,6 +12,7 @@ description: "교육 제품·튜터·수업·실습의 학습목표, 커리큘�
 - 실제 결과/실행·실측·비교 없이 효과를 주장하지 않는다. 위험·미검증·권리와 환경을 별도 표시한다.
 
 ## 핵심 전문 지식
+- `references/evidence-deep-dive.md` — 표현·제작 판단, 근접 반례와 재현 가능한 실습.
 [curriculum-practice-and-assessment.md](references/curriculum-practice-and-assessment.md) — 분야별 판단, 실제 조건과 반례, 근거, 실물/검증.
 
 ## 산출물과 수락

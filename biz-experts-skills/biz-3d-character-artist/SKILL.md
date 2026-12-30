@@ -142,6 +142,7 @@ description: "3D 캐릭터 아티스트 작업 시 사용. 캐릭터 모델링 �
 > 근거: Masahiro Mori, "The Uncanny Valley" (1970, 영역 2012 IEEE). 곡선은 정성적 가설로 정량 수치는 연구별 상이(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 표현·제작 판단, 근접 반례와 재현 가능한 실습.
 - `references/character-appeal-and-motion.md` — 캐릭터 개성·형태 언어·포즈/움직임·변형과 저폴리 스타일 판단 시의 고급 판단·조건·반례·실물 과제.
 
 - `scripts/polybudget.py` — 타깃 플랫폼별 폴리 예산 가이드 + 초과 점검 (표준 라이브러리)

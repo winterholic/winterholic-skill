@@ -141,6 +141,7 @@ Ogilvy의 전설적 헤드라인: **"At 60 miles an hour the loudest noise in th
 > 근거: David Ogilvy, *Ogilvy on Advertising* 등에서 본인이 인용한 자사 카피. 해당 카피의 매출 효과 수치는 출처마다 상이(확인 필요) — 교훈은 "구체성".
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 표현·제작 판단, 근접 반례와 재현 가능한 실습.
 - `references/voice-rhythm-and-proof.md` — 브랜드별 자연스러운 표현·메시지 전략·실제 카피 대조 및 주장 근거 판단 시의 고급 판단·조건·반례·실물 과제.
 
 - `scripts/copy_lint.py` — 카피 점검(you/we 비율·구체성·헤지어·문장 길이·CTA 신호, 표준 라이브러리)

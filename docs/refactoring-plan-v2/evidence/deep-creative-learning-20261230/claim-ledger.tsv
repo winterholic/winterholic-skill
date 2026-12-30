@@ -1,0 +1,8 @@
+id	skill	source	claim	status
+C1	biz-illustrator	S1	여백·반복·대비·초점의 관계를 목적에 맞게 설계한다.	BOUNDED_SOURCE_SUPPORT
+C2	biz-motion-designer	S2	상호작용으로 발생한 비필수 움직임은 비활성화할 수 있게 하며 자동 재생의 2.2.2 기준과 구분한다.	BOUNDED_SOURCE_SUPPORT
+C3	biz-3d-designer	S3	glTF의 base color RGB는 sRGB로 해석하며 metallic-roughness 텍스처는 선형으로 해석한다.	BOUNDED_SOURCE_SUPPORT
+C4	biz-3d-character-artist	S4	Armature 변형은 정점 그룹 가중치로 뼈의 영향을 조절하고 Preserve Volume은 회전에 따른 부피 손실을 완화하는 선택지다.	BOUNDED_SOURCE_SUPPORT
+C5	biz-copywriter	S5	미국 FTC는 객관적인 명시적·묵시적 광고 주장에 사전 근거를 요구한다. 다른 관할 법률은 별도 확인한다.	BOUNDED_SOURCE_SUPPORT
+C6	biz-ux-writer	S6	입력 검증 오류의 원인과 해결 방법을 설명하며 입력 보존 및 서비스 자체 문제와의 구분을 명시한다.	BOUNDED_SOURCE_SUPPORT
+C7	biz-instructional-designer	S7	worked example을 점진적으로 줄이고 독립 실습과 교대하며 사전 숙련도를 고려한다.	BOUNDED_SOURCE_SUPPORT
