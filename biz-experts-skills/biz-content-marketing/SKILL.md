@@ -130,6 +130,7 @@ description: "콘텐츠 마케터 작업 시 사용. 콘텐츠 전략, 콘텐츠
 > 근거: Marcus Sheridan, *They Ask You Answer* (2017/개정). 매출 기여 수치는 저자 사례(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — Big 5(5항목)·토픽 클러스터(HubSpot)·검색 의도(Broder 3종)·Content Inc. 6단계·E-E-A-T·콘텐츠 감사·출처

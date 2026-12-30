@@ -162,6 +162,7 @@ CRM의 흔한 사고: 참여율을 무시하고 전체 리스트에 자주 발�
 > 근거: 이메일 deliverability 표준(ISP 평판·인게이지먼트 기반 필터링). 구체 임계는 ISP별·비공개(확인 필요). 인증(SPF/DKIM/DMARC)은 (→ dev-dns-domain-email).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 라이프사이클 시퀀스·deliverability·워밍업·RFM·동의/sunset·정보통신망법 §50 (출처·검증)

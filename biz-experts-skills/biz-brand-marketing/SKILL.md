@@ -159,6 +159,7 @@ description: "브랜드 마케터 작업 시 사용. 브랜드 전략, 정신적
 > 근거: Byron Sharp, *How Brands Grow* (2010), Ehrenberg-Bass Institute. 법칙은 다수 카테고리 실증이나 예외·맥락 존재(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 침투 vs 충성·CEP(7 W's)·구별 자산 그리드·Double Jeopardy·SOV/SOM/ESOV·B2B 5원칙·브랜드:활성화 균형

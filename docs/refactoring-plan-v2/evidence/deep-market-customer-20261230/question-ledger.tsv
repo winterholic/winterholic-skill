@@ -1,0 +1,17 @@
+id	skill	question	status
+Q1	biz-aso	스토어 유입과 설치 이후 품질을 어떻게 연결할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q2	biz-brand-marketing	브랜드 기억과 차별 표현을 실제 구매 가능성에 연결하려면?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q3	biz-community	사람 사이의 가치 교환과 운영 지속성을 어떻게 설계할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q4	biz-content-marketing	콘텐츠 포트폴리오가 사용자 질문과 창작적 가치를 함께 충족하려면?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q5	biz-crm-lifecycle	시점과 동의가 맞는 메시지의 실제 추가 가치를 어떻게 측정할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q6	biz-customer-success	도입률과 실제 성과, 고객 건강의 신호를 어떻게 분리할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q7	biz-customer-support	빠른 응답과 실제 해결, 안전 및 운영 용량을 어떻게 조율할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q8	biz-go-to-market	제품·고객의 구매 경로에 맞는 시장 진입 모션을 어떻게 비교할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q9	biz-growth-marketing	성장 실험의 실패 이유와 재투자 조건을 어떻게 구별할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q10	biz-marketing-analytics	관측 기여와 인과 효과를 분리해 예산 결정을 내리려면?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q11	biz-performance-marketing	유료 광고 예산·소재·입찰 변경의 한계 효과를 어떻게 판단할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q12	biz-pr-comms	서비스 위기의 사실·조치·다음 업데이트를 어떻게 일관되게 전달할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q13	biz-product-marketing	제품의 차별 가치가 고객의 실제 선택 기준에 닿는 메시지는 무엇인가?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q14	biz-sales	거래 단계의 자신감이 아니라 실제 고객의 의사결정 증거를 확보하려면?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q15	biz-seo-marketing	검색 의도를 만족시키는 페이지 포트폴리오와 실제 성과를 어떻게 평가할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q16	biz-social-media	채널별 작품의 리듬과 실제 후속 가치를 어떻게 설계할까?	PARTIAL_ANSWER_REAL_TASK_PENDING

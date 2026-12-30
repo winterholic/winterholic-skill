@@ -1,0 +1,202 @@
+{
+  "scope": "Static entrypoint/status/source locator assertions and executed JS isolate synthetic contracts",
+  "checks": [
+    {
+      "skill": "aso",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "brand-marketing",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "community",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "content-marketing",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "crm-lifecycle",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "customer-success",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "customer-support",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "go-to-market",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "growth-marketing",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "marketing-analytics",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "performance-marketing",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "pr-comms",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "product-marketing",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "sales",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "seo-marketing",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "social-media",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    }
+  ],
+  "results": [
+    {
+      "id": "aso-install-v-activation",
+      "status": "PASS"
+    },
+    {
+      "id": "brand-recognition-v-confusion",
+      "status": "PASS"
+    },
+    {
+      "id": "community-answer-rate",
+      "status": "PASS"
+    },
+    {
+      "id": "content-throughput",
+      "status": "PASS"
+    },
+    {
+      "id": "crm-current-consent",
+      "status": "PASS"
+    },
+    {
+      "id": "crm-completion-and-cap",
+      "status": "PASS"
+    },
+    {
+      "id": "crm-holdout-normalized",
+      "status": "PASS"
+    },
+    {
+      "id": "cs-revenue-retention",
+      "status": "PASS"
+    },
+    {
+      "id": "support-reopen-denominator",
+      "status": "PASS"
+    },
+    {
+      "id": "gtm-segment-economics",
+      "status": "PASS"
+    },
+    {
+      "id": "growth-funnel-counterexample",
+      "status": "PASS"
+    },
+    {
+      "id": "analytics-incremental-v-attributed",
+      "status": "PASS"
+    },
+    {
+      "id": "analytics-uncertain-lift",
+      "status": "PASS"
+    },
+    {
+      "id": "performance-marginal-v-average",
+      "status": "PASS"
+    },
+    {
+      "id": "performance-negative-marginal",
+      "status": "PASS"
+    },
+    {
+      "id": "pr-fact-not-unknown-or-unapproved",
+      "status": "PASS"
+    },
+    {
+      "id": "pmm-current-evidence-only",
+      "status": "PASS"
+    },
+    {
+      "id": "sales-forecast-v-commit",
+      "status": "PASS"
+    },
+    {
+      "id": "seo-click-v-outcome",
+      "status": "PASS"
+    },
+    {
+      "id": "social-watch-v-participation",
+      "status": "PASS"
+    }
+  ],
+  "realPlatform": "NOT_RUN",
+  "realCustomerResearch": "NOT_RUN",
+  "independentABC": "NOT_RUN"
+}

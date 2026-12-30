@@ -107,6 +107,7 @@ description: "퍼포먼스 마케터(유료 광고) 작업 시 사용. 유료 �
 > 근거: 2021 iOS 14.5 ATT 및 업계 영향 다수 보도. 광고주별 CAC 변화 폭은 상이(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `scripts/ad_metrics.py` — ROAS·MER·CAC·회수기간·LTV:CAC 계산기 (표준 라이브러리)

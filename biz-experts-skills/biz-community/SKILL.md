@@ -105,6 +105,7 @@ David Spinks(*The Business of Belonging*)는 많은 브랜드가 "커뮤니티"�
 > 근거: David Spinks, *The Business of Belonging* (2021), CMX. SPACES는 CMX 프레임.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 출처·검증사실(SPACES 원저·기여자, 90-9-1 출처, 1000 True Fans 휴리스틱, FeverBee CAR)

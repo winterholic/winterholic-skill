@@ -144,6 +144,7 @@ CS 산출물은 계정별로 누적·추적돼야 의미가 있다(헬스 추세
 > 근거: Nick Mehta et al., *Customer Success* (2016), Gainsight. NRR 벤치마크는 산업·규모별 상이(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 출처·검증사실(Mehta·Murphy·NRR/GRR 벤치마크·Snowflake S-1·헬스스코어 원리·QBR)

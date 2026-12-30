@@ -139,6 +139,7 @@ description: "PR·커뮤니케이션 담당 작업 시 사용. 보도자료, 미
 > 근거: J&J 타이레놀 대응(1982)은 위기 커뮤니케이션 표준 사례. 세부 수치는 출처별 상이(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 이론·출처: SCCT 클러스터·전략 매칭, Benoit Image Repair 5범주, Stealing Thunder, 뉴스 가치, 타이레놀 케이스(검증판)

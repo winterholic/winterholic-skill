@@ -148,6 +148,7 @@ description: "프로덕트 마케팅 매니저(PMM) 작업 시 사용. 포지셔
 > 근거: 구글 공식 발표(소비자판 중단·Enterprise 출시) 및 다수 보도. 가격·세부는 시점 기준(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — Dunford 5+1 요소·10단계·Sales Pitch 구조·Moore 포지셔닝 문장·캐즘·런칭 티어(출처 검증)

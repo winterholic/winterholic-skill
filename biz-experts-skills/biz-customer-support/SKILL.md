@@ -105,6 +105,7 @@ description: "고객 지원(CS 운영) 작업 시 사용. 지원 티켓 운영, 
 > 근거: 지원 운영 실무 통념(속도 단독 지표의 부작용). 개별 수치는 조직별·확인 필요.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 출처·검증사실(Effortless Experience 96%·4대 고노력 신호·NIA, CES v1≠v2, 지표 함정)

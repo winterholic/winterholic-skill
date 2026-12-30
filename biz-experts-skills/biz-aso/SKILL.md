@@ -105,6 +105,7 @@ description: "ASO(앱스토어 최적화) 작업 시 사용. 앱스토어 키워
 > 근거: ASO 실무 컨센서스(전환율의 랭킹 영향, 스크린샷 A/B 효과). 구체 수치는 앱·시점별 상이(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 발견/전환 레버·스토어별 인덱싱 차이·크로스로컬·ASA halo·전환위계·A/B·CPP키워드할당(2025-10-29)·인앱리뷰API·스토어차이종합표

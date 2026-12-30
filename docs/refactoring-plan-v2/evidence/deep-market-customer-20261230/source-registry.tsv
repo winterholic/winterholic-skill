@@ -1,0 +1,17 @@
+id	skill	url	locator	status	checked_on
+S1	biz-aso	https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/overview-of-product-page-optimization/	Overview of product page optimization	SEARCH_EXCERPT_ONLY	2026-12-30
+S2	biz-brand-marketing	https://marketingscience.info/learn-with-us/commercial-research/identifying-and-prioritising-category-entry-points	Identifying and Prioritising Category Entry Points	SEARCH_EXCERPT_ONLY	2026-12-30
+S3	biz-community	https://communityroundtable.com/what-we-do/models-and-frameworks/thecrs-community-engagement-framework/	Community Engagement Framework	SEARCH_EXCERPT_ONLY	2026-12-30
+S4	biz-content-marketing	https://developers.google.com/search/docs/fundamentals/creating-helpful-content	People-first content / self-assessment	SEARCH_EXCERPT_ONLY	2026-12-30
+S5	biz-crm-lifecycle	https://docs.customer.io/messaging/send/workflows/holdout-test/	Holdout tests	SEARCH_EXCERPT_ONLY	2026-12-30
+S6	biz-customer-success	https://www.gainsight.com/essential-guide/company-wide-customer-success/	Customer outcomes and adoption management	SEARCH_EXCERPT_ONLY	2026-12-30
+S7	biz-customer-support	https://www.gov.uk/service-manual/helping-people-to-use-your-service/set-up-and-manage-user-support	Planning user support / service levels	SEARCH_EXCERPT_ONLY	2026-12-30
+S8	biz-go-to-market	https://stripe.com/resources/more/what-is-a-go-to-market-strategy-a-quick-gtm-guide-for-startups	GTM strategy vs marketing strategy	SEARCH_EXCERPT_ONLY	2026-12-30
+S9	biz-growth-marketing	https://support.google.com/google-ads/answer/12003020?hl=en	About Conversion Lift	SEARCH_EXCERPT_ONLY	2026-12-30
+S10	biz-marketing-analytics	https://support.google.com/google-ads/answer/14102450?hl=en	Understand your Conversion Lift measurement data	SEARCH_EXCERPT_ONLY	2026-12-30
+S11	biz-performance-marketing	https://support.google.com/google-ads/answer/6268633/measure-target-roas-performance	Tips on measuring Smart Bidding performance	SEARCH_EXCERPT_ONLY	2026-12-30
+S12	biz-pr-comms	https://www.cdc.gov/public-health-risk-communication/php/about/understanding-and-applying-risk-communication-principles.html	Understanding and Applying Risk Communication Principles	SEARCH_EXCERPT_ONLY	2026-12-30
+S13	biz-product-marketing	https://www.productmarketingalliance.com/mastering-positioning-for-growth/	April Dunford explains how to master positioning for growth	SEARCH_EXCERPT_ONLY	2026-12-30
+S14	biz-sales	https://meddicc.com/faqs	MEDDPICC FAQs / metrics and decision process	SEARCH_EXCERPT_ONLY	2026-12-30
+S15	biz-seo-marketing	https://developers.google.com/search/docs/fundamentals/creating-helpful-content?facet1=google-docs	People-first content / E-E-A-T	SEARCH_EXCERPT_ONLY	2026-12-30
+S16	biz-social-media	https://support.google.com/youtube/answer/9314415?hl=en	Measure key moments for audience retention	SEARCH_EXCERPT_ONLY	2026-12-30

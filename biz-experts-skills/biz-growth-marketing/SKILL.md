@@ -111,6 +111,7 @@ description: "그로스 마케터/그로스 해커 작업 시 사용. 그로스 
 > 근거: 다수 케이스 스터디 집계(SaaSquatch 등). 3900%/60% 등은 출처 간 일부 상이 — 인용 시 "약"·출처 병기. https://www.saasquatch.com/blog/dropbox-customer-referral-program-by-the-numbers/
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `scripts/funnel.py` — AARRR 단계별 드롭오프 + 바이럴 k-factor 계산기 (표준 라이브러리)

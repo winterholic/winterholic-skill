@@ -1,0 +1,17 @@
+id	skill	source	claim	status
+C1	biz-aso	S1	아이콘·스크린샷·프리뷰 treatment를 비교할 수 있으며 앱 버전 변경이 결과에 영향을 줄 수 있다.	BOUNDED_EXCERPT_SUPPORT
+C2	biz-brand-marketing	S2	구매 상황의 기억 단서와 브랜드 연상, 경쟁하는 진입점을 분석한다.	BOUNDED_EXCERPT_SUPPORT
+C3	biz-community	S3	커뮤니티 참여를 단일 클릭이 아닌 서로 다른 관계·협업 행동의 단계로 설명한다.	BOUNDED_EXCERPT_SUPPORT
+C4	biz-content-marketing	S4	검색 노출만을 위한 제작보다 실제 독자에게 도움이 되는 내용을 우선한다.	BOUNDED_EXCERPT_SUPPORT
+C5	biz-crm-lifecycle	S5	메시지를 받지 않는 집단의 목표 행동도 같은 관측 기간에서 측정한다.	BOUNDED_EXCERPT_SUPPORT
+C6	biz-customer-success	S6	고객이 원하는 결과의 실현과 그 가치를 확인할 수 있도록 부서 간 도입 활동을 연결하는 실무 관점이다.	BOUNDED_EXCERPT_SUPPORT
+C7	biz-customer-support	S7	예상 문의 유형·채널·용량과 서비스 수준 및 성과 측정을 설계한다.	BOUNDED_EXCERPT_SUPPORT
+C8	biz-go-to-market	S8	시장 진입은 타깃 고객에게 제품을 전달하는 판매·채널·실행 전체를 포함한다.	BOUNDED_EXCERPT_SUPPORT
+C9	biz-growth-marketing	S9	노출군과 대조군을 사용해 광고로 증가한 전환을 추정하는 실험을 설명한다.	BOUNDED_EXCERPT_SUPPORT
+C10	biz-marketing-analytics	S10	증분 전환과 일반 어트리뷰션 전환을 구분하고 증분 CPA 계산을 설명한다.	BOUNDED_EXCERPT_SUPPORT
+C11	biz-performance-marketing	S11	전환 지연과 실제 ROAS·목표 ROAS의 차이를 고려해 성과를 검토한다.	BOUNDED_EXCERPT_SUPPORT
+C12	biz-pr-comms	S12	확인된 것과 모르는 것을 구분하고 수치와 위험을 이해하기 쉽게 전달하는 공중보건 원칙이다.	BOUNDED_EXCERPT_SUPPORT
+C13	biz-product-marketing	S13	Dunford의 발표 정리에서 고객 가치와 경쟁 대안에 따라 적합한 카테고리를 결정하는 관점을 제시한다.	BOUNDED_EXCERPT_SUPPORT
+C14	biz-sales	S14	복잡한 B2B 거래에서 구매 과정·결정 기준·정량 가치 등의 자격 조건을 다룬다.	BOUNDED_EXCERPT_SUPPORT
+C15	biz-seo-marketing	S15	사람에게 유용하고 신뢰할 수 있는 콘텐츠를 권고하며 E-E-A-T 자체는 단일 랭킹 요소가 아니라고 설명한다.	BOUNDED_EXCERPT_SUPPORT
+C16	biz-social-media	S16	시청 지속의 구간·변곡점 및 집단별 차이를 확인하는 YouTube 지표를 설명한다.	BOUNDED_EXCERPT_SUPPORT

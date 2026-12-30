@@ -106,6 +106,7 @@ CEB(현 Gartner)의 수천 명 영업 분석(*The Challenger Sale*)은 고성과
 > 근거: Matthew Dixon & Brent Adamson, *The Challenger Sale* (2011), CEB 연구. 표본·일반화는 맥락별(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — SPIN·MEDDPICC·Challenger·SPICED(WbD)·Gap Selling(Keenan)의 정확 정의·1차 출처·검증사실

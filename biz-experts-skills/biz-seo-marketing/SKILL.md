@@ -105,6 +105,7 @@ description: "SEO 마케터(콘텐츠·검색 전략 측) 작업 시 사용. 키
 > 근거: Google Helpful Content / Spam updates(2022~) 및 업계 분석. 개별 사이트 변동 수치는 상이(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 의도 분류·토픽 권위·E-E-A-T·화이트햇 링크·AI 검색 대응 (검증 출처)

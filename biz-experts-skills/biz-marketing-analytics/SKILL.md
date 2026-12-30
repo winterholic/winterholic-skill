@@ -105,6 +105,7 @@ description: "마케팅 애널리스트 작업 시 사용. 어트리뷰션(기�
 > 근거: 증분성 연구·eBay 유료검색 실험 등 다수 인용(구체 수치·일반화는 맥락별·확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `scripts/attribution.py` — 동일 경로에 어트리뷰션 모델(first/last/linear/position) 비교 (표준 라이브러리)

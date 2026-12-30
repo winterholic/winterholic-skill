@@ -141,6 +141,7 @@ python scripts/motion_check.py gtm.json   # 인자 없이 실행 시 데모
 > 근거: PLG·SaaS GTM 진화는 OpenView·업계 분석 다수. 개별 회사 전환 시점·수치는 확인 필요.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — PLG vs SLG·ICP·정렬·모션별 지표·하이브리드 + 단위경제 벤치마크(CAC payback·CAC ratio·NRR/GRR·Magic Number, Benchmarkit 2025 1차)·ICP 3층 프레임

@@ -136,6 +136,7 @@ description: "소셜미디어 마케터 작업 시 사용. 채널 전략(인스�
 > 근거: 페이스북 유기 도달 하락은 다수 업계 분석에서 반복 보고(구체 수치·시점은 상이·확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 직군별 고급 판단·대조 사례·증거와 검증 과제.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 플랫폼 알고리즘 공식 신호(IG/TikTok/YouTube 등)·유기 도달 하락·공정위 표시 의무·후크 지위
