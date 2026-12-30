@@ -155,6 +155,7 @@ print(rs)  # {'RS(0선 기준)':..., '추세':'상승'/'하락/횡보'}
 > 시장구조 상세(단일종목 레버리지 상품 데이터·규제 동향): `~/.claude\stock-experts\_shared\krx-market-structure-2026.md`. 종목 선정 로직 상세: `references/mega-cap-crowding-and-rs-distortion.md`.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 시점 고정·시장 구조·통계 판단 및 반례.
 
 > **의존성 & 이유**: 이 스킬은 가격·거래량 **숫자 입력**(주봉 종가·거래량, 지수 종가)이 있어야 Stage·RS·돌파배수가 확정된다 — 스킬은 판정 틀이고 데이터는 사용자/HTS 몫이라 분리했다. 계산은 `stage_check.py`(표준 라이브러리만, 추가 설치 불필요)로 손산수 실수를 막는다. 데이터가 없을 때의 폴백(대용 지표 사다리)은 README 공통 규칙에 위임 — 모든 전문가 스킬이 같은 절차를 쓰기 위함.
 

@@ -123,6 +123,7 @@ description: "Larry Harris·Robert Kissell式 실행/시장 마이크로스트�
 > 상세: `references/market-impact-tca.md`(Kyle λ·역선택), `references/evidence-and-master-playbook.md`.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 시점 고정·시장 구조·통계 판단 및 반례.
 
 - `scripts/impact_calc.py` — 제곱근 법칙 충격·POV 분할 스케줄·IS 분해 계산기 (`python scripts/impact_calc.py` 데모). **의존성**: Python 3 표준 라이브러리(`math`)만 사용, 외부 패키지 설치 불필요. Python 미설치 환경에서는 위 "거래비용 분해"의 제곱근 법칙 공식(`Y × 일변동성 × √(주문량/ADV)`)을 손계산으로 근사해도 된다.
 

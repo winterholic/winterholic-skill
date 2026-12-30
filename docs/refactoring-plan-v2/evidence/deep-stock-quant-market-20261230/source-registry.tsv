@@ -1,0 +1,12 @@
+skill	url	scope	locator
+execution	https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/executing-order	SEARCH_EXCERPT_ONLY	표시된 가격·수량과 실제 체결가의 차이
+factor-quant	https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library.html	SEARCH_EXCERPT_ONLY	팩터 구성의 데이터 정의 및 과거 데이터 컷 아카이브
+intraday	https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14	SEARCH_EXCERPT_ONLY	시장가 가격 변동, 지정가 미체결, 스톱 가격과 체결가 차이
+ml-alt-data	https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html	SEARCH_EXCERPT_ONLY	시간 순서 분할 및 train/test 사이 gap
+momentum-runner	https://www.sec.gov/resources-small-businesses/going-public/filing-registration-statement	SEARCH_EXCERPT_ONLY	등록 공시의 EDGAR 공개 접근 경로
+pattern-theory	https://www.nber.org/papers/w7613	SEARCH_EXCERPT_ONLY	기술적 패턴의 체계적 탐지 및 통계적 평가 시도
+scorecard	https://scikit-learn.org/stable/modules/calibration.html	SEARCH_EXCERPT_ONLY	확률 보정과 Brier 점수는 분별력·불확실성도 반영
+statarb	https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.coint.html	SEARCH_EXCERPT_ONLY	Engle-Granger 공적분 검정의 귀무가설·I(1) 전제·수치 한계
+swing	https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14	SEARCH_EXCERPT_ONLY	스톱 주문의 실제 체결가 및 스톱리밋 미체결 가능성
+tail-risk	https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document	SEARCH_EXCERPT_ONLY	표준 옵션의 공식 위험 설명서 존재 및 옵션 위험
+trend	https://www.nber.org/papers/w7613	SEARCH_EXCERPT_ONLY	기술적 규칙을 사전에 정의하고 역사 데이터에서 평가하는 연구의 사례

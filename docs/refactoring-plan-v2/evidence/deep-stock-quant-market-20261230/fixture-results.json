@@ -1,0 +1,43 @@
+{
+  "checked": [
+    "execution",
+    "factor-quant",
+    "intraday",
+    "ml-alt-data",
+    "momentum-runner",
+    "pattern-theory",
+    "scorecard",
+    "statarb",
+    "swing",
+    "tail-risk",
+    "trend"
+  ],
+  "executed": [
+    "execution-shortfall-with-unfilled",
+    "execution-vwap-filled-only",
+    "factor-single-observation-residual",
+    "factor-uncertainty-crosses-zero",
+    "intraday-same-ohlc-opposite-outcome",
+    "intraday-net-negative",
+    "ml-no-future-feature",
+    "ml-label-overlap",
+    "runner-registered-v-issued",
+    "runner-volume-not-unique",
+    "pattern-confirmation-lag",
+    "pattern-agreement",
+    "scorecard-completed-only",
+    "scorecard-coverage",
+    "statarb-z",
+    "statarb-half-life-domain",
+    "swing-relative-v-pp",
+    "swing-gap",
+    "tail-whole-portfolio",
+    "tail-roll-cost",
+    "trend-complete-bars",
+    "trend-next-available-price",
+    "trend-simple-turnover-cost"
+  ],
+  "realBacktest": "NOT_RUN",
+  "marketData": "NOT_RUN",
+  "independentABC": "NOT_RUN"
+}

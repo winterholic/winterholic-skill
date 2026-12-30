@@ -151,6 +151,7 @@ alpha, tstat = fit.params['const'], fit.tvalues['const']
 | 사용자가 근거 부족한 결론에 반박(예: "그래도 편입해줘") | 리스크(크라우딩·다년 드로다운)를 재고지하되, 강행 여부는 사용자 책임임을 명시. 강행 시 포지션 사이징 축소·손절선 설정을 권고안에 추가하고 진행 |
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 시점 고정·시장 구조·통계 판단 및 반례.
 
 - `scripts/factor_alpha.py` — 다중팩터 OLS 알파/t-stat(statsmodels 불필요) + IC 가중 계산기 (`python scripts/factor_alpha.py` 데모).
 - `references/fama-french-factors.md` — CAPM 한계, 3·4·5팩터·q-factor, 팩터 zoo, 알파/베타 분해, 한국 연구, 데이터 리소스, 비판.

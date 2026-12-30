@@ -155,6 +155,7 @@ Zillow는 자사 주택 가격예측 모델(Zestimate 기반)로 집을 직접 �
 > 상세: `references/lopez-de-prado-ml.md`(purge/embargo/CPCV), `references/evidence-and-master-playbook.md`.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 시점 고정·시장 구조·통계 판단 및 반례.
 
 - `scripts/ml_validation.py` — 삼중장벽 라벨링 + DSR(축소 샤프, 시도 횟수 반영) 계산기 (`python scripts/ml_validation.py` 데모).
 - `references/lopez-de-prado-ml.md` — 바, 삼중장벽, 메타라벨링, purge/embargo/CPCV, DSR/PBO, Jansen, 비판.

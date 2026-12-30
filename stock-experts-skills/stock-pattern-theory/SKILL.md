@@ -133,6 +133,7 @@ description: "Elliott Wave·Wyckoff式 고전 패턴/파동 이론으로 차트 
 - 상세 리서치·출처는 `references/evidence-and-master-playbook.md` 4절 참조.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 시점 고정·시장 구조·통계 판단 및 반례.
 
 - `scripts/fib_levels.py` — 피보나치 되돌림·확장 레벨 + 무효화 레벨 계산기 (`python scripts/fib_levels.py` 데모).
 - `references/elliott-wyckoff.md` — 5-3 구조·3규칙, 피보, Wyckoff 5국면·3법칙, 결합, Gann, 비판.

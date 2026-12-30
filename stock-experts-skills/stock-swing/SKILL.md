@@ -151,6 +151,7 @@ description: "William O'Neil式 CAN SLIM으로 스윙·중기 모멘텀 성장�
 ③ **구현 흔한 오류**: 상장폐지 종목 누락한 생존편향 유니버스, 거래정지일 미처리로 인한 수익률 배열 정렬 오류, 동일가중 벤치마크 리밸런싱 누락.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 시점 고정·시장 구조·통계 판단 및 반례.
 
 - `scripts/canslim_check.py` — C·A·L 정량 판정 + base 깊이·pivot·손절가 계산기 (`python scripts/canslim_check.py` 데모).
 - `references/oneil-canslim.md` — 7기준 상세, base 패턴, 매수·매도 규칙, IBD 도구, 후대(Minervini), 비판.

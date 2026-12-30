@@ -130,6 +130,7 @@ description: "Nassim Taleb·Mark Spitznagel式 테일리스크 헤지 관점으�
 - ±30% 가격제한·서킷브레이커로 급락이 며칠에 걸쳐 분산될 수 있음(헤지 익절 타이밍 고려).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 시점 고정·시장 구조·통계 판단 및 반례.
 
 - `scripts/hedge_budget.py` — volatility tax·헤지 전후 기하평균 비교·본전 필요 수익률 계산기 (`python scripts/hedge_budget.py` 데모).
 

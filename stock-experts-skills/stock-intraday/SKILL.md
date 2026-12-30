@@ -142,6 +142,7 @@ breakeven_winrate(reward=8, risk=4, cost=0.8)             # -> 0.40  (40.0%)
 - 코스피 쏠림 비중·단일종목 레버리지 상품 메커니즘 등 시장구조 상세는 `~/.claude\stock-experts\_shared\krx-market-structure-2026.md` 참조(다른 에이전트가 병행 작성 중이라 아직 파일이 없을 수 있음).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 시점 고정·시장 구조·통계 판단 및 반례.
 
 - `scripts/traders_equation.py` — 기대값·손익분기 승률(비용 반영)·거래당 리스크 한도 계산기 (`python scripts/traders_equation.py` 데모).
 - `references/brooks-price-action.md` — 추세/횡보, 셋업, 봉 해석, trader's equation, Raschke, 비판.

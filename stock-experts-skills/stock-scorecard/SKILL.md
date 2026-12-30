@@ -179,6 +179,7 @@ if (Test-Path "~/.claude\stock-experts\analyses\ledger.md") { "OK" } else { "MIS
 기상예보관은 거의 완벽히 캘리브레이션돼 있다("70% 비"라 하면 실제로 약 70% 비가 옴) — 반면 의사·애널리스트는 체계적 과신을 보인다. 차이는 **매일 예보하고 다음 날 채점받는 피드백 구조**뿐이다. 이 스킬이 만드는 것도 종목 선택 실력이 아니라 **확신도라는 언어**의 단련이다. 상세(Murphy-Winkler 연구·전체 논거): `references/feedback-loop-evidence.md`.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 시점 고정·시장 구조·통계 판단 및 반례.
 
 - `scripts/scorecard_calc.py` — Brier score·스킬별 적중률·확신도 구간 캘리브레이션 표 (`python scripts/scorecard_calc.py` 데모).
 - `references/feedback-loop-evidence.md` — Tetlock·Brier·resulting·Dalio issue log·복기 전통의 실증과 ledger 스키마 정의.

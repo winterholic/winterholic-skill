@@ -171,6 +171,7 @@ python scripts/pair_stats.py   # 데모: 가상 페어로 β·z-score·half-life
 > 상세: `references/statarb-techniques.md`(Hurst 레짐·regime switching), `references/evidence-and-master-playbook.md`.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 시점 고정·시장 구조·통계 판단 및 반례.
 
 - `scripts/pair_stats.py` — 헤지비율·z-score·half-life·Hurst 계산기(statsmodels 불필요) (`python scripts/pair_stats.py` 데모).
 - `references/chan-statarb.md` — 공적분·정상성, 스프레드 3방법, half-life/Hurst, Avellaneda-Lee, 파이프라인, 비판.
