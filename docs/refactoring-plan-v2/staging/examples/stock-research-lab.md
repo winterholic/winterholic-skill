@@ -12,3 +12,6 @@ All quantities in the two fixtures are invented. Run stock_fundamental_contracts
 ## Counterexamples to require
 Fundamentals: cheap but unrecoverable asset, high yield with negative residual cash, EPS growth from reduced shares, low incremental ROIC, stale macro revisions, concentration masked by index, failed corporate event, rising correlations.
 Quant/market: partial fill, same OHLC opposite intrabar paths, future feature and overlapping label, registration versus actual issue, unconfirmed pivot, unscored forecast, nonstationary spread, gap loss, hedge expiry costs, close signal and next fill difference.
+
+## Phase 2 execution follow-up
+The two original functions were rerun, and `stock_replay_lab.cjs` adds an actual synthetic point-in-time / event-accounting replay, not a market strategy. See [audit](../../evidence/phase2-stock-replay-20261230/audit.md) and raw result. Original source verification and real market data remain pending.

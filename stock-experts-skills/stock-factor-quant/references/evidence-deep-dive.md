@@ -11,3 +11,6 @@
 ## 근거와 검증 범위
 https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library.html — SEARCH_EXCERPT_ONLY: 팩터 구성의 데이터 정의 및 과거 데이터 컷 아카이브. 공개 검색 발췌 범위 확인. 원문 전체·연구 재현 및 현행 시장 전체 규칙 검증 아님.
 [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/stock_quant_market_contracts.cjs), [공통 연구 과제](../../../docs/refactoring-plan-v2/staging/examples/stock-research-lab.md). 실제 시장 데이터·독립 전문가·A/B/C 미검증.
+
+## 2차 모의 원장 실행 검증 (2026-12-30)
+합성 역사적 universe에는 나중에 상장폐지되는 B가 포함되며 현재 구성과 다르다. 주식 분할·배당·상폐 손익을 원장에 명시하는 대조를 실행했다. 실제 팩터 구성·회귀·성과는 별도다. [실행 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-stock-replay-20261230/audit.md). 실데이터 및 독립 A/B/C는 미검증.

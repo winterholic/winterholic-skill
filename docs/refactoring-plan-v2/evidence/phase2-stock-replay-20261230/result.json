@@ -1,0 +1,495 @@
+{
+  "baseline": "b4e309dede0bf77bfa1b69f7beb71d538776c923",
+  "originals": [
+    {
+      "name": "stock_fundamental_contracts.cjs",
+      "checks": [
+        "behavioral-relative-v-difference",
+        "cio-shared-evidence",
+        "deepvalue-ncav",
+        "deepvalue-stressed-residual",
+        "dividend-total-return",
+        "dividend-funding",
+        "garp-eps",
+        "garp-undefined",
+        "growth-customer-bridge",
+        "growth-reinvestment",
+        "macro-no-future-revision",
+        "macro-duration",
+        "quality-incremental",
+        "sector-weighting",
+        "event-cost-aware",
+        "risk-correlation",
+        "risk-var-es",
+        "risk-recovery"
+      ],
+      "passed": 18,
+      "scope": "retrieved function body in V8 isolate; Node CLI not run"
+    },
+    {
+      "name": "stock_quant_market_contracts.cjs",
+      "checks": [
+        "execution-shortfall-with-unfilled",
+        "execution-vwap-filled-only",
+        "factor-single-observation-residual",
+        "factor-uncertainty-crosses-zero",
+        "intraday-same-ohlc-opposite-outcome",
+        "intraday-net-negative",
+        "ml-no-future-feature",
+        "ml-label-overlap",
+        "runner-registered-v-issued",
+        "runner-volume-not-unique",
+        "pattern-confirmation-lag",
+        "pattern-agreement",
+        "scorecard-completed-only",
+        "scorecard-coverage",
+        "statarb-z",
+        "statarb-half-life-domain",
+        "swing-relative-v-pp",
+        "swing-gap",
+        "tail-whole-portfolio",
+        "tail-roll-cost",
+        "trend-complete-bars",
+        "trend-next-available-price",
+        "trend-simple-turnover-cost"
+      ],
+      "passed": 23,
+      "scope": "retrieved function body in V8 isolate; Node CLI not run"
+    }
+  ],
+  "newFixture": {
+    "path": "docs/refactoring-plan-v2/staging/examples/stock_replay_lab.cjs",
+    "execution": "V8 isolate, exact function body stored",
+    "checks": [
+      {
+        "id": "pit-before-first-availability",
+        "actual": null,
+        "expected": null,
+        "status": "PASS"
+      },
+      {
+        "id": "pit-publication-not-availability",
+        "actual": 100,
+        "expected": 100,
+        "status": "PASS"
+      },
+      {
+        "id": "pit-shuffled-revisions",
+        "actual": 90,
+        "expected": 90,
+        "status": "PASS"
+      },
+      {
+        "id": "pit-new-period-zero-not-missing",
+        "actual": 0,
+        "expected": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "pit-order-invariant",
+        "actual": 90,
+        "expected": 90,
+        "status": "PASS"
+      },
+      {
+        "id": "pit-conflicting-revision-rejected",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "pit-future-period-excluded",
+        "actual": 90,
+        "expected": 90,
+        "status": "PASS"
+      },
+      {
+        "id": "historical-universe-includes-later-delisting",
+        "actual": [
+          "A",
+          "B"
+        ],
+        "expected": [
+          "A",
+          "B"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "historical-universe-excludes-not-yet-listed",
+        "actual": [
+          "A",
+          "B"
+        ],
+        "expected": [
+          "A",
+          "B"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "current-universe-not-historical",
+        "actual": [
+          "A",
+          "C"
+        ],
+        "expected": [
+          "A",
+          "C"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "bar-does-not-fill-close-signal",
+        "actual": 0,
+        "expected": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "partial-fill-actual-price",
+        "actual": 6600,
+        "expected": 6600,
+        "status": "PASS"
+      },
+      {
+        "id": "halt-retains-unfilled",
+        "actual": 4,
+        "expected": 4,
+        "status": "PASS"
+      },
+      {
+        "id": "cancel-releases-pending-not-cash",
+        "actual": 0,
+        "expected": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "split-invalidates-stale-mark",
+        "actual": null,
+        "expected": null,
+        "status": "PASS"
+      },
+      {
+        "id": "split-preserves-equity-after-raw-repricing",
+        "actual": 19975,
+        "expected": 19975,
+        "status": "PASS"
+      },
+      {
+        "id": "split-doubles-shares",
+        "actual": 12,
+        "expected": 12,
+        "status": "PASS"
+      },
+      {
+        "id": "dividend-entitlement-not-pay-date-position",
+        "actual": [
+          10,
+          120
+        ],
+        "expected": [
+          10,
+          120
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "delist-realized-settlement",
+        "actual": 200,
+        "expected": 200,
+        "status": "PASS"
+      },
+      {
+        "id": "delist-removes-position",
+        "actual": 0,
+        "expected": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "all-fees",
+        "actual": [
+          40,
+          7600,
+          1100
+        ],
+        "expected": [
+          40,
+          7600,
+          1100
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "cash-independent-oracle",
+        "actual": 13780,
+        "expected": 13780,
+        "status": "PASS"
+      },
+      {
+        "id": "ending-equity-independent-oracle",
+        "actual": 19780,
+        "expected": 19780,
+        "status": "PASS"
+      },
+      {
+        "id": "gross-net-cost-difference",
+        "actual": 40,
+        "expected": 40,
+        "status": "PASS"
+      },
+      {
+        "id": "reject-same-timestamp-fill",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "reject-unresolved-delisting",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "reject-open-order-across-split",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "omitted-delisting-loss-inflation",
+        "actual": 800,
+        "expected": 800,
+        "status": "PASS"
+      },
+      {
+        "id": "drawdown-peak-not-start",
+        "actual": 0.2,
+        "expected": 0.2,
+        "status": "PASS"
+      },
+      {
+        "id": "return-percent-v-percentage-points",
+        "actual": 21,
+        "expected": 21,
+        "status": "PASS"
+      },
+      {
+        "id": "replay-net-return-bps",
+        "actual": -110,
+        "expected": -110,
+        "status": "PASS"
+      },
+      {
+        "id": "prior-quote-explicit-mark-not-fill",
+        "actual": [
+          6,
+          19375
+        ],
+        "expected": [
+          6,
+          19375
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "missing-post-split-mark-not-zero",
+        "actual": null,
+        "expected": null,
+        "status": "PASS"
+      },
+      {
+        "id": "scorecard-no-hindsight-or-unresolved",
+        "actual": 3,
+        "expected": 3,
+        "status": "PASS"
+      },
+      {
+        "id": "scorecard-brier-milli",
+        "actual": 280,
+        "expected": 280,
+        "status": "PASS"
+      }
+    ],
+    "observations": {
+      "pointInTime": {
+        "at1": null,
+        "at4": 100,
+        "at5": 90,
+        "at7": 0
+      },
+      "replay": {
+        "startCash": 20000,
+        "final": {
+          "cash": 13780,
+          "qty": {
+            "A": 10,
+            "B": 0
+          },
+          "equity": 19780,
+          "fees": 40,
+          "dividends": 120,
+          "settlements": 200,
+          "buyNotional": 7600,
+          "sellNotional": 1100,
+          "pending": [],
+          "journal": [
+            {
+              "t": 1,
+              "type": "list",
+              "id": "A",
+              "status": "LISTED"
+            },
+            {
+              "t": 2,
+              "type": "list",
+              "id": "B",
+              "status": "LISTED"
+            },
+            {
+              "t": 3,
+              "type": "signal",
+              "id": "A",
+              "status": "PENDING",
+              "order": "A1"
+            },
+            {
+              "t": 4,
+              "type": "bar",
+              "id": "A",
+              "status": "MARK"
+            },
+            {
+              "t": 5,
+              "type": "liquidity",
+              "id": "A",
+              "status": "PARTIAL",
+              "order": "A1",
+              "shares": 6,
+              "price": 1100,
+              "fee": 25,
+              "remaining": 4
+            },
+            {
+              "t": 6,
+              "type": "liquidity",
+              "id": "A",
+              "status": "NO_FILL",
+              "order": "A1",
+              "remaining": 4
+            },
+            {
+              "t": 7,
+              "type": "cancel",
+              "id": "A",
+              "status": "CANCELED",
+              "order": "A1",
+              "remaining": 4
+            },
+            {
+              "t": 8,
+              "type": "bar",
+              "id": "A",
+              "status": "MARK"
+            },
+            {
+              "t": 9,
+              "type": "split",
+              "id": "A",
+              "status": "SPLIT",
+              "shares": 12
+            },
+            {
+              "t": 10,
+              "type": "bar",
+              "id": "A",
+              "status": "MARK"
+            },
+            {
+              "t": 11,
+              "type": "signal",
+              "id": "A",
+              "status": "PENDING",
+              "order": "A2"
+            },
+            {
+              "t": 12,
+              "type": "liquidity",
+              "id": "A",
+              "status": "FILLED",
+              "order": "A2",
+              "shares": 2,
+              "price": 550,
+              "fee": 10,
+              "remaining": 0
+            },
+            {
+              "t": 13,
+              "type": "dividend",
+              "id": "A",
+              "status": "CREDIT",
+              "amount": 120
+            },
+            {
+              "t": 14,
+              "type": "signal",
+              "id": "B",
+              "status": "PENDING",
+              "order": "B1"
+            },
+            {
+              "t": 15,
+              "type": "liquidity",
+              "id": "B",
+              "status": "FILLED",
+              "order": "B1",
+              "shares": 5,
+              "price": 200,
+              "fee": 5,
+              "remaining": 0
+            },
+            {
+              "t": 16,
+              "type": "bar",
+              "id": "B",
+              "status": "MARK"
+            },
+            {
+              "t": 17,
+              "type": "delist",
+              "id": "B",
+              "status": "SETTLED"
+            },
+            {
+              "t": 18,
+              "type": "bar",
+              "id": "A",
+              "status": "MARK"
+            }
+          ]
+        },
+        "withoutFeesEquity": 19820,
+        "omittedLossCounterfactualEquity": 20580,
+        "netReturnBps": -110
+      },
+      "drawdown": {
+        "path": [
+          10000,
+          11000,
+          8800,
+          9900,
+          12100
+        ],
+        "maxDrawdown": 0.2
+      }
+    },
+    "limitations": [
+      "All timestamps, instruments, prices, quantities, events and settlements are invented. No market data or trading connection.",
+      "Externally specified event path, no strategy selection, exchange fill simulation, market impact, fractional shares, tax, FX or borrow.",
+      "Explicit integer-cent and whole-share contract; corporate-action entitlements supplied externally. Unknown settlement blocks; unresolved marks return null.",
+      "Local arithmetic/accounting test; no alpha, model effectiveness or investment recommendation."
+    ]
+  },
+  "independentABC": "NOT_RUN",
+  "realMarketData": "NOT_RUN",
+  "acceptance": "NOT_DECIDED"
+}

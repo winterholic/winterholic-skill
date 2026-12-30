@@ -12,3 +12,6 @@
 ## 출처 및 검증 범위
 https://www.bis.org/media-releases/20160114-revised-framework-market-risk-capital-requirements-issued-basel-committee — CANDIDATE: 기존 ES/VaR 규제 원문 추가 확인 후보. 이번 회차 원문 미확인.
 [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/stock_fundamental_contracts.cjs). 실제 공시/시장 데이터, 독립 전문가 및 A/B/C 평가 미실행.
+
+## 2차 모의 원장 실행 검증 (2026-12-30)
+독립 계산과 일치하는 종가 평가 원장을 실행하고 최고점 기준 20% drawdown, 수수료 전후 차이, 평가가 불명일 때 NAV를 null로 표시하는 계약을 검증했다. 실제 포트폴리오 위험 추정과 유동성 스트레스는 미실행. [실행 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-stock-replay-20261230/audit.md). 실데이터 및 독립 A/B/C는 미검증.

@@ -12,3 +12,6 @@
 ## 근거와 검증 범위
 https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14 — SEARCH_EXCERPT_ONLY: 스톱 주문의 실제 체결가 및 스톱리밋 미체결 가능성. 공개 검색 발췌 범위 확인. 원문 전체·연구 재현 및 현행 시장 전체 규칙 검증 아님.
 [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/stock_quant_market_contracts.cjs), [공통 연구 과제](../../../docs/refactoring-plan-v2/staging/examples/stock-research-lab.md). 실제 시장 데이터·독립 전문가·A/B/C 미검증.
+
+## 2차 모의 원장 실행 검증 (2026-12-30)
+실제 가격을 미리 아는 체결 가정 없이 신호가와 이후 명시 체결가를 분리했다. 상폐/거래정지 미체결과 기업행동은 손실 모델에 별도 반영한다. 실제 전략 수익률은 검증하지 않았다. [실행 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-stock-replay-20261230/audit.md). 실데이터 및 독립 A/B/C는 미검증.

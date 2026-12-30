@@ -12,3 +12,6 @@
 ## 출처 및 검증 범위
 https://fred.stlouisfed.org/docs/api/fred/realtime_period.html — EXCERPT: 과거에 알려졌던 관측치의 real-time period 조회. 검색 결과에서 해당 발췌만 확인. 원문 전체 검토 아님.
 [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/stock_fundamental_contracts.cjs). 실제 공시/시장 데이터, 독립 전문가 및 A/B/C 평가 미실행.
+
+## 2차 모의 원장 실행 검증 (2026-12-30)
+새 시점 고정 실습은 순서가 섞인 vintage에서도 공개/가용/관측 기간과 revision 순서를 분리하고, 늦게 정정된 과거 기간이 최근 기간을 덮지 않도록 했다. 실제 API의 발표·수집 시각 정확도 및 빈티지 전문은 별도 확인. [실행 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-stock-replay-20261230/audit.md). 실데이터 및 독립 A/B/C는 미검증.

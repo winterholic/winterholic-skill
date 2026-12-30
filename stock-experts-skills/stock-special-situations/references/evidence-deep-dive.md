@@ -12,3 +12,6 @@
 ## 출처 및 검증 범위
 https://www.sec.gov/resources-small-businesses/going-public/filing-registration-statement — EXCERPT: 공개 등록 및 기타 공시의 EDGAR 접근; 계약 조건 자체는 별도 원문 필요. 검색 결과에서 해당 발췌만 확인. 원문 전체 검토 아님.
 [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/stock_fundamental_contracts.cjs). 실제 공시/시장 데이터, 독립 전문가 및 A/B/C 평가 미실행.
+
+## 2차 모의 원장 실행 검증 (2026-12-30)
+분할 전후 평가액 일치와 상폐 대가로 인한 손실을 합성 원장으로 검증했다. 미확정 상폐 대가는 임의로 0이나 마지막 가격으로 대체하지 않고 replay를 중단한다. 실제 기업행동 권리·청산대가·공시 확인은 별도. [실행 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-stock-replay-20261230/audit.md). 실데이터 및 독립 A/B/C는 미검증.

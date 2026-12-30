@@ -12,3 +12,6 @@
 ## 출처 및 검증 범위
 https://fred.stlouisfed.org/docs/api/fred/realtime_period.html — EXCERPT: 현재 수정치와 당시 사용 가능 데이터 분리. 검색 결과에서 해당 발췌만 확인. 원문 전체 검토 아님.
 [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/stock_fundamental_contracts.cjs). 실제 공시/시장 데이터, 독립 전문가 및 A/B/C 평가 미실행.
+
+## 2차 모의 원장 실행 검증 (2026-12-30)
+역사적 구성과 현재 구성의 차이, 기업행동·상폐 대가가 포함된 원장을 검산했다. 섹터 비교에는 해당 기간 구성비, 실제 total-return 정의와 시점별 리밸런싱 및 비용이 필요하다. 회전 효과 자체는 미검증. [실행 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-stock-replay-20261230/audit.md). 실데이터 및 독립 A/B/C는 미검증.

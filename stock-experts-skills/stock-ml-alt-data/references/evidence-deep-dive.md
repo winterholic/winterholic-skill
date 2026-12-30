@@ -11,3 +11,6 @@ event_time(대상 사건), published_at, available_at(의사결정자가 실제 
 ## 근거와 검증 범위
 https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html — SEARCH_EXCERPT_ONLY: 시간 순서 분할 및 train/test 사이 gap. 공개 검색 발췌 범위 확인. 원문 전체·연구 재현 및 현행 시장 전체 규칙 검증 아님.
 [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/stock_quant_market_contracts.cjs), [공통 연구 과제](../../../docs/refactoring-plan-v2/staging/examples/stock-research-lab.md). 실제 시장 데이터·독립 전문가·A/B/C 미검증.
+
+## 2차 모의 원장 실행 검증 (2026-12-30)
+정렬되지 않은 데이터·시점 이후 수정·같은 revision의 다른 값·신규 기간의 0값을 실제 함수로 검증했다. 특징 생성 및 훈련·레이블 중첩, 벤더의 실제 가용 시각과 수정 이력은 독립 검증 필요. [실행 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-stock-replay-20261230/audit.md). 실데이터 및 독립 A/B/C는 미검증.

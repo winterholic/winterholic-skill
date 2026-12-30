@@ -12,3 +12,6 @@
 ## 근거와 검증 범위
 https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/executing-order — SEARCH_EXCERPT_ONLY: 표시된 가격·수량과 실제 체결가의 차이. 공개 검색 발췌 범위 확인. 원문 전체·연구 재현 및 현행 시장 전체 규칙 검증 아님.
 [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/stock_quant_market_contracts.cjs), [공통 연구 과제](../../../docs/refactoring-plan-v2/staging/examples/stock-research-lab.md). 실제 시장 데이터·독립 전문가·A/B/C 미검증.
+
+## 2차 모의 원장 실행 검증 (2026-12-30)
+시점이 다른 신호·표시가·명시적 체결 이벤트를 분리한 합성 replay에서 10주 중 6주 부분 체결, 거래정지 후 4주 잔량과 취소, 40센트 비용 원장을 검산했다. 실제 venue의 호가 깊이·우선순위·체결 가능성은 구현하거나 검증하지 않았다. [실행 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-stock-replay-20261230/audit.md). 실데이터 및 독립 A/B/C는 미검증.

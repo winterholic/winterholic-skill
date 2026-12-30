@@ -12,3 +12,6 @@
 ## 근거와 검증 범위
 https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14 — SEARCH_EXCERPT_ONLY: 시장가 가격 변동, 지정가 미체결, 스톱 가격과 체결가 차이. 공개 검색 발췌 범위 확인. 원문 전체·연구 재현 및 현행 시장 전체 규칙 검증 아님.
 [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/stock_quant_market_contracts.cjs), [공통 연구 과제](../../../docs/refactoring-plan-v2/staging/examples/stock-research-lab.md). 실제 시장 데이터·독립 전문가·A/B/C 미검증.
+
+## 2차 모의 원장 실행 검증 (2026-12-30)
+종가로 산출한 신호에서 같은 시각 체결을 거절하고 단순 quote를 체결로 간주하지 않는 계약을 실행했다. 정지 이벤트는 미체결. OHLC 터치와 실제 체결은 여전히 별개다. [실행 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-stock-replay-20261230/audit.md). 실데이터 및 독립 A/B/C는 미검증.

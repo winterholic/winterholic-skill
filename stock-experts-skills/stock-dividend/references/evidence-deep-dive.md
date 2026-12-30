@@ -11,3 +11,6 @@
 ## 출처 및 검증 범위
 https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements — EXCERPT: 현금흐름표와 순이익의 차이, 투자 활동. 검색 결과에서 해당 발췌만 확인. 원문 전체 검토 아님.
 [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/stock_fundamental_contracts.cjs). 실제 공시/시장 데이터, 독립 전문가 및 A/B/C 평가 미실행.
+
+## 2차 모의 원장 실행 검증 (2026-12-30)
+분할 후 주식 수가 12주이고 지급 전 2주를 매도한 가상 사례에서 지급일 10주가 아닌 명시적으로 공급된 12주 권리에 대해 120센트를 입금했다. 실제 배당 기준일/권리·세금/지급일은 시장별 원전 및 원장으로 확인해야 한다. [실행 결과와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-stock-replay-20261230/audit.md). 실데이터 및 독립 A/B/C는 미검증.
