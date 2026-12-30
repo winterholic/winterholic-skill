@@ -24,6 +24,10 @@ pandas 공식 문서 + EDA 실무 전통(Tukey 탐색적 분석 정신). **"분�
 | 분석 재현성·검증 | 모델 학습·평가 (→ dev-ml-basics) |
 | 분석용 데이터 가공 | 수집·적재 파이프라인 (→ dev-data-engineering) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/grain-and-inference-v2.md` — grain·join cardinality·결측·추론과 재현. 실제 설치 버전·프로젝트 계약·관측 증거와 적용 조건/반례를 우선한다. 합성 예제는 실제 운영 품질 증명이 아니다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. 프로파일 없이 집계 직행
