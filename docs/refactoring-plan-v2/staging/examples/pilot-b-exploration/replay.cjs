@@ -1,0 +1,10 @@
+const W=require('./world.cjs'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const output=process.argv[2]||'out';fs.mkdirSync(output,{recursive:true});const checks=[],frames=[];
+const check=(id,actual,expected)=>{assert.deepEqual(actual,expected,id);checks.push({id,actual:structuredClone(actual),expected:structuredClone(expected)});};
+const shot=(name,s)=>{const svg=W.render(s);fs.writeFileSync(path.join(output,name+'.svg'),svg);frames.push({name,position:[s.x,s.z],seen:[...s.seen],npc:{...s.npc},sha256:crypto.createHash('sha256').update(svg).digest('hex')});};
+const go=(s,key,n,extra={})=>{for(let i=0;i<n;i++)W.tick(s,{[key]:true,...extra});};
+let s=W.start();shot('01-start',s);W.tick(s,{home:true});check('locked-home',s.x,2);go(s,'right',16);check('grove-discovered',s.seen,['grove']);W.tick(s,{interact:true});check('fox-joins',s.npc.following,true);shot('02-grove',s);
+go(s,'up',22);go(s,'right',91);go(s,'down',22);check('lake-discovered',s.seen,['grove','lake']);shot('03-lake',s);
+go(s,'left',25);go(s,'down',85);go(s,'right',25);check('ridge-discovered',s.seen,['grove','lake','ridge']);shot('04-ridge',s);W.tick(s,{home:true});check('return-player',[s.x,s.z],[2,5]);check('return-companion',[s.npc.x,s.npc.z],[3,5]);W.tick(s,{interact:true});check('fox-stops',s.npc.following,false);shot('05-return',s);
+let obstacle=W.start();go(obstacle,'right',100);check('blocked-rock',obstacle.x<9,true);check('no-overlap',W.blocked(obstacle.x,obstacle.z),false);let walk=W.start(),run=W.start(),diag=W.start();go(walk,'down',10);go(run,'down',10,{run:true});go(diag,'down',10,{right:true});check('sprint-faster',W.distance(run,W.start())>W.distance(walk,W.start()),true);check('normalized-diagonal',Math.abs(W.distance(diag,W.start())-W.distance(walk,W.start()))<1e-9,true);check('fixed-step-rejects-large-dt',(()=>{try{W.tick(s,{},.5);return false}catch{return true}})(),true);check('discovery-dedup',s.seen.length,3);
+console.log(JSON.stringify({checks,frames,scope:'actual fixed-step JS replay and SVG snapshots; no browser, GPU, physics engine or human playtest'},null,2));

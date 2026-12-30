@@ -1,0 +1,258 @@
+{
+  "baseline": "4b6f7fa6e9d6d3b3722f38c7837c32727c397520",
+  "sourceBlobs": {
+    "world.cjs": "a6682ce380c1f82086e0e627f9c0aa3319e5a48e",
+    "replay.cjs": "1e8445fb243ea6fca24a5cef5db310acda98300b",
+    "index.html": "2006a27e14ccbcbdc677c8dd876e59b87f92391e"
+  },
+  "versions": {
+    "node": "22.16.0",
+    "cairosvg": "2.8.2"
+  },
+  "checks": [
+    {
+      "id": "locked-home",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "grove-discovered",
+      "actual": [
+        "grove"
+      ],
+      "expected": [
+        "grove"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "fox-joins",
+      "actual": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "id": "lake-discovered",
+      "actual": [
+        "grove",
+        "lake"
+      ],
+      "expected": [
+        "grove",
+        "lake"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ridge-discovered",
+      "actual": [
+        "grove",
+        "lake",
+        "ridge"
+      ],
+      "expected": [
+        "grove",
+        "lake",
+        "ridge"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "return-player",
+      "actual": [
+        2,
+        5
+      ],
+      "expected": [
+        2,
+        5
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "return-companion",
+      "actual": [
+        3,
+        5
+      ],
+      "expected": [
+        3,
+        5
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "fox-stops",
+      "actual": false,
+      "expected": false,
+      "status": "PASS"
+    },
+    {
+      "id": "blocked-rock",
+      "actual": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "id": "no-overlap",
+      "actual": false,
+      "expected": false,
+      "status": "PASS"
+    },
+    {
+      "id": "sprint-faster",
+      "actual": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "id": "normalized-diagonal",
+      "actual": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "id": "fixed-step-rejects-large-dt",
+      "actual": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "id": "discovery-dedup",
+      "actual": 3,
+      "expected": 3,
+      "status": "PASS"
+    }
+  ],
+  "frames": [
+    {
+      "name": "01-start",
+      "position": [
+        2,
+        5
+      ],
+      "seen": [],
+      "npc": {
+        "x": 5,
+        "z": 5,
+        "following": false
+      },
+      "svgSha256": "5a3aaaa663d445622f698e07976870d77704337e8432786a93d915658febd7f6",
+      "pngSha256": "dffb3661c01e03a16d65716b909da2f480955dbdf07349d0fffa274263909503",
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "name": "02-grove",
+      "position": [
+        4.240000000000001,
+        5
+      ],
+      "seen": [
+        "grove"
+      ],
+      "npc": {
+        "x": 5,
+        "z": 5,
+        "following": true
+      },
+      "svgSha256": "9a5823901ebb614a4c6e94103746d73f226bb27fc803ab1253e7c6e151bbfefb",
+      "pngSha256": "79707f03429e523081c67176eaa402b1087aa47a61379c2fc57295de5ebe5235",
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "name": "03-lake",
+      "position": [
+        16.98000000000003,
+        5
+      ],
+      "seen": [
+        "grove",
+        "lake"
+      ],
+      "npc": {
+        "x": 16.198029778918244,
+        "z": 3.3791452076086514,
+        "following": true
+      },
+      "svgSha256": "5ea9f72f855bec452040422dee5b12b1f3ed5956b87fcb16f9e708db05a2e274",
+      "pngSha256": "8ae1756f7f9324632c8d953c4e2cb8ace8dbe1e823ab6b29ce1cf3b997203471",
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "name": "04-ridge",
+      "position": [
+        16.98000000000003,
+        16.900000000000027
+      ],
+      "seen": [
+        "grove",
+        "lake",
+        "ridge"
+      ],
+      "npc": {
+        "x": 15.282436808077001,
+        "z": 16.27025841688248,
+        "following": true
+      },
+      "svgSha256": "b8740c12fb2121ed9e1931540b655b1967f9a2c73828d9a44e24bd963b82c348",
+      "pngSha256": "243bbb0c15fb121ff96ea6edd21e13e2734a5f21202ad469d675d1945b674661",
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "name": "05-return",
+      "position": [
+        2,
+        5
+      ],
+      "seen": [
+        "grove",
+        "lake",
+        "ridge"
+      ],
+      "npc": {
+        "x": 3,
+        "z": 5,
+        "following": false
+      },
+      "svgSha256": "caf3e0e008ff61ded5c7f57d34b14797799f3e39184b3b36b13f4732116030d7",
+      "pngSha256": "def93d2c48fc723a5f1ec194a589b580de3a6521ae685d3fbb6a656c20d6d268",
+      "dimensions": [
+        960,
+        640
+      ]
+    }
+  ],
+  "failedInitialReplay": {
+    "count": 2,
+    "reason": "ridge not reached due to rocks on direct and excessively wide left detours; corrected to intermediate route",
+    "notAnIndependentExperiment": true
+  },
+  "syntaxChecks": [
+    "world.cjs",
+    "replay.cjs",
+    "extracted inline browser script"
+  ],
+  "visualReview": "Author inspected raster contact sheets before and after overlay marker; no independent review",
+  "limits": [
+    "2.5D orthographic SVG from world coordinates, no GPU renderer or physics engine.",
+    "Browser wrapper syntax checked only; keyboard, browser loading, focus, frame pacing and interaction not tested.",
+    "Greedy NPC tracking can get stuck; no navigation mesh/pathfinding, only rocks collide.",
+    "Depth sorting approximate; occlusion remains, marker is small; no asset/animation/audio production quality.",
+    "No user playtest, runtime performance or independent ABC."
+  ],
+  "status": "PARTIAL_EXECUTABLE_SLICE",
+  "acceptance": "NOT_DECIDED"
+}

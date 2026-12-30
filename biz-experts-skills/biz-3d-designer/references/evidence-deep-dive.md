@@ -18,3 +18,6 @@
 
 ## 2차 실물/실행 검증 (2026-12-30)
 기존 조명 3변형 스크립트는 Blender/bpy가 없어 실제 미실행. 환경이 확보되면 동일 카메라와 메시, 실제 Cycles 출력에서 그림자·깊이·재질을 대조하고 GPU/CPU 조건과 비용을 분리 기록한다. [실행 증거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-creative-artifacts-20261230/audit.md). 기존 원전 기록은 독립 재확인 정책에 따르며 A/B/C와 최종 승인 대기.
+
+## P-B 탐험 실물 파일럿 (2026-12-30)
+높이와 지면 좌표를 2D로 투영한 실제 5개 SVG/PNG 시점을 비평했다. 단순 박스/피라미드와 접지 그림자, 객체 중심 정렬은 공간 관계를 검토하는 greybox이며 실제 3D 렌더·재질·광원·occlusion 해결의 증거는 아니다. 가려지는 플레이어와 반복 실루엣을 실제 장면에서 개선할 필요가 있다. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase3-pilot-b-exploration-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미실행.

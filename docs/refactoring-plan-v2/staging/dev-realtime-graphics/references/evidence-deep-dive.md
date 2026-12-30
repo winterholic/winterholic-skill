@@ -16,3 +16,6 @@ Three.js 공식 disposal 문서(S06, 3–42행)는 geometry/material/texture/ren
 
 ## 근거 범위
 원문 접근 수준과 위치는 docs/refactoring-plan-v2/evidence/deep-native-20261230/source-registry.tsv 참조. 기존 reference 전체 및 실기기/독립 평가 미검증. 예시는 자체 작성.
+
+## P-B 탐험 실물 파일럿 (2026-12-30)
+실제 연속 위치에서 2.5D 투영 SVG를 생성·래스터화했다. 객체 중심 depth sort에서 캐릭터가 가려지는 사례를 확인하고 상단 표식을 추가했지만 근본 가림·실루엣 문제는 남는다. 실제 depth buffer/GPU draw call·frame pacing·자원 소유권과 혼동하지 않는다. 장면과 기기 고정 후 실제 엔진으로 비교 필요. [실행 근거와 한계](../../../evidence/phase3-pilot-b-exploration-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미실행.

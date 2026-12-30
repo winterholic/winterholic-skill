@@ -14,3 +14,6 @@ Godot 4.8 interpolation 문서(S07, 33–70행)는 물리와 렌더링의 분리
 
 ## 근거 범위
 원문 접근 수준과 위치는 docs/refactoring-plan-v2/evidence/deep-native-20261230/source-registry.tsv 참조. 기존 reference 전체 및 실기기/독립 평가 미검증. 예시는 자체 작성.
+
+## P-B 탐험 실물 파일럿 (2026-12-30)
+Node 고정 0.05초 step에서 이동 방향 정규화, 달리기, 바위 충돌, 발견 중복 방지, 동료 상태·복귀 불변식을 실제 검증했다. 현재 충돌은 바위만, NPC는 직접 추적이라 막힘 가능, 브라우저 입력/프레임 타이밍·물리 엔진·저장·모바일은 미검증. 전체 경로와 실패 복구를 검증하지 않은 성공 replay는 충분하지 않다. [실행 근거와 한계](../../../evidence/phase3-pilot-b-exploration-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미실행.
