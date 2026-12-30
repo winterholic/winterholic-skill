@@ -1,9 +1,9 @@
 id	proposed_path	priority	plan_doc	status
 NEW-B01	biz-experts-skills/biz-creative-director/SKILL.md	P0	13-new-biz-skills.md	IMPLEMENTED_UNVALIDATED
-NEW-B02	biz-experts-skills/biz-game-designer/SKILL.md	P0	13-new-biz-skills.md	PLANNED
-NEW-B03	biz-experts-skills/biz-video-director/SKILL.md	P0	13-new-biz-skills.md	PLANNED
-NEW-B04	biz-experts-skills/biz-sound-designer/SKILL.md	P1	13-new-biz-skills.md	PLANNED
-NEW-B05	biz-experts-skills/biz-instructional-designer/SKILL.md	P1	13-new-biz-skills.md	PLANNED
+NEW-B02	biz-experts-skills/biz-game-designer/SKILL.md	P0	13-new-biz-skills.md	IMPLEMENTED_UNVALIDATED
+NEW-B03	biz-experts-skills/biz-video-director/SKILL.md	P0	13-new-biz-skills.md	IMPLEMENTED_UNVALIDATED
+NEW-B04	biz-experts-skills/biz-sound-designer/SKILL.md	P1	13-new-biz-skills.md	IMPLEMENTED_UNVALIDATED
+NEW-B05	biz-experts-skills/biz-instructional-designer/SKILL.md	P1	13-new-biz-skills.md	IMPLEMENTED_UNVALIDATED
 NEW-D01	dev-experts-skills/dev-apple-native/SKILL.md	P0	14-new-dev-skills.md	PLANNED
 NEW-D02	dev-experts-skills/dev-on-device-ai/SKILL.md	P0	14-new-dev-skills.md	PLANNED
 NEW-D03	dev-experts-skills/dev-realtime-graphics/SKILL.md	P0	14-new-dev-skills.md	PLANNED

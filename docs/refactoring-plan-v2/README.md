@@ -44,7 +44,7 @@
 
 - [12-new-skills-plan.md](12-new-skills-plan.md): 사용자 선정 신규 12개 추가 계획 및 책임/검증 계약.
 - [13-new-biz-skills.md](13-new-biz-skills.md), [14-new-dev-skills.md](14-new-dev-skills.md), [15-new-workflow-skill.md](15-new-workflow-skill.md): 신규 개별 설계, 원전·실물 조사 및 검증 과제.
-- [new-skills-inventory.tsv](new-skills-inventory.tsv): 신규 후보 12개 별도 추적. 기존 기준선 255개(254개 검토+하네스 제외 1개)는 유지; 신규가 모두 채택되면 267개 경로 예상(통합/삭제 없다는 가정). 신규 스킬 구현·등록·실측 미실행.
+- [new-skills-inventory.tsv](new-skills-inventory.tsv): 신규 후보 12개 별도 추적. 기존 기준선 255개(254개 검토+하네스 제외 1개)는 유지; 신규가 모두 채택되면 267개 경로 예상(통합/삭제 없다는 가정). 신규 스킬 구현 상태는 위 별도 inventory를 따른다. 등록·독립 수락 실측과 구별한다.
 
 ## 4. 실행 명세 v2.1 (추가)
 
@@ -62,3 +62,5 @@
 - [29-biz-judgment-wave1-status.md](29-biz-judgment-wave1-status.md): BIZ 전문가 6종의 실제 1차 개정 및 합성 HTML/Chromium 기능 검증 기록. 전체 파일럿 수락·성능 향상은 미확정.
 
 - [30-creative-wave2-status.md](30-creative-wave2-status.md): 창작 기존 6종 지식 개정 및 NEW-B01 후보 구현(라우팅 미등록), 출처/검증 상태.
+
+- [31-biz-new-specialists-wave3.md](31-biz-new-specialists-wave3.md): 신규 BIZ 4종 구현, 책임 경계와 합성 fixture 검사. 자동 라우팅 미등록.

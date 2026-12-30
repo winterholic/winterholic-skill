@@ -176,3 +176,8 @@ DoD 전문: `biz-experts-plan.md` §6. 제작 템플릿: `_template/SKILL-templa
 ## v2 검증 대기 후보 (기존 활성 카탈로그 수에 미포함)
 
 - `biz-creative-director/SKILL.md` — 창작 방향·표현 문법·다매체 비평. `IMPLEMENTED_UNVALIDATED`: CD-01~03 수락 및 독립 비교 전 자동/일반 라우터 등록하지 않는다. 기존 51 전문가 + 1 라우터의 활성 숫자는 그대로다.
+
+- `biz-game-designer/SKILL.md` — 플레이 경험·탐험·레벨·NPC·보상 설계. `IMPLEMENTED_UNVALIDATED`: NEW-B02 수락 전 자동/일반 라우팅 미등록.
+- `biz-video-director/SKILL.md` — 영상 연출·스토리보드·촬영·편집·시간축 비평. `IMPLEMENTED_UNVALIDATED`: NEW-B03 수락 전 자동/일반 라우팅 미등록.
+- `biz-sound-designer/SKILL.md` — 사운드 디자인·환경음·효과음·믹스·인터랙티브 오디오. `IMPLEMENTED_UNVALIDATED`: NEW-B04 수락 전 자동/일반 라우팅 미등록.
+- `biz-instructional-designer/SKILL.md` — 교육과정·실습·평가·튜터·학습자 피드백 설계. `IMPLEMENTED_UNVALIDATED`: NEW-B05 수락 전 자동/일반 라우팅 미등록.

@@ -1,0 +1,157 @@
+{
+  "game": {
+    "id": "GD-01",
+    "nodes": [
+      "start",
+      "square",
+      "trail",
+      "view",
+      "return"
+    ],
+    "edges": [
+      [
+        "start",
+        "square"
+      ],
+      [
+        "square",
+        "trail"
+      ],
+      [
+        "trail",
+        "view"
+      ],
+      [
+        "view",
+        "return"
+      ],
+      [
+        "trail",
+        "square"
+      ],
+      [
+        "return",
+        "square"
+      ],
+      [
+        "square",
+        "start"
+      ]
+    ],
+    "required": [
+      "view"
+    ],
+    "recovery": "square"
+  },
+  "video": {
+    "id": "VD-01",
+    "fps": 30,
+    "totalFrames": 600,
+    "shots": [
+      {
+        "id": "context",
+        "in": 0,
+        "out": 120
+      },
+      {
+        "id": "action",
+        "in": 120,
+        "out": 300
+      },
+      {
+        "id": "result",
+        "in": 300,
+        "out": 480
+      },
+      {
+        "id": "cta",
+        "in": 480,
+        "out": 600
+      }
+    ]
+  },
+  "sound": {
+    "id": "SD-03",
+    "events": [
+      {
+        "id": "request",
+        "meaning": "accepted_input",
+        "visual": "pending",
+        "priority": 1,
+        "limit": 1
+      },
+      {
+        "id": "success",
+        "meaning": "confirmed_success",
+        "visual": "completed",
+        "priority": 3,
+        "limit": 1
+      },
+      {
+        "id": "ambience",
+        "meaning": "environment",
+        "visual": "optional",
+        "priority": 0,
+        "limit": 2
+      }
+    ],
+    "sources": [
+      {
+        "id": "synthetic_placeholder",
+        "rights": "original_spec_only",
+        "audioPresent": false
+      }
+    ]
+  },
+  "education": {
+    "id": "ID-01",
+    "objective": "sum-completed",
+    "cases": [
+      {
+        "rows": [
+          {
+            "state": "done",
+            "amount": 10
+          },
+          {
+            "state": "pending",
+            "amount": 20
+          },
+          {
+            "state": "done",
+            "amount": 5
+          }
+        ],
+        "expected": 15
+      },
+      {
+        "rows": [
+          {
+            "state": "done",
+            "amount": 7
+          },
+          {
+            "state": "pending",
+            "amount": 20
+          }
+        ],
+        "expected": 7
+      },
+      {
+        "rows": [
+          {
+            "state": "pending",
+            "amount": 20
+          }
+        ],
+        "expected": 0
+      }
+    ],
+    "rubric": [
+      40,
+      30,
+      20,
+      10
+    ]
+  }
+}
