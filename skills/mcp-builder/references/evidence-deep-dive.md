@@ -9,4 +9,4 @@
 
 ## 근거 범위
 https://modelcontextprotocol.io/specification/2025-11-25/server/tools — SEARCH_EXCERPT_ONLY: tool execution errors와 protocol errors의 구분(2025-11-25 문서). 검색에 실제 반환된 관련 발췌만 참조. 원전 전체 검토 및 효과 실험 아님.
-[합성 계약](../../docs/refactoring-plan-v2/staging/examples/global_contracts_a.cjs), [비교 HTML 원본](../../docs/refactoring-plan-v2/staging/examples/global-studies/study.html). 실제 모델·브라우저·독립 평가 미실시.
+[합성 계약](../../../docs/refactoring-plan-v2/staging/examples/global_contracts_a.cjs), [비교 HTML 원본](../../../docs/refactoring-plan-v2/staging/examples/global-studies/study.html). 실제 모델·브라우저·독립 평가 미실시.

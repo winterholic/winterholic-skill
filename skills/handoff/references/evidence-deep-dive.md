@@ -9,4 +9,4 @@
 
 ## 근거 범위
 https://www.anthropic.com/research/building-effective-agents — CANDIDATE_NOT_VERIFIED: 에이전트 상태 보존 관련 후속 원전 확인 후보. 이번 회차 해당 주장에 대한 원전 검증 없음. 원전 전체 검토 및 효과 실험 아님.
-[합성 계약](../../docs/refactoring-plan-v2/staging/examples/global_contracts_a.cjs), [비교 HTML 원본](../../docs/refactoring-plan-v2/staging/examples/global-studies/study.html). 실제 모델·브라우저·독립 평가 미실시.
+[합성 계약](../../../docs/refactoring-plan-v2/staging/examples/global_contracts_a.cjs), [비교 HTML 원본](../../../docs/refactoring-plan-v2/staging/examples/global-studies/study.html). 실제 모델·브라우저·독립 평가 미실시.

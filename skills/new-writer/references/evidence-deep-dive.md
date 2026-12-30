@@ -9,4 +9,4 @@ PR 문장은 무엇을/왜/어떤 검증으로 바꿨는지 구체적으로 표�
 
 ## 근거 범위
 https://korean.go.kr/ — CANDIDATE_NOT_VERIFIED: 국립국어원 규범 및 실제 사용례 조사 후보. 이번 회차 해당 주장에 대한 원전 검증 없음. 원전 전체 검토 및 효과 실험 아님.
-[합성 계약](../../docs/refactoring-plan-v2/staging/examples/global_contracts_a.cjs), [비교 HTML 원본](../../docs/refactoring-plan-v2/staging/examples/global-studies/study.html). 실제 모델·브라우저·독립 평가 미실시.
+[합성 계약](../../../docs/refactoring-plan-v2/staging/examples/global_contracts_a.cjs), [비교 HTML 원본](../../../docs/refactoring-plan-v2/staging/examples/global-studies/study.html). 실제 모델·브라우저·독립 평가 미실시.
