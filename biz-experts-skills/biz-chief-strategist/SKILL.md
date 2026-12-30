@@ -141,6 +141,7 @@ description: "비개발 직군 전문가 스킬군의 라우터(CPO/CMO 겸 트�
 > 근거: 사용자 참여 저조와 2019-04 일반 소비자용 종료는 구글 공식 발표·다수 보도로 확인. 구체 체류시간 수치는 출처마다 달라 "확인 필요".
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 결정의 조건·정량 사례·대조안·검증 경계.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `evals/routing-cases.json` — 기계 검증 가능한 라우팅 회귀 픽스처의 SSOT. Markdown 표는 설명용이며 새 실패는 JSON에 append한다.

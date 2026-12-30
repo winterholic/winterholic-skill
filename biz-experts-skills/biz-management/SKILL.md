@@ -152,6 +152,7 @@ Andy Grove(*High Output Management*)의 핵심 통찰: **매니저의 산출 = �
 > 근거: Andy Grove, *High Output Management* (1983/개정).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 결정의 조건·정량 사례·대조안·검증 경계.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 레버리지·TRM·Radical Candor 2×2/GSD Wheel·Google Project Oxygen 10행동·SBI·상황 리더십 S1~S4·출처

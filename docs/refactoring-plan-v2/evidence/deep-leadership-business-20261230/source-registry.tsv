@@ -1,0 +1,13 @@
+id	skill	url	locator	status	checked_on
+S1	biz-ceo-founder	https://essays.paulgraham.com/aord.html	Default Alive or Default Dead? / assumptions and plan B	SEARCH_EXCERPT_ONLY	2026-12-30
+S2	biz-business-strategy	https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx?content_language=English	The Five Forces / industry structure and profitability	SEARCH_EXCERPT_ONLY	2026-12-30
+S3	biz-chief-strategist	https://www.gov.uk/service-manual/service-standard/point-6-have-a-multidisciplinary-team	Why it’s important / What it means	SEARCH_EXCERPT_ONLY	2026-12-30
+S4	biz-cto	https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-understanding-tradeoffs.html	Understanding trade-offs / cost optimization	SEARCH_EXCERPT_ONLY	2026-12-30
+S5	biz-business-ops	https://www.lean.org/lexicon-terms/value-stream-mapping/	Value Stream Mapping / current and future state	SEARCH_EXCERPT_ONLY	2026-12-30
+S6	biz-management	https://docs.google.com/presentation/d/13-rj7ZqlyuHNli9Ybd5D8g-qqUNtG81t3JLq7JV5c2o/htmlpresent	Google Project Oxygen findings / new manager training	SEARCH_EXCERPT_ONLY	2026-12-30
+S7	biz-people-hr	https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews?trk=public_post_comment-text	Structured Interviews / job-related competencies and same rating scale	SEARCH_EXCERPT_ONLY	2026-12-30
+S8	biz-okr-goals	https://www.whatmatters.com/faqs/committed-aspirational-okrs-examples-difference	Committed vs. aspirational OKRs	SEARCH_EXCERPT_ONLY	2026-12-30
+S9	biz-finance-fpa	https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point	Break-even point (units) / assumptions	SEARCH_EXCERPT_ONLY	2026-12-30
+S10	biz-fundraising	https://www.ycombinator.com/safe?trk=article-ssr-frontend-pulse_little-text-block	The SAFE / post-money cap and ownership	SEARCH_EXCERPT_ONLY	2026-12-30
+S11	biz-business-development	https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/	Assess your BATNA / comparable terms	SEARCH_EXCERPT_ONLY	2026-12-30
+S12	biz-data-analyst	https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/uncertaintyandhowwemeasureit	Sampling the population / standard error / confidence interval	SEARCH_EXCERPT_ONLY	2026-12-30

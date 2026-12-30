@@ -106,6 +106,7 @@ Laszlo Bock(*Work Rules!*)에 따르면 구글은 비구조 면접·브레인티
 > 근거: Laszlo Bock, *Work Rules!* (2015). 구조화 면접 예측 타당도는 인사심리 연구(Schmidt & Hunter 등)와 일치.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 결정의 조건·정량 사례·대조안·검증 경계.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/playbook.md` — 실무 플레이북: 구조화 채용 파이프라인(직무분석→JD→역량매트릭스→STAR 질문뱅크→BARS 스코어카드→독립채점·합의 디브리프)·bar 규율·온보딩 30/60/90·문화 맥락vs통제·성과·보상/레벨링·흔한실수

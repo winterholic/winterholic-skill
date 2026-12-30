@@ -104,6 +104,7 @@ description: "비즈니스 데이터 분석가 작업 시 사용. 사업 지표 
 > 근거: 데이터 스토리텔링·의사결정 중심 분석 통념(Knaflic 등). 개별 사례는 조직별·확인 필요.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 결정의 조건·정량 사례·대조안·검증 경계.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 출처·검증사실(North Star 용어=Ellis·프레임=Amplitude 2017, Knaflic 6단계, 심슨의 역설 Berkeley 1973, 상관≠인과)

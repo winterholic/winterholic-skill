@@ -1,0 +1,173 @@
+{
+  "scope": "Static entrypoint/status/source locator assertions and executed JS isolate synthetic arithmetic",
+  "checks": [
+    {
+      "skill": "ceo-founder",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "business-strategy",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "chief-strategist",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "cto",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "business-ops",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "management",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "people-hr",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "okr-goals",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "finance-fpa",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "fundraising",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "business-development",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "data-analyst",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    }
+  ],
+  "results": [
+    {
+      "id": "ceo-runway",
+      "status": "PASS"
+    },
+    {
+      "id": "ceo-buffer-trigger",
+      "status": "PASS"
+    },
+    {
+      "id": "strategy-market-bounds",
+      "status": "PASS"
+    },
+    {
+      "id": "cto-crossover",
+      "status": "PASS"
+    },
+    {
+      "id": "cto-24-month",
+      "status": "PASS"
+    },
+    {
+      "id": "ops-bottleneck",
+      "status": "PASS"
+    },
+    {
+      "id": "ops-backlog",
+      "status": "PASS"
+    },
+    {
+      "id": "ops-improvement-demand-limited",
+      "status": "PASS"
+    },
+    {
+      "id": "hr-rater-exact-agreement",
+      "status": "PASS"
+    },
+    {
+      "id": "okr-distinct-denominators",
+      "status": "PASS"
+    },
+    {
+      "id": "fpa-break-even",
+      "status": "PASS"
+    },
+    {
+      "id": "fpa-nonpositive-contribution",
+      "status": "PASS"
+    },
+    {
+      "id": "fpa-base-cash",
+      "status": "PASS"
+    },
+    {
+      "id": "fpa-downside-cash",
+      "status": "PASS"
+    },
+    {
+      "id": "fpa-simple-payback",
+      "status": "PASS"
+    },
+    {
+      "id": "fundraising-priced-round",
+      "status": "PASS"
+    },
+    {
+      "id": "fundraising-follow-on",
+      "status": "PASS"
+    },
+    {
+      "id": "fundraising-preference-cap",
+      "status": "PASS"
+    },
+    {
+      "id": "bd-comparable-options",
+      "status": "PASS"
+    },
+    {
+      "id": "analytics-revenue-bridge",
+      "status": "PASS"
+    }
+  ],
+  "realOrganization": "NOT_RUN",
+  "independentABC": "NOT_RUN"
+}

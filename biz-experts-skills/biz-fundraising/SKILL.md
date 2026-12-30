@@ -110,6 +110,7 @@ description: "스타트업 투자 유치 작업 시 사용. 피치덱 구조, �
 > 근거: *Venture Deals*의 청산우선·반희석 설명 및 다수 사례. 개별 사건 수치는 비공개·확인 필요.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 결정의 조건·정량 사례·대조안·검증 경계.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `scripts/dilution.py` — 라운드 희석·옵션풀·post-money 지분 계산기 (표준 라이브러리)

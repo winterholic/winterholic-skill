@@ -1,0 +1,13 @@
+id	skill	source	claim	status
+C1	biz-ceo-founder	S1	현재 비용 및 매출 성장 가정에서 기존 현금으로 손익분기에 도달할 수 있는지와 대체 계획의 전환 시점을 검토한다.	BOUNDED_EXCERPT_SUPPORT
+C2	biz-business-strategy	S2	산업 구조와 수익성을 결정하는 경쟁 요인을 분석해 구조 변화와 포지션을 검토한다.	BOUNDED_EXCERPT_SUPPORT
+C3	biz-chief-strategist	S3	서비스 단계에 맞는 다학제 팀과 의사결정권자의 참여 및 필요한 전문성 접근을 강조한다.	BOUNDED_EXCERPT_SUPPORT
+C4	biz-cto	S4	기술 비용 최적화를 보안·신뢰성·성능·운영 노력 및 사업 가치와 함께 비교한다.	BOUNDED_EXCERPT_SUPPORT
+C5	biz-business-ops	S5	주문부터 전달까지 정보와 작업 흐름의 현재 상태를 지도화하고 목표 상태를 설계한다.	BOUNDED_EXCERPT_SUPPORT
+C6	biz-management	S6	Google의 자체 매니저 교육 자료는 코칭과 포용적인 팀 환경을 효과적 행동으로 제시한다. 다른 조직의 인과 증거는 아니다.	BOUNDED_EXCERPT_SUPPORT
+C7	biz-people-hr	S7	직무 역량을 표준화된 질문과 공통 평가 기준으로 관찰한다.	BOUNDED_EXCERPT_SUPPORT
+C8	biz-okr-goals	S8	확정적으로 달성해야 하는 목표와 도전적 목표의 기대·우선순위·미달 대응을 구분한다.	BOUNDED_EXCERPT_SUPPORT
+C9	biz-finance-fpa	S9	고정비를 단위 가격과 단위 변동비의 차이로 나누는 단순 손익분기 계산을 제시한다.	BOUNDED_EXCERPT_SUPPORT
+C10	biz-fundraising	S10	post-money SAFE는 판매된 지분 비율 추정의 투명성을 높이도록 설계되었으며 실제 계약에 따른다.	BOUNDED_EXCERPT_SUPPORT
+C11	biz-business-development	S11	현재 제안과 협상 실패 시 최선 대안을 비교 가능한 조건으로 번역해 평가한다.	BOUNDED_EXCERPT_SUPPORT
+C12	biz-data-analyst	S12	표본 추정의 불확실성을 표준오차와 신뢰구간 등으로 나타내고 차이를 해석한다.	BOUNDED_EXCERPT_SUPPORT

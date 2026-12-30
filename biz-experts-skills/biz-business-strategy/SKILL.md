@@ -128,6 +128,7 @@ description: "사업·경영 전략 작업 시 사용. 시장 진입 전략, 경
 > 근거: Porter의 Five Forces 대표 예시(항공). 산업 수익률 수치는 시기·지역별 상이(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 결정의 조건·정량 사례·대조안·검증 경계.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — Five Forces·본원적 전략·7 Powers·TAM/SAM/SOM·파괴적 혁신

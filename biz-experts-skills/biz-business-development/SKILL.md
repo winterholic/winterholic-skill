@@ -152,6 +152,7 @@ win-win 딜을 설계하는 사업개발자. **BD의 본질은 양쪽 모두에�
 > 근거: 파트너십 실패·성공 패턴(업계 통념). 개별 사례 수치는 비공개·확인 필요.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 결정의 조건·정량 사례·대조안·검증 경계.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 파트너 유형·win-win 설계·스코어카드·딜 구조·거버넌스. 유형 구분은 §1·§6(유형별 얻는것·인센티브·조항·가중치 표), 독점·끼워팔기 법무 경계는 §4, 채널 경제(rev-share·MDF·deal reg)는 §7을 펼친다.

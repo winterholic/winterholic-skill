@@ -109,6 +109,7 @@ description: "CTO·기술 리더십(비코딩) 작업 시 사용. 기술 전략�
 > 근거: High Scalability "Friendster Lost Lead Because of a Failure to Scale"; 전 임원 회고. 40초 등 수치는 출처 회고 기반(정확도 확인 필요). https://highscalability.com/friendster-lost-lead-because-of-a-failure-to-scale/
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 결정의 조건·정량 사례·대조안·검증 경계.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `scripts/org_sizing.py` — 엔지니어 수→권장 매니저 수·계층 추정 (span of control 5~8, 표준 라이브러리). 실행: `python scripts/org_sizing.py 40`(엔지니어 수, 선택 인자로 span), 인자 없으면 demo 표 출력. 못 돌리면 span 6 기준 엔지니어÷6≈매니저 수로 암산.

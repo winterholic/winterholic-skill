@@ -122,6 +122,7 @@ Startup Genome 리포트(3000+ 스타트업 분석)는 **조기 확장(premature
 > 근거: Startup Genome Report(2011) 및 후속. 표본·방법 한계로 수치는 "확인 필요"하나 방향은 널리 인용.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 결정의 조건·정량 사례·대조안·검증 경계.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — Lean Startup 루프·PMF 신호·Thiel 7질문·PG "do things that don't scale"·피벗 종류

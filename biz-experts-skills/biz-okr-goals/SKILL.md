@@ -137,6 +137,7 @@ KR 지표 정의를 위임할 스킬이 없으면, KR은 **기준선·목표치�
 > 근거: John Doerr, *Measure What Matters* (2018). 구글 내부 운영 세부는 출처 기반(확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 결정의 조건·정량 사례·대조안·검증 경계.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 정전 소스·Google 2티어·CFR·기원·교정 (검증판)

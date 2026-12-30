@@ -107,6 +107,7 @@ description: "스타트업 재무·FP&A 작업 시 사용. 단위경제(unit eco
 > 근거: 음의 단위경제·번레이트 위기는 다수 보도(2022~ 펀딩 위축기 등). 개별 수치는 사안별·확인 필요.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 결정의 조건·정량 사례·대조안·검증 경계.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `scripts/runway.py` — 런웨이·LTV·LTV:CAC·회수기간·NRR 계산기 (표준 라이브러리)

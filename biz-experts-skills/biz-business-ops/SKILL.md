@@ -105,6 +105,7 @@ Goldratt의 제약이론(*The Goal*)은 시스템 처리량이 **병목(제약)*
 > 근거: Eliyahu Goldratt, *The Goal* (1984) — 제약이론(TOC).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 결정의 조건·정량 사례·대조안·검증 경계.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 제약이론·프로세스 매핑·RevOps 정렬·SSOT·운영 지표 (출처·검증)
