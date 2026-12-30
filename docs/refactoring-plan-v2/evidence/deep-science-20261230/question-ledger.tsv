@@ -1,0 +1,13 @@
+skill	question	next_action
+algorithms	search and array insertion complexity differ — what scope holds?	target-specific independent evaluation, full legacy audit, ABC pending
+cs-fundamentals	namespace replacement differs from existing handle identity and crash durability — what scope holds?	target-specific independent evaluation, full legacy audit, ABC pending
+math-stats	resampling interval conditional on sampling model — what scope holds?	target-specific independent evaluation, full legacy audit, ABC pending
+ml-basics	train-only transform and group disjointness — what scope holds?	target-specific independent evaluation, full legacy audit, ABC pending
+computer-vision	resize coordinate mapping — what scope holds?	target-specific independent evaluation, full legacy audit, ABC pending
+data-analysis	NULL matching and cardinality check — what scope holds?	target-specific independent evaluation, full legacy audit, ABC pending
+data-viz	ECDF generation not user comprehension — what scope holds?	target-specific independent evaluation, full legacy audit, ABC pending
+media-ffmpeg	streamcopy decoded pixel preservation in this fixture — what scope holds?	target-specific independent evaluation, full legacy audit, ABC pending
+hardware	device and workload comparison — what scope holds?	target-specific independent evaluation, full legacy audit, ABC pending
+iot-raspberry	board-specific power budget — what scope holds?	target-specific independent evaluation, full legacy audit, ABC pending
+tdd	one independent oracle rejects one mutant — what scope holds?	target-specific independent evaluation, full legacy audit, ABC pending
+regex	Unicode/ASCII text contract — what scope holds?	target-specific independent evaluation, full legacy audit, ABC pending

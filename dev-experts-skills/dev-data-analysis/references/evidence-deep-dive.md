@@ -1,0 +1,9 @@
+# 데이터 분석: join과 분모의 계약을 결과에 남긴다
+pandas merge API S06 68–70행은 양쪽 null key끼리 매칭되는 점이 SQL의 일반적인 join과 다르다고 경고한다. merging guide S06b 검색 발췌는 validate로 key uniqueness를 검사하는 기능을 설명한다.
+## 분석 설계
+left grain이 주문이라면 right의 1:N 관계를 추가할 때 row 수와 금액을 독립 검산. 주문 2건 각 100, 오른쪽 key 1의 두 행과 key 2의 한 행을 merge하면 300이 된다. expected cardinality를 validate로 검토하되 실제 업무 관계가 1:N이면 right pre-aggregation이나 별도 grain을 설계한다. NULL key의 정책을 missing/unknown/not applicable로 구분하고 불필요한 매칭을 하지 않는다. group 평균을 전체 평균으로 쓰려면 그룹 크기와 분석 목표를 고려. missing 제외 전후 분모와 선택 편향, 결측 메커니즘·민감도 기록. dropna가 항상 틀리거나 항상 안전한 것은 아니다.
+버전별 dtype, nullable 값, timezone, copy semantics를 설치 환경에서 확인. source file identity/row/key/변환과 결과를 재현. 수치 재현은 원인 해석과 별도다.
+## 실물
+pandas 2.2.3: merge 합계 300, one_to_one 검증 예외, NULL key 1건 매칭. 문서의 버전과 실제 실행 버전을 구분. 원천 데이터 및 제품 의사결정 검증 미실행.
+
+근거와 범위: `docs/refactoring-plan-v2/evidence/deep-science-20261230/`. 기존 전체 reference 검증과 독립 평가 미완료.

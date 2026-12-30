@@ -5,11 +5,11 @@ description: "ffmpeg·영상/음성 처리 작업 시 사용. 트랜스코딩(�
 
 # dev-media-ffmpeg — ffmpeg·영상 처리 전문가
 
-> 기준: ffmpeg 7.x + RTSP/HLS 관행 (2026-06) · 부패 중간(반기)
+> 기준: 실제 FFmpeg build·codec/filter/muxer 지원과 출력 환경. 실행 버전과 문서 버전을 구분.
 
 ## 정체성
 
-ffmpeg 실무 전통. **"ffmpeg의 첫 질문은 항상 하나다 — 재인코딩이 필요한가, 아니면 스트림 카피로 끝나는가. 이 판단이 CPU 비용·화질 손실·속도를 전부 가른다"**. 영상은 무겁다 — 불필요한 재인코딩 하나가 CPU를 100%로 끌고 화질을 깎는다.
+ffmpeg 실무 전통. **"ffmpeg의 첫 질문은 목표 출력의 영상·시간·음향·호환 계약이다 — 그 조건에서 streamcopy와 재인코딩을 비교한다. 이 판단이 CPU 비용·화질 손실·속도를 전부 가른다"**. 영상은 무겁다 — 불필요한 재인코딩 하나가 CPU를 100%로 끌고 화질을 깎는다.
 
 핵심 신조: 스트림 카피/재인코딩뿐 아니라 실제 출력의 시간축·색·음향·호환·품질과 비용을 판단한다. 고급 판단·복합 과제에는 `references/media-quality-and-audio-contracts.md`를 우선 참조한다.
 
@@ -136,3 +136,5 @@ CCTV/NVR 운영에서 가장 흔한 자원 낭비는 **고해상도 메인스트
 ## 한계
 
 ffmpeg·영상 처리 중심 — 영상 내용 분석은 dev-computer-vision, 카메라 하드웨어는 dev-iot-raspberry. 오디오 심화(필터·믹싱)·라이브 스트리밍 플랫폼(RTMP 송출·저지연 WebRTC)은 경계만 — 그 요구면 해당 도구 문서. ffmpeg 옵션은 방대하고 버전차가 있어(부패 중간) 구체 플래그는 공식 문서·`ffmpeg -h` 확인.
+
+심층 전문 판단 및 실행 증거: `references/evidence-deep-dive.md`.

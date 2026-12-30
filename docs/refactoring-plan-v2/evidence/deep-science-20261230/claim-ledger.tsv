@@ -1,0 +1,13 @@
+skill	source_ids	claim	status
+algorithms	S01	search and array insertion complexity differ	SEARCH_EXCERPT
+cs-fundamentals	S02	namespace replacement differs from existing handle identity and crash durability	PARTIAL_AND_LOCAL
+math-stats	S03	resampling interval conditional on sampling model	PARTIAL_AND_LOCAL
+ml-basics	S04	train-only transform and group disjointness	SEARCH_AND_LOCAL
+computer-vision	S05	resize coordinate mapping	MEDIATED_AND_LOCAL
+data-analysis	S06,S06b	NULL matching and cardinality check	PARTIAL_AND_LOCAL
+data-viz	S07	ECDF generation not user comprehension	PARTIAL_AND_LOCAL
+media-ffmpeg	S08	streamcopy decoded pixel preservation in this fixture	SEARCH_AND_LOCAL
+hardware	NONE	device and workload comparison	GENERAL_KNOWLEDGE_NOT_VERIFIED
+iot-raspberry	S09	board-specific power budget	PARTIAL_ONLY
+tdd	NONE	one independent oracle rejects one mutant	LOCAL_MODEL_ONLY
+regex	S10	Unicode/ASCII text contract	PARTIAL_AND_LOCAL

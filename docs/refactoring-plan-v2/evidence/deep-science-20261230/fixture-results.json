@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-30",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0",
+    "scipy": "1.17.0",
+    "opencv": "4.13.0",
+    "matplotlib": "3.10.8",
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "ffprobe": "7.1.5-0+deb13u1"
+  },
+  "command": "python science_contracts.py",
+  "exit_code": 0,
+  "git_blob": "f39d91fd2848b04063077147fd260358ad8e0b2b",
+  "checks": [
+    {
+      "name": "top_k_oracle",
+      "status": "PASS"
+    },
+    {
+      "name": "bisect_duplicate_boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "open_handle_identity",
+      "status": "PASS"
+    },
+    {
+      "name": "new_path_identity",
+      "status": "PASS"
+    },
+    {
+      "name": "weighted_mean",
+      "status": "PASS"
+    },
+    {
+      "name": "bootstrap_nonzero_interval",
+      "status": "PASS"
+    },
+    {
+      "name": "train_only_scaler",
+      "status": "PASS"
+    },
+    {
+      "name": "group_disjoint",
+      "status": "PASS"
+    },
+    {
+      "name": "merge_fanout",
+      "status": "PASS"
+    },
+    {
+      "name": "merge_cardinality_guard",
+      "status": "PASS"
+    },
+    {
+      "name": "null_merge_matches",
+      "status": "PASS"
+    },
+    {
+      "name": "resize_box",
+      "status": "PASS"
+    },
+    {
+      "name": "ecdf_png_render",
+      "status": "PASS"
+    },
+    {
+      "name": "streamcopy_probe",
+      "status": "PASS"
+    },
+    {
+      "name": "streamcopy_decoded_equal",
+      "status": "PASS"
+    },
+    {
+      "name": "oracle_rejects_mutant",
+      "status": "PASS"
+    },
+    {
+      "name": "unicode_fullmatch",
+      "status": "PASS"
+    },
+    {
+      "name": "ascii_fullmatch",
+      "status": "PASS"
+    },
+    {
+      "name": "unicode_normalized",
+      "status": "PASS"
+    }
+  ],
+  "total": 19,
+  "passed": 19,
+  "limits": "Small local fixtures. No product hardware, IoT devices, detector model quality, end-user visualization evaluation, actual media listening/visual quality, production performance or full TDD history."
+}

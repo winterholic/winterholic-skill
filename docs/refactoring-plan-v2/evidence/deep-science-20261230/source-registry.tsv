@@ -1,0 +1,12 @@
+id	title	url	access_level	locator	claim
+S01	Python bisect	https://docs.python.org/3.12/library/bisect.html	SEARCH_EXCERPT	Performance Notes	linear insertion dominates logarithmic search
+S02	Python 3.13 os	https://docs.python.org/3.13/library/os.html	PARTIAL_PRIMARY	1755–1756	successful replace atomic namespace operation
+S03	SciPy bootstrap	https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html	PARTIAL_PRIMARY	33–45	resampling and statistic distribution; not assumptions proof
+S04	scikit-learn common pitfalls	https://scikit-learn.org/1.7/common_pitfalls.html	SEARCH_EXCERPT	data leakage section	fit preprocessing only from train data
+S05	OpenCV geometric transformations	https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html	MEDIATED_REWRITTEN	14–20	inverse mapping
+S06	pandas.merge	https://pandas.pydata.org/docs/reference/api/pandas.merge.html	PARTIAL_PRIMARY	68–70	null keys match
+S06b	pandas merging	https://pandas.pydata.org/docs/user_guide/merging.html	SEARCH_EXCERPT	validate argument	uniqueness validation
+S07	Matplotlib ECDF	https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.ecdf.html	PARTIAL_PRIMARY	1111–1124	ECDF input semantics
+S08	FFmpeg documentation	https://ffmpeg.org/ffmpeg-all.html	SEARCH_EXCERPT	streamcopy; related ffmpeg.html excerpt	packets without decoding/encoding, container constraints
+S09	Raspberry Pi hardware	https://www.raspberrypi.com/documentation/computers/raspberry-pi.html	PARTIAL_PRIMARY	2575–2580,2606–2617,2661–2673	power/peripherals and low-voltage risks
+S10	Python 3.13 re	https://docs.python.org/3.13/library/re.html	PARTIAL_PRIMARY	7–12	str and bytes cannot mix

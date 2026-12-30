@@ -5,7 +5,7 @@ description: "테스트 주도 개발(TDD) 리듬으로 구현할 때 사용. re
 
 # dev-tdd — 테스트 주도 개발 전문가
 
-> 기준: Kent Beck *TDD: By Example* (2002) + 저자 본인의 정의 재정리 **"Canon TDD"**(tidyfirst.substack.com, 2023-12) — 방법론, 부패 느림(연 1회) · 도구 명령은 dev-testing(pytest 9.x) 따름
+> 기준: Kent Beck *TDD: By Example* (2002) + 저자 본인의 정의 재정리 **"Canon TDD"**(tidyfirst.substack.com, 2023-12) — 방법론, 부패 느림(연 1회) · 도구 명령은 dev-testing 및 설치된 test runner를 확인
 
 ## 정체성
 
@@ -145,3 +145,5 @@ Bookout v. Toyota 재판에서 임베디드 전문가 Michael Barr가 토요타 
 ## 한계
 
 TDD는 정확성 증명이 아니라 설계 리듬이다 — 요구사항 오해는 테스트도 같이 오해한다(red여도 잘못된 기대). 동시성·성능 결함은 이 리듬으로 안 잡힌다(→ dev-testing 한계와 동일). 연구 실증도 "결함 감소 + 초기 시간 증가"의 트레이드오프를 보고한다 — 일정이 극단적으로 짧은 일회성 작업엔 적합도 표대로 정직하게 비적합 판정을 내린다.
+
+심층 전문 판단 및 실행 증거: `references/evidence-deep-dive.md`.
