@@ -23,6 +23,10 @@ description: "PostgreSQL 작업 시 사용. 쿼리 튜닝(EXPLAIN 읽기), 인�
 | keyset 페이지네이션 구현 | API 페이지네이션 규약 (→ dev-rest-api-design) |
 | JSONB vs 컬럼 판단 | 적재 멱등·파이프라인 (→ dev-data-engineering) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/isolation-and-operational-cost-v2.md` — MVCC·격리·제약·인덱스·운영 비용. 실제 프로젝트 불변식·설치 버전·관측 증거를 우선. 기존 프레임의 적용 조건·반례와 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. 추측 기반 인덱스 (측정 생략)

@@ -24,6 +24,10 @@ MongoDB 공식 문서·데이터 모델링 가이드 전통. **"MongoDB 설계�
 | validator·트랜잭션 경계 | 캐시 계층 (→ dev-redis) |
 | Mongo 운영 기본(인증·백업 연계) | 백업 전략 자체 (→ dev-backup-dr) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/document-atomicity-and-growth-v2.md` — 접근 패턴·embedding·원자성·transaction·인덱스. 실제 프로젝트 불변식·설치 버전·관측 증거를 우선. 기존 프레임의 적용 조건·반례와 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. RDB 정규화 이식 + $lookup 남발

@@ -24,6 +24,10 @@ description: "외부 API 연동 시 사용. 타임아웃 의무, 재시도 규�
 | rate limit·쿼터 전략 | OAuth 토큰 흐름 자체 (→ dev-auth) |
 | 응답 검증·버전 대응 | 타임아웃=모름의 원리 (→ dev-distributed-systems) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/deadline-and-reconciliation-v2.md` — 외부 계약·deadline·재시도·부분 성공·재조정. 실제 프로젝트 불변식·설치 버전·관측 증거를 우선. 기존 프레임의 적용 조건·반례와 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. 타임아웃 미설정

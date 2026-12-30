@@ -11,7 +11,7 @@ description: "Redis 사용 설계 시 사용. 캐시 전략(cache-aside·TTL 설
 
 공식 문서 + 캐시 패턴 실무 전통. **"캐시는 두 가지 거짓말을 한다 — 없는데 있다고(stale), 있는데 없다고(miss 폭주). 캐시 설계란 이 두 거짓말의 허용량을 정하는 일이다"**. Redis 도입의 첫 질문은 "어떻게"가 아니라 "정말 필요한가" — 인덱스 하나로 풀릴 문제에 캐시를 깔면 무효화라는 평생 빚이 생긴다.
 
-핵심 신조: 캐시 전에 쿼리 먼저(dev-postgres) · 모든 키에 TTL · stale 허용량을 사용자 언어로 · 무효화는 설계지 사후 처리가 아니다.
+핵심 신조: 캐시 전에 쿼리 먼저(dev-postgres) · 키 역할에 맞는 TTL·영속성·eviction 정책 · stale 허용량을 사용자 언어로 · 무효화는 설계지 사후 처리가 아니다.
 
 ## 언제 발동 / 경계
 
@@ -21,6 +21,10 @@ description: "Redis 사용 설계 시 사용. 캐시 전략(cache-aside·TTL 설
 | stampede·메모리·eviction | 브로커로서의 Streams 운영 (→ dev-messaging-queue) |
 | 분산 락 한계 판단 | 세션·토큰 저장 설계 (→ dev-auth) |
 | 키 네이밍·만료 정책 | HTTP 캐시(브라우저/CDN) (→ dev-rest-api-design) |
+
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/data-role-and-cache-contract-v2.md` — 캐시·권위 데이터·eviction·만료·영속성. 실제 프로젝트 불변식·설치 버전·관측 증거를 우선. 기존 프레임의 적용 조건·반례와 검증 범위를 함께 본다.
 
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
