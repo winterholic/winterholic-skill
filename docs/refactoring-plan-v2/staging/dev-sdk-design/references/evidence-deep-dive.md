@@ -22,3 +22,6 @@ SemVer 2.0.0(S08, §1, §3–8)은 공개 API 선언과 버전 증가, 배포한
 
 ## 근거 범위
 원문 접근 수준과 위치는 docs/refactoring-plan-v2/evidence/deep-native-20261230/source-registry.tsv 참조. 기존 reference 전체 및 실기기/독립 평가 미검증. 예시는 자체 작성.
+
+## P-E 실제 실행 파일럿 (2026-12-30)
+실제 로컬 npm tarball 3종을 생성하고 각각 별도 consumer 환경에 오프라인 설치했다. 기존 기본 전체 반환이 1.1.0에서 2개로 잘려 두 소비자 모두 실패했고 1.2.0은 opt-in limit과 기존 기본값을 모두 보존했다. 동일 API 이름과 성공 설치만으로 의미 호환을 판단하지 않는다. 실제 배포/ABI/독립 소비자·업그레이드 검증은 미실행. [실행 근거 및 한계](../../../evidence/phase3-pilot-e-native-sdk-20261230/audit.md). 독립 A/B/C 및 최종 수락 미실행.

@@ -24,3 +24,6 @@ TTFT는 실제 UI에 첫 토큰이 표시되는 시점으로 정의할 수 있�
 
 ## 근거 범위
 원문 접근 수준과 위치는 docs/refactoring-plan-v2/evidence/deep-native-20261230/source-registry.tsv 참조. 기존 reference 전체 및 실기기/독립 평가 미검증. 예시는 자체 작성.
+
+## P-E 실제 실행 파일럿 (2026-12-30)
+실제 CPU PyTorch 합성 attention에서 전체 causal 계산과 순차 KV cache 결과의 최대 오차 2.98e-7을 확인했다. float32 4096B 대비 int8 payload+scale 1032B, dequantized 결과 최대 오차 .01893. 전체 시퀀스 scale을 사용하는 비훈련 모형이며 streaming 양자화/실제 LLM/최적화 커널/peak RSS/품질/기기 성능 증거가 아니다. 실제 모델·runtime·device·workload와 TTFT 및 품질을 별도 측정한다. [실행 근거 및 한계](../../../evidence/phase3-pilot-e-native-sdk-20261230/audit.md). 독립 A/B/C 및 최종 수락 미실행.

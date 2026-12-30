@@ -15,3 +15,6 @@ UI hitch는 body recomputation, layout/draw, 이미지 decode, main actor CPU bl
 
 ## 근거 범위
 원문 접근 수준과 위치는 docs/refactoring-plan-v2/evidence/deep-native-20261230/source-registry.tsv 참조. 기존 reference 전체 및 실기기/독립 평가 미검증. 예시는 자체 작성.
+
+## P-E 실제 실행 파일럿 (2026-12-30)
+Swift 6 언어 모드로 실제 Linux actor 코드를 컴파일해 continuation으로 A→B→A 완료를 통제했다. actor 단독은 A, generation 검사 적용은 B가 최종 결과였다. 논리적 최신성과 데이터 레이스 안전은 다르다. 실제 SwiftUI/scene/cancellation/외부 부작용·Xcode·실기기 검증은 아니다. [실행 근거 및 한계](../../../evidence/phase3-pilot-e-native-sdk-20261230/audit.md). 독립 A/B/C 및 최종 수락 미실행.

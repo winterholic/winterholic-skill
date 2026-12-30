@@ -1,0 +1,140 @@
+{
+  "baseline": "7681cd07ebf91ba56af46d04f252c32ed084ae86",
+  "sourceBlob": "7a1f0e70beb98c6588623720afac1c4cf677c378",
+  "checks": [
+    {
+      "id": "installed-1.0.0",
+      "actual": "1.0.0",
+      "expected": "1.0.0"
+    },
+    {
+      "id": "old-consumer-1.0.0",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "new-consumer-1.0.0",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "id": "installed-1.1.0",
+      "actual": "1.1.0",
+      "expected": "1.1.0"
+    },
+    {
+      "id": "old-consumer-1.1.0",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "id": "new-consumer-1.1.0",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "id": "installed-1.2.0",
+      "actual": "1.2.0",
+      "expected": "1.2.0"
+    },
+    {
+      "id": "old-consumer-1.2.0",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "new-consumer-1.2.0",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "swift-actor-stale-result",
+      "actual": [
+        "A",
+        "B"
+      ],
+      "expected": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "jvm-restored",
+      "actual": "item2",
+      "expected": "item2"
+    },
+    {
+      "id": "jvm-removed",
+      "actual": "NONE",
+      "expected": "NONE"
+    },
+    {
+      "id": "jvm-account-changed",
+      "actual": "NONE",
+      "expected": "NONE"
+    },
+    {
+      "id": "cached-attention-equivalence",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "kv-storage-bytes",
+      "actual": 4096,
+      "expected": 4096
+    },
+    {
+      "id": "int8-not-exact",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "int8-payload-plus-scales",
+      "actual": 1032,
+      "expected": 1032
+    }
+  ],
+  "detail": {
+    "sdk": [
+      {
+        "version": "1.0.0",
+        "tarball_sha256": "fc863f068bceaa76eb8d500ce59fc02744fb1cc7642c4416e3ae653328b1a3d3",
+        "old_exit": 0,
+        "new_exit": 1
+      },
+      {
+        "version": "1.1.0",
+        "tarball_sha256": "f3be4ad83cd428441fd77e0a0c9fccaf601e4f21da695412dcb27764b5034892",
+        "old_exit": 1,
+        "new_exit": 1
+      },
+      {
+        "version": "1.2.0",
+        "tarball_sha256": "ab54aaa1f39829ce2e03541ec7f522fc2e8261e78f2fcd1fed633d0f13516e5f",
+        "old_exit": 0,
+        "new_exit": 0
+      }
+    ],
+    "swift": [
+      "A",
+      "B"
+    ],
+    "jvm_saved_bytes": 14,
+    "attention": {
+      "max_cached_error": 2.980232238769531e-7,
+      "max_quantized_error": 0.01893061399459839,
+      "fp32_cache_tensor_bytes": 4096,
+      "int8_payload_and_scale_bytes": 1032,
+      "tokens": 32,
+      "head_dim": 16
+    }
+  },
+  "versions": {
+    "node": "v22.16.0",
+    "npm": "10.9.2",
+    "swift": "6.2.1 x86_64-unknown-linux-gnu",
+    "kotlin": "1.9.0, JRE 21.0.12.1",
+    "torch": "2.10.0+cpu"
+  },
+  "scope": "Compact transcription of actual local result, raw stderr omitted. 17 assertions. No device, real model or independent A/B/C. NOT_DECIDED"
+}

@@ -22,3 +22,6 @@ Macrobenchmark 공식 문서(S05, 299–371행)는 emulator 성능의 대표성 
 
 ## 근거 범위
 원문 접근 수준과 위치는 docs/refactoring-plan-v2/evidence/deep-native-20261230/source-registry.tsv 참조. 기존 reference 전체 및 실기기/독립 평가 미검증. 예시는 자체 작성.
+
+## P-E 실제 실행 파일럿 (2026-12-30)
+Kotlin/JVM 컴파일 후 별도 프로세스에서 14바이트 계정/선택 ID를 저장·복원했다. 현재 목록의 ID는 복원하고 삭제·계정 전환은 NONE 처리했다. Android SavedStateHandle/Bundle/Activity/실제 process death 검증은 아니며 원자적 저장/스키마 버전도 미구현. [실행 근거 및 한계](../../../evidence/phase3-pilot-e-native-sdk-20261230/audit.md). 독립 A/B/C 및 최종 수락 미실행.
