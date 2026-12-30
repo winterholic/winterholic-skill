@@ -9,3 +9,6 @@
 ## 근거 범위
 https://sre.google/sre-book/reliable-product-launches/ — SEARCH_EXCERPT_ONLY: 위험에 맞춘 launch checklist와 자동화의 역할. 실제 반환된 검색 발췌 범위만 참조. 전체 원문 검토 또는 실제 효과 입증 아님.
 [합성 계약](../../examples/global_contracts_b.cjs), [상태 비교 HTML](../../examples/global-studies/state-study.html). 실제 브라우저·모델·독립 검증 미수행.
+
+## P-F 실물 증거와 출시 판단 (2026-12-30)
+앞선 5개 실습의 보존 파일 28개와 소스 7개를 이전 원격 영수증과 대조하고 영상 전체 디코딩·XLSX 구조를 실제 검사했다. 정상 파일과 제품 전체 정상은 다르다. 필수 항목 집합은 사전 동결하고 대상 digest·범위·신선도·근거 누락을 별개로 검토한다. 14개 합성 판정에서 빈 게이트, 오래된/다른 빌드의 증거, 상충 영수증, 근거 없는 N/A, 승인/만료/복구 누락을 구분했다. 승인 문자열과 실제 권한은 별개. 6개 파일럿은 모두 전체 수락 근거 부족이며 실제 RC 승인 및 독립 A/B/C는 미실행. [실행 보고서](../../../evidence/phase3-pilot-f-release-20261230/audit.md).

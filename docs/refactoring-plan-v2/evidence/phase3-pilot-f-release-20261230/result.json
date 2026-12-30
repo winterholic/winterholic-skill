@@ -1,0 +1,176 @@
+{
+  "baseline": "36432dfbc142558ef29154231c2c8b16a28e0b9e",
+  "sourceBlob": "86181c32583f8d8d3ab8cd76fb4fe51ac997aea5",
+  "execution": "Actual local Python 3.13.5, git, ffmpeg and ffprobe; compact transcription; original A–E not regenerated in this audit",
+  "checks": 70,
+  "artifactHashesComparedToPriorRemoteManifests": 28,
+  "sourceHashesComparedToPriorRemoteTree": 7,
+  "sources": {
+    "pilot-a-design/render_design.py": "b191e9df62a6a23259cc71ad8aa14991a6227587",
+    "pilot-b-exploration/world.cjs": "a6682ce380c1f82086e0e627f9c0aa3319e5a48e",
+    "pilot-b-exploration/replay.cjs": "1e8445fb243ea6fca24a5cef5db310acda98300b",
+    "pilot-b-exploration/index.html": "2006a27e14ccbcbdc677c8dd876e59b87f92391e",
+    "pilot-c-motion/render.py": "371fad6efa5fa85170d031f319fb67592695bc15",
+    "pilot-d-learning/learning.py": "c270cb518adf88e068d707dd3a1c2449a6088a07",
+    "pilot-e-native-sdk/pilot.py": "7a1f0e70beb98c6588623720afac1c4cf677c378"
+  },
+  "artifact_sha256": {
+    "a/work-320.svg": "b614779636b6752fb72dd82dded509f6b5bcfa103056938daf105d64bab17f6e",
+    "a/work-320.png": "735df3704714ccc480653fc9eca1b964ae3fe67a730dff72bb323655ff64d916",
+    "a/story-320.svg": "7f4a81d5b1af6d70c7a18dfb0402c570ab5735d38f5c7802bca013838c46475c",
+    "a/story-320.png": "fec3d28629e3f0142dedfa65adf7276f07f53192815d585ca02934769054ebb0",
+    "a/work-390.svg": "0f3f9d0c4f403045bb221ecf83c6e185f2c78b8bcdc27d009f2fa7d7d34c72b8",
+    "a/work-390.png": "2f2c252ab0112d0b93fd0aca4a4f99da3df9da8d24b6f4a06259531231eaf9e9",
+    "a/story-390.svg": "a9550da90c3786b66def5873c3ee14303c8f670d1b9abecd7e903d6846e72963",
+    "a/story-390.png": "c55abfb7dd632dc0f558632ee0cc1f9cebbaf17928184680ed3b53baa6248b9e",
+    "a/work-768.svg": "bdb841831e767fe8e923a496c694f08e2cb87410389f432537b5f998408c836d",
+    "a/work-768.png": "4a4a5b56f59ebc18ba7393aa95db78a31f1cac4beebdd93f4899eba40a07a454",
+    "a/story-768.svg": "a0b8ff2b9bcc92ff012b5d56e4e5cfb65e8da76767688df402a3c151ccbe4bd0",
+    "a/story-768.png": "84548398d993a16644d9b2386ff1f5328e838e65ef8fee1862ae8028cc88e661",
+    "a/work-1440.svg": "2ba9aae7cd788b0f4099f357cf2ebf35e8904e72dae04deff86bcf321b7b741e",
+    "a/work-1440.png": "57065626c0c726b2386b7961abd7cbe24c33152532d73751151995a0a4c4eee4",
+    "a/story-1440.svg": "3541502744bfabffec412620980a747085c3cba4066c4f8d8797efdcab54a9d2",
+    "a/story-1440.png": "c9e977f646863f8a8effe62f1910100ca7838c7b1ed638e93b90e554335f3642",
+    "b/01-start.svg": "5a3aaaa663d445622f698e07976870d77704337e8432786a93d915658febd7f6",
+    "b/02-grove.svg": "9a5823901ebb614a4c6e94103746d73f226bb27fc803ab1253e7c6e151bbfefb",
+    "b/03-lake.svg": "5ea9f72f855bec452040422dee5b12b1f3ed5956b87fcb16f9e708db05a2e274",
+    "b/04-ridge.svg": "b8740c12fb2121ed9e1931540b655b1967f9a2c73828d9a44e24bd963b82c348",
+    "b/05-return.svg": "caf3e0e008ff61ded5c7f57d34b14797799f3e39184b3b36b13f4732116030d7",
+    "c/short.mp4": "1e2ed1fc63786b21e7066c4abc927ffab3613468be02bd2fa4c3085b1f7de88d",
+    "c/short-mix.wav": "e0ceb9f845120d529165bff85e7d436d22f09c09f0612f923e93ff4cc7a197a9",
+    "c/long.mp4": "26175c28e4e424e7539527d2dbd34312590267e93515b9358806cd2b80bc2604",
+    "c/long-mix.wav": "7a63bae192fde494c989f5d35d0a9313dc974aff9c617bc824e0b51b230fde2f",
+    "d/practice.xlsx": "37f17c3b4a4b96193639be8b282a0e57abe480cabddfd1b9db06e6cdbcfa43a7",
+    "d/solutions.xlsx": "8f36e12ad832464aa0986ce820e27cd30eb1484ef8351fce8348af66b495e45a",
+    "d/preview.png": "7ba6b5d0096e82f007852d3daf6eb6575c9b1b124dc17924d43cce47614eab16"
+  },
+  "media": {
+    "short": {
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frames": 480,
+      "duration": 20,
+      "decode_exit": 0
+    },
+    "long": {
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "frames": 1200,
+      "duration": 50,
+      "decode_exit": 0
+    }
+  },
+  "xlsx": {
+    "practice.xlsx": {
+      "sheets": 3,
+      "formulas": 0,
+      "errors": 0
+    },
+    "solutions.xlsx": {
+      "sheets": 6,
+      "formulas": 81,
+      "errors": 0
+    }
+  },
+  "gate": [
+    {
+      "id": "all-required",
+      "decision": "GO",
+      "expected": "GO",
+      "pass": true
+    },
+    {
+      "id": "empty-required",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "pass": true
+    },
+    {
+      "id": "missing-restore",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "pass": true
+    },
+    {
+      "id": "known-fail-plus-missing",
+      "decision": "NO_GO",
+      "expected": "NO_GO",
+      "pass": true
+    },
+    {
+      "id": "wrong-build",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "pass": true
+    },
+    {
+      "id": "wrong-surface",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "pass": true
+    },
+    {
+      "id": "stale-evidence",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "pass": true
+    },
+    {
+      "id": "duplicate-contradiction",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "pass": true
+    },
+    {
+      "id": "unjustified-na",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "pass": true
+    },
+    {
+      "id": "reviewed-na",
+      "decision": "GO",
+      "expected": "GO",
+      "pass": true
+    },
+    {
+      "id": "condition-approved",
+      "decision": "CONDITIONAL_GO",
+      "expected": "CONDITIONAL_GO",
+      "pass": true
+    },
+    {
+      "id": "condition-no-approval",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "pass": true
+    },
+    {
+      "id": "condition-expired",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "pass": true
+    },
+    {
+      "id": "condition-no-rollback",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "pass": true
+    }
+  ],
+  "pilotJudgments": {
+    "A": "INSUFFICIENT_EVIDENCE",
+    "B": "INSUFFICIENT_EVIDENCE",
+    "C": "INSUFFICIENT_EVIDENCE",
+    "D": "INSUFFICIENT_EVIDENCE",
+    "E": "INSUFFICIENT_EVIDENCE"
+  },
+  "independentABC": "NOT_RUN",
+  "finalAcceptance": "NOT_DECIDED",
+  "limits": [
+    "Prior artifacts checked, not all retained binaries; B PNG excluded, only B SVG compared; C mix WAV and MP4 compared, other stems excluded.",
+    "E package hashes exist in prior logs; tarballs were temporary, not reinstalled/rehashed.",
+    "Gate is synthetic and does not authenticate freshness, authority, evidence content or completeness of risk discovery.",
+    "No independent specialist assessment, actual production RC, deployment or authorization."
+  ]
+}

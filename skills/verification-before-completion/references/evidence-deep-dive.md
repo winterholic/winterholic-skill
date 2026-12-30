@@ -10,3 +10,6 @@
 ## 근거 범위
 https://playwright.dev/docs/best-practices — SEARCH_EXCERPT_ONLY: 실제 사용자가 보는 행동을 검증. 검색에 실제 반환된 관련 발췌만 참조. 원전 전체 검토 및 효과 실험 아님.
 [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/global_contracts_a.cjs), [비교 HTML 원본](../../../docs/refactoring-plan-v2/staging/examples/global-studies/study.html). 실제 모델·브라우저·독립 평가 미실시.
+
+## 실제 증거 재감사와 범위 (2026-12-30)
+기존 산출물의 해시·영상 전체 디코딩·XLSX ZIP/XML을 실제 다시 검사한 P-F 사례. 이전 기록을 읽어 확인한 항목과 실제 이번 재실행을 분리한다. 일치하는 artifact도 기능/미감/학습/배포 전체를 검증하지 않는다. 다른 digest·범위의 영수증과 모순되는 결과를 성공으로 합산하지 않는다. [검증 범위 및 반례](../../../docs/refactoring-plan-v2/evidence/phase3-pilot-f-release-20261230/audit.md). 실제 출시 승인이나 독립 A/B/C 미실행.

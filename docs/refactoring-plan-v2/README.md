@@ -67,3 +67,6 @@
 
 ## Phase 2 overall knowledge coverage (2026-12-30)
 [종합 감사](evidence/phase2-knowledge-coverage-20261230/audit.md) · [266개 개별 원장](evidence/phase2-knowledge-coverage-20261230/coverage.tsv) · [원전 재확인](evidence/phase2-knowledge-coverage-20261230/source-recheck.tsv). 구조 전수 감사와 12개 심화 문서 표본 내용 검토를 구분한다. 이전 queue는 계획 당시 상태, status-w1은 현재 검증 대기, coverage는 후속 작업 우선순위다. 실제 독립 평가 및 수락과 혼동하지 않는다.
+
+## Phase 3 checkpoint (2026-12-30)
+P-A~F 여섯 파일럿에서 실제 실물 또는 실행 근거를 확보했고 P-F에서 보존 파일 28개, 소스 7개와 이전 원격 영수증을 재대조했다. [종합 감사](evidence/phase3-pilot-f-release-20261230/audit.md) · [파일럿별 현황](evidence/phase3-pilot-f-release-20261230/pilot-coverage.tsv). 6/6 실행 착수 및 부분 근거, 0/6 전체 수락, 독립 A/B/C NOT_RUN. 266개 검증 대기와 신규 12개 미등록을 유지한다. 다음 작업은 독립 평가의 실제 실행과 필수 품질/환경 공백 해결이다.

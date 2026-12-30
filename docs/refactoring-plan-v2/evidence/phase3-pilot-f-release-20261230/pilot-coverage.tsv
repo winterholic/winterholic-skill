@@ -1,0 +1,7 @@
+pilot	prior_report	artifact_status	verified_scope	remaining_required	independent_abc	acceptance
+A	../phase3-pilot-a-design-20261230/audit.md	PARTIAL_STATIC_ARTIFACT	actual static rendering; 16 retained file hashes	live task and accessible browser; independent visual critique	NOT_RUN	NOT_DECIDED
+B	../phase3-pilot-b-exploration-20261230/audit.md	PARTIAL_EXECUTABLE_SLICE	prior Node replay; 5 SVG hashes	playable client; alternate routes and player; device/GPU	NOT_RUN	NOT_DECIDED
+C	../phase3-pilot-c-motion-20261230/audit.md	PARTIAL_ENCODED_ARTIFACT	2 encoded clips and 2 WAV hashes; full decode exit 0	perceptual sync/listening/comprehension	NOT_RUN	NOT_DECIDED
+D	../phase3-pilot-d-learning-20261230/audit.md	PARTIAL_LEARNING_ARTIFACT	2 XLSX/1 preview hashes and XML; prior formula oracle	native app; unseen learner transfer	NOT_RUN	NOT_DECIDED
+E	../phase3-pilot-e-native-sdk-20261230/audit.md	PARTIAL_LOCAL_RUNTIME	source match; 17 previous records	real native model/device and external consumer	NOT_RUN	NOT_DECIDED
+F	../phase3-pilot-f-release-20261230/audit.md	PARTIAL_AUDIT	70 actual local checks; 28 remote digest matches	real RC and independent release reviewer	NOT_RUN	NOT_DECIDED
