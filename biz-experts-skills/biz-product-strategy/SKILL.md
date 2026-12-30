@@ -110,6 +110,7 @@ Rumelt는 "나쁜 전략"의 4징후를 든다: ① 미사여구(fluff)로 통�
 > 근거: Richard Rumelt, *Good Strategy Bad Strategy* (2011).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 의사결정의 조건·대조안·실행 검증과 반례.
 - `references/differentiation-and-strategic-options.md` — 제품 차별성·시장 선택·모방/실행 비용과 전략적 대안을 판단할 때의 고급 판단·조건·반례·실물 과제.
 
 - `references/evidence.md` — Rumelt 커널·나쁜전략 4징후·Playing to Win 5질문·애플/Olay 사례

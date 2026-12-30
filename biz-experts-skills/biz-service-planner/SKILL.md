@@ -127,6 +127,7 @@ description: "한국형 서비스 기획자 작업 시 사용. 화면설계서(�
 > 근거: 동시성·정합성·권한 노출은 반복되는 사고 유형(개별 사건 수치는 확인 필요). 정책 SSOT·예외 정의는 국내 기획 실무 표준.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 의사결정의 조건·대조안·실행 검증과 반례.
 - `references/experience-policy-integration.md` — 사용자 동기/경험 루프·정책/상태/권한 정합·예외 비용·실물 비교.
 - `examples/participation-service-design.md` — 합성 대안 설계, 요구-정책-상태-화면-수용기준 연결 사례.
 

@@ -104,6 +104,7 @@ B2B SaaS 실패의 흔한 패턴: 임원(구매자)에게 잘 팔았지만 실�
 > 근거: Étienne Garbugli, *Lean B2B*. SaaS 도입-갱신 패턴(업계 통념). 개별 수치는 확인 필요.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 의사결정의 조건·대조안·실행 검증과 반례.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 이해관계자·엔터프라이즈 요구 관리·B2B 게이트·SaaS 지표·SOC 2 Type I/II·도입(검증 출처)

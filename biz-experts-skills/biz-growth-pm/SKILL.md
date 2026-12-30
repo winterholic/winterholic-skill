@@ -107,6 +107,7 @@ description: "그로스 PM(제품 주도 성장) 작업 시 사용. 성장 모�
 > 근거: Brian Balfour growth loops, Reforge 자료(특정 회사 수치는 확인 필요 — 패턴 위주).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 의사결정의 조건·대조안·실행 검증과 반례.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 성장 모델 만들기·루프 3종·활성화 정의·PQL·North Star 입력지표·ICE/RICE(검증 출처)

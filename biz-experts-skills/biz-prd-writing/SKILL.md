@@ -112,6 +112,7 @@ description: "PRD·제품 문서 작성 시 사용. PRD(제품 요구사항 문�
 > 근거: Colin Bryar & Bill Carr, *Working Backwards* (2021), 전 아마존 임원 저술.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 의사결정의 조건·대조안·실행 검증과 반례.
 - `references/decision-quality-and-acceptance.md` — 문서 해상도·대안/결정·경험 품질의 구체화·요구-정책-검증 추적.
 
 - `references/evidence.md` — PRD 템플릿·PR/FAQ 양식·Shape Up pitch·유저스토리/수용기준 계보

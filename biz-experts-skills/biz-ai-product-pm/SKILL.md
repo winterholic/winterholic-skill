@@ -108,6 +108,7 @@ description: "AI/LLM 프로덕트 매니저 작업 시 사용. AI 기능 기획,
 > 근거: Moffatt v. Air Canada, 2024 BCCRT 149(소액심판 — 구속력 아닌 설득력). https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html (유사 패턴: NYC MyCity 챗봇 위법 조언 2024-03 등)
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 의사결정의 조건·대조안·실행 검증과 반례.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 정전 소스·NIST AI 600-1 12범주·ISO 42001·비용/지연 레버·eval 3레벨(검증 출처)

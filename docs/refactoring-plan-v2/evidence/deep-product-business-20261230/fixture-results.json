@@ -1,0 +1,146 @@
+{
+  "scope": "Static assertions on generated skill entries and status; JS isolate synthetic contract assertions executed",
+  "checks": [
+    {
+      "skill": "service-planner",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "prd-writing",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "product-discovery",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "product-manager",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "product-strategy",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "ai-product-pm",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "b2b-saas-pm",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "growth-pm",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "ux-researcher",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "service-designer",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "product-analytics",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "pricing-monetization",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    }
+  ],
+  "results": [
+    {
+      "id": "P1-save-not-public",
+      "status": "PASS"
+    },
+    {
+      "id": "P2-notification-failure-not-work-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "PM-budget-feasible",
+      "status": "PASS"
+    },
+    {
+      "id": "PM-budget-all-features-infeasible",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-mean-does-not-pass-critical-gate",
+      "status": "PASS"
+    },
+    {
+      "id": "B2B-NRR",
+      "status": "PASS"
+    },
+    {
+      "id": "B2B-GRR",
+      "status": "PASS"
+    },
+    {
+      "id": "growth-one-generation",
+      "status": "PASS"
+    },
+    {
+      "id": "UX-independent-v-assisted",
+      "status": "PASS"
+    },
+    {
+      "id": "service-backlog",
+      "status": "PASS"
+    },
+    {
+      "id": "analytics-mix-paradox",
+      "status": "PASS"
+    },
+    {
+      "id": "pricing-flat",
+      "status": "PASS"
+    },
+    {
+      "id": "pricing-hybrid",
+      "status": "PASS"
+    }
+  ],
+  "targetRuntime": "NOT_RUN",
+  "realCustomerResearch": "NOT_RUN",
+  "independentABC": "NOT_RUN"
+}

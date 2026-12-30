@@ -103,6 +103,7 @@ description: "프로덕트 애널리틱스 작업 시 사용. 제품 지표 정�
 > 근거: Lean Analytics 등에서 반복 강조되는 패턴(특정 사례 수치는 확인 필요).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 의사결정의 조건·대조안·실행 검증과 반례.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `scripts/cohort.py` — 코호트 리텐션 표 + DAU/MAU stickiness 계산기 (표준 라이브러리)

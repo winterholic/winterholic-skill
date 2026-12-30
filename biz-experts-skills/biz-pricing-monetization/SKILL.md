@@ -109,6 +109,7 @@ Ramanujam(*Monetizing Innovation*)은 혁신 제품의 상당수가 실패하는
 > 근거: Madhavan Ramanujam & Georg Tacke, *Monetizing Innovation* (2016).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 의사결정의 조건·대조안·실행 검증과 반례.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `scripts/psm.py` — van Westendorp PSM 계산기(4질문 응답 → OPP·IPP·PMC·PME·수용 가격대, 표준 라이브러리). 가격대 산출용이며 최종가·수요량은 아님.

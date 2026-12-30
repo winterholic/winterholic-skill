@@ -1,0 +1,13 @@
+id	skill	question	status
+Q1	biz-service-planner	핵심 경험을 상태·권한·시간·실패 복구로 어떻게 구현할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q2	biz-prd-writing	PRD가 설계자의 의도와 검증 기준을 동시에 전달하려면?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q3	biz-product-discovery	여러 해법을 공정하게 비교하면서 가장 위험한 가정을 반증하려면?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q4	biz-product-manager	작업량이 제한되어 있을 때 무엇을 만들고 무엇을 보류할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q5	biz-product-strategy	제품 차별화가 기능 리스트를 넘어 일관된 선택이 되려면?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q6	biz-ai-product-pm	AI 제품의 실효용과 실패 비용을 어떻게 제품 계약으로 정의할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q7	biz-b2b-saas-pm	조직 도입의 실제 가치와 계약 매출의 괴리를 어떻게 관리할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q8	biz-growth-pm	제품 가치가 실제로 다음 성장으로 이어지는지를 어떻게 판별할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q9	biz-ux-researcher	관찰·해석·일반화의 경계를 지키면서 의사결정에 충분한 근거를 어떻게 확보할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q10	biz-service-designer	접점 간 연결과 서비스 회복을 실제 운영 능력에 맞추려면?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q11	biz-product-analytics	과업 가치와 관측 이벤트의 불일치를 어떻게 발견할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q12	biz-pricing-monetization	요금제 선택을 고객 가치와 비용 및 예측 가능성으로 어떻게 비교할까?	PARTIAL_ANSWER_REAL_TASK_PENDING

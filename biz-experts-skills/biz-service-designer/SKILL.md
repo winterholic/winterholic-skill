@@ -134,6 +134,7 @@ description: "서비스 디자이너 작업 시 사용. 고객 여정 지도(jou
 > 근거: Jan Carlzon, *Moments of Truth* (1987, SAS). 서비스 블루프린트는 Lynn Shostack(1984).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 의사결정의 조건·대조안·실행 검증과 반례.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 저니맵·서비스 블루프린트·감정 곡선·옴니채널·진실의 순간·경험지표(CES/NPS)·SERVQUAL

@@ -113,6 +113,7 @@ description: "제품 발견(continuous discovery) 작업 시 사용. 사용자 �
 > 근거: 행동-진술 괴리는 UX·행동경제 다수 연구의 반복 패턴(개별 수치 확인 필요). "더 빠른 말" 인용은 포드 실제 발언 근거 불확실 — 비유로만 사용.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 의사결정의 조건·대조안·실행 검증과 반례.
 - `references/evidence-and-alternative-mechanisms.md` — 상충 근거·기회 범위·메커니즘 대안·반증·합성 사례.
 
 - `references/evidence.md` — 기회 솔루션 트리 작성법·인터뷰 질문 템플릿·가정 매핑·합성 스냅샷·듀얼트랙 계보

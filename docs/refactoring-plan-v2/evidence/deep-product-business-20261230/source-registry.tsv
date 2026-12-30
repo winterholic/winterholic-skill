@@ -1,0 +1,13 @@
+id	skill	url	locator	status	checked_on
+S1	biz-service-planner	https://www.gov.uk/service-manual/service-standard/point-2-solve-a-whole-problem	Why it’s important / What it means	SEARCH_EXCERPT_ONLY	2026-12-30
+S2	biz-prd-writing	https://basecamp.com/shapeup/1.5-chapter-06	Write the Pitch / Problem, appetite and solution	SEARCH_EXCERPT_ONLY	2026-12-30
+S3	biz-product-discovery	https://www.producttalk.org/discovering-solutions/	Discovering Solutions / interviews and assumption testing	SEARCH_EXCERPT_ONLY	2026-12-30
+S4	biz-product-manager	https://www.svpg.com/four-big-risks/	The Four Big Risks	SEARCH_EXCERPT_ONLY	2026-12-30
+S5	biz-product-strategy	https://rogerlmartin.com/thought-pillars/strategy	Strategy Choice Cascade	SEARCH_EXCERPT_ONLY	2026-12-30
+S6	biz-ai-product-pm	https://www.microsoft.com/en-us/research/articles/guidelines-for-human-ai-interaction-eighteen-best-practices-for-human-centered-ai-design/	When the system is wrong or uncertain / Guidelines 9 and 10	SEARCH_EXCERPT_ONLY	2026-12-30
+S7	biz-b2b-saas-pm	https://stripe.com/resources/more/net-revenue-retention	NRR vs GRR and example of price increase with customer loss	SEARCH_EXCERPT_ONLY	2026-12-30
+S8	biz-growth-pm	https://www.reforge.com/blog/growth-loops	Growth Loops are the New Funnels / reinvested output	SEARCH_EXCERPT_ONLY	2026-12-30
+S9	biz-ux-researcher	https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing	When to use / agree research questions and design tasks	SEARCH_EXCERPT_ONLY	2026-12-30
+S10	biz-service-designer	https://www.nngroup.com/articles/service-blueprints-definition/	Service Blueprints: Definition	SEARCH_EXCERPT_ONLY	2026-12-30
+S11	biz-product-analytics	https://www.kerryrodden.com/heart/	HEART and Goals-Signals-Metrics	SEARCH_EXCERPT_ONLY	2026-12-30
+S12	biz-pricing-monetization	https://www.reforge.com/blog/monetization-vs-growth-its-a-false-choice	Channel Model Fit / monetization model enables or disables growth loops	SEARCH_EXCERPT_ONLY	2026-12-30

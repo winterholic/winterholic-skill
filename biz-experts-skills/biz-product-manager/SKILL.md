@@ -116,6 +116,7 @@ Standish Group의 Jim Johnson이 4개 내부 애플리케이션을 분석해, �
 > 근거: Jim Johnson, Standish Group, XP 2002 keynote. 표본 4개 앱으로 일반화 한계 — 수치는 인용 시 출처·한계 병기. https://www.mountaingoatsoftware.com/blog/are-64-of-features-really-rarely-or-never-used
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 의사결정의 조건·대조안·실행 검증과 반례.
 - `references/decision-under-constraints.md` — 상충 우선순위·출시 품질·예산·RICE의 한계와 로드맵 판단 시의 고급 판단·조건·반례·실물 과제.
 
 - `scripts/rice.py` — RICE/ICE 우선순위 계산기 (표준 라이브러리, 인자 없이 데모)

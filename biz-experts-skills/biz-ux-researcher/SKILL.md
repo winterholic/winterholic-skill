@@ -158,6 +158,7 @@ Thinking-aloud: "지금 무슨 생각을 하고 계세요?" / "다음에 뭘 하
 > 근거: 진술-행동 괴리는 행동경제·UX의 확립된 현상. 소니 일화는 널리 인용되나 1차 출처 불확실(확인 필요) — 비유로만.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 전문 의사결정의 조건·대조안·실행 검증과 반례.
 - `references/contextual-judgment-and-evidence.md` — 조건부 판단·근접 반례·실제 과제와 증거.
 
 - `references/evidence.md` — 5명 규칙 근거·한계(Faulkner)·방법 3축·표본/통계(SUS·Adjusted Wald·NN/g 40명)·편향·인사이트→임팩트·리서치옵스

@@ -1,0 +1,13 @@
+id	skill	source	claim	status
+C1	biz-service-planner	S1	서비스 범위를 사용자 과업에 맞추고 조직 간 여정 연결과 실제 제약을 고려한다.	BOUNDED_EXCERPT_SUPPORT
+C2	biz-prd-writing	S2	투자 결정을 위해 문제·시간 범위·해법의 적절한 해상도를 연결한다.	BOUNDED_EXCERPT_SUPPORT
+C3	biz-product-discovery	S3	인터뷰로 기회를 발견하고 해법별 가정을 시험하는 두 활동을 구분한다.	BOUNDED_EXCERPT_SUPPORT
+C4	biz-product-manager	S4	제품 발견에서 고객 가치, 사용성, 실현성, 사업성 위험을 구분한다.	BOUNDED_EXCERPT_SUPPORT
+C5	biz-product-strategy	S5	어디서 경쟁할지와 어떻게 이길지 등 서로 연결된 선택을 전략으로 다룬다.	BOUNDED_EXCERPT_SUPPORT
+C6	biz-ai-product-pm	S6	AI가 틀릴 때 수정이 쉽고 불확실할 때 사용자가 직접 과업을 진행할 수 있게 하는 설계 지침.	BOUNDED_EXCERPT_SUPPORT
+C7	biz-b2b-saas-pm	S7	기존 고객 매출 유지율은 고객 수 유지와 다르고 확장 매출이 이탈을 가릴 수 있다.	BOUNDED_EXCERPT_SUPPORT
+C8	biz-growth-pm	S8	성장 루프는 산출물이 다시 입력으로 재투입되는 구조로 설명된다.	BOUNDED_EXCERPT_SUPPORT
+C9	biz-ux-researcher	S9	실제 과업 수행을 관찰하는 사용성 테스트를 연구 질문과 대상에 맞춰 설계한다.	BOUNDED_EXCERPT_SUPPORT
+C10	biz-service-designer	S10	서비스 블루프린트는 특정 여정과 연결된 사람·증거·프로세스의 관계를 시각화한다.	BOUNDED_EXCERPT_SUPPORT
+C11	biz-product-analytics	S11	사용자 경험의 차원과 제품 목표에서 신호·지표를 선택하는 과정이 구분된다.	BOUNDED_EXCERPT_SUPPORT
+C12	biz-pricing-monetization	S12	수익화 모델이 유통·성장 루프와 맞물려 작동한다는 실무 관점.	BOUNDED_EXCERPT_SUPPORT
