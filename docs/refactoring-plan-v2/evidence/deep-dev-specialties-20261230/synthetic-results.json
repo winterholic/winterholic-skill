@@ -1,0 +1,79 @@
+{
+  "scope": "13 synthetic JS model assertions (executed in JS tool isolate); separate actual Git 2.47.3 experiment in temporary Linux repo",
+  "modelAssertions": [
+    {
+      "id": "bot-duplicate-notification-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "bot-id-scoped-to-account",
+      "status": "PASS"
+    },
+    {
+      "id": "extension-initial-save",
+      "status": "PASS"
+    },
+    {
+      "id": "extension-retry-after-restart-model",
+      "status": "PASS"
+    },
+    {
+      "id": "extension-stale-write",
+      "status": "PASS"
+    },
+    {
+      "id": "geo-antimeridian-east-west",
+      "status": "PASS"
+    },
+    {
+      "id": "geo-ordinary-boundaries",
+      "status": "PASS"
+    },
+    {
+      "id": "collection-missing-not-zero",
+      "status": "PASS"
+    },
+    {
+      "id": "collection-revision-not-overwrite-history",
+      "status": "PASS"
+    },
+    {
+      "id": "collection-destination-not-yet-confirmed",
+      "status": "PASS"
+    },
+    {
+      "id": "seo-volume-vs-rate",
+      "status": "PASS"
+    },
+    {
+      "id": "license-choice-vs-conjunction",
+      "status": "PASS"
+    },
+    {
+      "id": "desktop-window-close-policy",
+      "status": "PASS"
+    }
+  ],
+  "git": {
+    "version": "2.47.3",
+    "assertions": [
+      "revert removes feature tree but preserves feature ancestry",
+      "repeated merge does not restore reverted feature",
+      "revert of revert restores feature"
+    ],
+    "status": "PASS"
+  },
+  "targetPlatformTests": "NOT_RUN",
+  "independentABC": "NOT_RUN",
+  "notTested": [
+    "Telegram/Discord API",
+    "Chrome extension",
+    "Electron app",
+    "map provider/real coordinate transform",
+    "actual licensing",
+    "Search Console",
+    "independent reader",
+    "external collection",
+    "PowerShell 5.1/7"
+  ]
+}
