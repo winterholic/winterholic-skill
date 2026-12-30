@@ -157,6 +157,7 @@ description: "통신비 절감·요금제 선택·알뜰폰 전환·결합상품
 - 통신요금 자체는 정보 제공이며, 명의도용·연체 채권 등 법적 사안은 → life-legal/digital-security.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 조건별 판단·대조 사례와 검증 범위.
 
 - `scripts/penalty_calc.py` — 약정 할인반환금·단말 잔여할부 분리 추정 계산기 (표준 라이브러리)
 - `references/evidence.md` — 위약금 구조 상세 · 결합 락인 메커니즘 · 알뜰폰 프로모션 함정 · 부가서비스 누수 카탈로그 (코어스펙 1겹)

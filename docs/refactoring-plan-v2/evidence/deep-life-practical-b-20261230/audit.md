@@ -1,0 +1,2 @@
+# LIFE practical B
+Baseline 426f5018762e0f1a334fe11225271ebae75c6d01. Twelve entrypoints and earlier contextual references read. 2 bounded source entries and 10 unverified candidates. No full-source review. Frontmatter unchanged; selective reference and status updated for each. 12 executed synthetic checks. Actual fieldwork, current regulations, user results, professional review and independent A/B/C pending. No live account, financial, booking, submission, or scientific experiment actions.

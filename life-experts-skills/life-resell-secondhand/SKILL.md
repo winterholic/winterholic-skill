@@ -134,6 +134,7 @@ description: "중고 물건을 '판매'할 때 사용. 시세 조사, 잘 팔리
 - 사업적 반복 판매(다량 재고·세금)는 → life-small-business(사업자·세금 영역).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 조건별 판단·대조 사례와 검증 범위.
 
 - `references/evidence.md` — 판매자 노린 사기 수법 카탈로그 · 시세 조사법 · 사진/문구 체크리스트 · 안전거래 수단 비교 (코어스펙 1겹)
 - `references/evidence-checklist.md` — 공식 출처·일자 · 안내 전 체크리스트(사기/위험 게이트·계좌 사전조회·신고 채널·면책/시점 라벨) · 점검 주기

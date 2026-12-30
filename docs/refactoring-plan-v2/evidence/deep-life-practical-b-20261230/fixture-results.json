@@ -1,0 +1,32 @@
+{
+  "checked": [
+    "negotiation",
+    "productivity",
+    "resell-secondhand",
+    "science",
+    "small-business",
+    "smart-buying",
+    "speaking",
+    "tax",
+    "telecom-saving",
+    "travel",
+    "welfare-subsidy",
+    "writing"
+  ],
+  "executed": [
+    "negotiation-fixed-v-variable",
+    "productivity-available-time",
+    "resell-net",
+    "science-rate-difference",
+    "business-break-even",
+    "business-profit-v-cash",
+    "buying-cost",
+    "buying-energy",
+    "tax-fictional-parameters",
+    "telecom-promotion-v-switch",
+    "travel-time",
+    "welfare-unknown-not-approved"
+  ],
+  "realArtifact": "NOT_RUN",
+  "independentABC": "NOT_RUN"
+}

@@ -158,6 +158,7 @@ description: "여행 설계에 사용. 일정 밀도(욕심 일정 거르기)·�
 - 국내 관광데이터셋·여행가챠 작업은 `C:\tour-data` 프로젝트 규칙이 우선 — 이 스킬은 여행 '설계' 판단만.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 조건별 판단·대조 사례와 검증 범위.
 
 - `scripts/travel_budget.py` — 항목별·일수 기반 여행 경비 추정 + 예비비 (환율·단가는 직접 보정)
 - `references/evidence.md` — 일정 밀도/이동 버퍼 가이드 · 예약 타이밍 메모 · 사전 준비 2주 체크리스트 (코어스펙 1겹)

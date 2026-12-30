@@ -156,6 +156,7 @@ description: "실용 글쓰기(보고서·이메일·문서·블로그·메시�
 - 법률 문서·계약서 등 형식이 정해진 글은 형식 규범이 우선(→ life-legal).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 조건별 판단·대조 사례와 검증 범위.
 
 - `references/evidence.md` — 두괄식/피라미드 원칙 · 문장 다이어트 사전(삭제 후보 표현) · 고쳐쓰기 체크리스트 · 독자 분석 표 (코어스펙 1겹)
 - `references/sources.md` — 거장 원전 출처표(Zinsser 1976, Minto 1985, Orwell 1946) + URL·조회일

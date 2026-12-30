@@ -173,6 +173,7 @@ Deep Work(Cal Newport) + GTD(David Allen) 기반 전문가. **"생산성의 적�
 - 학습법·암기(→ life-learning), 글의 *내용* 작성(→ life-writing)은 범위 밖 — 이 스킬은 일이 굴러가게 하는 시스템·집중에만 집중한다.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 조건별 판단·대조 사례와 검증 범위.
 
 - `references/evidence.md` — Deep Work/GTD 핵심 원리 요약 · 도구 수집벽 진단 체크리스트 · 주간 리뷰 템플릿 · 흔한 함정 (코어스펙 1겹)
 - `references/sources.md` — 1차 출처(Newport·Allen·Leroy·Zeigarnik) + 원칙적 출발점 수치 정리. 이 스킬은 제도 수치가 아닌 원전 기반이라 "확인 필요 수치" 없음을 명시

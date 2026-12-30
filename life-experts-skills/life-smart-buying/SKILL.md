@@ -180,6 +180,7 @@ description: "가전·전자기기 구매 판단에 사용. 스펙 시트 읽는
 - 거래 과정의 사기 방어는 → life-fraud-response, 휴대폰 약정·요금은 → life-telecom-saving.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 조건별 판단·대조 사례와 검증 범위.
 
 - `references/evidence.md` — 품목별 핵심 스펙 해독표 · 마케팅 용어 → 수치 변환 · 출시 주기/할인 시즌 메모 (코어스펙 1겹)
 - `references/sources.md` — 에너지소비효율등급(1~5)·KC 인증 공식 출처표 (한국에너지공단·국가기술표준원, 2026-06 조회)

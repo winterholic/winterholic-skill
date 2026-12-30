@@ -98,6 +98,7 @@ Scientific Agent Skills 원본 166종을 한꺼번에 읽지 않고, 요청에 �
 - `docs/skills.md`는 후보를 고르는 색인이다. 색인 설명만으로 실행하지 말고 선택된 스킬의 `compatibility`와 제한을 읽는다.
 
 ## 참조
+- `references/evidence-deep-dive.md` — 실제 조건별 판단·대조 사례와 검증 범위.
 
 - `references/routing-index.md` — 영역별 1차 라우팅과 대표 후보
 - `references/upstream-and-licenses.md` — 원본 위치·고정 commit·라이선스 처리 원칙

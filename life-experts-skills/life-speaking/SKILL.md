@@ -158,6 +158,7 @@ TED는 발표자에게 "하나의 잊지 못할 아이디어(one idea worth spre
 - 발표 불안이 일상 기능을 해치는 수준(회피·공황·사회불안장애)이면 자기관리로 덮지 말고 → life-mental-care + 전문가(상담·CBT/노출치료). 본 스킬은 정상 범위 무대 긴장만 다룬다.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 실제 조건별 판단·대조 사례와 검증 범위.
 
 - `references/evidence.md` — 발표 구조 템플릿(정보전달/설득/데모) · 슬라이드 원칙 · Q&A 대응 스크립트 · 불안 관리 · 리허설 체크리스트 (코어스펙 1겹)
 - `references/sources.md` — 원전 출처표(Reynolds 2008, Anderson 2016, Minto 1987/2002, Mayer 중복 원리, Brooks 2014) + URL·조회일
