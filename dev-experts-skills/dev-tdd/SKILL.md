@@ -24,6 +24,10 @@ description: "테스트 주도 개발(TDD) 리듬으로 구현할 때 사용. re
 | green 후 리팩터 판단 | 리팩터링 기법 카탈로그 (→ dev-refactoring) |
 | "이 작업에 TDD가 맞나" 판별 | E2E·브라우저 (→ webapp-testing) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/feedback-and-test-shape-v2.md` — red-green-refactor·테스트 선택·리듬·한계. 프로젝트 불변식·설치 버전·실제 관측 증거 우선. 기존 규칙의 적용 조건과 반례 및 검증 범위를 함께 확인한다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. test-after를 TDD라 부르기
