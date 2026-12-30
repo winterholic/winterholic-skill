@@ -24,6 +24,10 @@ description: "스토리지·NAS 설계 시 사용. RAID≠백업 원칙, RAID �
 | SMB/NFS 공유 기초 | 마운트·fstab·권한 운영 (→ dev-linux-ops) |
 | 용량·확장 계획 | 클라우드 스토리지 (→ dev-cloud-aws) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/redundancy-and-integrity-v2.md` — RAID·ZFS·snapshot·scrub·용량과 복원. 실제 설치 버전·운영 권한·프로젝트 불변식 및 관측 증거를 우선하고, 적용 조건과 검증 범위를 확인한다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. "RAID 있으니 백업 됐다"
