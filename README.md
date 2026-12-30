@@ -662,3 +662,7 @@ winterholic-skill/
 이 저장소는 **MIT License**로 배포한다. 전문은 [`LICENSE`](./LICENSE) 참고. (© 2026 Kim Daeseon)
 
 다만 한 가지 짚어둘 점이 있다. MIT가 적용되는 건 **내가 직접 만든 부분**(전문가 팩 3종, 디스패처, 자작 스킬·문서 등 §9의 "직접 제작" 항목)이다. `imported-sub-skills/`를 비롯해 외부에서 들여온 스킬들은 **각자 원저작자의 라이선스를 그대로 따른다** — Anthropic, Vercel, Supabase, Google, obra/Superpowers 등. 그대로 가져다 쓰기 전에 §9의 출처와 각 원본 라이선스를 함께 확인하길 권한다.
+
+## v2 신규 후보 주의
+
+`docs/refactoring-plan-v2/new-skills-inventory.tsv`의 `IMPLEMENTED_UNVALIDATED` 12개는 검증용 후보다. 수동/자동 설치, 자동 발견 및 일반 라우팅에 포함시키지 말고, 별도 후보 평가에서만 명시적으로 읽는다. 신규 workflow `workflows-skills/product-release-audit/`도 동일. 설치/동기화 도구의 실제 필터 동작은 별도 확인해야 하며 본 표기만으로 런타임 비활성화를 보장하지 않는다.

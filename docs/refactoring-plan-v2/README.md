@@ -64,3 +64,5 @@
 - [30-creative-wave2-status.md](30-creative-wave2-status.md): 창작 기존 6종 지식 개정 및 NEW-B01 후보 구현(라우팅 미등록), 출처/검증 상태.
 
 - [31-biz-new-specialists-wave3.md](31-biz-new-specialists-wave3.md): 신규 BIZ 4종 구현, 책임 경계와 합성 fixture 검사. 자동 라우팅 미등록.
+
+- [32-dev-release-wave4.md](32-dev-release-wave4.md): 신규 DEV 6종·출시 감사 1종 후보 구현, 12/12 후보 및 합성 검증. 자동 채택/설치/실측 미확정.

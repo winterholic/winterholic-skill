@@ -259,3 +259,12 @@ DoD 전문: `dev-experts-plan.md` §6. 제작 템플릿: `_template/SKILL-templa
 **전 Phase 완료(2026-06-12)**: 전문가 91종 + 라우터 1 = `dev-*` 폴더 92개. 메타 규칙 1개를 포함한 문서상 체계는 93종이다. 호출 시 산문 숫자보다 실제 `SKILL.md` 존재를 확인한다.
 - **스펙 구분**: Phase 1·2 = 풀스펙(scripts+references 3~4겹) / Phase 3·4 = 코어스펙(SKILL.md + evidence 1겹, scripts 없음) — 실사용 발생 시 풀스펙 승격.
 - 다음 운영 과제: 시효성 분기 점검(부패 빠름 등급부터) · 트러블슈팅 ledger 가동 · 실사용 마모 테스트(sample-service 재설계 등).
+
+## v2 검증 대기 후보 (활성 카탈로그 수에 미포함)
+- `dev-apple-native/SKILL.md` — Apple 네이티브 앱의 상태·동시성·생명주기·실기기 품질; IMPLEMENTED_UNVALIDATED. 일반 라우팅 수락 전 등록하지 않는다.
+- `dev-on-device-ai/SKILL.md` — 로컬 모델 추론·변환·양자화·메모리·품질과 성능; IMPLEMENTED_UNVALIDATED. 일반 라우팅 수락 전 등록하지 않는다.
+- `dev-realtime-graphics/SKILL.md` — 실시간 렌더링·색관리·GPU 병목·자산 수명; IMPLEMENTED_UNVALIDATED. 일반 라우팅 수락 전 등록하지 않는다.
+- `dev-game-engineering/SKILL.md` — 게임 루프·입력·물리·상태 전이·저장 복구; IMPLEMENTED_UNVALIDATED. 일반 라우팅 수락 전 등록하지 않는다.
+- `dev-sdk-design/SKILL.md` — SDK·프레임워크 공개 계약·확장성·호환성·개발자 경험; IMPLEMENTED_UNVALIDATED. 일반 라우팅 수락 전 등록하지 않는다.
+- `dev-android-native/SKILL.md` — Android 앱·Compose/Views·프로세스 복원·성능·배포; IMPLEMENTED_UNVALIDATED. 일반 라우팅 수락 전 등록하지 않는다.
+기존 활성 91 전문가 + 라우터 1 숫자는 그대로다.

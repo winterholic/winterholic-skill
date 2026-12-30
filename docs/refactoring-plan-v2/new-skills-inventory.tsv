@@ -4,10 +4,10 @@ NEW-B02	biz-experts-skills/biz-game-designer/SKILL.md	P0	13-new-biz-skills.md	IM
 NEW-B03	biz-experts-skills/biz-video-director/SKILL.md	P0	13-new-biz-skills.md	IMPLEMENTED_UNVALIDATED
 NEW-B04	biz-experts-skills/biz-sound-designer/SKILL.md	P1	13-new-biz-skills.md	IMPLEMENTED_UNVALIDATED
 NEW-B05	biz-experts-skills/biz-instructional-designer/SKILL.md	P1	13-new-biz-skills.md	IMPLEMENTED_UNVALIDATED
-NEW-D01	dev-experts-skills/dev-apple-native/SKILL.md	P0	14-new-dev-skills.md	PLANNED
-NEW-D02	dev-experts-skills/dev-on-device-ai/SKILL.md	P0	14-new-dev-skills.md	PLANNED
-NEW-D03	dev-experts-skills/dev-realtime-graphics/SKILL.md	P0	14-new-dev-skills.md	PLANNED
-NEW-D04	dev-experts-skills/dev-game-engineering/SKILL.md	P1	14-new-dev-skills.md	PLANNED
-NEW-D05	dev-experts-skills/dev-sdk-design/SKILL.md	P1	14-new-dev-skills.md	PLANNED
-NEW-D06	dev-experts-skills/dev-android-native/SKILL.md	P1	14-new-dev-skills.md	PLANNED
-NEW-W01	workflows-skills/product-release-audit/SKILL.md	P0	15-new-workflow-skill.md	PLANNED
+NEW-D01	dev-experts-skills/dev-apple-native/SKILL.md	P0	14-new-dev-skills.md	IMPLEMENTED_UNVALIDATED
+NEW-D02	dev-experts-skills/dev-on-device-ai/SKILL.md	P0	14-new-dev-skills.md	IMPLEMENTED_UNVALIDATED
+NEW-D03	dev-experts-skills/dev-realtime-graphics/SKILL.md	P0	14-new-dev-skills.md	IMPLEMENTED_UNVALIDATED
+NEW-D04	dev-experts-skills/dev-game-engineering/SKILL.md	P1	14-new-dev-skills.md	IMPLEMENTED_UNVALIDATED
+NEW-D05	dev-experts-skills/dev-sdk-design/SKILL.md	P1	14-new-dev-skills.md	IMPLEMENTED_UNVALIDATED
+NEW-D06	dev-experts-skills/dev-android-native/SKILL.md	P1	14-new-dev-skills.md	IMPLEMENTED_UNVALIDATED
+NEW-W01	workflows-skills/product-release-audit/SKILL.md	P0	15-new-workflow-skill.md	IMPLEMENTED_UNVALIDATED
