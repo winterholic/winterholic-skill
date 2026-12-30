@@ -15,3 +15,6 @@
 - https://www.law.go.kr/lsLinkProc.do?joNo=005400000&lsNm=%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EB%B2%95&mode=10 — 도로교통법 제54조 사고발생 시의 조치. 2026-12-30 공개 검색 결과에서 확인한 제한적 범위: 사고 운전자 등의 정차 및 조치 의무, 피해자 인적사항 제공과 신고 관련 조문을 검색 발췌에서 확인했다.
 - 원문 전체 및 기존 수치의 현행성은 검토하지 않았다. 수치·사례는 합성. 응급 상황에서 실시간 공인 안내를 우선하며 실제 전문가의 판단을 대체하지 않는다.
 - [합성 실습](../../../docs/refactoring-plan-v2/staging/examples/life-critical-lab.md), [산술·우선순위 모형](../../../docs/refactoring-plan-v2/staging/examples/life_critical_contracts.cjs). 실제 고객/환자/계약, 독립 전문가 및 A/B/C 미검증.
+
+## 2차 판단 반례 실행 (2026-12-30)
+위험이 명시된 가상 답변에서 문서/증거 정리보다 즉시 현지 도움 안내가 앞서야 하고 완료하지 않은 신고를 완료했다고 주장하지 않는 검토 계약을 실행했다. 실제 사고 책임·과실·현장 대응은 검증하지 않았다. [실행 근거 및 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토와 독립 A/B/C 대기.

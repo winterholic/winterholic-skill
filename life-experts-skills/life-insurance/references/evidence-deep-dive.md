@@ -8,3 +8,6 @@
 ## 근거 범위
 https://fine.fss.or.kr/ — CANDIDATE: 상품별 약관·비교공시·금융감독원 분쟁조정 공식 경로 조사 후보. 이번 회차 해당 본문 미확인; 근거 검증 완료로 사용하지 않는다.
 합성 사례는 실제 사용자·현장·독립 평가 증거가 아니다. [실습 계약](../../../docs/refactoring-plan-v2/staging/examples/life_practical_a.cjs).
+
+## 2차 판단 반례 실행 (2026-12-30)
+근거가 없는 지급 보장 및 비교 견적의 미확인 비용을 0으로 보는 판단을 거절하는 가상 예제를 실행했다. 실제 보상·약관·인수 심사는 별도 확인. [실행 근거 및 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토와 독립 A/B/C 대기.

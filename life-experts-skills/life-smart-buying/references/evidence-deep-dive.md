@@ -8,3 +8,6 @@
 ## 근거 범위
 https://www.energy.gov/cmei/femp/home-energy-checklist — EXCERPT: 노후 기기 교체의 에너지 비용·효율 고려. 검색 발췌만 확인; 원문 전체 및 실제 적용 미검증.
 합성 사례이며 [실습 계약](../../../docs/refactoring-plan-v2/staging/examples/life_practical_b.cjs)은 실제 사용자·현장·독립 평가 증거가 아니다.
+
+## 2차 판단 반례 실행 (2026-12-30)
+같은 기간·필수 비용 항목을 선언한 비교에서 누락은 null, 명시된 0만 0으로 처리했다. 초기 가격만으로 총비용 우위를 확정하지 않는다. [실행 근거 및 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토와 독립 A/B/C 대기.

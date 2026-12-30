@@ -8,3 +8,6 @@
 ## 근거 범위
 https://www.smartchoice.or.kr/ — CANDIDATE: 스마트초이스 및 통신사 공식 현재 약정·요금 비교 조사 후보. 이번 회차 해당 원문 미확인; 검증 완료로 사용하지 않는다.
 합성 사례이며 [실습 계약](../../../docs/refactoring-plan-v2/staging/examples/life_practical_b.cjs)은 실제 사용자·현장·독립 평가 증거가 아니다.
+
+## 2차 판단 반례 실행 (2026-12-30)
+가상 동일 기간 비용 비교에서 종료비용이 미확인인 경우 합계를 확정하지 않는다. 실제 통신 계약의 할인 반환금, 약정, 위약금 및 결합 조건은 최신 계약으로 확인한다. [실행 근거 및 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토와 독립 A/B/C 대기.

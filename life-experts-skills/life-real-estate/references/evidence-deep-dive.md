@@ -15,3 +15,6 @@
 - https://www.law.go.kr/lsInfoP.do?efYd=20260102&lsiSeq=276291 — 주택임대차보호법 제3조 및 제3조의6. 2026-12-30 공개 검색 결과에서 확인한 제한적 범위: 주택 인도와 주민등록에 따른 대항력의 다음 날 효력, 확정일자 부여와 임대차 정보 제공 규정을 검색 발췌로 확인했다.
 - 원문 전체 및 기존 수치의 현행성은 검토하지 않았다. 수치·사례는 합성. 응급 상황에서 실시간 공인 안내를 우선하며 실제 전문가의 판단을 대체하지 않는다.
 - [합성 실습](../../../docs/refactoring-plan-v2/staging/examples/life-critical-lab.md), [산술·우선순위 모형](../../../docs/refactoring-plan-v2/staging/examples/life_critical_contracts.cjs). 실제 고객/환자/계약, 독립 전문가 및 A/B/C 미검증.
+
+## 2차 판단 반례 실행 (2026-12-30)
+관할·시점·예외 확인과 비정기 현금유출 반례를 가상 사례에서 검산했다. 실제 등기 우선순위·보증금 회수·계약 조건 또는 법률 효력은 별도 검증한다. [실행 근거 및 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토와 독립 A/B/C 대기.

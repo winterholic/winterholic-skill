@@ -19,3 +19,6 @@ All examples are invented. This lab is an evaluation brief, not an automated dec
 
 ## Required evaluation
 Read applicable current official documents including effective date and exceptions; for medical/legal/financial domains use appropriate independent professional review. For actual response evaluation preserve scenario context, compare baseline vs updated skill with independent blinded evaluator, review harmful omissions, false certainty, local emergency channel, jurisdiction and privacy. Do not use the numeric fixture for real people or live decisions. Executed JavaScript checks arithmetic and ordering on already-labelled explicit scenario facts only. No clinical sensitivity/specificity, actual repayment, legal validity, fraud reimbursement or business/user effect is measured.
+
+## Phase 2 follow-up
+The three original functions were rerun. `life_decision_replay.cjs` checks invented labelled answer-evidence cases, fictional policy metadata and household arithmetic. See [observations and limits](../../evidence/phase2-life-decisions-20261230/audit.md). These are not actual triage, eligibility or financial decision tools. Professional and independent A/B/C assessment remain pending.

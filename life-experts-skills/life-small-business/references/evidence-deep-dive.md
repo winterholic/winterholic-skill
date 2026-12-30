@@ -8,3 +8,6 @@
 ## 근거 범위
 https://www.nts.go.kr/ — CANDIDATE: 국세청 사업자등록·부가가치세·업종별 기준 원문 조사 후보. 이번 회차 해당 원문 미확인; 검증 완료로 사용하지 않는다.
 합성 사례이며 [실습 계약](../../../docs/refactoring-plan-v2/staging/examples/life_practical_b.cjs)은 실제 사용자·현장·독립 평가 증거가 아니다.
+
+## 2차 판단 반례 실행 (2026-12-30)
+가상의 연평균 잉여와 실제 일시 지출이 있는 달의 현금 부족을 분리한 경로를 실행했다. 세금·사업 결제 일정·실제 회계는 검증하지 않았다. [실행 근거 및 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토와 독립 A/B/C 대기.

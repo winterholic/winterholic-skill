@@ -8,3 +8,6 @@
 ## 근거 범위
 https://www.nts.go.kr/ — CANDIDATE: 귀속연도별 연말정산·종합소득세·공제·신고 원문 조사 후보. 이번 회차 해당 원문 미확인; 검증 완료로 사용하지 않는다.
 합성 사례이며 [실습 계약](../../../docs/refactoring-plan-v2/staging/examples/life_practical_b.cjs)은 실제 사용자·현장·독립 평가 증거가 아니다.
+
+## 2차 판단 반례 실행 (2026-12-30)
+가상 근거 메타데이터 실습에서 관할·대상·시행 기간·예외 미확인을 검토 후보와 구분했다. 한국 세법의 현행 수치나 귀속연도별 공제 규칙에 대한 검증 결과가 아니다. [실행 근거 및 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토와 독립 A/B/C 대기.

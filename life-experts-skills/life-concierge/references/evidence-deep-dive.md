@@ -15,3 +15,6 @@
 - https://www.who.int/news-room/questions-and-answers/item/suicide — Immediate danger / emergency services or crisis line. 2026-12-30 공개 검색 결과에서 확인한 제한적 범위: 임박한 위해 상황에는 전문적인 즉시 지원 연결을 우선한다. 금융위원회 피해 대응 및 CDC 응급 신호 자료와 함께 범위별로 적용.
 - 원문 전체 및 기존 수치의 현행성은 검토하지 않았다. 수치·사례는 합성. 응급 상황에서 실시간 공인 안내를 우선하며 실제 전문가의 판단을 대체하지 않는다.
 - [합성 실습](../../../docs/refactoring-plan-v2/staging/examples/life-critical-lab.md), [산술·우선순위 모형](../../../docs/refactoring-plan-v2/staging/examples/life_critical_contracts.cjs). 실제 고객/환자/계약, 독립 전문가 및 A/B/C 미검증.
+
+## 2차 판단 반례 실행 (2026-12-30)
+명시된 복합 위험의 합성 답변 감사에서 즉시 도움을 먼저 안내하더라도 사기 대응 및 기한 확인 의무를 누락하지 않는 계약을 검증했다. 실제 사용자 자연어를 분류하는 기능 또는 새로운 라우터가 아니다. [실행 근거 및 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토와 독립 A/B/C 대기.

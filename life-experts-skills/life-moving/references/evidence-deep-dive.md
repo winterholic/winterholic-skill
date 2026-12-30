@@ -8,3 +8,6 @@
 ## 근거 범위
 https://www.consumer.go.kr/ — CANDIDATE: 이사화물 소비자 피해 사례·표준약관 공식 조사 후보. 이번 회차 해당 본문 미확인; 근거 검증 완료로 사용하지 않는다.
 합성 사례는 실제 사용자·현장·독립 평가 증거가 아니다. [실습 계약](../../../docs/refactoring-plan-v2/staging/examples/life_practical_a.cjs).
+
+## 2차 판단 반례 실행 (2026-12-30)
+가상 견적의 기본금액 60/75가 동일 범위의 설치·배송·종료비용 포함 시 85/75로 역전되는 사례를 실행했다. 서비스 범위와 미확인 비용을 먼저 맞춘다. 실제 견적 없음. [실행 근거 및 한계](../../../docs/refactoring-plan-v2/evidence/phase2-life-decisions-20261230/audit.md). 실제 전문가 검토와 독립 A/B/C 대기.
