@@ -129,6 +129,7 @@ print(result)  # {'점수': 85.6, '진자 위치': '탐욕 정점 - 추격 금�
 CLI 데모: `python scripts/overheat_score.py`(기본 가중치로 가상 과열 국면 출력). 지표가 일부만 있으면 `percentiles` 딕셔너리에 해당 키만 넣으면 나머지 가중치가 자동 재분배된다(결측 지표 있어도 계산 가능 — 단, 아래 엣지케이스 처리에 따라 신뢰도는 "잠정"으로 표기).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 학파별 조건·정량 대조·시점 고정 검증과 근거 범위.
 
 - `scripts/overheat_score.py` — 수급·심리 지표 백분위 → 과열/공포 합성 점수(진자 위치) (`python scripts/overheat_score.py` 데모).
 - `references/kahneman-shiller-marks.md` — 전망이론, System 1/2·편향, CAPE·버블, Marks 사이클·2차사고, 실무, 비판.

@@ -147,6 +147,7 @@ README 공통 규칙은 `{날짜}-{종목코드}-{스킬명}` 패턴인데, 매�
 - **시장구조 변화 참조**: 삼성전자·SK하이닉스 쏠림, 단일종목 레버리지 ETF, ADR 이중상장 등 KRX 구조 변화는 `_shared/krx-market-structure-2026.md`(분기 재검증) 참조.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 학파별 조건·정량 대조·시점 고정 검증과 근거 범위.
 
 - `scripts/quadrant_check.py` — PMI·CPI 추세 입력 → 4계절 사분면 + 수혜 자산 매핑 (`python scripts/quadrant_check.py` 데모).
 - `references/dalio-macro.md` — economic machine, 두 사이클, 디레버리징, All Weather/Risk Parity, Druckenmiller, 비판.

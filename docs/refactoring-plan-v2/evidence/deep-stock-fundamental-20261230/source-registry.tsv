@@ -1,0 +1,12 @@
+skill	url	scope	locator
+behavioral	https://www.nobelprize.org/prizes/economic-sciences/2002/summary/	CANDIDATE	Kahneman의 원래 연구와 적용 조건 추가 확인 후보
+chief-strategist	https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements	EXCERPT	재무제표의 시점·손익과 현금흐름 및 MD&A 구분
+deepvalue	https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements	EXCERPT	대차대조표 및 영업·투자 현금흐름, 운전자본의 기초 정의
+dividend	https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements	EXCERPT	현금흐름표와 순이익의 차이, 투자 활동
+garp	https://pages.stern.nyu.edu/adamodar/New_Home_Page/valquestions/growth.htm	EXCERPT	이익 성장과 재투자·수익률 관계, 한계 수익률
+growth	https://pages.stern.nyu.edu/adamodar/New_Home_Page/valquestions/growth.htm	EXCERPT	영업이익 성장과 재투자율·투하자본수익률
+macro	https://fred.stlouisfed.org/docs/api/fred/realtime_period.html	EXCERPT	과거에 알려졌던 관측치의 real-time period 조회
+quality	https://pages.stern.nyu.edu/adamodar/New_Home_Page/valquestions/growth.htm	EXCERPT	기존 투자 평균 수익률과 신규 투자 한계 수익률 구분
+sector-rotation	https://fred.stlouisfed.org/docs/api/fred/realtime_period.html	EXCERPT	현재 수정치와 당시 사용 가능 데이터 분리
+special-situations	https://www.sec.gov/resources-small-businesses/going-public/filing-registration-statement	EXCERPT	공개 등록 및 기타 공시의 EDGAR 접근; 계약 조건 자체는 별도 원문 필요
+portfolio-risk	https://www.bis.org/media-releases/20160114-revised-framework-market-risk-capital-requirements-issued-basel-committee	CANDIDATE	기존 ES/VaR 규제 원문 추가 확인 후보

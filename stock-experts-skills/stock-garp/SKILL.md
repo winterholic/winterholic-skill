@@ -165,6 +165,7 @@ GARP를 자동 스크리너로 구현할 때 지켜야 할 최소 요건. 이를
 - **메가캡 수급 쏠림 국면의 방치 심화**: 시장 수급이 삼성전자·SK하이닉스 등 메가캡에 쏠리는 국면에서는 저PEG 중소형 fast grower가 실적 개선에도 장기간 재평가받지 못하고 방치되는 기간이 길어질 수 있다 — under-owned 기회이자 동시에 "촉매 부재" 리스크(밸류업 공시·실적 서프라이즈 등 명시적 촉매 확인 권장). 한국 시장구조 상세는 `~/.claude\stock-experts\_shared\krx-market-structure-2026.md` 참조.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 학파별 조건·정량 대조·시점 고정 검증과 근거 범위.
 
 - `scripts/peg_calc.py` — PEG·PEGY·EPS CAGR 평활화 계산기 (`python scripts/peg_calc.py` 데모).
 - `references/lynch-peg-garp.md` — PEG/PEGY, 6카테고리 상세, 텐배거, 카테고리별 매도, 한국 시사점.

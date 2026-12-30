@@ -155,6 +155,7 @@ for row in rs_rank(sectors, benchmark, ratio_window=50, mom_window=10):
 - **시장구조 변화 참조**: 삼성전자·SK하이닉스 쏠림, 단일종목 레버리지 ETF 등 KRX 구조 변화는 `_shared/krx-market-structure-2026.md`(분기 재검증) 참조.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 학파별 조건·정량 대조·시점 고정 검증과 근거 범위.
 
 - `scripts/rs_rank.py` — 섹터 RS-Ratio·RS-Momentum 랭킹(RRG 단순화) 계산기 (`python scripts/rs_rank.py` 데모).
 - `references/stovall-sector-rotation.md` — 4국면·선호섹터, 수익률곡선 연계, RS 실행, KRX, 비판(학계 반박 포함).

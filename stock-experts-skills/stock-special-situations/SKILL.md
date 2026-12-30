@@ -160,6 +160,7 @@ Greenblatt 책(*You Can Be a Stock Market Genius*)의 대표 사례. Marriott이
 - **메가캡 수급 쏠림 국면의 기회**: 삼성전자·SK하이닉스 등으로 자금·거래대금이 쏠리는 국면에서는 촉매(스핀오프·합병·구조조정)가 확실한 중소형 이벤트주도 수급 밖에서 장기 방치되기 쉬움 — downside floor와 촉매 타임라인이 명확하면 오히려 메가캡 쏠림이 진입가를 낮추는 기회로 작용할 수 있다(단, 유동성·거래대금 부족은 별도 리스크). 시장구조 상세는 `~/.claude\stock-experts\_shared\krx-market-structure-2026.md` 참조.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 학파별 조건·정량 대조·시점 고정 검증과 근거 범위.
 
 - `scripts/magic_formula.py` — EY·ROC 랭킹 + 합병차익 연율화·기대값 계산기, 표준 라이브러리만 사용. `python scripts/magic_formula.py`로 데모 실행(랭킹·연율화·기대값 예시 출력, 실제 실행 결과는 `references/greenblatt-special-situations.md` §15 참조), 실전에서는 `from magic_formula import earnings_yield, roc, magic_rank, arb_annualized, arb_expected`로 임포트해 EBIT·EV·순운전자본·순고정자산 값을 넣는다.
 - `references/greenblatt-special-situations.md` — Magic Formula 절차·백테스트, spinoff/arb/restructuring 상세, Acquirer's Multiple, 후대 영향, 2024–2026 최신 실증(§10)·실패모드·저장규칙(§11~13)·한국 물적분할 제도개정(§14).

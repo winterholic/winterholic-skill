@@ -156,6 +156,7 @@ print(f"내포 성장률: 연 {g*100:.1f}% x 10년")  # fcf0<=0이면 None 반�
 - 지배주주 희석(전환사채·유상증자) 빈도가 높아 ⑬(증자 희석) 점검이 특히 중요.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 학파별 조건·정량 대조·시점 고정 검증과 근거 범위.
 
 - `scripts/implied_growth.py` — 역DCF-lite 내포 성장률 역산기 (`python scripts/implied_growth.py` 데모).
 - `references/fisher-growth-scuttlebutt.md` — 15 Points 전체, scuttlebutt, 매도 원칙, 현대 혁신 확장, 비판.

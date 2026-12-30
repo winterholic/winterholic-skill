@@ -163,6 +163,7 @@ description: "주식 분석 전문가 스킬군의 CIO 라우터. 사용자의 �
 - 막연한 질문엔 먼저 **시간축과 목적**을 1회 되묻는다(분석 방향이 완전히 달라지므로).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 학파별 조건·정량 대조·시점 고정 검증과 근거 범위.
 
 - 계산 도구는 각 전문가 스킬의 `scripts/`에 있다(예: deepvalue_calc·kelly_var·pair_stats). 라우터 자체는 계산하지 않는다.
 - `references/routing-matrix.md` — 전문가 20인 요약·트리거·시간축·상호 호출 관계 + **라우팅 평가표(eval 10문항)**.

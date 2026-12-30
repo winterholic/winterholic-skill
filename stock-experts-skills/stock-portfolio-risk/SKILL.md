@@ -143,6 +143,7 @@ Bill Hwang의 패밀리오피스는 TRS(총수익스왑)로 **5배 이상 레버
 - 거래세·유동성 반영한 실현 가능 비중(→ stock-execution 연계).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 학파별 조건·정량 대조·시점 고정 검증과 근거 범위.
 
 - `scripts/kelly_var.py` — Kelly(투자형·베팅형)·모수적 VaR/CVaR·변동성 타게팅 계산기 (`python scripts/kelly_var.py` 데모).
 - `references/markowitz-kelly-risk.md` — MPT·효율적 투자선, Kelly 공식·fractional, VaR/CVaR, Black-Litterman, 비판.

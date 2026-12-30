@@ -154,6 +154,7 @@ Graham의 원형 사례. 주가 약 $65짜리 회사가 철도채권 등 우량 
 - **메가캡 수급 쏠림 → 가치주 방치 장기화**: 2025년 KOSPI 시총 증가분의 약 절반이 삼성전자·SK하이닉스 두 종목에서 나왔다(AMRO 2026). 이 두 종목을 제외하면 회복세가 훨씬 완만해 — 지수 전체의 "저평가 해소"처럼 보이는 시기에도 **비메가캡 저PBR 가치주는 수급 밖에서 방치되는 기간이 구조적으로 길어질 수 있음**. 딥밸류 스크린 결과가 오래 안 오르는 것을 곧바로 "밸류트랩 확정"으로 보기보다, 지수 쏠림 국면인지부터 확인 필요. 시장구조 상세는 `~/.claude\stock-experts\_shared\krx-market-structure-2026.md` 참조.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 학파별 조건·정량 대조·시점 고정 검증과 근거 범위.
 
 - `scripts/deepvalue_calc.py` — NCAV·NNWC(보정계수)·Graham Number·안전마진 계산기 (표준 라이브러리만, `python scripts/deepvalue_calc.py` 데모).
 - `references/graham-deep-value.md` — 안전마진·NCAV·Graham Number 상세, 한국 적용, 후대 영향, 비판.

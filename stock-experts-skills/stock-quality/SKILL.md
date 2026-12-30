@@ -176,6 +176,7 @@ Berkshire가 1972년 $25M에 인수. 2007년까지 **누적 세전이익 $1.35B*
 - **시클리컬 비중**: 반도체·2차전지·화학 등 한국 대표주는 해자가 있어도 사이클을 타므로, 정점 ROIC를 정상화(normalize)해 평가.
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 학파별 조건·정량 대조·시점 고정 검증과 근거 범위.
 
 - `scripts/quality_calc.py` — ROIC·owner's earnings·스프레드·내재가치(영구성장) 계산기 (`python scripts/quality_calc.py` 데모).
 - `references/buffett-moat-quality.md` — 해자 5원천, 자본배분 5선택지, owner's earnings, 보유사례 진화, 후대 퀄리티 학파.

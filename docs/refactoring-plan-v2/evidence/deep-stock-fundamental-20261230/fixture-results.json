@@ -1,0 +1,37 @@
+{
+  "checked": [
+    "behavioral",
+    "chief-strategist",
+    "deepvalue",
+    "dividend",
+    "garp",
+    "growth",
+    "macro",
+    "quality",
+    "sector-rotation",
+    "special-situations",
+    "portfolio-risk"
+  ],
+  "executed": [
+    "behavioral-relative-v-difference",
+    "cio-shared-evidence",
+    "deepvalue-ncav",
+    "deepvalue-stressed-residual",
+    "dividend-total-return",
+    "dividend-funding",
+    "garp-eps",
+    "garp-undefined",
+    "growth-customer-bridge",
+    "growth-reinvestment",
+    "macro-no-future-revision",
+    "macro-duration",
+    "quality-incremental",
+    "sector-weighting",
+    "event-cost-aware",
+    "risk-correlation",
+    "risk-var-es",
+    "risk-recovery"
+  ],
+  "marketData": "NOT_RUN",
+  "independentABC": "NOT_RUN"
+}

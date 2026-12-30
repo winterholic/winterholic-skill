@@ -139,6 +139,7 @@ GE는 수십 년 무중단 배당의 상징이었으나 2009년 2월 분기 배�
 - 금융지주·통신·유틸리티가 전통 고배당군 — 단 규제·금리 민감도 점검. 특히 유틸리티·통신은 요금이 정부 규제 대상이라 "저PER+고배당"이 구조적 저평가가 아니라 규제 상한일 수 있음(→ 스크리너 구현 가드레일의 규제산업 태그 참조).
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 학파별 조건·정량 대조·시점 고정 검증과 근거 범위.
 
 - `scripts/yield_band.py` — 역사적 수익률 밴드 위치 + 배당 안전성(payout·FCF·이자보상) 계산기 (`python scripts/yield_band.py` 데모).
 - `references/weiss-dividend-yield.md` — 배당수익률 이론·밴드, 블루칩 기준, John Neff, KRX, 비판.

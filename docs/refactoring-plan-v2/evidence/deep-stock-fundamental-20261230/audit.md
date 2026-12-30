@@ -1,0 +1,2 @@
+# Stock fundamental pass
+Baseline 5f0ff7cb6ee40195f49ee72a15f6c65871b8a48d. Eleven existing entrypoints and contextual references reviewed. Eleven new decision references and links, 9 bounded excerpt entries (shared sources, not distinct works), two unverified candidates. No full-source review. 18 executed JS synthetic checks, frontmatter preserved. No real market data, portfolio recommendation, brokerage actions, independent experts or A/B/C. Status remains VERIFICATION_PENDING.
