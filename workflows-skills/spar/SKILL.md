@@ -14,6 +14,8 @@ model: opus
 
 비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청에서만 로드하며 기존 책임·검증·권한 계약을 보존한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조·반례·검증 범위.
+
 ## 왜 이 형태인가 (실증 근거 — 이게 설계를 강제한다)
 
 - **동질 fan-out 토론은 역효과**: 같은 역할 에이전트·라운드를 늘려도 정확도가 단조 개선되지 않고 오히려 하락한다(arXiv 2509.05396; Nature s41598-026-42705-7). → **동질 다수·다라운드로 펼치지 않는다.**

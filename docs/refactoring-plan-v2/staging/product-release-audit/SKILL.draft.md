@@ -13,5 +13,7 @@ description: "제품 전체 출시 준비 감사·RC/1.0·사용자 핵심 경�
 ## 지식 지도
 [release-evidence-and-decision.md](references/release-evidence-and-decision.md) — 책임·고급 판단·원전·실제 검증 과제.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조·반례·검증 범위.
+
 ## 수락
 실제 실행/실물 및 독립 A/B/C·회귀/비용·책임 경계 확인 전 수락하지 않는다. 합성 fixture 결과는 해당 계약의 제한된 증거다.

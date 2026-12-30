@@ -13,6 +13,8 @@ deep-research(대규모 fan-out 리포트 공장)와 메인 즉답 사이의 빈
 
 비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청에서만 로드하며 기존 책임·검증·권한 계약을 보존한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조·반례·검증 범위.
+
 ## 왜 이 형태인가 (원리 — spar·senior-review에서 실측 검증됨)
 
 - **동질 fan-out은 역효과, 이질역할 소수는 이득** (arXiv 2509.05396, deep-research 종합): 같은 검색을 N번 시키는 게 아니라 **각도가 다른** 수집자(공식 문서 vs 현장 반례)를 소수만.

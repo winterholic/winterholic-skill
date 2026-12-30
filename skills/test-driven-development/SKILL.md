@@ -11,6 +11,8 @@ TDD를 선택한 작업에서는 구현 전 실패 원인 검증, 최소 수정,
 
 비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청일 때만 로드하며 기존 책임·검증·권한 계약을 보존한다. 이 절의 안전·사용자 작업 보존 원칙은 상충하는 구형 문구보다 우선한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조·반례·검증 범위.
+
 ## Overview
 
 Write the test first. Watch it fail. Write minimal code to pass.

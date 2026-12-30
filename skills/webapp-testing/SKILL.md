@@ -19,6 +19,8 @@ To test local web applications, write native Python Playwright scripts.
 
 비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청에서만 로드하며 기존 책임·검증·권한 계약을 보존한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조·반례·검증 범위.
+
 ## Decision Tree: Choosing Your Approach
 
 ```

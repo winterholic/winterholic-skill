@@ -13,6 +13,8 @@ effort: high
 
 비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청에서만 로드하며 기존 책임·검증·권한 계약을 보존한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조·반례·검증 범위.
+
 ## 이 스킬이 존재하는 이유
 
 senior-review는 꼼꼼하지만 오탐이 섞인다. 순수 리뷰어(코드를 고칠 입장이 아닌 사람) 입장에선 **"이 리뷰의 어느 지적을 믿어야 하나"**만 알면 된다 — 고치는 건 작성자 몫이다. 이 스킬은 senior-review 결과를 받아 각 지적을 **오탐/유효/사람확인**으로 2차 판정만 하고(코드·git 손 안 댐), 그 판정을 보고서에 남긴다.

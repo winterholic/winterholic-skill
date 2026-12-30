@@ -11,6 +11,8 @@ description: "WebFetch가 빈 껍데기만 가져오는 JS 렌더링 페이지(S
 
 비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청일 때만 로드하며 기존 책임·검증·권한 계약을 보존한다. 이 절의 안전·사용자 작업 보존 원칙은 상충하는 구형 문구보다 우선한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조·반례·검증 범위.
+
 ## 언제 쓰는가
 
 내장 `WebFetch`는 정적 HTML만 가져온다. React/Vue/Svelte/Next(CSR) 같은 SPA는 `<div id="root"></div>`만 받아오고 실제 콘텐츠는 빈 상태로 돌아온다. 이때 이 스킬을 사용해 헤드리스 브라우저로 페이지를 실제 렌더링한 뒤 본문을 추출한다.

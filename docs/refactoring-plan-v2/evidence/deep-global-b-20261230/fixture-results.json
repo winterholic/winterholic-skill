@@ -1,0 +1,38 @@
+{
+  "checked": [
+    "stock-experts",
+    "systematic-debugging",
+    "test-driven-development",
+    "ui-refine-loop",
+    "web-browse",
+    "web-design-guidelines",
+    "webapp-testing",
+    "lite-research",
+    "senior-detail-reviewer",
+    "senior-loop-developer",
+    "senior-review",
+    "spar",
+    "product-release-audit"
+  ],
+  "executed": [
+    "debug-bug-misses-shallow-check",
+    "tdd-same-contract-red-and-green",
+    "browse-empty-v-error",
+    "research-deduplicate-origin",
+    "review-valid-finding",
+    "review-proven-false-positive",
+    "review-missing-caller-not-dismissed",
+    "loop-group-by-root-retain-findings",
+    "loop-verification-pending",
+    "release-failed-blocker",
+    "release-unrun-is-not-go",
+    "release-unapproved-condition",
+    "release-conditional",
+    "release-synthetic-go"
+  ],
+  "htmlSource": "AUTHORED_NOT_RENDERED",
+  "upstreamEntrypoint": "UNCHANGED_BY_THIS_COMMIT",
+  "stagedRelease": "NOT_REGISTERED",
+  "realRuntime": "NOT_RUN",
+  "independentABC": "NOT_RUN"
+}

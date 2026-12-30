@@ -1,0 +1,14 @@
+skill	url	scope	locator
+stock-experts	https://alfred.stlouisfed.org/help	CANDIDATE_NOT_VERIFIED	과거 시점 가용 자료의 원문 추가 검토 후보
+systematic-debugging	https://playwright.dev/docs/best-practices	SEARCH_EXCERPT_ONLY	사용자 관측 행동과 trace의 네트워크/DOM 근거
+test-driven-development	https://playwright.dev/docs/best-practices	SEARCH_EXCERPT_ONLY	내부 구현 세부 대신 외부 행위에 대한 테스트
+ui-refine-loop	https://www.w3.org/WAI/WCAG21/Understanding/focus-visible.html	SEARCH_EXCERPT_ONLY	키보드 사용자가 포커스를 시각적으로 구별해야 함
+web-browse	https://playwright.dev/docs/test-assertions	SEARCH_EXCERPT_ONLY	기대 상태를 조건에 따라 재검사하는 assertion
+web-design-guidelines	https://www.w3.org/WAI/WCAG21/Understanding/focus-visible.html	SEARCH_EXCERPT_ONLY	포커스 표시의 접근성 요건
+webapp-testing	https://playwright.dev/docs/test-assertions	SEARCH_EXCERPT_ONLY	조건 기반 재시도 assertion과 timeout
+lite-research	https://www.anthropic.com/research/building-effective-agents	SEARCH_EXCERPT_ONLY	독립 조사 하위 과업에 대한 병렬화와 비용/복잡성
+senior-detail-reviewer	https://github.com/google/eng-practices/blob/master/review/reviewer/standard.md	SEARCH_EXCERPT_ONLY	코드 건강과 선택적 nit의 구분
+senior-loop-developer	https://github.com/google/eng-practices/blob/master/review/reviewer/standard.md	SEARCH_EXCERPT_ONLY	코드 품질을 유지하면서 작업 진행을 허용하는 리뷰 원칙
+senior-review	https://github.com/google/eng-practices/blob/master/review/reviewer/standard.md	SEARCH_EXCERPT_ONLY	코드 건강 저하 방지와 진행 가능성, nit 분리
+spar	https://www.anthropic.com/research/building-effective-agents	SEARCH_EXCERPT_ONLY	단순 구성부터 시작하고 더 복잡한 방식의 비용을 고려
+product-release-audit	https://sre.google/sre-book/reliable-product-launches/	SEARCH_EXCERPT_ONLY	위험에 맞춘 launch checklist와 자동화의 역할
