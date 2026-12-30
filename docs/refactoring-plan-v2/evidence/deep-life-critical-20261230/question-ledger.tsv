@@ -1,0 +1,14 @@
+id	skill	question	status
+Q1	life-banking-credit	같은 대출 금액이라도 실제 상환부담과 대환 비용이 다른 이유는?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING
+Q2	life-car-accident	사고 직후 생명 위험과 증거·보험·법적 쟁점의 순서를 어떻게 정하는가?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING
+Q3	life-emergency	응급 신호가 보이면 추가 정보 수집보다 어떤 행동을 먼저 제시하는가?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING
+Q4	life-fitness	일반 활동 권고를 개인의 운동 경험·회복·제약에 맞추는 방법은?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING
+Q5	life-fraud-response	피해 상태에 맞는 차단·신고·복구 순서를 어떻게 정하는가?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING
+Q6	life-legal	생활 분쟁에서 법률 사실·쟁점·기한·절차를 혼동하지 않는 방법은?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING
+Q7	life-medical-navigation	증상에서 진료 필요성과 의료기관 경로를 어떻게 구분하는가?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING
+Q8	life-mental-care	고통에 대한 지원과 즉각적인 안전 대응을 어떤 근거로 구분하는가?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING
+Q9	life-nutrition	식사 계획과 영양 추정 및 보충제의 중복·상호작용을 어떻게 판단하는가?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING
+Q10	life-personal-finance	가계의 현금 안정성과 목표의 기간·위험을 함께 고려하려면?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING
+Q11	life-real-estate	주거 계약의 권리와 실제 회수 가능성은 왜 별개인가?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING
+Q12	life-sleep	수면 기회의 부족과 수면 질 문제를 어떻게 분리하는가?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING
+Q13	life-concierge	복합 일상 문제에서 무엇을 즉시 처리하고 무엇을 전문가에게 넘겨야 하는가?	PARTIAL_ANSWER_PROFESSIONAL_REVIEW_PENDING

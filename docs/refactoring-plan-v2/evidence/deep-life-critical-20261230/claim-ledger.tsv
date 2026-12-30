@@ -1,0 +1,14 @@
+id	skill	source	claim	status
+C1	life-banking-credit	S1	미국 CFPB는 이자율과 추가 수수료를 포함하는 APR을 구분한다. 한국 상품의 공시 방식과 규제는 별도 확인.	BOUNDED_EXCERPT_SUPPORT
+C2	life-car-accident	S2	사고 운전자 등의 정차 및 조치 의무, 피해자 인적사항 제공과 신고 관련 조문을 검색 발췌에서 확인했다.	BOUNDED_EXCERPT_SUPPORT
+C3	life-emergency	S3	갑작스러운 균형·시력·편측 약화·언어 변화·심한 두통은 응급 평가 신호이며 미국의 응급 연락 체계를 안내한다.	BOUNDED_EXCERPT_SUPPORT
+C4	life-fitness	S4	WHO 성인 집단 권고는 중강도 유산소 주 150–300분 또는 고강도 75–150분에 해당하는 활동 및 주요 근육 강화 주 2일 이상을 제시한다.	BOUNDED_EXCERPT_SUPPORT
+C5	life-fraud-response	S5	송금 피해 시 경찰 112와 금융회사 지급정지 요청, 금융정보 유출 의심 시 본인 계좌 일괄 지급정지 등 공식 피해 방지 경로를 제시한다.	BOUNDED_EXCERPT_SUPPORT
+C6	life-legal	S6	채권의 일반 소멸시효 조문이 존재하고 별도 단기시효 규정도 있으므로 구체 사건의 유형과 기산점 등을 확인해야 한다.	BOUNDED_EXCERPT_SUPPORT
+C7	life-medical-navigation	S7	뇌졸중 의심 증상은 잠깐 사라져도 즉시 의료 평가가 필요하며 응급 이송을 권고한다.	BOUNDED_EXCERPT_SUPPORT
+C8	life-mental-care	S8	즉각적인 자해 위험에서는 응급 서비스 또는 위기 지원 연결을 권하고, 걱정되는 사람에게 직접 안전을 묻고 지원할 수 있음을 설명한다.	BOUNDED_EXCERPT_SUPPORT
+C9	life-nutrition	S9	보충제의 안전성은 성분·용량·작용 및 개인 상황 등에 따라 달라지므로 의료 전문가와 확인해야 한다.	BOUNDED_EXCERPT_SUPPORT
+C10	life-personal-finance	S10	SEC 투자자 교육 자료는 소득과 청구액 파악, 비상자금 및 부채 관리를 장기 저축과 구분해 다룬다.	BOUNDED_EXCERPT_SUPPORT
+C11	life-real-estate	S11	주택 인도와 주민등록에 따른 대항력의 다음 날 효력, 확정일자 부여와 임대차 정보 제공 규정을 검색 발췌로 확인했다.	BOUNDED_EXCERPT_SUPPORT
+C12	life-sleep	S12	수면 중 호흡 중단, 낮 졸림 등의 증상이 수면무호흡 평가의 단서가 되고 진단에 수면 검사가 필요할 수 있다.	BOUNDED_EXCERPT_SUPPORT
+C13	life-concierge	S13	임박한 위해 상황에는 전문적인 즉시 지원 연결을 우선한다. 금융위원회 피해 대응 및 CDC 응급 신호 자료와 함께 범위별로 적용.	BOUNDED_EXCERPT_SUPPORT

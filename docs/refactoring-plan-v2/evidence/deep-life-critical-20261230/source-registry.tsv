@@ -1,0 +1,14 @@
+id	skill	url	locator	status	checked_on
+S1	life-banking-credit	https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/	Interest rate vs APR	SEARCH_EXCERPT_ONLY	2026-12-30
+S2	life-car-accident	https://www.law.go.kr/lsLinkProc.do?joNo=005400000&lsNm=%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EB%B2%95&mode=10	도로교통법 제54조 사고발생 시의 조치	SEARCH_EXCERPT_ONLY	2026-12-30
+S3	life-emergency	https://www.cdc.gov/stroke/signs-symptoms/index.html?trk=public_post_comment-text	Signs and Symptoms of Stroke / when to seek emergency help (2026-05-19)	SEARCH_EXCERPT_ONLY	2026-12-30
+S4	life-fitness	https://www.who.int/europe/news-room/fact-sheets/item/physical-activity	Adults aged 18–64 including chronic conditions and disability	SEARCH_EXCERPT_ONLY	2026-12-30
+S5	life-fraud-response	https://www.fsc.go.kr/no010101/85383?curPage=66&srchBeginDt=&srchCtgry=&srchEndDt=&srchKey=&srchText=	2025-09-26 금융위원회 피해 예방·대응 수칙, 송금 및 악성 앱 의심 대응	SEARCH_EXCERPT_ONLY	2026-12-30
+S6	life-legal	https://www.law.go.kr/lsLinkProc.do?joNo=016200&lsNm=%EB%AF%BC%EB%B2%95&mode=11	민법 제162조 및 별도 단기시효 조문 (국가법령정보센터)	SEARCH_EXCERPT_ONLY	2026-12-30
+S7	life-medical-navigation	https://www.cdc.gov/stroke/signs-symptoms/?linkId=100000002449895	Signs and Symptoms of Stroke / transient symptoms and ambulance	SEARCH_EXCERPT_ONLY	2026-12-30
+S8	life-mental-care	https://www.who.int/news-room/questions-and-answers/item/suicide	Suicide Q&A / immediate danger and supporting someone	SEARCH_EXCERPT_ONLY	2026-12-30
+S9	life-nutrition	https://ods.od.nih.gov/factsheets/WYNTK-Consumer/	Dietary Supplements: What You Need to Know / safety	SEARCH_EXCERPT_ONLY	2026-12-30
+S10	life-personal-finance	https://www.investor.gov/build-wealth-over-time-through-saving-and-investing	Budget, emergency fund and debt	SEARCH_EXCERPT_ONLY	2026-12-30
+S11	life-real-estate	https://www.law.go.kr/lsInfoP.do?efYd=20260102&lsiSeq=276291	주택임대차보호법 제3조 및 제3조의6	SEARCH_EXCERPT_ONLY	2026-12-30
+S12	life-sleep	https://www.nhlbi.nih.gov/health/sleep-apnea/symptoms	Sleep Apnea – Symptoms	SEARCH_EXCERPT_ONLY	2026-12-30
+S13	life-concierge	https://www.who.int/news-room/questions-and-answers/item/suicide	Immediate danger / emergency services or crisis line	SEARCH_EXCERPT_ONLY	2026-12-30

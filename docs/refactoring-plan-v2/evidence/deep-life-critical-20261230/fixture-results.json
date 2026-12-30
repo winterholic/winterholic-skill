@@ -1,0 +1,174 @@
+{
+  "scope": "Static entrypoint/status/source locator assertions and executed JS isolate arithmetic and explicitly labelled scenario priority",
+  "checks": [
+    {
+      "skill": "banking-credit",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "car-accident",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "emergency",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "fitness",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "fraud-response",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "legal",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "medical-navigation",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "mental-care",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "nutrition",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "personal-finance",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "real-estate",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "sleep",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    },
+    {
+      "skill": "concierge",
+      "frontmatterUnchanged": true,
+      "entrypointLink": true,
+      "sourceLocatorPresent": true,
+      "statusUpdated": true
+    }
+  ],
+  "results": [
+    {
+      "id": "loan-interest-only",
+      "status": "PASS"
+    },
+    {
+      "id": "loan-equal-principal",
+      "status": "PASS"
+    },
+    {
+      "id": "loan-amortization-zero-rate",
+      "status": "PASS"
+    },
+    {
+      "id": "loan-amortization-closes",
+      "status": "PASS"
+    },
+    {
+      "id": "loan-static-refinance-break-even",
+      "status": "PASS"
+    },
+    {
+      "id": "fitness-volume-not-equal",
+      "status": "PASS"
+    },
+    {
+      "id": "nutrition-label-serving",
+      "status": "PASS"
+    },
+    {
+      "id": "nutrition-duplicate-total",
+      "status": "PASS"
+    },
+    {
+      "id": "finance-available-cash",
+      "status": "PASS"
+    },
+    {
+      "id": "finance-stress-zero",
+      "status": "PASS"
+    },
+    {
+      "id": "finance-buffer-months",
+      "status": "PASS"
+    },
+    {
+      "id": "housing-residual-stress",
+      "status": "PASS"
+    },
+    {
+      "id": "housing-residual-no-negative",
+      "status": "PASS"
+    },
+    {
+      "id": "sleep-time-and-efficiency",
+      "status": "PASS"
+    },
+    {
+      "id": "priority-emergency-over-fraud",
+      "status": "PASS"
+    },
+    {
+      "id": "priority-fraud-over-contract",
+      "status": "PASS"
+    },
+    {
+      "id": "priority-deadline-not-dismissed",
+      "status": "PASS"
+    },
+    {
+      "id": "priority-unknown-not-safe-diagnosis",
+      "status": "PASS"
+    }
+  ],
+  "fullSourceReview": "NOT_RUN",
+  "professionalReview": "NOT_RUN",
+  "actualCases": "NOT_RUN",
+  "independentABC": "NOT_RUN"
+}
