@@ -78,3 +78,5 @@
 - [37-dev-architecture-data-wave9.md](37-dev-architecture-data-wave9.md): DEV 아키텍처·API·분산·DB·데이터 수집 16종 개정과 실제 SQLite 계약 fixture.
 
 - [38-dev-client-quality-wave10.md](38-dev-client-quality-wave10.md): DEV 프론트/클라이언트 8종+테스트/품질 8종 개정 및 실제 브라우저 fixture.
+
+- [39-dev-infrastructure-operations-wave11.md](39-dev-infrastructure-operations-wave11.md): 인프라·운영 및 스케줄 15종 개정, 로컬 복원/프로세스/시간 계약 fixture.

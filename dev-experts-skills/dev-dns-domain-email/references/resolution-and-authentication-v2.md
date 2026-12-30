@@ -6,4 +6,4 @@ authoritative와 recursive resolver 응답, zone/delegation, record TTL·negativ
 ## 메일 인증
 SPF 인증 도메인과 DKIM 서명 도메인, 화면의 Author/From 도메인 구분. DMARC pass는 적어도 한 인증 결과와 해당 도메인의 alignment가 필요. 인증 통과는 발신 내용의 진실성이나 inbox 도착을 보장하지 않는다. forwarder/list와 실제 발송 공급자, 합법 발신자의 alignment·report를 확인. 정책 변경은 실제 수신 오류와 대체 경로 관측, 적용 표준/공급자 지침 확인.
 ## 검증
-자체 승인된 zone/합성 응답에서 TTL·negative cache·권위/recursive 차이, 합성 alignment 판정. wave11은 실제 DNS/메일 발송·신규 RFC tree walk 전체 구현 아님. 운영 도메인 변경 없음.
+자체 승인된 zone/합성 응답에서 TTL·negative cache·권위/recursive 차이, 합성 alignment 판정. wave11의 DNS/메일 alignment fixture는 미실행. 실제 DNS/메일 발송·신규 RFC tree walk 전체 구현도 미실행. 운영 도메인 변경 없음.
