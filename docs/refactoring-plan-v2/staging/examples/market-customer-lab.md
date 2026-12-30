@@ -25,3 +25,6 @@ A discovery campaign promises editable cards; verify the actual product demo, st
 
 ## Numerical contrast
 The executable fixture exercises synthetic store conversion, community dependence, message suppression and unequal holdout, NRR/GRR, reopening, motion economics, funnel quality, uncertainty, marginal CAC, bounded claim gates, forecast, search and social metrics. Each input and assumption appears in the relevant specialist reference. Tests establish only stated arithmetic or narrow model behavior. Real creative render, platform policy review at execution, independent customer research and A/B/C remain pending.
+
+## Phase 2 follow-up
+The original function was rerun. A new synthetic event, cohort, experiment, cash and quality-gate replay is available in `biz_decision_replay.cjs`. See [observations and limits](../../evidence/phase2-biz-decisions-20261230/audit.md). Actual customer and independent skill evaluations remain pending.

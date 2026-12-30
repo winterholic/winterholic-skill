@@ -15,3 +15,6 @@
 - https://www.lean.org/lexicon-terms/value-stream-mapping/ — Value Stream Mapping / current and future state. 공개 검색 발췌에서 확인한 범위: 주문부터 전달까지 정보와 작업 흐름의 현재 상태를 지도화하고 목표 상태를 설계한다.
 - 원문 전체·기존 역사 사례·다른 법적 조건의 재검증은 수행하지 않았다. 수치와 사례는 모두 합성이며 실제 회사/고객/조직 연구·계약·독립 A/B/C 증거가 아니다.
 - [공통 경영 실습](../../../docs/refactoring-plan-v2/staging/examples/business-decision-lab.md), [실행 가능한 계산 검증](../../../docs/refactoring-plan-v2/staging/examples/business_decision_contracts.cjs).
+
+## 2차 판단 반례 실행 (2026-12-30)
+수집 지연과 사건 발생 시점, 완료와 클릭, 청구와 실제 입금의 경계를 실습으로 검산했다. 실제 업무 throughput과 조직 개선 효과는 별도. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

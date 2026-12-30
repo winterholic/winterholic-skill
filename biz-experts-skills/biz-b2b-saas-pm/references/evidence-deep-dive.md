@@ -16,3 +16,6 @@ pilot에는 실제 팀 업무 성공·도입 기간·데이터 이전·사용자
 - https://stripe.com/resources/more/net-revenue-retention — NRR vs GRR and example of price increase with customer loss. 확인된 공개 검색 발췌 범위: 기존 고객 매출 유지율은 고객 수 유지와 다르고 확장 매출이 이탈을 가릴 수 있다. 전체 원문이나 다른 주장을 확인한 것으로 보지 않는다.
 - 위 판단·계산·대조는 합성 사례/설계 제안. 실제 고객 연구, 배포, 성과, 독립 A/B/C는 미실행.
 - [공통 비교 사례](../../../docs/refactoring-plan-v2/staging/examples/product-decision-lab.md) 및 [정량 합성 검증](../../../docs/refactoring-plan-v2/staging/examples/product_decision_contracts.cjs)을 필요 시 사용한다.
+
+## 2차 판단 반례 실행 (2026-12-30)
+고객별 opening/closing MRR bridge에서 expansion 10, contraction 10, churn 10, new 40을 정합 확인했다. 신규·재활성 및 기존 cohort 구분은 별도 정책으로 정의한다. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

@@ -29,3 +29,6 @@ A small recurring-report software company has 120m KRW opening cash, monthly rec
 
 ## Verification boundary
 The JS fixture checks arithmetic only. Real customer research, organizational experiment, employment/legal/financial review, operating systems, market data, independent A/B/C and production results are all pending. No user-specific financial or personnel data included.
+
+## Phase 2 follow-up
+The original function was rerun. A new synthetic event, cohort, experiment, cash and quality-gate replay is available in `biz_decision_replay.cjs`. See [observations and limits](../../evidence/phase2-biz-decisions-20261230/audit.md). Actual customer and independent skill evaluations remain pending.

@@ -15,3 +15,6 @@ A 시간 절감: 반복 양식·낮은 설정 비용, 빠른 첫 결과, 저가/
 - https://rogerlmartin.com/thought-pillars/strategy — Strategy Choice Cascade. 확인된 공개 검색 발췌 범위: 어디서 경쟁할지와 어떻게 이길지 등 서로 연결된 선택을 전략으로 다룬다. 전체 원문이나 다른 주장을 확인한 것으로 보지 않는다.
 - 위 판단·계산·대조는 합성 사례/설계 제안. 실제 고객 연구, 배포, 성과, 독립 A/B/C는 미실행.
 - [공통 비교 사례](../../../docs/refactoring-plan-v2/staging/examples/product-decision-lab.md) 및 [정량 합성 검증](../../../docs/refactoring-plan-v2/staging/examples/product_decision_contracts.cjs)을 필요 시 사용한다.
+
+## 2차 판단 반례 실행 (2026-12-30)
+전체 MRR +30%와 기존 cohort NRR 90%의 충돌을 합성 bridge로 재현했다. 실제 원인과 고객 세그먼트, 대안 및 기회비용 조사 전 전략을 확정하지 않는다. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

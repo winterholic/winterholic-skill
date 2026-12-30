@@ -26,3 +26,6 @@ Activation = eligible new users with confirmed first save in declared period / e
 - AI PM: blinded eval with real model and independent data, guardrails, manual fallback and actual work receipt.
 - B2B PM/pricing/growth/analytics: actual cohort/contract/price consent/cost evidence before making business claims.
 This is an exercise brief, not an actual artifact or A/B/C result. Numerical checks only verify the stated assumptions and arithmetic.
+
+## Phase 2 follow-up
+The original function was rerun. A new synthetic event, cohort, experiment, cash and quality-gate replay is available in `biz_decision_replay.cjs`. See [observations and limits](../../evidence/phase2-biz-decisions-20261230/audit.md). Actual customer and independent skill evaluations remain pending.

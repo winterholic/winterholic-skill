@@ -15,3 +15,6 @@
 - https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/uncertaintyandhowwemeasureit — Sampling the population / standard error / confidence interval. 공개 검색 발췌에서 확인한 범위: 표본 추정의 불확실성을 표준오차와 신뢰구간 등으로 나타내고 차이를 해석한다.
 - 원문 전체·기존 역사 사례·다른 법적 조건의 재검증은 수행하지 않았다. 수치와 사례는 모두 합성이며 실제 회사/고객/조직 연구·계약·독립 A/B/C 증거가 아니다.
 - [공통 경영 실습](../../../docs/refactoring-plan-v2/staging/examples/business-decision-lab.md), [실행 가능한 계산 검증](../../../docs/refactoring-plan-v2/staging/examples/business_decision_contracts.cjs).
+
+## 2차 판단 반례 실행 (2026-12-30)
+계정별 MRR bridge, 중복 이벤트, cutoff별 metric 및 증분 효과 산술을 함수로 검산했다. 집계 단위·기준 시점·분모를 남기며 산술을 인과로 승격하지 않는다. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

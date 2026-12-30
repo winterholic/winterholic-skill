@@ -15,3 +15,6 @@ A 기존 유료 서비스 품질·재활성화, B 새로운 제품의 제한 실
 - https://essays.paulgraham.com/aord.html — Default Alive or Default Dead? / assumptions and plan B. 공개 검색 발췌에서 확인한 범위: 현재 비용 및 매출 성장 가정에서 기존 현금으로 손익분기에 도달할 수 있는지와 대체 계획의 전환 시점을 검토한다.
 - 원문 전체·기존 역사 사례·다른 법적 조건의 재검증은 수행하지 않았다. 수치와 사례는 모두 합성이며 실제 회사/고객/조직 연구·계약·독립 A/B/C 증거가 아니다.
 - [공통 경영 실습](../../../docs/refactoring-plan-v2/staging/examples/business-decision-lab.md), [실행 가능한 계산 검증](../../../docs/refactoring-plan-v2/staging/examples/business_decision_contracts.cjs).
+
+## 2차 판단 반례 실행 (2026-12-30)
+가상 매출채권과 입금 일정을 반영한 현금 흐름으로 버퍼 위반 시점을 검산했다. 미확정 투자금을 현금으로 간주하지 않는다. 무입금 스트레스의 4개월차 reserve 하회는 실제 회사의 예측이 아니다. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

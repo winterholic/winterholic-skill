@@ -15,3 +15,6 @@
 - https://docs.customer.io/messaging/send/workflows/holdout-test/ — Holdout tests. 공개 검색 발췌의 확인 범위: 메시지를 받지 않는 집단의 목표 행동도 같은 관측 기간에서 측정한다.
 - 출처 전체 및 과거 사례는 재검증하지 않았다. 위 수치·상황·스토리보드는 가상의 설계 예제이며 실제 캠페인/고객/실물/독립 A/B/C 증거가 아니다.
 - [공통 시장·고객 실습](../../../docs/refactoring-plan-v2/staging/examples/market-customer-lab.md), [실행 가능한 계산 검증](../../../docs/refactoring-plan-v2/staging/examples/market_customer_contracts.cjs).
+
+## 2차 판단 반례 실행 (2026-12-30)
+노출자만의 40%와 전체 할당 treatment 12%의 차이를 합성 데이터로 검증했다. 발송/노출 여부의 사후 선택은 할당 기준 효과와 다르다. 실제 동의 상태와 전달, 무작위화는 별도. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

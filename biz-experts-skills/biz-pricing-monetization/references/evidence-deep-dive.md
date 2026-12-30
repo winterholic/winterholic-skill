@@ -15,3 +15,6 @@
 - https://www.reforge.com/blog/monetization-vs-growth-its-a-false-choice — Channel Model Fit / monetization model enables or disables growth loops. 확인된 공개 검색 발췌 범위: 수익화 모델이 유통·성장 루프와 맞물려 작동한다는 실무 관점. 전체 원문이나 다른 주장을 확인한 것으로 보지 않는다.
 - 위 판단·계산·대조는 합성 사례/설계 제안. 실제 고객 연구, 배포, 성과, 독립 A/B/C는 미실행.
 - [공통 비교 사례](../../../docs/refactoring-plan-v2/staging/examples/product-decision-lab.md) 및 [정량 합성 검증](../../../docs/refactoring-plan-v2/staging/examples/product_decision_contracts.cjs)을 필요 시 사용한다.
+
+## 2차 판단 반례 실행 (2026-12-30)
+신규 고객 매출 증가와 기존 cohort retention 및 실제 수금 시점을 구분했다. 가격 탄력성·할인·환불·실제 변동비·지불의사 실험은 미검증. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

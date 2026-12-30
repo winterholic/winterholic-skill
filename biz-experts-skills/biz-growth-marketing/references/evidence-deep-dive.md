@@ -15,3 +15,6 @@ hypothesis/eligible cohort/assignment unit/primary metric/guardrail/minimum deci
 - https://support.google.com/google-ads/answer/12003020?hl=en — About Conversion Lift. 공개 검색 발췌의 확인 범위: 노출군과 대조군을 사용해 광고로 증가한 전환을 추정하는 실험을 설명한다.
 - 출처 전체 및 과거 사례는 재검증하지 않았다. 위 수치·상황·스토리보드는 가상의 설계 예제이며 실제 캠페인/고객/실물/독립 A/B/C 증거가 아니다.
 - [공통 시장·고객 실습](../../../docs/refactoring-plan-v2/staging/examples/market-customer-lab.md), [실행 가능한 계산 검증](../../../docs/refactoring-plan-v2/staging/examples/market_customer_contracts.cjs).
+
+## 2차 판단 반례 실행 (2026-12-30)
+가상 캠페인의 attribution 기반 기여 +91,200과 증분 기여 -4,800을 비교했다. lift의 불확실성은 0을 포함하며 실제 캠페인 성과를 주장하지 않는다. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.
