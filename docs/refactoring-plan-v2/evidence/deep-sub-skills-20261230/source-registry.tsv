@@ -1,0 +1,12 @@
+skill	url	scope	locator
+animate	https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions	EXCERPT	상호작용에 의한 비필수 모션을 끌 수 있게 하는 AAA 기준과 자동 재생 기준의 구별
+canvas-design	https://www.w3.org/WAI/WCAG22/Understanding/reflow	CANDIDATE	웹 리플로 문서는 인쇄 작품의 미감 기준이 아님; 인쇄·색관리 원전 추가 조사 필요
+caveman	https://agentskills.io/home	CANDIDATE	스킬의 조건부 자원 로딩 참고 후보; 압축 성과의 실증 근거는 아님
+code-walkthrough	https://google.github.io/eng-practices/review/reviewer/looking-for.html	EXCERPT	함수 이름·주석만이 아니라 코드 동작과 맥락 검토; 리뷰 문맥
+docx	https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document	EXCERPT	WordprocessingML 문서·본문·문단·run의 구조
+frontend-design	https://www.w3.org/WAI/WCAG22/Understanding/reflow	EXCERPT	읽기 콘텐츠의 좁은 화면 리플로와 레이아웃 예외 조건
+next-best-practices	https://nextjs.org/docs/app/getting-started/server-and-client-components	EXCERPT	App Router의 서버 기본 구성과 상호작용 컴포넌트의 클라이언트 경계
+pdf	https://github.com/py-pdf/pypdf/blob/main/docs/user/extract-text.md	EXCERPT	PDF 읽기 순서/텍스트 추출의 구조적 한계와 이미지 OCR 구별
+pptx	https://learn.microsoft.com/en-us/office/open-xml/about-the-open-xml-sdk	EXCERPT	Open XML 패키지의 편집 가능한 문서·발표 구성 요소와 구조 검사
+vercel-react-best-practices	https://ko.react.dev/reference/react/Profiler	EXCERPT	Profiler의 렌더 시간 측정과 프로파일링 자체 오버헤드
+xlsx	https://learn.microsoft.com/office/open-xml/spreadsheet/working-with-formulas	EXCERPT	수식 텍스트와 캐시 값, 읽는 애플리케이션의 계산 책임

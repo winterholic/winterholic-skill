@@ -24,6 +24,8 @@ description: >
 
 ## 맥락별 판단 (v2)
 
+- `references/evidence-deep-dive.md` — 실무 대조·근거·검증 과제.
+
 응답의 길이는 사용자가 원하는 결과와 오해 위험에 맞춘다. 반복 설명과 수식어를 제거하되 조건, 반례, 단위, 위험, 미검증, 실제 다음 행동을 보존한다. 코드·보고서·로그의 원문을 줄이거나 바꾸지 않는다.
 
 상세 조건과 대조: `references/contextual-judgment-and-evidence.md`. 기존 책임과 실행 계약 유지.

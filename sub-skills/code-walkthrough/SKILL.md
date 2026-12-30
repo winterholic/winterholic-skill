@@ -9,6 +9,8 @@ effort: medium
 
 ## 맥락별 판단 (v2)
 
+- `references/evidence-deep-dive.md` — 실무 대조·근거·검증 과제.
+
 대상 커밋과 파일을 고정하고 의미 단위로 입력·출력·제어/데이터 흐름·부작용·예외·동시성을 설명한다. 정의와 호출 참조는 실제 확인된 위치로 연결한다. 구현 의도는 주석/문서와 코드에서 추정한 의도를 구별한다.
 
 상세 조건과 대조: `references/contextual-judgment-and-evidence.md`. 기존 책임과 실행 계약 유지.

@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "n": "animate",
+      "original": "UNCHANGED_COMPANION_ONLY",
+      "frontmatter": "UNCHANGED",
+      "sourceScope": "EXCERPT"
+    },
+    {
+      "n": "canvas-design",
+      "original": "UNCHANGED_COMPANION_ONLY",
+      "frontmatter": "UNCHANGED",
+      "sourceScope": "CANDIDATE"
+    },
+    {
+      "n": "caveman",
+      "original": "SELECTIVE_LINK",
+      "frontmatter": "UNCHANGED",
+      "sourceScope": "CANDIDATE"
+    },
+    {
+      "n": "code-walkthrough",
+      "original": "SELECTIVE_LINK",
+      "frontmatter": "UNCHANGED",
+      "sourceScope": "EXCERPT"
+    },
+    {
+      "n": "docx",
+      "original": "UNCHANGED_COMPANION_ONLY",
+      "frontmatter": "UNCHANGED",
+      "sourceScope": "EXCERPT"
+    },
+    {
+      "n": "frontend-design",
+      "original": "UNCHANGED_COMPANION_ONLY",
+      "frontmatter": "UNCHANGED",
+      "sourceScope": "EXCERPT"
+    },
+    {
+      "n": "next-best-practices",
+      "original": "UNCHANGED_COMPANION_ONLY",
+      "frontmatter": "UNCHANGED",
+      "sourceScope": "EXCERPT"
+    },
+    {
+      "n": "pdf",
+      "original": "UNCHANGED_COMPANION_ONLY",
+      "frontmatter": "UNCHANGED",
+      "sourceScope": "EXCERPT"
+    },
+    {
+      "n": "pptx",
+      "original": "UNCHANGED_COMPANION_ONLY",
+      "frontmatter": "UNCHANGED",
+      "sourceScope": "EXCERPT"
+    },
+    {
+      "n": "vercel-react-best-practices",
+      "original": "UNCHANGED_COMPANION_ONLY",
+      "frontmatter": "UNCHANGED",
+      "sourceScope": "EXCERPT"
+    },
+    {
+      "n": "xlsx",
+      "original": "UNCHANGED_COMPANION_ONLY",
+      "frontmatter": "UNCHANGED",
+      "sourceScope": "EXCERPT"
+    }
+  ],
+  "executed": [
+    "animate-reduced-retains-state",
+    "animate-pending-not-success",
+    "canvas-required-copy",
+    "compression-critical-qualifiers",
+    "walkthrough-reserve",
+    "walkthrough-reject-preserves",
+    "presentation-growth-not-pp",
+    "react-serial-parallel-model",
+    "react-dependency-contract",
+    "xlsx-zero-v-null",
+    "xlsx-formula-v-cache"
+  ],
+  "generatedOfficeFiles": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "frameworkRuntime": "NOT_RUN",
+  "independentABC": "NOT_RUN",
+  "upstreamIntegration": "NOT_RUN"
+}
