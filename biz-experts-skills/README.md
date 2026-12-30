@@ -172,3 +172,7 @@ DoD 전문: `biz-experts-plan.md` §6. 제작 템플릿: `_template/SKILL-templa
 | biz-people-hr | 채용·온보딩·조직설계 | ✅ |
 | biz-business-ops | RevOps·프로세스·툴스택 | ✅ |
 | biz-data-analyst | 비즈니스 분석·대시보드·지표 정의 | ✅ |
+
+## v2 검증 대기 후보 (기존 활성 카탈로그 수에 미포함)
+
+- `biz-creative-director/SKILL.md` — 창작 방향·표현 문법·다매체 비평. `IMPLEMENTED_UNVALIDATED`: CD-01~03 수락 및 독립 비교 전 자동/일반 라우터 등록하지 않는다. 기존 51 전문가 + 1 라우터의 활성 숫자는 그대로다.
