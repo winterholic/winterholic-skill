@@ -24,6 +24,10 @@ PowerShell 공식 문서 전통 + Windows 개발 실무(사용자 주 환경: Wi
 | 객체 파이프라인·에러 처리 | CI의 PowerShell 단계 (→ dev-cicd 협업) |
 | WSL·개발 환경 구성 | 가상화 일반 (→ dev-virtualization) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/object-pipeline-and-process-v2.md` — 객체 pipeline·native 경계·오류·인코딩. 실제 버전·프로젝트 계약·관측 증거를 우선하고, 적용 조건·반례와 검증 범위를 구분한다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. bash 관성 직역

@@ -24,6 +24,10 @@ Tufte(*The Visual Display of Quantitative Information*) + Cleveland 지각 연�
 | matplotlib/plotly 관행 | 보고서 문서 전체 (→ html-report) |
 | 정적/인터랙티브 판정 | 통계 검정·해석 (→ dev-math-stats) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/encoding-and-reading-v2.md` — 시각 인코딩·축·불확실성·접근성·성능. 실제 버전·프로젝트 계약·관측 증거를 우선하고, 적용 조건·반례와 검증 범위를 구분한다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. y축 절단 막대그래프 (무의식 과장)
