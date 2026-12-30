@@ -20,3 +20,6 @@ SQLite의 gap 집합과 as-of/current revision, Python receipt model의 duplicat
 
 ## 근거 범위
 2026-12-30 KST. 실제 반환된 원전 부분, 미검증 항목과 실행 증거는 docs/refactoring-plan-v2/evidence/deep-data-20261230/에 기록. 전체 기존 참고문헌 및 독립 A/B/C 미검증.
+
+## 2차 실행 검증 (2026-12-30)
+실제 로컬 DB에서 중복·조인 grain·시점별 revision·복구를 확인했다. 커밋 직전/직후 중단과 재처리에서 receipt와 effect가 일치했다. 원격 데이터 수집, 지연 도착/다른 스키마, 분산 체크포인트 및 실제 재수집은 미검증. [실제 실행 근거 및 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-runtime-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미완료.

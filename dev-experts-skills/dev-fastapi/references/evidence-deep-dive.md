@@ -13,3 +13,6 @@ runtime_contracts.py는 설치된 FastAPI의 TestClient에서 yield scope와 Str
 
 ## 근거 범위
 2026-12-30. 실제 열람 범위 및 실행 여부는 docs/refactoring-plan-v2/evidence/deep-stack-20261230/ 참조. 기존 전체 참고자료·독립 A/B/C 미검증.
+
+## 2차 실행 검증 (2026-12-30)
+FastAPI 0.128.2 TestClient에서 request scope open→stream→close, function scope open→close→stream을 실제 확인. 실제 네트워크 및 스트림 취소/리소스 실패, 다른 버전은 별도 평가. [실제 실행 근거 및 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-runtime-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미완료.

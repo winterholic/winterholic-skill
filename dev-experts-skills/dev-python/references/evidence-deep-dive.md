@@ -10,3 +10,6 @@ runtime_contracts.py는 event를 이용해 TaskGroup sibling cleanup을 확인�
 
 ## 근거 범위
 2026-12-30. 실제 열람 범위 및 실행 여부는 docs/refactoring-plan-v2/evidence/deep-stack-20261230/ 참조. 기존 전체 참고자료·독립 A/B/C 미검증.
+
+## 2차 실행 검증 (2026-12-30)
+Python 3.13.5의 TaskGroup에서 하위 실패 관측 및 sibling 취소 후 finally 정리를 확인했다. 외부 작업/스레드 종료나 ASGI 운영 성능을 증명하지 않는다. [실제 실행 근거 및 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-runtime-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미완료.

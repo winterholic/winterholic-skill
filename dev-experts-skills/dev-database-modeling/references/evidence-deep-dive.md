@@ -13,3 +13,6 @@ core_contracts.py는 SQLite의 실제 UNIQUE/NOT NULL/CHECK/FK 동작과 revisio
 
 ## 근거 범위
 2026-12-30 KST. 공식 문서 및 관련 글의 실제 확인한 부분만 반영. 출처 ID·범위: docs/refactoring-plan-v2/evidence/deep-core-20261230/source-registry.tsv. 기존 모든 참고문헌·독립 A/B/C·운영 성능은 미검증. 자체 예제와 원문 사실을 구별한다.
+
+## 2차 실행 검증 (2026-12-30)
+서로 다른 SQLite 연결의 조건부 재고 차감에서 한 요청만 적용됐다. 단일 트랜잭션과 제약의 효과이며 다중 DB/격리 수준으로 일반화하지 않는다. NULL과 중복 grain의 실제 반례를 보존한다. [실제 실행 근거 및 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-runtime-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미완료.

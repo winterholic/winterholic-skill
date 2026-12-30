@@ -1,0 +1,271 @@
+{
+  "baseline": "51d4ce60fa9e471e1b38a18d80c9612ec45870da",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "git": "2.47.3",
+    "fastapi": "0.128.2",
+    "httpx": "0.28.1"
+  },
+  "originals": [
+    {
+      "file": "data_runtime_contracts.py",
+      "blob": "96cd729cf1cb9cb7558a372e0890dcba94255886",
+      "exit": 0,
+      "checks": 20,
+      "stdout": [
+        "join_fanout: PASS 300",
+        "distinct_amount_is_not_grain: PASS 100",
+        "semijoin_correct_total: PASS 200",
+        "not_in_null: PASS 0",
+        "not_exists: PASS 1",
+        "missing_expected_keys: PASS [3]",
+        "as_of_revision: PASS 20",
+        "current_revision: PASS 22",
+        "restore_integrity: PASS 'ok'",
+        "restore_business_total: PASS 200",
+        "source_changed_independently: PASS 0",
+        "stale_fill_rejected: PASS (2, 'new')",
+        "receipt_first: PASS 'accepted'",
+        "receipt_duplicate: PASS 'duplicate'",
+        "receipt_conflict: PASS 'conflict'",
+        "receipt_unchanged: PASS 20",
+        "rrf_consensus_first: PASS 'B'",
+        "rrf_unretrieved_absent: PASS False",
+        "drain_seconds: PASS 120",
+        "deadline_budget: PASS False"
+      ]
+    },
+    {
+      "file": "task_group_contract.py",
+      "blob": "101ae4433b9b8b1664157560c2c74acba3e02ed1",
+      "exit": 0,
+      "checks": 1,
+      "stdout": [
+        "PASS Python: child failure observed; sibling cancellation and cleanup completed"
+      ]
+    },
+    {
+      "file": "git_merge_revert_fixture.sh",
+      "blob": "c172f7b659f61fd03ffb5524e6c8e716502692c7",
+      "exit": 0,
+      "checks": 3,
+      "stdout": [
+        "PASS revert removes feature tree but preserves feature ancestry",
+        "Already up to date.",
+        "PASS repeated merge does not restore reverted feature",
+        "PASS revert of revert restores feature",
+        "git version 2.47.3"
+      ]
+    },
+    {
+      "file": "runtime_contracts.py",
+      "blob": "d6ae82298cfb2721b105bec44ba9ce0f4e05279e",
+      "exit": 0,
+      "checks": 8,
+      "stdout": [
+        "taskgroup_failure_and_cleanup PASS",
+        "httpx_default_timeouts PASS",
+        "join_row_limit_wrong_grain PASS",
+        "parent_page_and_complete_children PASS",
+        "request_scope_response PASS",
+        "request_scope_cleanup PASS",
+        "function_scope_response PASS",
+        "function_scope_cleanup PASS",
+        "versions 0.128.2 0.28.1 3.46.1"
+      ]
+    }
+  ],
+  "originalGitHashesMatched": true,
+  "newFixture": {
+    "path": "docs/refactoring-plan-v2/staging/examples/durable_data_lab.py",
+    "localGitBlob": "14b0f3670ada1856fce3eb95b2d2d5fb14497f7e",
+    "checks": [
+      {
+        "name": "crash_before_commit_exit",
+        "status": "PASS"
+      },
+      {
+        "name": "crash_before_commit_effect",
+        "status": "PASS"
+      },
+      {
+        "name": "crash_before_commit_receipt",
+        "status": "PASS"
+      },
+      {
+        "name": "retry_after_rollback",
+        "status": "PASS"
+      },
+      {
+        "name": "crash_after_commit_exit",
+        "status": "PASS"
+      },
+      {
+        "name": "retry_after_commit",
+        "status": "PASS"
+      },
+      {
+        "name": "different_payload_conflict",
+        "status": "PASS"
+      },
+      {
+        "name": "effects_after_replay",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrent_duplicate",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrent_single_effect",
+        "status": "PASS"
+      },
+      {
+        "name": "conditional_update_one_winner",
+        "status": "PASS"
+      },
+      {
+        "name": "inventory_invariant",
+        "status": "PASS"
+      },
+      {
+        "name": "integrity",
+        "status": "PASS"
+      },
+      {
+        "name": "receipt_effect_agreement",
+        "status": "PASS"
+      },
+      {
+        "name": "oracle_scan",
+        "status": "PASS"
+      },
+      {
+        "name": "oracle_index",
+        "status": "PASS"
+      },
+      {
+        "name": "plan_scan",
+        "status": "PASS"
+      },
+      {
+        "name": "plan_index",
+        "status": "PASS"
+      }
+    ],
+    "observations": {
+      "childExitBeforeCommit": 71,
+      "childExitAfterCommit": 72,
+      "concurrentReceiptOutcomes": [
+        "duplicate",
+        "stored"
+      ],
+      "parallelEffect": 20,
+      "inventoryRowCounts": [
+        0,
+        1
+      ],
+      "remaining": 0,
+      "integrity": "ok",
+      "receiptEffectMismatch": 0
+    },
+    "benchmark": {
+      "rows": 100000,
+      "queriesPerBatch": 10,
+      "samplesPerVariant": 20,
+      "conditions": "warm in-memory, forced scan/index, alternating order, one process",
+      "plans": {
+        "scan": [
+          [
+            3,
+            0,
+            0,
+            "SCAN sample"
+          ]
+        ],
+        "index": [
+          [
+            4,
+            0,
+            0,
+            "SEARCH sample USING INDEX idx_group (group_id=?)"
+          ]
+        ]
+      },
+      "raw_ms": {
+        "scan": [
+          45.637938,
+          37.157115,
+          32.661472,
+          40.314037,
+          35.872236,
+          39.040004,
+          42.663811,
+          41.644324,
+          41.721891,
+          39.026855,
+          48.073153,
+          47.248388,
+          48.252793,
+          36.339411,
+          40.545506,
+          41.123718,
+          33.491815,
+          42.639636,
+          36.96235,
+          93.362324
+        ],
+        "index": [
+          0.453424,
+          0.413694,
+          0.384029,
+          0.381776,
+          0.380664,
+          0.295746,
+          0.346873,
+          0.266041,
+          0.514576,
+          0.736471,
+          0.650421,
+          1.095683,
+          0.952878,
+          0.405652,
+          0.346163,
+          0.301986,
+          1.066269,
+          0.335446,
+          1.049814,
+          0.35785
+        ]
+      },
+      "median_ms": {
+        "scan": 40.834612,
+        "index": 0.39484050000000004
+      },
+      "oracleComputedFromFixtureDefinition": [
+        801,
+        807,
+        791,
+        795,
+        809,
+        787,
+        791,
+        807,
+        799,
+        798
+      ],
+      "limits": "Read-only warm synthetic case, no write cost, disk, production load, cross-engine or skill-effect conclusion."
+    }
+  },
+  "totalReportedChecks": 50,
+  "limits": [
+    "Counts are reported named checks, not independent skills, exhaustive coverage or A/B/C trials.",
+    "Original models include non-runtime calculations and simulated cache/reducer; no Redis or external broker.",
+    "Process exit is not host power loss or storage disaster.",
+    "FastAPI TestClient is in-process; no deployment, network load or Spring/Hibernate.",
+    "No PostgreSQL, Kubernetes, distributed messaging or production evaluation."
+  ],
+  "independentABC": "NOT_RUN",
+  "acceptance": "NOT_DECIDED"
+}

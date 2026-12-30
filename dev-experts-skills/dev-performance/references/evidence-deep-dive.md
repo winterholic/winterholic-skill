@@ -16,3 +16,6 @@ core_contracts.py는 합성 두 요청의 빠른 실패와 핵심 slice 회귀�
 
 ## 근거 범위
 2026-12-30 KST. 공식 문서 및 관련 글의 실제 확인한 부분만 반영. 출처 ID·범위: docs/refactoring-plan-v2/evidence/deep-core-20261230/source-registry.tsv. 기존 모든 참고문헌·독립 A/B/C·운영 성능은 미검증. 자체 예제와 원문 사실을 구별한다.
+
+## 2차 실행 검증 (2026-12-30)
+동일 데이터/결과에 대해 20회 교대 측정한 raw 샘플을 보존했다. 10개 쿼리 묶음의 중앙값 40.835ms 대 0.395ms는 강제 스캔/인덱스 비교의 한 사례. 전체 시스템 속도나 스킬 효과의 개선율로 사용하지 않는다. [실제 실행 근거 및 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-runtime-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미완료.

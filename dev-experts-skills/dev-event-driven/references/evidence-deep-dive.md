@@ -18,3 +18,6 @@ architecture_evolution.py는 SQLite에서 업무 상태와 outbox를 실제 tran
 
 ## 근거 범위
 2026-12-30 KST. 실제 확인된 부분만 원전 사실로 사용한다. 출처 ID·위치·접근 수준은 docs/refactoring-plan-v2/evidence/deep-evolution-20261230/source-registry.tsv. 예제는 독자 합성. 전체 기존 reference, 실제 대상 시스템, 독립 A/B/C 미검증.
+
+## 2차 실행 검증 (2026-12-30)
+동일 ID의 재전달과 다른 payload 충돌을 구분하고 로컬 트랜잭션 커밋 전후 중단 후 효과를 비교했다. DB 밖의 전송/청구/메일을 원자화하지 못하며 outbox relay, broker ack와 remote idempotency는 별도다. [실제 실행 근거 및 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-runtime-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미완료.

@@ -14,3 +14,6 @@ merge revert는 지정된 parent를 기준으로 반대 변경을 기록하며 �
 ## 근거와 검증 범위
 - 원전: https://git-scm.com/docs/git-revert (OPTIONS: --mainline parent-number). 2026-12-30 열람한 관련 부분만 근거로 사용; 전체 원전·모든 버전·기존 역사 사례 재검증 아님.
 - 위 예시와 의사결정은 자체 합성 및 설계 제안이며 외부 실측 결과가 아니다. target runtime, 실물 과업, 독립 A/B/C 평가는 미실행.
+
+## 2차 실행 검증 (2026-12-30)
+Git 2.47.3 임시 저장소에서 merge revert가 트리 변경을 제거하되 ancestry를 유지하고 재merge로는 복원되지 않음을 실제 확인. revert of revert 검증 포함. 운영 브랜치 변경 없음. [실제 실행 근거 및 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-runtime-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미완료.

@@ -13,3 +13,6 @@ data_runtime_contracts.py에서 SQLite join fanout, 동일 금액 DISTINCT의 �
 
 ## 근거 범위
 2026-12-30 KST. 실제 반환된 원전 부분, 미검증 항목과 실행 증거는 docs/refactoring-plan-v2/evidence/deep-data-20261230/에 기록. 전체 기존 참고문헌 및 독립 A/B/C 미검증.
+
+## 2차 실행 검증 (2026-12-30)
+실제 10만 행에서 동일한 독립 oracle 결과와 강제 실행 계획(SCAN/SEARCH)을 확인했다. 선택적인 warm read의 비용만 비교했으므로 인덱스 유지·쓰기/저장·다른 분포 및 엔진별 최적화는 별도다. [실제 실행 근거 및 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-runtime-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미완료.

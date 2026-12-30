@@ -16,3 +16,6 @@ Go Memory Model(S04, 2022-06-06, Requirement 2/3)은 happens-before 및 데이�
 
 ## 근거 범위
 2026-12-30 KST. 공식 문서 및 관련 글의 실제 확인한 부분만 반영. 출처 ID·범위: docs/refactoring-plan-v2/evidence/deep-core-20261230/source-registry.tsv. 기존 모든 참고문헌·독립 A/B/C·운영 성능은 미검증. 자체 예제와 원문 사실을 구별한다.
+
+## 2차 실행 검증 (2026-12-30)
+두 스레드가 별도 SQLite 연결을 사용해 동시에 동일 키를 기록했다. 하나 저장, 하나 중복이며 재고 조건부 갱신 한 건만 성공했다. SQLite 쓰기 직렬화에 한정하고 언어 메모리 모델/분산 락으로 일반화하지 않는다. [실제 실행 근거 및 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-runtime-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미완료.
