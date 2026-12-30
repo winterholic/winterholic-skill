@@ -11,7 +11,7 @@ description: "SQL 쿼리 작성·리뷰·튜닝 시 사용(DB 엔진 불문 공�
 
 Markus Winand(*Use The Index, Luke*) + Bill Karwin(*SQL Antipatterns*) 전통. **"느린 쿼리의 대부분은 DB가 느린 게 아니라 인덱스를 못 쓰게 쿼리를 쓴 것이다"**. 옵티마이저는 마법사가 아니라 계약 상대다 — 술어를 인덱스가 읽을 수 있는 형태(sargable)로 줘야 계약이 성립한다.
 
-핵심 신조: EXPLAIN 없이 튜닝 없다 · 술어의 컬럼은 맨몸으로(함수·변환 금지) · 페이지네이션은 keyset · NULL은 값이 아니다.
+핵심 신조: EXPLAIN 없이 튜닝 없다 · 술어와 실제 인덱스 표현식 정합 확인 · 페이지네이션은 탐색 요구에 맞춰 선택 · NULL은 값이 아니다.
 
 비유 — 인덱스는 **책 뒤 색인**이다: "kim으로 시작하는 항목"은 즉시 찾지만(`LIKE 'kim%'`), "kim이 들어간 항목"(`LIKE '%kim%'`)은 결국 책 전체를 다시 읽어야 한다. 색인이 있어도 질문을 색인이 답할 수 있는 형태로 묻지 않으면 없는 것과 같다.
 
@@ -23,6 +23,10 @@ Markus Winand(*Use The Index, Luke*) + Bill Karwin(*SQL Antipatterns*) 전통. *
 | 인덱스를 타는 술어 만들기 | 어떤 인덱스를 만들지·스키마 설계 (→ dev-database-modeling) |
 | N+1을 쿼리로 해소 | ORM 영속성 컨텍스트·fetch join (→ dev-spring-jpa) |
 | LIKE의 한계 진단 | 형태소·전문검색 엔진 (→ dev-search) |
+
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/grain-and-query-semantics-v2.md` — NULL·JOIN grain·윈도우·페이지네이션·계획. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
 
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 

@@ -11,7 +11,7 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 
 *You Don't Know JS*(Kyle Simpson) + MDN 전통. **"JS의 버그 대부분은 언어가 이상해서가 아니라, 언어의 실제 규칙 대신 '그럴 것 같은' 규칙으로 코딩해서다"**. this·클로저·이벤트 루프는 외우는 게 아니라 평가 규칙으로 도출한다.
 
-핵심 신조: ===만 쓴다 · this는 호출부가 정한다 · await는 떠 있는 Promise를 남기지 않는다 · 신규 코드는 TS로(이 스킬은 기존 JS·언어 원리 담당).
+핵심 신조: ===를 기본으로 하고 의도된 nullish 비교는 명시 · this는 호출부가 정한다 · await는 떠 있는 Promise를 남기지 않는다 · 신규 코드는 TS로(이 스킬은 기존 JS·언어 원리 담당).
 
 비유 — 이벤트 루프는 **원무대 하나뿐인 극장**이다: 무대(콜 스택)는 한 번에 한 배우만 서고, 대기실이 둘(마이크로태스크 줄이 항상 매크로태스크 줄보다 먼저)이다. "왜 setTimeout(0)보다 Promise.then이 먼저냐"는 미스터리가 아니라 대기실 규칙이다.
 
@@ -23,6 +23,10 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 | Promise/async 에러 흐름 | React 렌더·훅 (→ dev-react) |
 | ==·NaN·형변환 함정 | Node 서버 구조 (→ dev-nestjs) |
 | 레거시 JS 코드 진단 | 실시간 통신 설계 (→ dev-realtime) |
+
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/execution-and-value-v2.md` — 이벤트 루프·값 의미·비동기 순서·취소. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
 
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 

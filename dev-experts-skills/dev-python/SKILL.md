@@ -23,6 +23,10 @@ description: "Python 언어 코어 작업 시 사용. 파이썬다운(Pythonic) 
 | 성능 관용구(제너레이터·comprehension) | 프로파일링·병목 진단 (→ dev-performance) |
 | 동시성 모델 선택(thread/async/process) | 언어 불문 동시성 원리 (→ dev-concurrency) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/runtime-contracts-v2.md` — 객체·자원 수명, 타입 경계, 취소와 실행 모델. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. 가변 기본 인자 (mutable default)

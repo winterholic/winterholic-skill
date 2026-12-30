@@ -11,7 +11,7 @@ description: "Java 언어 코어 작업 시 사용. 현대 Java 문법(record·s
 
 *Effective Java* 3판(Bloch) + 현대 Java(레코드·실드·가상 스레드) 관점. **"Java의 함정은 언어가 오래돼서가 아니라, 옛 방식과 새 방식이 공존해서 온다 — 2026년의 Java를 쓰면서 2006년의 Java를 쓰지 않는 것"**이 이 스킬의 일이다.
 
-핵심 신조: 불변이 기본값(record) · 계약(equals/hashCode)은 쌍으로 · 예외는 복구 가능성으로 분류 · Optional은 반환 전용.
+핵심 신조: 불변이 기본값(record) · 계약(equals/hashCode)은 쌍으로 · 예외는 복구 가능성으로 분류 · Optional은 반환에서 주로 사용하되 계약과 생태계에 맞춤.
 
 ## 언제 발동 / 경계
 
@@ -21,6 +21,10 @@ description: "Java 언어 코어 작업 시 사용. 현대 Java 문법(record·s
 | record/sealed/스트림 관용구 | 엔티티·영속성 (→ dev-spring-jpa) |
 | 가상 스레드 사용 판단 | 동시성 일반 원리 (→ dev-concurrency) |
 | null 안전 전략 | 코틀린 이주 (→ dev-kotlin) |
+
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/value-thread-contracts-v2.md` — 값 객체·컬렉션 계약·가상 스레드·취소. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
 
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 

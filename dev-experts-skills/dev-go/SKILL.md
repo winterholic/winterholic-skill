@@ -24,6 +24,10 @@ description: "Go 코드 작성·리뷰 시 사용. 고루틴 수명 관리(누�
 | Go 코드의 race·누수 검출 | 프로파일링 방법론 일반 (→ dev-performance) |
 | go.mod·빌드·vet·lint | 컨테이너화·배포 (→ dev-docker, dev-cicd) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/ownership-cancellation-v2.md` — goroutine 수명·context·채널·에러 및 비용. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. 종료 경로 없는 고루틴 (누수의 표준형)

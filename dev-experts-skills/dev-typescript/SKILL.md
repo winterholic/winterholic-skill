@@ -22,6 +22,10 @@ description: "TypeScript 언어 작업 시 사용. 타입 설계(유니언·제�
 | 외부 JSON 런타임 검증 경계 | API 계약 자체 (→ dev-rest-api-design) |
 | 제네릭·유틸리티 타입 | 프레임워크별 타입 관행 (→ dev-nextjs/dev-nestjs) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/type-runtime-contract-v2.md` — 타입 모델·런타임 입력·호환성·검증. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. any 도피

@@ -24,6 +24,10 @@ description: "Rust 코드 작성·리뷰 시 사용. 소유권·차용 설계(cl
 | async/tokio 함정 | FFI 상대편 C/C++ 측 (→ dev-c-cpp) |
 | cargo·clippy·테스트 규율 | 벤치마크 방법론 (→ dev-performance) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/ownership-and-recovery-v2.md` — 차용·소유·동시성·에러 복구·FFI 경계. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. 프로덕션 경로의 unwrap/expect
