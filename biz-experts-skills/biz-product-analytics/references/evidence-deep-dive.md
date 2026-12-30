@@ -15,3 +15,6 @@
 - https://www.kerryrodden.com/heart/ — HEART and Goals-Signals-Metrics. 확인된 공개 검색 발췌 범위: 사용자 경험의 차원과 제품 목표에서 신호·지표를 선택하는 과정이 구분된다. 전체 원문이나 다른 주장을 확인한 것으로 보지 않는다.
 - 위 판단·계산·대조는 합성 사례/설계 제안. 실제 고객 연구, 배포, 성과, 독립 A/B/C는 미실행.
 - [공통 비교 사례](../../../docs/refactoring-plan-v2/staging/examples/product-decision-lab.md) 및 [정량 합성 검증](../../../docs/refactoring-plan-v2/staging/examples/product_decision_contracts.cjs)을 필요 시 사용한다.
+
+## 2차 판단 반례 실행 (2026-12-30)
+중복·수집 지연·미성숙 cohort·클릭과 실제 저장을 분리한 이벤트 실습에서 같은 cohort의 20%→40%가 관측 시각에 따른 변화일 수 있음을 확인했다. 실제 지표 정의/데이터 계약은 별도. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

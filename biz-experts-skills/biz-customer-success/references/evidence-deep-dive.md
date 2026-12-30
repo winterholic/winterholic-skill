@@ -15,3 +15,6 @@ A 로그인 적음/자동 작업 정상/목표 달성 → 불필요한 연락 �
 - https://www.gainsight.com/essential-guide/company-wide-customer-success/ — Customer outcomes and adoption management. 공개 검색 발췌의 확인 범위: 고객이 원하는 결과의 실현과 그 가치를 확인할 수 있도록 부서 간 도입 활동을 연결하는 실무 관점이다.
 - 출처 전체 및 과거 사례는 재검증하지 않았다. 위 수치·상황·스토리보드는 가상의 설계 예제이며 실제 캠페인/고객/실물/독립 A/B/C 증거가 아니다.
 - [공통 시장·고객 실습](../../../docs/refactoring-plan-v2/staging/examples/market-customer-lab.md), [실행 가능한 계산 검증](../../../docs/refactoring-plan-v2/staging/examples/market_customer_contracts.cjs).
+
+## 2차 판단 반례 실행 (2026-12-30)
+전체 MRR +30%에도 기존 cohort NRR 90%, GRR 80%인 반례를 계정별 bridge로 검산했다. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

@@ -15,3 +15,6 @@ CAC 60000원, 월 기여이익 6000원이면 할인/이탈/수금 지연을 제�
 - https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point — Break-even point (units) / assumptions. 공개 검색 발췌에서 확인한 범위: 고정비를 단위 가격과 단위 변동비의 차이로 나누는 단순 손익분기 계산을 제시한다.
 - 원문 전체·기존 역사 사례·다른 법적 조건의 재검증은 수행하지 않았다. 수치와 사례는 모두 합성이며 실제 회사/고객/조직 연구·계약·독립 A/B/C 증거가 아니다.
 - [공통 경영 실습](../../../docs/refactoring-plan-v2/staging/examples/business-decision-lab.md), [실행 가능한 계산 검증](../../../docs/refactoring-plan-v2/staging/examples/business_decision_contracts.cjs).
+
+## 2차 판단 반례 실행 (2026-12-30)
+매출·청구·입금과 cash bridge를 분리했다. 미확정 자금 제외, 무입금 가정 4개월차 reserve 하회, 6개월차 부족 60m. 실제 회계·세무 검증 아님. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

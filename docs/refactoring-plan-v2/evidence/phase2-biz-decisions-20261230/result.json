@@ -1,0 +1,703 @@
+{
+  "baseline": "c8e02a5461381a6fca1ff9ed8983bc8a564b7038",
+  "originals": [
+    {
+      "name": "business_decision_contracts.cjs",
+      "count": 20,
+      "checks": [
+        {
+          "id": "ceo-runway",
+          "status": "PASS"
+        },
+        {
+          "id": "ceo-buffer-trigger",
+          "status": "PASS"
+        },
+        {
+          "id": "strategy-market-bounds",
+          "status": "PASS"
+        },
+        {
+          "id": "cto-crossover",
+          "status": "PASS"
+        },
+        {
+          "id": "cto-24-month",
+          "status": "PASS"
+        },
+        {
+          "id": "ops-bottleneck",
+          "status": "PASS"
+        },
+        {
+          "id": "ops-backlog",
+          "status": "PASS"
+        },
+        {
+          "id": "ops-improvement-demand-limited",
+          "status": "PASS"
+        },
+        {
+          "id": "hr-rater-exact-agreement",
+          "status": "PASS"
+        },
+        {
+          "id": "okr-distinct-denominators",
+          "status": "PASS"
+        },
+        {
+          "id": "fpa-break-even",
+          "status": "PASS"
+        },
+        {
+          "id": "fpa-nonpositive-contribution",
+          "status": "PASS"
+        },
+        {
+          "id": "fpa-base-cash",
+          "status": "PASS"
+        },
+        {
+          "id": "fpa-downside-cash",
+          "status": "PASS"
+        },
+        {
+          "id": "fpa-simple-payback",
+          "status": "PASS"
+        },
+        {
+          "id": "fundraising-priced-round",
+          "status": "PASS"
+        },
+        {
+          "id": "fundraising-follow-on",
+          "status": "PASS"
+        },
+        {
+          "id": "fundraising-preference-cap",
+          "status": "PASS"
+        },
+        {
+          "id": "bd-comparable-options",
+          "status": "PASS"
+        },
+        {
+          "id": "analytics-revenue-bridge",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "product_decision_contracts.cjs",
+      "count": 13,
+      "checks": [
+        {
+          "id": "P1-save-not-public",
+          "status": "PASS"
+        },
+        {
+          "id": "P2-notification-failure-not-work-failure",
+          "status": "PASS"
+        },
+        {
+          "id": "PM-budget-feasible",
+          "status": "PASS"
+        },
+        {
+          "id": "PM-budget-all-features-infeasible",
+          "status": "PASS"
+        },
+        {
+          "id": "AI-mean-does-not-pass-critical-gate",
+          "status": "PASS"
+        },
+        {
+          "id": "B2B-NRR",
+          "status": "PASS"
+        },
+        {
+          "id": "B2B-GRR",
+          "status": "PASS"
+        },
+        {
+          "id": "growth-one-generation",
+          "status": "PASS"
+        },
+        {
+          "id": "UX-independent-v-assisted",
+          "status": "PASS"
+        },
+        {
+          "id": "service-backlog",
+          "status": "PASS"
+        },
+        {
+          "id": "analytics-mix-paradox",
+          "status": "PASS"
+        },
+        {
+          "id": "pricing-flat",
+          "status": "PASS"
+        },
+        {
+          "id": "pricing-hybrid",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "market_customer_contracts.cjs",
+      "count": 20,
+      "checks": [
+        {
+          "id": "aso-install-v-activation",
+          "status": "PASS"
+        },
+        {
+          "id": "brand-recognition-v-confusion",
+          "status": "PASS"
+        },
+        {
+          "id": "community-answer-rate",
+          "status": "PASS"
+        },
+        {
+          "id": "content-throughput",
+          "status": "PASS"
+        },
+        {
+          "id": "crm-current-consent",
+          "status": "PASS"
+        },
+        {
+          "id": "crm-completion-and-cap",
+          "status": "PASS"
+        },
+        {
+          "id": "crm-holdout-normalized",
+          "status": "PASS"
+        },
+        {
+          "id": "cs-revenue-retention",
+          "status": "PASS"
+        },
+        {
+          "id": "support-reopen-denominator",
+          "status": "PASS"
+        },
+        {
+          "id": "gtm-segment-economics",
+          "status": "PASS"
+        },
+        {
+          "id": "growth-funnel-counterexample",
+          "status": "PASS"
+        },
+        {
+          "id": "analytics-incremental-v-attributed",
+          "status": "PASS"
+        },
+        {
+          "id": "analytics-uncertain-lift",
+          "status": "PASS"
+        },
+        {
+          "id": "performance-marginal-v-average",
+          "status": "PASS"
+        },
+        {
+          "id": "performance-negative-marginal",
+          "status": "PASS"
+        },
+        {
+          "id": "pr-fact-not-unknown-or-unapproved",
+          "status": "PASS"
+        },
+        {
+          "id": "pmm-current-evidence-only",
+          "status": "PASS"
+        },
+        {
+          "id": "sales-forecast-v-commit",
+          "status": "PASS"
+        },
+        {
+          "id": "seo-click-v-outcome",
+          "status": "PASS"
+        },
+        {
+          "id": "social-watch-v-participation",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "execution": "V8 isolate; actual original and new function bodies; Node CLI not run",
+  "newFixture": {
+    "checks": [
+      {
+        "id": "cohort-mature",
+        "actual": [
+          "a",
+          "b",
+          "c",
+          "f",
+          "g"
+        ],
+        "expected": [
+          "a",
+          "b",
+          "c",
+          "f",
+          "g"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "cohort-dedup",
+        "actual": [
+          "a"
+        ],
+        "expected": [
+          "a"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "cohort-immature",
+        "actual": [
+          "d"
+        ],
+        "expected": [
+          "d"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "cohort-late-arrival",
+        "actual": [
+          "a",
+          "c"
+        ],
+        "expected": [
+          "a",
+          "c"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "cohort-conflict",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "cohort-order",
+        "actual": {
+          "eligible": [
+            "a",
+            "b",
+            "c",
+            "f",
+            "g"
+          ],
+          "completed": [
+            "a"
+          ],
+          "notMature": [
+            "d"
+          ]
+        },
+        "expected": {
+          "eligible": [
+            "a",
+            "b",
+            "c",
+            "f",
+            "g"
+          ],
+          "completed": [
+            "a"
+          ],
+          "notMature": [
+            "d"
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "itt-denominator",
+        "actual": [
+          800,
+          200
+        ],
+        "expected": [
+          800,
+          200
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "itt-success",
+        "actual": [
+          96,
+          20
+        ],
+        "expected": [
+          96,
+          20
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "exposed-selection",
+        "actual": 0.4,
+        "expected": 0.4,
+        "status": "PASS"
+      },
+      {
+        "id": "normalized-increment",
+        "actual": 16,
+        "expected": 16,
+        "status": "PASS"
+      },
+      {
+        "id": "raw-count-difference",
+        "actual": 76,
+        "expected": 76,
+        "status": "PASS"
+      },
+      {
+        "id": "duplicate-assignment",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "missing-arm",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "uncertainty",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "incremental-contribution",
+        "actual": -4800,
+        "expected": -4800,
+        "status": "PASS"
+      },
+      {
+        "id": "attributed-contribution",
+        "actual": 91200,
+        "expected": 91200,
+        "status": "PASS"
+      },
+      {
+        "id": "mrr-reconciles",
+        "actual": [
+          100,
+          10,
+          10,
+          10,
+          40,
+          130
+        ],
+        "expected": [
+          100,
+          10,
+          10,
+          10,
+          40,
+          130
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "nrr",
+        "actual": 0.9,
+        "expected": 0.9,
+        "status": "PASS"
+      },
+      {
+        "id": "grr",
+        "actual": 0.8,
+        "expected": 0.8,
+        "status": "PASS"
+      },
+      {
+        "id": "duplicate-account",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "empty-opening",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "cash-first-month",
+        "actual": {
+          "month": 1,
+          "revenue": 25,
+          "receivable": 25,
+          "cash": 90,
+          "belowReserve": false
+        },
+        "expected": {
+          "month": 1,
+          "revenue": 25,
+          "receivable": 25,
+          "cash": 90,
+          "belowReserve": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "unconfirmed-funding-excluded",
+        "actual": 60,
+        "expected": 60,
+        "status": "PASS"
+      },
+      {
+        "id": "receivables",
+        "actual": 45,
+        "expected": 45,
+        "status": "PASS"
+      },
+      {
+        "id": "cash-ending",
+        "actual": 45,
+        "expected": 45,
+        "status": "PASS"
+      },
+      {
+        "id": "reserve-breach",
+        "actual": 4,
+        "expected": 4,
+        "status": "PASS"
+      },
+      {
+        "id": "cash-gap",
+        "actual": -60,
+        "expected": -60,
+        "status": "PASS"
+      },
+      {
+        "id": "unsupported-collection",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "critical-over-average",
+        "actual": "NO_GO",
+        "expected": "NO_GO",
+        "status": "PASS"
+      },
+      {
+        "id": "eligible-not-accepted",
+        "actual": "ELIGIBLE_FOR_REVIEW",
+        "expected": "ELIGIBLE_FOR_REVIEW",
+        "status": "PASS"
+      },
+      {
+        "id": "missing-evidence",
+        "actual": "INSUFFICIENT_EVIDENCE",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "status": "PASS"
+      },
+      {
+        "id": "empty-eval",
+        "actual": "INSUFFICIENT_EVIDENCE",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "status": "PASS"
+      }
+    ],
+    "observations": {
+      "activation": {
+        "early": {
+          "eligible": [
+            "a",
+            "b",
+            "c",
+            "f",
+            "g"
+          ],
+          "completed": [
+            "a"
+          ],
+          "notMature": [
+            "d"
+          ]
+        },
+        "late": {
+          "eligible": [
+            "a",
+            "b",
+            "c",
+            "f",
+            "g"
+          ],
+          "completed": [
+            "a",
+            "c"
+          ],
+          "notMature": [
+            "d"
+          ]
+        },
+        "rates": [
+          0.2,
+          0.4
+        ]
+      },
+      "experiment": {
+        "t": 800,
+        "c": 200,
+        "tSuccess": 96,
+        "cSuccess": 20,
+        "treatedRate": 0.12,
+        "controlRate": 0.1,
+        "exposedRate": 0.4,
+        "incremental": 16,
+        "cost": 24000,
+        "value": 1200,
+        "incrementalContribution": -4800,
+        "attributedContribution": 91200,
+        "approxInterval": [
+          -0.027284365280714103,
+          0.06728436528071408
+        ]
+      },
+      "retention": {
+        "start": 100,
+        "exp": 10,
+        "down": 10,
+        "churn": 10,
+        "fresh": 40,
+        "end": 130,
+        "nrr": 0.9,
+        "grr": 0.8
+      },
+      "cash": {
+        "base": [
+          {
+            "month": 1,
+            "revenue": 25,
+            "receivable": 25,
+            "cash": 90,
+            "belowReserve": false
+          },
+          {
+            "month": 2,
+            "revenue": 25,
+            "receivable": 40,
+            "cash": 70,
+            "belowReserve": false
+          },
+          {
+            "month": 3,
+            "revenue": 25,
+            "receivable": 45,
+            "cash": 60,
+            "belowReserve": false
+          },
+          {
+            "month": 4,
+            "revenue": 25,
+            "receivable": 45,
+            "cash": 55,
+            "belowReserve": false
+          },
+          {
+            "month": 5,
+            "revenue": 25,
+            "receivable": 45,
+            "cash": 50,
+            "belowReserve": false
+          },
+          {
+            "month": 6,
+            "revenue": 25,
+            "receivable": 45,
+            "cash": 45,
+            "belowReserve": false
+          }
+        ],
+        "delay": [
+          {
+            "month": 1,
+            "revenue": 25,
+            "receivable": 25,
+            "cash": 90,
+            "belowReserve": false
+          },
+          {
+            "month": 2,
+            "revenue": 25,
+            "receivable": 50,
+            "cash": 60,
+            "belowReserve": false
+          },
+          {
+            "month": 3,
+            "revenue": 25,
+            "receivable": 75,
+            "cash": 30,
+            "belowReserve": false
+          },
+          {
+            "month": 4,
+            "revenue": 25,
+            "receivable": 100,
+            "cash": 0,
+            "belowReserve": true
+          },
+          {
+            "month": 5,
+            "revenue": 25,
+            "receivable": 125,
+            "cash": -30,
+            "belowReserve": true
+          },
+          {
+            "month": 6,
+            "revenue": 25,
+            "receivable": 150,
+            "cash": -60,
+            "belowReserve": true
+          }
+        ],
+        "units": "million KRW"
+      },
+      "quality": {
+        "A": {
+          "correct": 90,
+          "critical": 2,
+          "gate": "NO_GO"
+        },
+        "B": {
+          "correct": 85,
+          "critical": 0,
+          "gate": "ELIGIBLE_FOR_REVIEW"
+        }
+      }
+    },
+    "limitations": [
+      "Invented data; no real company, campaign, randomized experiment or model runs.",
+      "ITT arithmetic does not prove causality. Approximate interval assumes independent units.",
+      "Simplified MRR and cash definitions; no tax, accounting certification, FX, reactivation or debt.",
+      "No independent A/B/C or acceptance."
+    ]
+  },
+  "independentABC": "NOT_RUN",
+  "actualBusinessValidation": "NOT_RUN",
+  "acceptance": "NOT_DECIDED"
+}

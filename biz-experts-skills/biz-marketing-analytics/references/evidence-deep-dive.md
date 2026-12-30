@@ -15,3 +15,6 @@
 - https://support.google.com/google-ads/answer/14102450?hl=en — Understand your Conversion Lift measurement data. 공개 검색 발췌의 확인 범위: 증분 전환과 일반 어트리뷰션 전환을 구분하고 증분 CPA 계산을 설명한다.
 - 출처 전체 및 과거 사례는 재검증하지 않았다. 위 수치·상황·스토리보드는 가상의 설계 예제이며 실제 캠페인/고객/실물/독립 A/B/C 증거가 아니다.
 - [공통 시장·고객 실습](../../../docs/refactoring-plan-v2/staging/examples/market-customer-lab.md), [실행 가능한 계산 검증](../../../docs/refactoring-plan-v2/staging/examples/market_customer_contracts.cjs).
+
+## 2차 판단 반례 실행 (2026-12-30)
+96/800과 20/200을 비교해 정규화 증분 16건을 산출했다. 원시 건수 차이 76과 다르며 가상 추정 구간은 0을 포함한다. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

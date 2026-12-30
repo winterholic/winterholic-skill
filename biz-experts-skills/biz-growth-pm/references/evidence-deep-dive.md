@@ -15,3 +15,6 @@
 - https://www.reforge.com/blog/growth-loops — Growth Loops are the New Funnels / reinvested output. 확인된 공개 검색 발췌 범위: 성장 루프는 산출물이 다시 입력으로 재투입되는 구조로 설명된다. 전체 원문이나 다른 주장을 확인한 것으로 보지 않는다.
 - 위 판단·계산·대조는 합성 사례/설계 제안. 실제 고객 연구, 배포, 성과, 독립 A/B/C는 미실행.
 - [공통 비교 사례](../../../docs/refactoring-plan-v2/staging/examples/product-decision-lab.md) 및 [정량 합성 검증](../../../docs/refactoring-plan-v2/staging/examples/product_decision_contracts.cjs)을 필요 시 사용한다.
+
+## 2차 판단 반례 실행 (2026-12-30)
+할당 분모 800/200을 유지한 분석과 노출자만 40%인 분석을 구분했다. 실제 무작위화·관측 기간과 비노출 이유는 별도 검증. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

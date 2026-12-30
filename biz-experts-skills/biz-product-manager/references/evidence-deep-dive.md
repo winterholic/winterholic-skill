@@ -15,3 +15,6 @@
 - https://www.svpg.com/four-big-risks/ — The Four Big Risks. 확인된 공개 검색 발췌 범위: 제품 발견에서 고객 가치, 사용성, 실현성, 사업성 위험을 구분한다. 전체 원문이나 다른 주장을 확인한 것으로 보지 않는다.
 - 위 판단·계산·대조는 합성 사례/설계 제안. 실제 고객 연구, 배포, 성과, 독립 A/B/C는 미실행.
 - [공통 비교 사례](../../../docs/refactoring-plan-v2/staging/examples/product-decision-lab.md) 및 [정량 합성 검증](../../../docs/refactoring-plan-v2/staging/examples/product_decision_contracts.cjs)을 필요 시 사용한다.
+
+## 2차 판단 반례 실행 (2026-12-30)
+중복과 지연을 포함한 완료 지표 및 위험 게이트를 실행했다. 클릭을 실제 저장으로 간주하거나 평균으로 치명적 결함을 상쇄하지 않는다. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.

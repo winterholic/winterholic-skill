@@ -15,3 +15,6 @@
 - https://www.microsoft.com/en-us/research/articles/guidelines-for-human-ai-interaction-eighteen-best-practices-for-human-centered-ai-design/ — When the system is wrong or uncertain / Guidelines 9 and 10. 확인된 공개 검색 발췌 범위: AI가 틀릴 때 수정이 쉽고 불확실할 때 사용자가 직접 과업을 진행할 수 있게 하는 설계 지침. 전체 원문이나 다른 주장을 확인한 것으로 보지 않는다.
 - 위 판단·계산·대조는 합성 사례/설계 제안. 실제 고객 연구, 배포, 성과, 독립 A/B/C는 미실행.
 - [공통 비교 사례](../../../docs/refactoring-plan-v2/staging/examples/product-decision-lab.md) 및 [정량 합성 검증](../../../docs/refactoring-plan-v2/staging/examples/product_decision_contracts.cjs)을 필요 시 사용한다.
+
+## 2차 판단 반례 실행 (2026-12-30)
+가상 평가 90% 정답에 치명 오류 2건이면 NO_GO, 85%에 관측 치명 오류 0건이면 검토 자격만 부여. 빈 평가/미실행은 합격 아님. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase2-biz-decisions-20261230/audit.md). 실제 사업 및 독립 A/B/C 검증 대기.
