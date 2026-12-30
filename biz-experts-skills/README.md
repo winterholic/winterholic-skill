@@ -181,3 +181,7 @@ DoD 전문: `biz-experts-plan.md` §6. 제작 템플릿: `_template/SKILL-templa
 - `biz-video-director/SKILL.md` — 영상 연출·스토리보드·촬영·편집·시간축 비평. `IMPLEMENTED_UNVALIDATED`: NEW-B03 수락 전 자동/일반 라우팅 미등록.
 - `biz-sound-designer/SKILL.md` — 사운드 디자인·환경음·효과음·믹스·인터랙티브 오디오. `IMPLEMENTED_UNVALIDATED`: NEW-B04 수락 전 자동/일반 라우팅 미등록.
 - `biz-instructional-designer/SKILL.md` — 교육과정·실습·평가·튜터·학습자 피드백 설계. `IMPLEMENTED_UNVALIDATED`: NEW-B05 수락 전 자동/일반 라우팅 미등록.
+
+## v2 초도 전문 지식 개정 상태
+
+기존 활성 전문가 51종 및 라우터 1종의 판단 reference 연결을 완료했다. A/B/C·holdout·설치·기존 전체 reference/script 감사 및 사용자 검증은 완료하지 않았다. 검증 대기 후보 5개를 grep 결과/경로 존재만으로 활성 호출하지 않는다.

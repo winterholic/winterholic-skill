@@ -70,3 +70,5 @@
 - [33-product-research-analysis-wave5.md](33-product-research-analysis-wave5.md): 기존 BIZ 제품·리서치·분석 10개 전문 판단 지식 개정 및 합성 계약 검증.
 
 - [34-marketing-gtm-wave6.md](34-marketing-gtm-wave6.md): 기존 마케팅 12종+GTM 전문 지식 개정, 합성 계약 검증.
+
+- [35-biz-completion-wave7.md](35-biz-completion-wave7.md): 잔여 BIZ 16종+라우터 전문 개정 및 합성 계약 검사. BIZ 52/52 초도 개정, 품질 수락 미완료.
