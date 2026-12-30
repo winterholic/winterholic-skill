@@ -1,0 +1,2 @@
+# P-C motion and sound study
+Run `python render.py ./out` with Pillow, NumPy, ffmpeg/ffprobe (libx264 and AAC), and DejaVu Sans/Serif installed at the paths in the script (adapt paths locally). No fonts or assets distributed. Outputs two animated MP4 files, two sets of three mono WAV files, ten midpoint PNGs and a result JSON. [Audit](../../../evidence/phase3-pilot-c-motion-20261230/audit.md). No real product or media assets; no listening or independent quality certification.

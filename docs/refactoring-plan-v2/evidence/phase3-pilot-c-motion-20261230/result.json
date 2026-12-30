@@ -1,0 +1,182 @@
+{
+  "baseline": "b16a8b11c043753bf530b8067ab5f0420218b09d",
+  "sourceBlob": "371fad6efa5fa85170d031f319fb67592695bc15",
+  "initialSourceBlob": "0d7b36e1616135b4097a63e09544d54fbd2572de",
+  "versions": {
+    "ffmpeg": "7.1.5",
+    "pillow": "12.3.0",
+    "numpy": "2.3.5"
+  },
+  "iterations": 2,
+  "short": {
+    "width": 360,
+    "height": 640,
+    "duration": 20,
+    "frames": 480,
+    "audio_rate": 48000,
+    "sample_peak": 0.13836833996041734,
+    "minimum_bed_gain": 0.35,
+    "cues": [
+      {
+        "shot": "hook",
+        "time": 0.35,
+        "sample": 16800
+      },
+      {
+        "shot": "write",
+        "time": 4.35,
+        "sample": 208800
+      },
+      {
+        "shot": "reveal",
+        "time": 9.35,
+        "sample": 448800
+      },
+      {
+        "shot": "close",
+        "time": 15.35,
+        "sample": 736800
+      }
+    ],
+    "motion": [
+      {
+        "shot": "hook",
+        "mean_abs_rgb_change": 8.859
+      },
+      {
+        "shot": "write",
+        "mean_abs_rgb_change": 6.069
+      },
+      {
+        "shot": "reveal",
+        "mean_abs_rgb_change": 9.26
+      },
+      {
+        "shot": "close",
+        "mean_abs_rgb_change": 4.375
+      }
+    ],
+    "midpoints": [
+      {
+        "shot": "hook",
+        "time": 2
+      },
+      {
+        "shot": "write",
+        "time": 6.5
+      },
+      {
+        "shot": "reveal",
+        "time": 12
+      },
+      {
+        "shot": "close",
+        "time": 17.5
+      }
+    ],
+    "sha256": "1e2ed1fc63786b21e7066c4abc927ffab3613468be02bd2fa4c3085b1f7de88d",
+    "wav_sha256": "e0ceb9f845120d529165bff85e7d436d22f09c09f0612f923e93ff4cc7a197a9"
+  },
+  "long": {
+    "width": 640,
+    "height": 360,
+    "duration": 50,
+    "frames": 1200,
+    "audio_rate": 48000,
+    "sample_peak": 0.1403953520964265,
+    "minimum_bed_gain": 0.35,
+    "cues": [
+      {
+        "shot": "hook",
+        "time": 0.35,
+        "sample": 16800
+      },
+      {
+        "shot": "write",
+        "time": 7.35,
+        "sample": 352800
+      },
+      {
+        "shot": "style",
+        "time": 17.35,
+        "sample": 832800
+      },
+      {
+        "shot": "reveal",
+        "time": 26.35,
+        "sample": 1264800
+      },
+      {
+        "shot": "privacy",
+        "time": 36.35,
+        "sample": 1744800
+      },
+      {
+        "shot": "close",
+        "time": 44.35,
+        "sample": 2128800
+      }
+    ],
+    "motion": [
+      {
+        "shot": "hook",
+        "mean_abs_rgb_change": 8.772
+      },
+      {
+        "shot": "write",
+        "mean_abs_rgb_change": 5.92
+      },
+      {
+        "shot": "style",
+        "mean_abs_rgb_change": 14.651
+      },
+      {
+        "shot": "reveal",
+        "mean_abs_rgb_change": 9.156
+      },
+      {
+        "shot": "privacy",
+        "mean_abs_rgb_change": 4.335
+      },
+      {
+        "shot": "close",
+        "mean_abs_rgb_change": 4.296
+      }
+    ],
+    "midpoints": [
+      {
+        "shot": "hook",
+        "time": 3.5
+      },
+      {
+        "shot": "write",
+        "time": 12
+      },
+      {
+        "shot": "style",
+        "time": 21.5
+      },
+      {
+        "shot": "reveal",
+        "time": 31
+      },
+      {
+        "shot": "privacy",
+        "time": 40
+      },
+      {
+        "shot": "close",
+        "time": 47
+      }
+    ],
+    "sha256": "26175c28e4e424e7539527d2dbd34312590267e93515b9358806cd2b80bc2604",
+    "wav_sha256": "7a63bae192fde494c989f5d35d0a9313dc974aff9c617bc824e0b51b230fde2f"
+  },
+  "limits": [
+    "Motion checked in generated source frames, not decoded MP4 frame equality or complete playback.",
+    "Audio cue times are constructed sample positions, not independently measured encoded A/V sync or listening quality.",
+    "No voice, real music, LUFS/true peak, translation, user comprehension or independent A/B/C.",
+    "Fictional illustrated prototype and feature copy, not real app demonstration."
+  ],
+  "acceptance": "NOT_DECIDED"
+}

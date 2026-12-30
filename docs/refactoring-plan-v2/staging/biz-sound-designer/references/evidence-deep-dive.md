@@ -18,3 +18,6 @@ creative-timeline.json의 cue 구간과 dialogue-like 합성 신호의 중첩 �
 
 ## 2차 실물/실행 검증 (2026-12-30)
 기존 6초 합성 WAV 2종의 실제 생성/재읽기, RMS 및 sample peak 확인 완료. 신호 수준 결과이며 speech intelligibility·LUFS·true peak·음향 의도·루프 피로는 아직 검증하지 않았다. [실행 증거와 제한](../../../evidence/phase2-creative-artifacts-20261230/audit.md). 기존 원전 기록은 독립 재확인 정책에 따르며 A/B/C와 최종 승인 대기.
+
+## P-C 영상·음향 실물 파일럿 (2026-12-30)
+48kHz 합성 bed/cue/mix 6개를 생성하고 각 컷 시작 350ms 뒤의 음향 cue 및 최소 gain .35를 구성했다. pre-encode peak를 기록했지만 실제 청취·대사 명료성·LUFS·true peak·인코딩 후 동기 미검증. 사운드 stem의 합산에는 ducking envelope가 필요하다. 의미 있는 사건 기반 cue, 무음 시청과 청각적 표현을 별도로 판단한다. [실제 실행과 한계](../../../evidence/phase3-pilot-c-motion-20261230/audit.md). 독립 A/B/C 및 최종 수락 미실행.
