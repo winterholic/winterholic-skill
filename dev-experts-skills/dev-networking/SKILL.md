@@ -22,6 +22,10 @@ description: "네트워크 작업 시 사용. HTTP/1.1·2·3 동작, TLS·인증
 | 방화벽·포트·연결 문제 | 서버 OS·방화벽 명령 실행 (→ dev-linux-ops) |
 | 인증서·핸드셰이크 | 앱 보안·HSTS 헤더 (→ dev-web-security) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/transport-and-observation-v2.md` — 계층·TCP stream·deadline·실제 경로 진단. 실제 설치 버전·운영 권한·프로젝트 불변식 및 관측 증거를 우선하고, 적용 조건과 검증 범위를 확인한다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. 추측 진단 (계층 안 나누고 재부팅)
