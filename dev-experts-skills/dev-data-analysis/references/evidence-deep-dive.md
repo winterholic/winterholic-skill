@@ -10,3 +10,6 @@ pandas 2.2.3: merge 합계 300, one_to_one 검증 예외, NULL key 1건 매칭. 
 
 ## 2차 실행 검증 (2026-12-30)
 pandas 실물 데이터프레임에서 조인 fanout 300(원래 합 200), one_to_one 검증의 실패, 결측과 0의 구별을 확인했다. 실제 업무의 grain·누락 정책·조인 의도·분모를 먼저 고정하고 기대 결과 및 반례를 검증한다. [실제 실행 근거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-science-infra-20261230/audit.md). 스킬 효과 및 독립 A/B/C 검증은 미실시.
+
+## P-D 학습 실물 파일럿 (2026-12-30)
+그룹별 합계·숫자 관측 수·평균을 실제 스프레드시트 수식과 Python 산술로 대조했다. 그룹 데이터 전체가 결측이면 합계 0과 평균 미관측을 구분한다. 알려진 0은 분모에 포함하고 누락은 제외한다. 합성 데이터 및 입력 변화 검증이며 실제 결측 메커니즘 또는 분석 성과 입증은 아니다. [실행 근거 및 한계](../../../docs/refactoring-plan-v2/evidence/phase3-pilot-d-learning-20261230/audit.md). 독립 A/B/C 및 최종 수락 미실행.

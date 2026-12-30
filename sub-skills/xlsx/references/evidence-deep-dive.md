@@ -12,3 +12,6 @@ row grain, 고유키, 단위, 기간, 누락/0/문자열, 입력·계산·출력
 ## 근거 및 검증 범위
 https://learn.microsoft.com/office/open-xml/spreadsheet/working-with-formulas — EXCERPT: 수식 텍스트와 캐시 값, 읽는 애플리케이션의 계산 책임. 이번 회차 공개 검색 발췌만 확인. 전문 검토 아님.
 [실습 안내](../../../docs/refactoring-plan-v2/staging/examples/sub-skill-studio-lab/README.md), [합성 계약](../../../docs/refactoring-plan-v2/staging/examples/sub-skill-studio-lab/contracts.cjs). 실물 렌더·대상 앱/버전 실행 및 독립 A/B/C는 미검증.
+
+## P-D 학습 실물 파일럿 (2026-12-30)
+artifact_tool의 실제 81개 수식이 포함된 해설 XLSX와 수식 없는 학습용 XLSX를 생성하고 XML 검사, 56개 계산 결과의 Python 검산을 수행했다. 빈 셀을 조건부 덧셈에 직접 사용한 대안에서 이 엔진의 #VALUE!를 확인해 수정했다. 관측 분모는 별도로 유지한다. 캐시 요소 존재와 실제 Excel 호환성은 별개이며 원본 SKILL과 발동 경계 유지. [실행 근거 및 한계](../../../docs/refactoring-plan-v2/evidence/phase3-pilot-d-learning-20261230/audit.md). 독립 A/B/C 및 최종 수락 미실행.

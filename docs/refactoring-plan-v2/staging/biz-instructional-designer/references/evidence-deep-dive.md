@@ -15,3 +15,6 @@
 - https://educationendowmentfoundation.org.uk/news/eef-blog-working-with-worked-examples-simple-techniques-to-enhance-their-effectiveness — Fading, Alternating, Mistakes (lines 21–46). SECTION_READ: worked example을 점진적으로 줄이고 독립 실습과 교대하며 사전 숙련도를 고려한다.
 - 원문 전체 정독/실제 창작 효과 재현은 아님. Blender 원문 열람 실패 후 버전별 검색 발췌를 사용; 3D에 한해 명시된 검색 발췌 범위만 확인.
 - [실습 안내](../../examples/creative-learning-lab/README.md), [실행 가능한 HTML 비교물](../../examples/creative-learning-lab/comparison.html), [합성 계약](../../examples/creative-learning-lab/contracts.cjs), [Blender 비교 렌더 시작점](../../examples/creative-learning-lab/render_study.py). 실제 브라우저 시각 검토/3D 렌더/실제 사용자 및 독립 A/B/C는 미수행.
+
+## P-D 학습 실물 파일럿 (2026-12-30)
+별도 학습·해설 XLSX와 초보 1–4번/숙련 5–7번/새 데이터 전이 과제를 제작했다. 수식 두 방식의 8개 조건 56개 결과를 실제 계산했다. 고정 정답은 기존 7/7에서 입력 변경 후 1/7, 오개념은 2/7. 결과 목표와 수식 숙달 목표의 채점을 분리하며 오류 원인에 대응하는 재시도 지침을 남겼다. 실제 학습자·지연 전이·독립 평가 미실행. [실행 근거 및 한계](../../../evidence/phase3-pilot-d-learning-20261230/audit.md). 독립 A/B/C 및 최종 수락 미실행.

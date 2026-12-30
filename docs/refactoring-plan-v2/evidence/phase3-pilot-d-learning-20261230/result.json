@@ -1,0 +1,537 @@
+{
+  "baseline": "ea19da62f91b6e6d83bb8f75361f1dae8e1c8a10",
+  "sourceBlob": "c270cb518adf88e068d707dd3a1c2449a6088a07",
+  "scenarios": [
+    {
+      "name": "Primary",
+      "grade": [
+        {
+          "task": "Total known amount",
+          "actual": 230,
+          "expected": 230,
+          "pass": true
+        },
+        {
+          "task": "Known observations",
+          "actual": 4,
+          "expected": 4,
+          "pass": true
+        },
+        {
+          "task": "Missing observations",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "task": "Explicit zeros",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "task": "Selected group total",
+          "actual": 150,
+          "expected": 150,
+          "pass": true
+        },
+        {
+          "task": "Selected group known count",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "task": "Selected group mean",
+          "actual": 75,
+          "expected": 75,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Alternative",
+      "grade": [
+        {
+          "task": "Total known amount",
+          "actual": 230,
+          "expected": 230,
+          "pass": true
+        },
+        {
+          "task": "Known observations",
+          "actual": 4,
+          "expected": 4,
+          "pass": true
+        },
+        {
+          "task": "Missing observations",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "task": "Explicit zeros",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "task": "Selected group total",
+          "actual": 150,
+          "expected": 150,
+          "pass": true
+        },
+        {
+          "task": "Selected group known count",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "task": "Selected group mean",
+          "actual": 75,
+          "expected": 75,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "NoData",
+      "grade": [
+        {
+          "task": "Total known amount",
+          "actual": 230,
+          "expected": 230,
+          "pass": true
+        },
+        {
+          "task": "Known observations",
+          "actual": 4,
+          "expected": 4,
+          "pass": true
+        },
+        {
+          "task": "Missing observations",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "task": "Explicit zeros",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "task": "Selected group total",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "task": "Selected group known count",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "task": "Selected group mean",
+          "actual": "No observations",
+          "expected": "No observations",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Transfer",
+      "grade": [
+        {
+          "task": "Total known amount",
+          "actual": 150,
+          "expected": 150,
+          "pass": true
+        },
+        {
+          "task": "Known observations",
+          "actual": 4,
+          "expected": 4,
+          "pass": true
+        },
+        {
+          "task": "Missing observations",
+          "actual": 3,
+          "expected": 3,
+          "pass": true
+        },
+        {
+          "task": "Explicit zeros",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "task": "Selected group total",
+          "actual": 100,
+          "expected": 100,
+          "pass": true
+        },
+        {
+          "task": "Selected group known count",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "task": "Selected group mean",
+          "actual": 50,
+          "expected": 50,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "TransferZero",
+      "grade": [
+        {
+          "task": "Total known amount",
+          "actual": 150,
+          "expected": 150,
+          "pass": true
+        },
+        {
+          "task": "Known observations",
+          "actual": 4,
+          "expected": 4,
+          "pass": true
+        },
+        {
+          "task": "Missing observations",
+          "actual": 3,
+          "expected": 3,
+          "pass": true
+        },
+        {
+          "task": "Explicit zeros",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "task": "Selected group total",
+          "actual": 50,
+          "expected": 50,
+          "pass": true
+        },
+        {
+          "task": "Selected group known count",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "task": "Selected group mean",
+          "actual": 25,
+          "expected": 25,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "TransferNone",
+      "grade": [
+        {
+          "task": "Total known amount",
+          "actual": 150,
+          "expected": 150,
+          "pass": true
+        },
+        {
+          "task": "Known observations",
+          "actual": 4,
+          "expected": 4,
+          "pass": true
+        },
+        {
+          "task": "Missing observations",
+          "actual": 3,
+          "expected": 3,
+          "pass": true
+        },
+        {
+          "task": "Explicit zeros",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "task": "Selected group total",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "task": "Selected group known count",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "task": "Selected group mean",
+          "actual": "No observations",
+          "expected": "No observations",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "PrimaryChanged",
+      "grade": [
+        {
+          "task": "Total known amount",
+          "actual": 480,
+          "expected": 480,
+          "pass": true
+        },
+        {
+          "task": "Known observations",
+          "actual": 5,
+          "expected": 5,
+          "pass": true
+        },
+        {
+          "task": "Missing observations",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "task": "Explicit zeros",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "task": "Selected group total",
+          "actual": 400,
+          "expected": 400,
+          "pass": true
+        },
+        {
+          "task": "Selected group known count",
+          "actual": 3,
+          "expected": 3,
+          "pass": true
+        },
+        {
+          "task": "Selected group mean",
+          "actual": 133.33333333333334,
+          "expected": 133.33333333333334,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "AlternativeChanged",
+      "grade": [
+        {
+          "task": "Total known amount",
+          "actual": 480,
+          "expected": 480,
+          "pass": true
+        },
+        {
+          "task": "Known observations",
+          "actual": 5,
+          "expected": 5,
+          "pass": true
+        },
+        {
+          "task": "Missing observations",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "task": "Explicit zeros",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "task": "Selected group total",
+          "actual": 400,
+          "expected": 400,
+          "pass": true
+        },
+        {
+          "task": "Selected group known count",
+          "actual": 3,
+          "expected": 3,
+          "pass": true
+        },
+        {
+          "task": "Selected group mean",
+          "actual": 133.33333333333334,
+          "expected": 133.33333333333334,
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "misconceptions": {
+    "wrong_denominator": [
+      {
+        "task": "Total known amount",
+        "actual": 230,
+        "expected": 230,
+        "pass": true
+      },
+      {
+        "task": "Known observations",
+        "actual": 6,
+        "expected": 4,
+        "pass": false
+      },
+      {
+        "task": "Missing observations",
+        "actual": 0,
+        "expected": 2,
+        "pass": false
+      },
+      {
+        "task": "Explicit zeros",
+        "actual": 2,
+        "expected": 1,
+        "pass": false
+      },
+      {
+        "task": "Selected group total",
+        "actual": 150,
+        "expected": 150,
+        "pass": true
+      },
+      {
+        "task": "Selected group known count",
+        "actual": 3,
+        "expected": 2,
+        "pass": false
+      },
+      {
+        "task": "Selected group mean",
+        "actual": 50,
+        "expected": 75,
+        "pass": false
+      }
+    ],
+    "hardcoded_original": [
+      {
+        "task": "Total known amount",
+        "actual": 230,
+        "expected": 230,
+        "pass": true
+      },
+      {
+        "task": "Known observations",
+        "actual": 4,
+        "expected": 4,
+        "pass": true
+      },
+      {
+        "task": "Missing observations",
+        "actual": 2,
+        "expected": 2,
+        "pass": true
+      },
+      {
+        "task": "Explicit zeros",
+        "actual": 1,
+        "expected": 1,
+        "pass": true
+      },
+      {
+        "task": "Selected group total",
+        "actual": 150,
+        "expected": 150,
+        "pass": true
+      },
+      {
+        "task": "Selected group known count",
+        "actual": 2,
+        "expected": 2,
+        "pass": true
+      },
+      {
+        "task": "Selected group mean",
+        "actual": 75,
+        "expected": 75,
+        "pass": true
+      }
+    ],
+    "hardcoded_changed": [
+      {
+        "task": "Total known amount",
+        "actual": 230,
+        "expected": 480,
+        "pass": false
+      },
+      {
+        "task": "Known observations",
+        "actual": 4,
+        "expected": 5,
+        "pass": false
+      },
+      {
+        "task": "Missing observations",
+        "actual": 2,
+        "expected": 1,
+        "pass": false
+      },
+      {
+        "task": "Explicit zeros",
+        "actual": 1,
+        "expected": 1,
+        "pass": true
+      },
+      {
+        "task": "Selected group total",
+        "actual": 150,
+        "expected": 400,
+        "pass": false
+      },
+      {
+        "task": "Selected group known count",
+        "actual": 2,
+        "expected": 3,
+        "pass": false
+      },
+      {
+        "task": "Selected group mean",
+        "actual": 75,
+        "expected": 133.33333333333334,
+        "pass": false
+      }
+    ]
+  },
+  "files": {
+    "practice.xlsx": "37f17c3b4a4b96193639be8b282a0e57abe480cabddfd1b9db06e6cdbcfa43a7",
+    "solutions.xlsx": "8f36e12ad832464aa0986ce820e27cd30eb1484ef8351fce8348af66b495e45a",
+    "preview.png": "7ba6b5d0096e82f007852d3daf6eb6575c9b1b124dc17924d43cce47614eab16"
+  },
+  "xlsxInspection": {
+    "practice": {
+      "sheets": 3,
+      "formulas": 0,
+      "errors": 0
+    },
+    "solutions": {
+      "sheets": 6,
+      "formulas": 81,
+      "cachedValueElements": 81,
+      "errors": 0
+    },
+    "zipIntegrity": "PASS"
+  },
+  "renderReview": "Primary sheet preview inspected by same author; count fields are displayed with unnecessary decimal places",
+  "scope": "Actual artifact_tool calculation vs separately implemented Python arithmetic oracle; source-hash matched; no real learners or Excel, no external learner workbook grading, independent ABC NOT_RUN"
+}

@@ -8,3 +8,6 @@
 ## 근거 범위
 https://ies.ed.gov/ncee/wwc/PracticeGuide/1 — EXCERPT: 지연된 학습 판단 및 깊은 질문 권고. 명시된 발췌/본문 구간만 확인. 전체 검토 아님.
 합성 사례는 실제 사용자·현장·독립 평가 증거가 아니다. [실습 계약](../../../docs/refactoring-plan-v2/staging/examples/life_practical_a.cjs).
+
+## P-D 학습 실물 파일럿 (2026-12-30)
+실제 스프레드시트 학습 파일과 해설 파일을 분리하고 기본 관측/조건 합계/새 그룹 적용을 구성했다. 원래 정답을 그대로 쓰는 예는 변경 입력에서 1/7만 맞았다. 친숙함이나 단회 결과를 전이 능력으로 해석하지 않는다. 새로운 실습과 지연 수행을 별개로 측정해야 하며 실제 학습 효과는 미검증. [실행 근거 및 한계](../../../docs/refactoring-plan-v2/evidence/phase3-pilot-d-learning-20261230/audit.md). 독립 A/B/C 및 최종 수락 미실행.
