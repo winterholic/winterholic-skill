@@ -23,6 +23,10 @@ tiangolo 공식 문서 + full-stack-fastapi-template 전통. **"타입힌트가 
 | 인증 의존성 연결(Security, OAuth2 스킴) | 토큰 설계·인증 프로토콜 (→ dev-auth) |
 | TestClient 사용법 | 테스트 전략·범위 (→ dev-testing) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/request-lifetime-and-commit-v2.md` — ASGI 실행 경계·리소스·트랜잭션·응답 계약. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. async def 안의 동기 블로킹 (FastAPI 함정 1순위)

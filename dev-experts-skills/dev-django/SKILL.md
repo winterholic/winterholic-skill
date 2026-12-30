@@ -22,6 +22,10 @@ description: "Django 작업 시 사용. 모델·ORM 쿼리 최적화(select_rela
 | admin·폼·DRF 직렬화 경계 | API 계약 규약 (→ dev-rest-api-design) |
 | "Django vs FastAPI" 선택 | 라우터 비교 프레임 — 기본값: admin·풀스택이면 Django, API 전용이면 FastAPI |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/orm-transaction-evolution-v2.md` — QuerySet 비용·atomic·on_commit·migration. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. N+1 (루프 안 관계 접근) — Django 버전

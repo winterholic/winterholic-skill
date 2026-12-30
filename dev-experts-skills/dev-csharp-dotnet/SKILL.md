@@ -24,6 +24,10 @@ description: "C#·.NET 코드 작성·리뷰 시 사용. async 데드락(.Result
 | ASP.NET Core 코드 계층 | API 설계 일반 (→ dev-rest-api-design) |
 | EF Core 함정(N+1·추적) 기초 | 배포·호스팅 (→ dev-cicd/dev-docker) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/async-scope-contract-v2.md` — Task·DI 수명·LINQ·메모리와 실행 계약. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. .Result / .Wait() — sync-over-async
@@ -128,7 +132,7 @@ async 경계·런타임 환경이 불명이면 데드락 가능 여부 자체가
 
 ## 실전 케이스 — "재현 안 되는 간헐 행(hang)" — sync-over-async 데드락 장르 (Cleary 문서화)
 
-ASP.NET(클래식)·UI 앱에서 10년 넘게 반복된 표준 장애: 평소엔 멀쩡하다 부하·타이밍에 따라 요청이 영원히 응답 없음 — 덤프를 떠보면 스레드들이 Task 완료를 기다리고, 그 Task는 점유된 컨텍스트 복귀를 기다리는 상호 대기. Stephen Cleary의 "Don't Block on Async Code"가 이 장르의 공식 해부서로, 마이크로소프트 문서·분석기 규칙(CA 시리즈)까지 이어졌다. 교훈: ① 데드락 조건(컨텍스트 점유 + 복귀 대기)을 이해하면 "가끔"이 아니라 "구조"임이 보인다 ② 현대 ASP.NET Core는 컨텍스트가 없어 데드락은 안 나지만 스레드풀 고갈이라는 다른 청구서가 온다 — "Core니까 .Result 괜찮다"는 절반만 맞는 위험한 지식 ③ 해법은 완화(ConfigureAwait)가 아니라 구조(끝까지 async)다. 상세: `references/evidence.md`
+ASP.NET(클래식)·UI 앱에서 10년 넘게 반복된 표준 장애: 평소엔 멀쩡하다 부하·타이밍에 따라 요청이 영원히 응답 없음 — 덤프를 떠보면 스레드들이 Task 완료를 기다리고, 그 Task는 점유된 컨텍스트 복귀를 기다리는 상호 대기. Stephen Cleary의 "Don't Block on Async Code"가 이 장르의 공식 해부서로, 마이크로소프트 문서·분석기 규칙(CA 시리즈)까지 이어졌다. 교훈: ① 데드락 조건(컨텍스트 점유 + 복귀 대기)을 이해하면 "가끔"이 아니라 "구조"임이 보인다 ② 현대 ASP.NET Core는 일반적으로 해당 synchronization context 교착 조건이 없지만 다른 교착은 가능하며 스레드풀 고갈이라는 다른 청구서가 온다 — "Core니까 .Result 괜찮다"는 절반만 맞는 위험한 지식 ③ 해법은 완화(ConfigureAwait)가 아니라 구조(끝까지 async)다. 상세: `references/evidence.md`
 
 ## 레퍼런스
 

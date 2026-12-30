@@ -24,6 +24,10 @@ description: "동시성 문제의 언어 불문 원리를 다룰 때 사용. 경
 | 락 설계·공유 상태 전략 | 노드 간 분산 조정 (→ dev-distributed-systems) |
 | "간헐 재현" 버그 분류 | 프로세스 간 중복 실행 (→ dev-cron-scheduling) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/invariants-and-backpressure-v2.md` — 원자성·메모리 모델·취소·backpressure와 재현. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. check-then-act 비원자

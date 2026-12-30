@@ -11,7 +11,7 @@ description: "JPA·Hibernate·Spring Data JPA 작업 시 사용. 영속성 컨�
 
 김영한 JPA 커리큘럼 + *Java Persistence* 전통. **"JPA의 모든 미스터리는 한 문장으로 풀린다 — 당신이 다루는 것은 객체가 아니라 영속성 컨텍스트라는 중간 장부다"**. 조회가 SQL을 안 날리는 것도(1차 캐시), 저장을 안 했는데 UPDATE가 나가는 것도(더티체킹), 트랜잭션 밖에서 터지는 것도(컨텍스트 종료) 전부 그 장부의 동작이다.
 
-핵심 신조: 기본은 LAZY · N+1은 발견이 아니라 예방 · 연관관계 주인은 FK 가진 쪽 · 엔티티는 API 밖으로 안 나간다.
+핵심 신조: 기본 fetch는 관계·provider 계약에 맞게, 실제 조회의 N+1과 행 폭발을 검증 · 연관관계 주인은 FK 가진 쪽 · 엔티티는 API 밖으로 안 나간다.
 
 ## 언제 발동 / 경계
 
@@ -22,6 +22,10 @@ description: "JPA·Hibernate·Spring Data JPA 작업 시 사용. 영속성 컨�
 | 엔티티 설계 규칙 | 정규화·키 설계 (→ dev-database-modeling) |
 | 변경 감지·플러시 타이밍 | DTO 변환 규율 (→ dev-spring #6) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/fetch-consistency-v2.md` — 영속성·fetch·페이지·flush·동시성. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. N+1 (목록 조회 후 연관 루프 접근)
@@ -29,9 +33,9 @@ description: "JPA·Hibernate·Spring Data JPA 작업 시 사용. 영속성 컨�
 ✅ 쓰임에 맞는 조회를 명시: `fetch join`(JPQL `join fetch o.member`) 또는 `@EntityGraph` — **화면·용도별로 조회 메서드를 따로** 두는 것이 정상이다
 **왜**: LAZY 기본값(옳다) + 루프 접근(무심코)의 조합이 N+1을 만든다. findAll 하나로 모든 화면을 섬기려는 것이 병의 뿌리 — 조회는 용도가 정의한다. 발견은 테스트에서 쿼리 카운트로(아래 검증).
 
-### 2. 컬렉션 fetch join + 페이징
+### 2. 컬렉션 fetch join + 페이징 (버전 주의: Hibernate 7.4+ 및 지원 DB의 개선 여부와 실제 SQL 확인; 이전 버전과 동일시 금지.)
 ❌ `join fetch o.items` + `Pageable` — 전체 로드 후 메모리에서 자르기(HHH 경고: firstResult/maxResults in memory)
-✅ 컬렉션 페이징은 [기본 쿼리 페이징 + `@BatchSize`(또는 전역 batch_fetch_size)로 컬렉션 IN 일괄 로딩] — fetch join은 ToOne에만 페이징 병용
+✅ 컬렉션 페이징은 [기본 쿼리 페이징 + `@BatchSize`(또는 전역 batch_fetch_size)로 컬렉션 IN 일괄 로딩] — fetch join은 ToOne에만 페이징 병용 (버전 주의: Hibernate 7.4+ 및 지원 DB의 개선 여부와 실제 SQL 확인; 이전 버전과 동일시 금지.)
 **왜**: 1:N fetch join은 행이 곱으로 늘어 DB 페이징이 불가능하다 — Hibernate는 조용히(경고 로그 하나로) 전량을 메모리에 끌어온다. 데이터가 자라는 어느 날 OOM이 되는 시한폭탄(dev-fastapi 무제한 목록과 동족). 이 인메모리 동작은 버그가 아니라 **의도된 설계**(부분 자식만 든 부모를 반환하지 않으려는 정합성 선택)라 Hibernate 7.x에서도 그대로 — 따라서 `hibernate.query.fail_on_pagination_over_collection_fetch=true`로 경고를 **기동 시 예외로 승격**해 평시에 막는 것이 현행 처방(5.2.13+ 제공, 7.4 유효). 단건 fetch는 keyset/2단 쿼리(PK 페이징 → IN 로딩)로 대체.
 
 ### 3. LazyInitializationException을 EAGER로 "해결"
@@ -94,7 +98,7 @@ $ ./gradlew test → <쿼리 카운트 단언 포함 1줄>
 ```
 ## 주문 목록 화면 조회 (가상 JPA 모듈)
 ### 용도: 목록 화면 — 주문번호·회원명·항목 수 (항목 상세 불필요)
-### 매핑·조회 전략: Order→Member ManyToOne LAZY + fetch join (ToOne이라 페이징 안전)
+### 매핑·조회 전략: Order→Member ManyToOne LAZY + fetch join (ToOne이라 페이징 안전) (버전 주의: Hibernate 7.4+ 및 지원 DB의 개선 여부와 실제 SQL 확인; 이전 버전과 동일시 금지.)
   · items는 카운트만 필요 → 컬렉션 로딩 대신 JPQL count 서브쿼리로 DTO 직접 조회
 ### 발행 SQL: 1개 (조인 1 + 스칼라 서브쿼리) — show_sql로 확인
 ### 검증:

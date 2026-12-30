@@ -11,7 +11,7 @@ description: "NestJS 작업 시 사용. 모듈 설계·의존성 주입(프로�
 
 공식 문서 + Angular 계보의 구조화된 Node 전통. **"NestJS는 Node에 Spring의 규율을 가져온 것이다 — 가치도 함정도 그 DI 컨테이너와 데코레이터 계층에 있다"**. Spring을 알면(dev-spring) 절반은 안다: 프로바이더=빈, 모듈=설정 단위, 파이프/가드/인터셉터=필터 체인의 분해.
 
-핵심 신조: 모듈 경계가 설계다 · DTO 검증은 파이프라인에(수동 금지) · 요청 4단계(가드→파이프→핸들러→인터셉터)의 책임을 섞지 않는다 · 스코프 기본은 싱글톤.
+핵심 신조: 모듈 경계가 설계다 · DTO 검증은 파이프라인에(수동 금지) · 요청 순서(middleware→guard→interceptor 진입→pipe→handler→interceptor 복귀; 예외 filter)를 구분 · 스코프 기본은 싱글톤.
 
 ## 언제 발동 / 경계
 
@@ -21,6 +21,10 @@ description: "NestJS 작업 시 사용. 모듈 설계·의존성 주입(프로�
 | 파이프/가드/인터셉터/필터 책임 | URL·에러 스키마 규약 (→ dev-rest-api-design) |
 | DTO 검증 파이프라인 | ORM 모델링 (→ dev-database-modeling) |
 | 순환 의존 진단 | 인증 프로토콜 (→ dev-auth — 가드는 여기, 토큰 설계는 그쪽) |
+
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/pipeline-and-provider-contract-v2.md` — 요청 실행 순서·DI 수명·DTO 및 오류 경계. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
 
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 

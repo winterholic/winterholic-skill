@@ -24,6 +24,10 @@ Kotlin 공식 문서 + *Kotlin in Action* 전통. **"Kotlin의 가치는 짧아�
 | 구조적 동시성·Flow 기초 | 락·경쟁 원리 (→ dev-concurrency) |
 | Gradle Kotlin DSL 기초 | 안드로이드 플랫폼 (일반 지식 진행 명시) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/nullability-coroutine-contract-v2.md` — 플랫폼 타입·값 의미·coroutine scope와 취소. 설치된 버전과 실제 실행 증거를 우선. 기존 수치는 출발점이며 새 reference의 적용 조건·반례 및 검증 범위를 함께 본다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. !! 단언·lateinit 남발 (NPE 우회 통로)
