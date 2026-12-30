@@ -126,6 +126,7 @@ description: "텔레그램·디스코드 봇 개발 시 사용. 명령 권한 �
 봇 토큰을 GitHub에 커밋 → 자동 스캐너(공격측)가 수집 → 봇 계정으로 로그인해 봇이 가진 권한 전부 행사 — Administrator로 초대된 봇이면 채널 전체 삭제·멤버 추방·웹훅 스팸까지, 토큰 주인은 봇이 한 일로 기록을 마주한다. 디스코드 커뮤니티에서 장르적으로 반복되는 사고이며, GitHub push protection이 디스코드 토큰 패턴도 잡게 된 배경. 교훈: ① 토큰 유출 대응은 즉시 재발급(regenerate)이 1순위 — 이력 청소는 2순위(→ dev-git-advanced 안티패턴 4와 동일 순서) ② 최소 권한 초대는 "유출 시 폭발 반경" 설계다 — Admin 봇 토큰과 send-only 봇 토큰은 유출 결과가 하늘과 땅 ③ 봇 권한은 기능 추가 때마다 늘리는 게 아니라 등급표로 관리. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 고급 판단·원전 확인 범위·대조 사례·실제 검증 과제.
 - `references/event-ownership-and-delivery-contracts.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — 토큰 봇넷 · 블로킹 핸들러 무응답 · 죽은 줄 몰랐던 알림 봇 (코어스펙 1겹)

@@ -131,6 +131,7 @@ hiQ가 LinkedIn 공개 프로필을 스크레이핑 → LinkedIn 차단 → 소�
 **2024~2026 후속 — 경계선이 "로그인 여부"로 굳어짐**: *Meta v. Bright Data*(N.D. Cal., 2024, Judge Chen)에서 법원은 **로그아웃(공개) 상태 수집**에 대한 Meta의 계약 청구를 기각 — hiQ의 공개 데이터 논리를 재확인하면서도, 로그인 후 약관 동의 상태의 수집은 별개로 보호된다는 구도를 강화했다. 한편 개인정보 축에서는 EU GDPR 제재가 급증(예: Clearview AI에 다국적으로 수천만 유로 규모 과징금 — 공개 사진이라도 동의·법적 근거 없는 수집은 위법). 갱신된 실무 결론: **① 로그인 장벽 뒤/약관 동의 상태인가(계약 축) ② 개인정보인가(GDPR·개보법 축) ③ 기술적 보호조치(DRM·DMCA §1201류) 우회인가** — 이 셋이 2026년의 핵심 분기선이고, "공개 페이지·비로그인·비개인정보·보호조치 미우회" 교집합이 가장 안전하다. 확인 필요: 관할·용도별 최신 판례는 법무 검토. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 고급 판단·원전 확인 범위·대조 사례·실제 검증 과제.
 - `references/authorized-collection-and-data-quality.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — hiQ 판결·Meta v. Bright Data · 침묵 파서 오염 · 차단 군비경쟁 (코어스펙 1겹)

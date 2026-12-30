@@ -133,6 +133,7 @@ description: "기술 문서 작성 시 사용(README·ADR·운영 문서·API �
 오픈소스·사내를 막론한 표준 사고: 신규 사용자가 공식 Getting Started를 따라 하다 두 버전 전 명령에서 실패 → 이슈 검색 → "문서가 낡았어요, 실제론 이렇게" 댓글이 진짜 문서 노릇 — 이 시점부터 사용자는 공식 문서 전체를 불신하고 커뮤니티 글만 본다. 프로젝트의 첫인상 자산이 마이너스 자산으로 전환되는 구조다. 교훈: ① 문서의 치명 결함은 누락이 아니라 **틀림**이다 — 적게 쓰고 맞는 게 많이 쓰고 틀린 것을 이긴다 ② 첫 경로(설치~첫 동작)는 릴리즈 체크리스트에 "실제 따라하기 1회"로 박을 가치가 있다(가장 많이 읽히고 가장 자주 깨지는 문서) ③ "Edit this page" 링크·이슈 유도는 부패 감지 센서를 독자에게 외주 주는 영리한 장치다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 고급 판단·원전 확인 범위·대조 사례·실제 검증 과제.
 - `references/reader-tasks-and-document-executability.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — Getting Started 부패 · ADR 부재 재논쟁 · 역피라미드 실증 (코어스펙 1겹)

@@ -1,0 +1,11 @@
+id	skill	question	status
+Q1	dev-bot-building	수신 확인과 업무 완료의 경계를 어떻게 잡을까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q2	dev-browser-extension	종료될 수 있는 worker에서도 사용자 작업을 어떻게 보존할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q3	dev-electron-desktop	창 수명과 권한 있는 작업을 어떻게 분리할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q4	dev-geo-maps	좌표가 유효해도 잘못된 지도·거리·검색 결과가 나오는 이유는?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q5	dev-git-advanced	공유 이력에서 변경을 되돌릴 때 무엇을 보존해야 할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q6	dev-opensource-license	라이선스 식별과 배포 가능성 사이에 어떤 증거가 필요한가?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q7	dev-seo-analytics	기술적 색인 상태와 실제 성과를 어떻게 분리해서 평가할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q8	dev-tech-writing	문서가 실제 사용자의 과업과 연결되는지 어떻게 평가할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q9	dev-web-scraping	허가된 수집에서 누락·정정·접근 거절을 어떻게 구분할까?	PARTIAL_ANSWER_REAL_TASK_PENDING
+Q10	dev-windows-powershell	콘솔에서 되는 작업이 다른 실행 환경에서 깨지는 이유는?	PARTIAL_ANSWER_REAL_TASK_PENDING

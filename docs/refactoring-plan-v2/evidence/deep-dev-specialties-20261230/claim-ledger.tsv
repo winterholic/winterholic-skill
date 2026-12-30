@@ -1,0 +1,11 @@
+id	skill	source	claim_scope	status
+C1	dev-bot-building	S1	수신 확인과 업무 완료의 경계를 어떻게 잡을까?	SOURCE_SECTION_PARTIAL_DESIGN_EXAMPLES_SYNTHETIC
+C2	dev-browser-extension	S2	종료될 수 있는 worker에서도 사용자 작업을 어떻게 보존할까?	SOURCE_SECTION_PARTIAL_DESIGN_EXAMPLES_SYNTHETIC
+C3	dev-electron-desktop	S3	창 수명과 권한 있는 작업을 어떻게 분리할까?	SOURCE_SECTION_PARTIAL_DESIGN_EXAMPLES_SYNTHETIC
+C4	dev-geo-maps	S4	좌표가 유효해도 잘못된 지도·거리·검색 결과가 나오는 이유는?	SOURCE_SECTION_PARTIAL_DESIGN_EXAMPLES_SYNTHETIC
+C5	dev-git-advanced	S5	공유 이력에서 변경을 되돌릴 때 무엇을 보존해야 할까?	SOURCE_SECTION_PARTIAL_DESIGN_EXAMPLES_SYNTHETIC
+C6	dev-opensource-license	S6	라이선스 식별과 배포 가능성 사이에 어떤 증거가 필요한가?	SOURCE_SECTION_PARTIAL_DESIGN_EXAMPLES_SYNTHETIC
+C7	dev-seo-analytics	S7	기술적 색인 상태와 실제 성과를 어떻게 분리해서 평가할까?	SOURCE_SECTION_PARTIAL_DESIGN_EXAMPLES_SYNTHETIC
+C8	dev-tech-writing	S8	문서가 실제 사용자의 과업과 연결되는지 어떻게 평가할까?	SOURCE_SECTION_PARTIAL_DESIGN_EXAMPLES_SYNTHETIC
+C9	dev-web-scraping	S9	허가된 수집에서 누락·정정·접근 거절을 어떻게 구분할까?	SOURCE_SECTION_PARTIAL_DESIGN_EXAMPLES_SYNTHETIC
+C10	dev-windows-powershell	S10	콘솔에서 되는 작업이 다른 실행 환경에서 깨지는 이유는?	SOURCE_SECTION_PARTIAL_DESIGN_EXAMPLES_SYNTHETIC

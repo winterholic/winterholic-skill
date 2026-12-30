@@ -124,6 +124,7 @@ Chrome 공식 확장 문서(MV3) 전통. **"확장의 background는 서버가 �
 수백만 사용자의 탭 관리 확장 The Great Suspender가 새 소유자에게 매각된 뒤, 사용자 몰래 추적·원격 실행 가능 코드가 업데이트로 주입 — 구글이 악성 판정으로 강제 제거·비활성화했다. 사용자 입장에선 "어제까지 멀쩡하던 확장이 오늘 악성코드". 교훈: ① 확장 업데이트는 자동·침묵이라 **배포 채널 자체가 신뢰의 전부** — MV3의 원격 코드 금지(안티패턴 5)는 이 사건 부류가 만든 규제다 ② 개발자로서: 권한 최소화는 "내 확장이 탈취돼도 폭발 반경이 작다"는 사용자 보호이기도 하다 ③ 사용자로서: 광범위 권한 확장의 소유권 변경은 위험 신호. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 고급 판단·원전 확인 범위·대조 사례·실제 검증 과제.
 - `references/worker-lifetime-and-permission-boundaries.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — Great Suspender · SW 수명 함정 · 셀렉터 침묵 사망 (코어스펙 1겹)

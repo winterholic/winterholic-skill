@@ -129,6 +129,7 @@ PowerShell 공식 문서 전통 + Windows 개발 실무(사용자 주 환경: Wi
 PowerShell 7을 설치한 개발자가 7 문법(&&·삼항·`??`)으로 운영 스크립트를 작성 — 수동 테스트(pwsh)는 통과, 그러나 작업 스케줄러·CI 러너·동료 PC의 기본 연결은 powershell.exe(5.1)라 **파서 에러로 시작조차 못 함**. 더 악질인 변형은 인코딩: 5.1 Out-File의 UTF-16 출력 로그를 7/리눅스 도구가 읽으며 깨지거나, git에 UTF-16 파일이 들어가 diff가 바이너리 취급되는 사고. 교훈: ① Windows에는 PowerShell이 **둘** 있다는 사실 자체가 1번 지식 ② 검증은 작성 환경이 아니라 실행 환경으로(powershell.exe -File 1회가 보험) ③ 인코딩 명시는 "한글 쓰는 환경"의 기본 위생 — 본 스킬군 스크립트 ASCII 규율의 근거이기도 하다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 고급 판단·원전 확인 범위·대조 사례·실제 검증 과제.
 - `references/shell-version-and-object-contracts.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — 5.1/7 분기 사고 · 인코딩 3중주 · 비종결 에러 통과 (코어스펙 1겹)

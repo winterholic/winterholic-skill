@@ -127,6 +127,7 @@ git 공식 문서 + Pro Git 전통. **"git에서 커밋된 것은 거의 절대 
 Uber 엔지니어가 GitHub 프라이빗 레포에 AWS 자격증명을 커밋 — 공격자가 레포 접근권을 얻어 그 키로 S3의 5,700만 명 사용자 데이터에 도달했다(사후 은폐 시도까지 겹쳐 벌금·합의 확대). 교훈: ① "프라이빗 레포니까"는 방어선이 아니다 — 레포 접근권의 모든 보유자(+ 미래의 유출)가 키 보유자가 된다 ② 시크릿의 안전한 저장 위치에 git은 영원히 포함되지 않는다(시크릿 매니저로 — 사용자 환경은 Infisical) ③ 방어는 커밋 전 차단(pre-commit 스캔·push protection)이 사후 대응보다 수천 배 싸다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 고급 판단·원전 확인 범위·대조 사례·실제 검증 과제.
 - `references/object-identity-and-integration-risk.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — Uber 유출 · reflog 복구 실증 · bisect run 자동화 (코어스펙 1겹)

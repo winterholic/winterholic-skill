@@ -122,6 +122,7 @@ Electron 공식 보안 가이드 전통. **"Electron 앱의 렌더러는 '내 �
 Slack·Discord 등 Electron 기반 메신저들이 버그바운티로 공개한 RCE 체인의 공통 골격: ① 메시지 렌더링의 XSS(웹이면 여기서 끝) ② 렌더러에 잔존한 Node 접근 경로(설정 미흡 또는 IPC 우회) ③ 결과: 메시지 한 통으로 수신자 PC 코드 실행. Discord 사례는 contextIsolation 미적용 + 임베드 iframe 체인으로 RCE까지 도달(보상금 지급·공개). 교훈: ① 데스크톱에서 XSS의 등급은 '치명'으로 승격된다 — 웹 감각으로 심각도를 매기면 틀림 ② 방어는 XSS 차단(dev-web-security)과 **권한 경계(이 스킬)** 의 이중벽 — 한 겹은 뚫린다고 가정 ③ 보안 3종 기본값은 이 역사 위에 강화된 것이니 끄는 쪽이 입증 책임을 진다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 고급 판단·원전 확인 범위·대조 사례·실제 검증 과제.
 - `references/desktop-lifetimes-and-trust-boundaries.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — 메신저 RCE 체인 · 메인 블로킹 · 수제 업데이터 사고 (코어스펙 1겹)

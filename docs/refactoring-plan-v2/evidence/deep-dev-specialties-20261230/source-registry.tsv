@@ -1,0 +1,11 @@
+id	skill	url	locator	status	checked_on
+S1	dev-bot-building	https://core.telegram.org/bots/api#update	Update, setWebhook; update_id와 실패 응답 재전달	PARTIAL_PRIMARY	2026-12-30
+S2	dev-browser-extension	https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/lifecycle	Idle and shutdown; Persist data; Choose a minimum Chrome version	PARTIAL_PRIMARY	2026-12-30
+S3	dev-electron-desktop	https://www.electronjs.org/docs/latest/tutorial/security/	Validate the sender of all IPC messages	PARTIAL_PRIMARY	2026-12-30
+S4	dev-geo-maps	https://www.rfc-editor.org/rfc/rfc7946.html	§3.1.9, §3.1.10, §4, §5.2	PARTIAL_PRIMARY	2026-12-30
+S5	dev-git-advanced	https://git-scm.com/docs/git-revert	OPTIONS: --mainline parent-number	PARTIAL_PRIMARY	2026-12-30
+S6	dev-opensource-license	https://spdx.github.io/spdx-spec/v2.3.1/SPDX-license-expressions/	Annex D: SPDX license expressions	PARTIAL_PRIMARY	2026-12-30
+S7	dev-seo-analytics	https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls	canonicalization methods and signal strength	PARTIAL_PRIMARY	2026-12-30
+S8	dev-tech-writing	https://diataxis.fr/	Four corresponding forms; user needs	PARTIAL_PRIMARY	2026-12-30
+S9	dev-web-scraping	https://www.rfc-editor.org/rfc/rfc9309.html	§2.3.1; §2.4; §3 Security Considerations	PARTIAL_PRIMARY	2026-12-30
+S10	dev-windows-powershell	https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1	Windows PowerShell 5.1 encoding defaults; append; BOM	PARTIAL_PRIMARY	2026-12-30

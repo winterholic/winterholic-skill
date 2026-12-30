@@ -127,6 +127,7 @@ OSI 정의 + 라이선스 실무 전통. **"오픈소스는 '공짜'가 아니�
 Elasticsearch가 AWS의 관리형 서비스 수익화에 반발해 Apache-2.0 → SSPL(OSI 비인정)로 전환(2021) — AWS는 마지막 Apache 버전을 포크해 OpenSearch를 만들었다. 같은 각본이 반복됐다: HashiCorp Terraform → BUSL(2023, 포크 OpenTofu), Redis → RSALv2/SSPLv1 듀얼(2024, 포크 Valkey). 그리고 **펜듈럼의 회귀**: 포크가 시장을 위협하자 Elastic은 2024-08 AGPLv3를 추가(오픈소스 복귀), Redis도 2025-05 Redis 8에서 AGPLv3 추가로 복귀 — HashiCorp만 BUSL 유지(IBM 인수). 교훈: ① 단일 기업 + CLA 구조는 언제든 재라이선스 가능 — "지금 오픈소스"는 미래 보증이 아니다(역으로 "지금 비오픈"도 영구는 아니다) ② 사용자 대응 선행지표는 지배구조(재단 vs 기업)와 포크 생태계 — 회귀를 끌어낸 건 정확히 포크 압력이었다(출구 전략의 가치를 거꾸로 입증) ③ 변경 사태 시 선택지는 [구버전 고정(보안 패치 단절 리스크) / 신라이선스 수용(의무 검토) / 커뮤니티 포크 이주] — 도입 시점에 출구를 메모해둔 팀만 침착했다. 상세: `references/evidence.md`
 
 ## 레퍼런스
+- `references/evidence-deep-dive.md` — 고급 판단·원전 확인 범위·대조 사례·실제 검증 과제.
 - `references/artifact-rights-and-obligations.md` — 적용 조건·실제 계약·검증 범위.
 
 - `references/evidence.md` — 라이선스 변경 연쇄 · GPL 집행 소송 · 계열 분류표 (코어스펙 1겹)

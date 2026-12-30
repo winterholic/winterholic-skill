@@ -1,0 +1,77 @@
+{
+  "scope": "entrypoint/link/frontmatter/status/source locator static assertions executed in connector script",
+  "targetRuntime": "NOT_RUN",
+  "independentABC": "NOT_RUN",
+  "checks": [
+    {
+      "skill": "bot-building",
+      "entrypointLink": true,
+      "frontmatterUnchanged": true,
+      "statusRowUpdated": true,
+      "sourceLocatorPresent": true
+    },
+    {
+      "skill": "browser-extension",
+      "entrypointLink": true,
+      "frontmatterUnchanged": true,
+      "statusRowUpdated": true,
+      "sourceLocatorPresent": true
+    },
+    {
+      "skill": "electron-desktop",
+      "entrypointLink": true,
+      "frontmatterUnchanged": true,
+      "statusRowUpdated": true,
+      "sourceLocatorPresent": true
+    },
+    {
+      "skill": "geo-maps",
+      "entrypointLink": true,
+      "frontmatterUnchanged": true,
+      "statusRowUpdated": true,
+      "sourceLocatorPresent": true
+    },
+    {
+      "skill": "git-advanced",
+      "entrypointLink": true,
+      "frontmatterUnchanged": true,
+      "statusRowUpdated": true,
+      "sourceLocatorPresent": true
+    },
+    {
+      "skill": "opensource-license",
+      "entrypointLink": true,
+      "frontmatterUnchanged": true,
+      "statusRowUpdated": true,
+      "sourceLocatorPresent": true
+    },
+    {
+      "skill": "seo-analytics",
+      "entrypointLink": true,
+      "frontmatterUnchanged": true,
+      "statusRowUpdated": true,
+      "sourceLocatorPresent": true
+    },
+    {
+      "skill": "tech-writing",
+      "entrypointLink": true,
+      "frontmatterUnchanged": true,
+      "statusRowUpdated": true,
+      "sourceLocatorPresent": true
+    },
+    {
+      "skill": "web-scraping",
+      "entrypointLink": true,
+      "frontmatterUnchanged": true,
+      "statusRowUpdated": true,
+      "sourceLocatorPresent": true
+    },
+    {
+      "skill": "windows-powershell",
+      "entrypointLink": true,
+      "frontmatterUnchanged": true,
+      "statusRowUpdated": true,
+      "sourceLocatorPresent": true
+    }
+  ]
+}
