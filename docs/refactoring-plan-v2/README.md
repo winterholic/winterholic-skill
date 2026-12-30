@@ -64,3 +64,6 @@
 
 ## Phase 2 global and imported companion discovery (2026-12-30)
 [Integration audit](evidence/phase2-global-integration-20261230/audit.md) · [manual discovery index](evidence/phase2-global-integration-20261230/discovery-index.tsv). This is a refactor review aid, not automatic registration, a new runtime router, or evidence of actual skill activation. 22 protected entrypoints have no direct companion path; resolve installation/precedence and independent evaluation before acceptance.
+
+## Phase 2 overall knowledge coverage (2026-12-30)
+[종합 감사](evidence/phase2-knowledge-coverage-20261230/audit.md) · [266개 개별 원장](evidence/phase2-knowledge-coverage-20261230/coverage.tsv) · [원전 재확인](evidence/phase2-knowledge-coverage-20261230/source-recheck.tsv). 구조 전수 감사와 12개 심화 문서 표본 내용 검토를 구분한다. 이전 queue는 계획 당시 상태, status-w1은 현재 검증 대기, coverage는 후속 작업 우선순위다. 실제 독립 평가 및 수락과 혼동하지 않는다.

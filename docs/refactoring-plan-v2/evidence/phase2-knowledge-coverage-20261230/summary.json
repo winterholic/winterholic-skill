@@ -1,0 +1,89 @@
+{
+  "baseline": "d370ff03d65c59b8cb69bcdcb0287cd604e3d708",
+  "tree": "01ccdbe0405a36b1f3bf05d966aaa30852b99689",
+  "main": "372dc01b75009622a24e935e2f4ea00887787029",
+  "rows": 266,
+  "totals": {
+    "biz-experts-skills": {
+      "count": 57,
+      "phase2CompanionChanged": 22,
+      "staged": 5,
+      "sampled": 4
+    },
+    "dev-experts-skills": {
+      "count": 98,
+      "phase2CompanionChanged": 22,
+      "staged": 6,
+      "sampled": 5
+    },
+    "life-experts-skills": {
+      "count": 38,
+      "phase2CompanionChanged": 18,
+      "staged": 0,
+      "sampled": 2
+    },
+    "skills": {
+      "count": 20,
+      "phase2CompanionChanged": 0,
+      "staged": 0,
+      "sampled": 0
+    },
+    "workflows-skills": {
+      "count": 6,
+      "phase2CompanionChanged": 0,
+      "staged": 1,
+      "sampled": 0
+    },
+    "stock-experts-skills": {
+      "count": 22,
+      "phase2CompanionChanged": 12,
+      "staged": 0,
+      "sampled": 1
+    },
+    "sub-skills": {
+      "count": 11,
+      "phase2CompanionChanged": 0,
+      "staged": 0,
+      "sampled": 0
+    },
+    "imported-sub-skills": {
+      "count": 14,
+      "phase2CompanionChanged": 0,
+      "staged": 0,
+      "sampled": 0
+    }
+  },
+  "priorities": {
+    "P0_VERTICAL_PILOT": 38,
+    "P2_CONTENT_REVIEW": 160,
+    "P1_DEPTH_GAP": 4,
+    "P0_SAFETY_SOURCE": 19,
+    "P1_POINT_IN_TIME_SOURCE": 21,
+    "P1_DISCOVERY": 22,
+    "P1_SNAPSHOT_PROVENANCE": 2
+  },
+  "queueHistorical": {
+    "rows": 267,
+    "notAudited": 254,
+    "planned": 12,
+    "excluded": 1
+  },
+  "phase2Diff": {
+    "base": "607da630a00665dfe7a10cfb7624120e7cb16cee",
+    "commits": 10,
+    "changedFiles": 108,
+    "companionChanged": 74
+  },
+  "sampleCount": 12,
+  "sourceRecheck": {
+    "directSections": 4,
+    "inaccessible": 1
+  },
+  "allAccepted": 0,
+  "limitations": [
+    "Metadata for all 266; semantic sample 12, not full skill content or all reference documents.",
+    "Phase2 changed companion is not per-skill verified competence; unchanged does not mean no historical evidence.",
+    "Priority is review sequencing, not quality score. No L3/L4 assignments.",
+    "No independent ABC, runtime activation, main merge or professional acceptance."
+  ]
+}
