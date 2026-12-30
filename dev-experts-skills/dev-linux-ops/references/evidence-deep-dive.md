@@ -11,3 +11,6 @@ loopback HTTP 서비스의 live/ready/회복을 실제 요청으로 확인. syst
 
 ## 근거 범위
 2026-12-30 KST. docs/refactoring-plan-v2/evidence/deep-infra-20261230/의 실제 접근 범위·실행 결과 참조. 이전 전체 reference 감사 및 독립 A/B/C 미완료.
+
+## 2차 실행 검증 (2026-12-30)
+실제 로컬 HTTP 프로세스/스레드와 임시 Nginx 설정의 상태 확인·정리 경로를 실행했다. 호스트 서비스·컨테이너·systemd·프로덕션 운영은 건드리지 않았고 검증하지 않았다. [실제 실행 근거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-science-infra-20261230/audit.md). 스킬 효과 및 독립 A/B/C 검증은 미실시.

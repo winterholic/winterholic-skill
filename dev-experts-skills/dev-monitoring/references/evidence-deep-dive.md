@@ -11,3 +11,6 @@ infra_contracts.py에서 10배 burn, 분모 0의 unknown, 일정 트래픽 모�
 
 ## 근거 범위
 2026-12-30 KST. docs/refactoring-plan-v2/evidence/deep-infra-20261230/의 실제 접근 범위·실행 결과 참조. 이전 전체 reference 감사 및 독립 A/B/C 미완료.
+
+## 2차 실행 검증 (2026-12-30)
+기존 infra 실습의 burn rate 10, 무트래픽 None, budget 소진 비율 계산을 재실행했다. 이는 합성 관측 수치 검산이며 실제 지표 수집·경보·SLI 측정은 아니다. 무관측을 성공으로 바꾸지 않는다. [실제 실행 근거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-science-infra-20261230/audit.md). 스킬 효과 및 독립 A/B/C 검증은 미실시.

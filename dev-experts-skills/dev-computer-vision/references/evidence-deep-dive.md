@@ -7,3 +7,6 @@ OpenCV geometric transform S05는 도구가 제공한 재구성 문서 14–20�
 OpenCV 4.13.0 nearest resize 실제 pixel bounding box 일치. 실제 모델, 영상, 장치 inference·추적·throughput NOT_RUN.
 
 근거와 범위: `docs/refactoring-plan-v2/evidence/deep-science-20261230/`. 기존 전체 reference 검증과 독립 평가 미완료.
+
+## 2차 실행 검증 (2026-12-30)
+OpenCV 실제 nearest-neighbor 축소에서 반열린 사각형 [20,10,40,20]이 [10,5,20,10]으로 변환됨을 검증했다. 이 정수 배율 사례를 일반 crop, padding, letterbox, rounding, interpolation, augmentation의 좌표 보장으로 확대하지 않는다. [실제 실행 근거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-science-infra-20261230/audit.md). 스킬 효과 및 독립 A/B/C 검증은 미실시.

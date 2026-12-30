@@ -1,0 +1,318 @@
+{
+  "baseline": "4e279beeb927dcdf9205a849a94f9c649db54e7a",
+  "newFixture": {
+    "path": "docs/refactoring-plan-v2/staging/examples/science_runtime_lab.py",
+    "localGitBlob": "318b47f7360991aef65fc49a12a9a0f0cc8435a1",
+    "exit": 0,
+    "checks": [
+      {
+        "name": "row_split_has_entity_overlap",
+        "passed": true,
+        "actual": [
+          48,
+          50,
+          52,
+          50,
+          49
+        ]
+      },
+      {
+        "name": "group_split_no_entity_overlap",
+        "passed": true,
+        "actual": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "row_score_optimistic_in_fixture",
+        "passed": true,
+        "actual": [
+          1,
+          0.4999999999999999
+        ]
+      },
+      {
+        "name": "fit_train_only",
+        "passed": true,
+        "actual": 99
+      },
+      {
+        "name": "heldout_fit_changes_transform",
+        "passed": true,
+        "actual": null
+      },
+      {
+        "name": "merge_fanout",
+        "passed": true,
+        "actual": 300
+      },
+      {
+        "name": "merge_cardinality_guard",
+        "passed": true,
+        "actual": null
+      },
+      {
+        "name": "missing_not_zero",
+        "passed": true,
+        "actual": 5
+      },
+      {
+        "name": "resize_half_open_bbox",
+        "passed": true,
+        "actual": [
+          10,
+          5,
+          20,
+          10
+        ]
+      },
+      {
+        "name": "live_while_not_ready",
+        "passed": true,
+        "actual": null
+      },
+      {
+        "name": "readiness_rejects_unavailable",
+        "passed": true,
+        "actual": null
+      },
+      {
+        "name": "readiness_recovers",
+        "passed": true,
+        "actual": null
+      },
+      {
+        "name": "java_compiled_runtime",
+        "passed": true,
+        "actual": "java_decimal_and_independent_future PASS"
+      },
+      {
+        "name": "node_actual_runtime",
+        "passed": true,
+        "actual": "node_promise_and_integer PASS"
+      },
+      {
+        "name": "go_compiled_runtime",
+        "passed": true,
+        "actual": "go_cancel_join PASS"
+      }
+    ],
+    "observations": {
+      "ml": {
+        "row_scores": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "group_scores": [
+          0.3333333333333333,
+          0.75,
+          0.5,
+          0.5,
+          0.4166666666666667
+        ],
+        "rows": 480,
+        "entities": 60,
+        "seed": 20261230
+      },
+      "local_http": {
+        "status": "PASS"
+      }
+    },
+    "versions": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "opencv-python": "4.13.0.92",
+      "scikit-learn": "1.8.0"
+    }
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "node": "22.16.0",
+    "javac": "21.0.12.1",
+    "go": "1.23.2 linux/amd64",
+    "nginx": "1.26.3"
+  },
+  "originals": [
+    {
+      "name": "benchmark_fixture.py",
+      "blob": "5883db8ec73dd5e4c1fe25e771b3c8bb4ce843c6",
+      "exit": 0,
+      "stdout": [
+        "PASS benchmark: {'n': 6, 'success': 5, 'errors': 1, 'p50_ms': 30, 'p95_ms': 100}",
+        "NOT_RUN: real inference, model quality, device memory, energy, thermal"
+      ]
+    },
+    {
+      "name": "runtime_contracts.cjs",
+      "blob": "b2c69df48b941e405a2b0ee0d668b5c230e47d0a",
+      "exit": 0,
+      "stdout": [
+        "aggregate_failed_before_sibling PASS",
+        "sibling_not_canceled PASS",
+        "input_order_preserved PASS",
+        "stale_result_rejected PASS",
+        "abstract_lifecycle_single_owner PASS",
+        "abstract_lifecycle_cleanup PASS",
+        "abstract_cache_identity PASS",
+        "unsafe_integer_boundary PASS"
+      ]
+    },
+    {
+      "name": "request-contracts.cjs",
+      "blob": "79686e494bf35840807dd27758caf3169da87a7c",
+      "exit": 0,
+      "stdout": [
+        "shared_request_state_counterexample PASS",
+        "explicit_request_context PASS",
+        "stale_result_guard PASS"
+      ]
+    },
+    {
+      "name": "infra_contracts.py",
+      "blob": "2192064927499ca19fc9cbc6875efaf657f875fd",
+      "exit": 0,
+      "results": [
+        {
+          "name": "mutable_label_different_content",
+          "actual": true,
+          "expected": true,
+          "scope": "model",
+          "status": "PASS"
+        },
+        {
+          "name": "burn_rate",
+          "actual": "10",
+          "expected": "10",
+          "scope": "model",
+          "status": "PASS"
+        },
+        {
+          "name": "no_traffic_unknown",
+          "actual": null,
+          "expected": null,
+          "scope": "model",
+          "status": "PASS"
+        },
+        {
+          "name": "fast_budget_spend_fraction",
+          "actual": "1/50",
+          "expected": "1/50",
+          "scope": "model",
+          "status": "PASS"
+        },
+        {
+          "name": "closed_fast_completions",
+          "actual": 100,
+          "expected": 100,
+          "scope": "model",
+          "status": "PASS"
+        },
+        {
+          "name": "closed_slow_completions",
+          "actual": 50,
+          "expected": 50,
+          "scope": "model",
+          "status": "PASS"
+        },
+        {
+          "name": "open_scheduled_arrivals_unchanged",
+          "actual": 100,
+          "expected": 100,
+          "scope": "model",
+          "status": "PASS"
+        },
+        {
+          "name": "guest_capacity_overcommit",
+          "actual": true,
+          "expected": true,
+          "scope": "model",
+          "status": "PASS"
+        },
+        {
+          "name": "old_reader_incompatible",
+          "actual": false,
+          "expected": false,
+          "scope": "model",
+          "status": "PASS"
+        },
+        {
+          "name": "live_not_ready",
+          "actual": 200,
+          "expected": 200,
+          "scope": "local HTTP",
+          "status": "PASS"
+        },
+        {
+          "name": "readiness_failure",
+          "actual": 503,
+          "expected": 503,
+          "scope": "local HTTP",
+          "status": "PASS"
+        },
+        {
+          "name": "readiness_recovery",
+          "actual": 200,
+          "expected": 200,
+          "scope": "local HTTP",
+          "status": "PASS"
+        },
+        {
+          "name": "nginx_config_syntax",
+          "actual": 0,
+          "expected": 0,
+          "scope": "actual nginx",
+          "status": "PASS"
+        },
+        {
+          "name": "nginx_upstream_uri",
+          "actual": [
+            200,
+            "/ready"
+          ],
+          "expected": [
+            200,
+            "/ready"
+          ],
+          "scope": "actual nginx",
+          "status": "PASS"
+        },
+        {
+          "name": "nginx_upstream_status",
+          "actual": [
+            503,
+            "/ready"
+          ],
+          "expected": [
+            503,
+            "/ready"
+          ],
+          "scope": "actual nginx",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "originalsGitBlobMatched": true,
+  "counts": {
+    "newNamedChecks": 15,
+    "existingNamedChecks": 26,
+    "additionalBenchmarkScriptPass": 1
+  },
+  "limits": [
+    "Actual ML library run on deliberately artificial repeated-entity data, no general accuracy claim.",
+    "HTTP and nginx loopback only, no production configuration or load.",
+    "Java and Go compiled sample programs, Node actual runtime; no Spring, native or browser integration.",
+    "Docker, Kubernetes, Terraform and PostgreSQL executables absent from this environment; not executed.",
+    "No actual LLM inference or on-device performance.",
+    "No independent model or expert evaluation."
+  ],
+  "independentABC": "NOT_RUN",
+  "acceptance": "NOT_DECIDED"
+}

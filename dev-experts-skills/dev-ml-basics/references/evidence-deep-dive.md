@@ -7,3 +7,6 @@ scikit-learn 1.7/1.10 문서 검색 발췌 S04는 전처리 fit을 학습 데이
 설치 scikit-learn 1.8.0 StandardScaler train=[0,2]로 fit 후 holdout 100의 변환값 99, GroupKFold 3개 fold에서 group 교집합 없음. 모델 학습 성능이나 운영 일반화, 배포 품질을 입증하지 않음.
 
 근거와 범위: `docs/refactoring-plan-v2/evidence/deep-science-20261230/`. 기존 전체 reference 검증과 독립 평가 미완료.
+
+## 2차 실행 검증 (2026-12-30)
+동일 합성 개체를 무작위 행 분할하면 5-fold 정확도 100%, 완전히 분리된 개체 holdout에서는 평균 50%였다. 개체 ID를 사실상 기억한 1-NN의 반례다. 새 개체 일반화, 기존 개체 재예측, 시계열 미래 예측의 평가 목적을 먼저 분리한다. 전처리 fit은 훈련 fold 내부로 제한한다. [실제 실행 근거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-science-infra-20261230/audit.md). 스킬 효과 및 독립 A/B/C 검증은 미실시.

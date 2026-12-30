@@ -11,3 +11,6 @@ JvmContracts.java: mutable record와 복사본, scale 계약, 가상 스레드 t
 
 ## 근거 범위
 2026-12-30. 실제 열람 범위 및 실행 여부는 docs/refactoring-plan-v2/evidence/deep-stack-20261230/ 참조. 기존 전체 참고자료·독립 A/B/C 미검증.
+
+## 2차 실행 검증 (2026-12-30)
+Java 21 실제 컴파일·실행으로 BigDecimal의 명시적 HALF_UP 결과와 독립 Future의 실패·계속 실행을 확인했다. Executor와 취소/종료의 경계를 함께 설계하며 Spring/가상 스레드/부하 검증은 별도다. [실제 실행 근거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-science-infra-20261230/audit.md). 스킬 효과 및 독립 A/B/C 검증은 미실시.

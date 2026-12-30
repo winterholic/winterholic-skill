@@ -7,3 +7,6 @@ left grain이 주문이라면 right의 1:N 관계를 추가할 때 row 수와 �
 pandas 2.2.3: merge 합계 300, one_to_one 검증 예외, NULL key 1건 매칭. 문서의 버전과 실제 실행 버전을 구분. 원천 데이터 및 제품 의사결정 검증 미실행.
 
 근거와 범위: `docs/refactoring-plan-v2/evidence/deep-science-20261230/`. 기존 전체 reference 검증과 독립 평가 미완료.
+
+## 2차 실행 검증 (2026-12-30)
+pandas 실물 데이터프레임에서 조인 fanout 300(원래 합 200), one_to_one 검증의 실패, 결측과 0의 구별을 확인했다. 실제 업무의 grain·누락 정책·조인 의도·분모를 먼저 고정하고 기대 결과 및 반례를 검증한다. [실제 실행 근거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-science-infra-20261230/audit.md). 스킬 효과 및 독립 A/B/C 검증은 미실시.

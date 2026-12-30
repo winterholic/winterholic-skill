@@ -7,3 +7,6 @@ SciPy bootstrap 공식 S03(33–45행)은 복원 추출 후 통계량 분포로 
 numpy 가중 평균 18, SciPy 1.17.0 고정 seed의 1~10 표본 bootstrap interval이 5.5를 포함함을 확인. 한 예제이며 coverage, 모수 추정 품질, 실제 실험 설계나 유의성 검증은 아님.
 
 근거와 범위: `docs/refactoring-plan-v2/evidence/deep-science-20261230/`. 기존 전체 reference 검증과 독립 평가 미완료.
+
+## 2차 실행 검증 (2026-12-30)
+60개 개체의 반복 관측 480행을 독립 관측 480개로 착각하지 않는다. 실제 5개 fold의 개체 중복과 개별 점수를 기록했고, 평균만으로 불확실성이나 독립 표본 수를 판단하지 않는다. 데이터 생성 과정과 estimand에 맞게 분할한다. [실제 실행 근거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-science-infra-20261230/audit.md). 스킬 효과 및 독립 A/B/C 검증은 미실시.

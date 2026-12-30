@@ -10,3 +10,6 @@ infra_contracts.py의 loopback HTTP 서비스는 /live=200, /ready=503에서 회
 
 ## 근거 범위
 2026-12-30 KST. docs/refactoring-plan-v2/evidence/deep-infra-20261230/의 실제 접근 범위·실행 결과 참조. 이전 전체 reference 감사 및 독립 A/B/C 미완료.
+
+## 2차 실행 검증 (2026-12-30)
+로컬 HTTP에서 live=200, ready=503, 준비 완료 후 ready=200을 확인했다. kubelet probe, Service endpoint 제거 및 rollout은 실제 Kubernetes 실행이 없어 미검증. liveness와 readiness를 같은 신호로 취급하지 않는다. [실제 실행 근거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-science-infra-20261230/audit.md). 스킬 효과 및 독립 A/B/C 검증은 미실시.

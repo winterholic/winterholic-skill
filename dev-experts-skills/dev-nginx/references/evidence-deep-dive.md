@@ -11,3 +11,6 @@ nginx -t는 문법/설정 확인이며 적용된 config·실제 backend·사용�
 
 ## 근거 범위
 2026-12-30 KST. docs/refactoring-plan-v2/evidence/deep-infra-20261230/의 실제 접근 범위·실행 결과 참조. 이전 전체 reference 감사 및 독립 A/B/C 미완료.
+
+## 2차 실행 검증 (2026-12-30)
+Nginx 1.26.3을 임시 설정으로 실제 실행했다. /api/ready가 /ready로 전달되고 upstream 503도 보존됐다. syntax 검사와 실제 요청 결과를 분리하며 TLS·업스트림 장애·다른 location 규칙·운영 설정은 검증하지 않았다. [실제 실행 근거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-science-infra-20261230/audit.md). 스킬 효과 및 독립 A/B/C 검증은 미실시.

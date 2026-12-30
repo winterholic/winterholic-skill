@@ -11,3 +11,6 @@ runtime_contracts.cjs에서 실제 Node Promise.all 실패 후 sibling 완료, �
 
 ## 근거 범위
 2026-12-30. 실제 열람 범위 및 실행 여부는 docs/refactoring-plan-v2/evidence/deep-stack-20261230/ 참조. 기존 전체 참고자료·독립 A/B/C 미검증.
+
+## 2차 실행 검증 (2026-12-30)
+Node 22 실제 실행에서 Promise.all의 조기 실패 이후 별도 promise가 계속 실행되고 결과 순서는 입력 순서임을 확인했다. 기존 요청 상태 공유 반례·세대 guard도 실행했다. 브라우저 lifecycle과 실제 AbortSignal 전달은 별도다. [실제 실행 근거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-science-infra-20261230/audit.md). 스킬 효과 및 독립 A/B/C 검증은 미실시.

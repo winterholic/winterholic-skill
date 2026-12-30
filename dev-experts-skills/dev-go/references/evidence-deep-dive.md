@@ -15,3 +15,6 @@ pipeline_test.go 실제 go test -race로 조기 취소→producer 종료 및 out
 
 ## 근거 범위
 2026-12-30. 원전 접근 범위·실행 파일·한계: docs/refactoring-plan-v2/evidence/deep-polyglot-20261230/. 전체 기존 reference 감사·독립 평가·실제 대상 시스템의 검증은 미완료.
+
+## 2차 실행 검증 (2026-12-30)
+Go 1.23 실제 컴파일·실행에서 context 취소를 관측하고 WaitGroup으로 종료를 기다렸다. 취소 신호는 실행 중인 고루틴의 즉각적인 강제 종료가 아니며 취소를 처리하지 않는 작업 및 리소스 반환은 별도 검증한다. [실제 실행 근거와 제한](../../../docs/refactoring-plan-v2/evidence/phase2-dev-science-infra-20261230/audit.md). 스킬 효과 및 독립 A/B/C 검증은 미실시.
