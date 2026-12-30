@@ -1,0 +1,186 @@
+{
+  "baseline": "6d7fc64d1079e8b95fd36f39b2bc9b573feaed1b",
+  "execution": "V8 function body executed; Node CLI not run",
+  "checks": [
+    {
+      "id": "srgb-half",
+      "actual": 0.214,
+      "expected": 0.214
+    },
+    {
+      "id": "linear-half",
+      "actual": 0.7354,
+      "expected": 0.7354
+    },
+    {
+      "id": "roundtrip",
+      "actual": 0.5,
+      "expected": 0.5
+    },
+    {
+      "id": "linear-average-byte",
+      "actual": 188,
+      "expected": 188
+    },
+    {
+      "id": "encoded-average-byte",
+      "actual": 128,
+      "expected": 128
+    },
+    {
+      "id": "small-original-gap",
+      "actual": 0.5,
+      "expected": 0.5
+    },
+    {
+      "id": "small-optical-variant-gap",
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "id": "ppi-small",
+      "actual": 300,
+      "expected": 300
+    },
+    {
+      "id": "ppi-large",
+      "actual": 150,
+      "expected": 150
+    },
+    {
+      "id": "base-rgba8",
+      "actual": 16777216,
+      "expected": 16777216
+    },
+    {
+      "id": "square-mip",
+      "actual": 22369620,
+      "expected": 22369620
+    },
+    {
+      "id": "rectangular-mip",
+      "actual": 92,
+      "expected": 92
+    },
+    {
+      "id": "lbs-collapse",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "rigid",
+      "actual": [
+        1,
+        0,
+        0
+      ],
+      "expected": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bad-weights",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "naive-u8",
+      "actual": 256,
+      "expected": 256
+    },
+    {
+      "id": "balanced-u8",
+      "actual": 255,
+      "expected": 255
+    },
+    {
+      "id": "walk-speed",
+      "actual": 1.5,
+      "expected": 1.5
+    },
+    {
+      "id": "cycle-mismatch",
+      "actual": 0.4,
+      "expected": 0.4
+    },
+    {
+      "id": "linear-mid",
+      "actual": 0.5,
+      "expected": 0.5
+    },
+    {
+      "id": "ease-in-mid",
+      "actual": 0.3154,
+      "expected": 0.3154
+    },
+    {
+      "id": "ease-out-mid",
+      "actual": 0.6846,
+      "expected": 0.6846
+    },
+    {
+      "id": "ease-in-out-mid",
+      "actual": 0.5,
+      "expected": 0.5
+    },
+    {
+      "id": "naive-parameter-y",
+      "actual": 0.5,
+      "expected": 0.5
+    },
+    {
+      "id": "naive-parameter-x",
+      "actual": 0.3425,
+      "expected": 0.3425
+    },
+    {
+      "id": "retarget-position",
+      "actual": 164.31,
+      "expected": 164.31
+    },
+    {
+      "id": "restart-jump",
+      "actual": 164.31,
+      "expected": 164.31
+    },
+    {
+      "id": "60hz",
+      "actual": 16.67,
+      "expected": 16.67
+    },
+    {
+      "id": "120hz",
+      "actual": 8.33,
+      "expected": 8.33
+    }
+  ],
+  "observations": {
+    "mid": {
+      "linear": 0.5,
+      "in": 0.3154,
+      "out": 0.6846,
+      "both": 0.5
+    },
+    "retargetPx": 164.31,
+    "mipBytes": 22369620,
+    "rectMipBytes": 92
+  },
+  "limits": [
+    "Numerical examples only; no rendering, actual glTF import, font/print proof, browser animation, recognition study or independent ABC.",
+    "Bezier evaluation limited to input [0,1]; not a CSS parser.",
+    "LBS example uses already transformed points, not a full skinning implementation."
+  ],
+  "initialFailure": "Non-square mip expected 88 B; actual 92 B. Corrected expected after manual 8×2 + 4×1 + 2×1 + 1×1 = 23 texels × 4 B.",
+  "independentABC": "NOT_RUN",
+  "acceptance": "NOT_DECIDED"
+}

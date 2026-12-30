@@ -21,3 +21,14 @@
 
 ## P-B 탐험 실물 파일럿 (2026-12-30)
 플레이어/여우의 작은 형태를 쉼터·호수·능선에서 실제 투영하여 비슷한 색과 크기, 랜드마크에 가려지는 문제를 발견했다. 위치 표식은 보조 단서일 뿐 캐릭터의 실루엣·동작·표정·가독성을 대체하지 않는다. 별도 애니메이션/거리별 실물 및 독립 관찰 필요. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase3-pilot-b-exploration-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미실행.
+
+## 4차 고급 지식: 매체 전이와 표현 오류 진단 (2026-12-30)
+### 수치가 정상이어도 변형은 실패할 수 있다
+glTF 2.0 [CD-05]의 joint/weights와 inverse bind 계약을 확인했다. JOINTS는 해당 skin.joints 목록의 index이며 4개 영향은 attribute set당 제한이다. 추가 set을 타깃 엔진이 지원하는지 확인. normalized unsigned byte/short weight 합은 정규화 전 각각 255/65535여야 한다. .5/.5를 독립 반올림하면 128+128=256. 재정규화 및 joint index 유효성은 실제 import에서 검증한다.
+
+두 joint 변환 후 정점이 +1/-1이면 동일 .5/.5 blend 결과는 0이다. 정규화된 weight와 길이를 보존하는 회전이라도 linear blend에서 볼륨이 붕괴할 수 있다. 극단 twist, shoulder lift/hip flexion에서 joint 중심과 근육 덩어리·edge flow를 관찰한다. topology/가중치·보조 bone·corrective shape·지원되는 다른 skinning 방식은 대안이지 자동 정답이 아니다. rigid 액세서리는 joint attachment와 변형 mesh를 구분한다.
+
+### 접촉과 연기의 진단
+보행 주기 1.2m/0.8s의 기준 속도는 1.5m/s, 이동 속도가 2m/s면 주기당 .4m 불일치. 실제 foot sliding은 root motion·blend·IK·경사·회전·접촉 시점과 함께 판단. 발 고정을 위해 몸이 부자연스럽게 늘어나면 다른 문제를 만든다. anticipation/contact/weight transfer/recovery, 캐릭터 성격에 맞는 hold와 반응을 설계하고 정면/측면/극단 자세·이동 중 silhouette·원거리 LOD·실제 엔진 import 후 변형을 대조. 이번에는 이미 변환된 정점의 산술 사례만 실행, 실제 rig와 애니메이션 미검증.
+
+[원전 확인 범위와 수치 예제](../../../docs/refactoring-plan-v2/evidence/phase4-creative-depth-20261230/audit.md). 독립 A/B/C 미실행.

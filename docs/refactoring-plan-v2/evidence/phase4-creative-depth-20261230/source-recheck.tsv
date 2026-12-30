@@ -1,0 +1,8 @@
+id	url	observed_lines	bounded_claim	limits	status
+CD-01	https://www.adobe.com/learn/illustrator/web/layout-basics	161–195	Grouping, recurrence, contrast, alignment, focal point and hierarchy.	Vendor teaching text; no user study; linked images not inspected.	SECTION_READ_2026-12-30
+CD-02	https://www.w3.org/TR/css-fonts-4/	0–8; 3247–3275	Optical sizing uses supported font variation to adapt glyph shape.	Working Draft 2026-12-03; no browser/font test.	SECTION_READ_2026-12-30
+CD-03	https://www.pentagram.com/work/mit-media-lab	126–128	Designer describes shared seven-by-seven grid for institution and 23 research groups.	First-party description; no image or recognition assessment.	SECTION_READ_2026-12-30
+CD-04	https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html	0–4; 1788–1809; 3836; 3864	Base color RGB is sRGB; roughness and metalness linear G/B; alpha separate; normal data linear.	Returned version 2.0.1; no asset render.	SECTION_READ_2026-12-30
+CD-05	https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html	1420–1428; 1433–1439; 1477–1521	Linear blend skinning, joint indices and weight rules, normalized integer sums, additional attribute sets.	Format contract; not actual deformation or engine import.	SECTION_READ_2026-12-30
+CD-06	https://www.w3.org/TR/css-easing-1/	0–8; 89–116; 121–152	Easing maps input progress to output; cubic-bezier x is input and y output.	Candidate Recommendation Draft 2023-02-13; no full CSS implementation.	SECTION_READ_2026-12-30
+CD-07	https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions	21–43; 49–55	SC 2.3.3 AAA covers disabling nonessential interaction-triggered motion.	Informative guidance; no WCAG conformance claim.	SECTION_READ_2026-12-30

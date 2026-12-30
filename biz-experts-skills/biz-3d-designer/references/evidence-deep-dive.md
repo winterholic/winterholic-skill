@@ -21,3 +21,22 @@
 
 ## P-B 탐험 실물 파일럿 (2026-12-30)
 높이와 지면 좌표를 2D로 투영한 실제 5개 SVG/PNG 시점을 비평했다. 단순 박스/피라미드와 접지 그림자, 객체 중심 정렬은 공간 관계를 검토하는 greybox이며 실제 3D 렌더·재질·광원·occlusion 해결의 증거는 아니다. 가려지는 플레이어와 반복 실루엣을 실제 장면에서 개선할 필요가 있다. [실행 근거와 한계](../../../docs/refactoring-plan-v2/evidence/phase3-pilot-b-exploration-20261230/audit.md). 독립 A/B/C 및 최종 수락은 미실행.
+
+## 4차 고급 지식: 매체 전이와 표현 오류 진단 (2026-12-30)
+### 재질과 조명을 분리한 오류 진단
+glTF 2.0 [CD-04]에서 baseColor/emissive RGB는 sRGB, metallicRoughness의 G/B와 tangent-space normal은 선형으로 다룬다는 계약을 재확인했다. roughness .5를 잘못 sRGB decode하면 .214가 된다. 실제 반사 폭은 shader·광원과 표면에 의존한다. alpha coverage는 RGB와 구별하고 baseColor 저장 texel은 premultiplied가 아니다. importer의 채널 처리와 렌더 합성은 별도 검증.
+
+| 증상 | 먼저 분리할 변수 | 대조 |
+|---|---|---|
+| 과도한 번쩍임 | roughness/색공간·광원 면적·노출 | 동일 카메라에서 재질만 변경 |
+| 플라스틱 같은 금속 | metallic·roughness·환경 반사 | 중립 광원의 비교구 |
+| 공중에 떠 보임 | 접촉 그림자·실제 위치 | 접촉부 확대 |
+| 깊이 부족 | 투영·겹침·원경 대비 | 동일 노출, 카메라/거리 대조 |
+| 색이 퇴색 | 텍스처 해석·광원 색·tone map | 색 관리와 중립 기준 고정 |
+
+스타일화 표면에 PBR 수치를 기계적으로 현실 재질 이름과 매핑하지 않는다. 실물 색 전달과 영화적 하이라이트 압축은 다른 계약. close-up과 장면 전체를 비교한다.
+
+### 메모리와 장면 품질
+2048² RGBA8 base 16,777,216B, 1×1까지 모든 mip payload 22,369,620B. 8×2 비정방형은 8×2+4×1+2×1+1×1=23 texels, 92B. GPU 압축·정렬·residency·복사본·render target은 제외한다. draw call·폴리곤 수만으로 성능을 단정하지 말고 화면 점유율·overdraw·shadow pass·실제 기기 trace를 확인. LOD에서 silhouette, 반사와 animation 변화가 튀는지 검토한다. 실제 glTF import·GPU·3D 렌더 미실행.
+
+[원전 확인 범위와 수치 예제](../../../docs/refactoring-plan-v2/evidence/phase4-creative-depth-20261230/audit.md). 독립 A/B/C 미실행.
