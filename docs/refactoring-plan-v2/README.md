@@ -76,3 +76,5 @@
 - [36-dev-runtime-backend-wave8.md](36-dev-runtime-backend-wave8.md): DEV 언어 코어 10종, 백엔드 5종, 동시성 1종 개정 및 실제 실행 fixture.
 
 - [37-dev-architecture-data-wave9.md](37-dev-architecture-data-wave9.md): DEV 아키텍처·API·분산·DB·데이터 수집 16종 개정과 실제 SQLite 계약 fixture.
+
+- [38-dev-client-quality-wave10.md](38-dev-client-quality-wave10.md): DEV 프론트/클라이언트 8종+테스트/품질 8종 개정 및 실제 브라우저 fixture.
