@@ -1,0 +1,649 @@
+{
+  "baseline": "09c82762daed9f3abfcd76156d92d348008d91cc",
+  "counts": {
+    "total": 51,
+    "entryTextScanned": 49,
+    "directActiveCandidates": 26,
+    "stagedDirect": 1,
+    "companionOnly": 22,
+    "snapshotOnly": 2
+  },
+  "index": [
+    {
+      "entry": "skills/skill-creator/SKILL.md",
+      "reference": "skills/skill-creator/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "976b65568b22fe3e0656117349fe3df67f1c12df",
+      "referenceBlob": "39ded4d62a76bf2e89befc74734f33e810ec4511"
+    },
+    {
+      "entry": "skills/skills-estimate/SKILL.md",
+      "reference": "skills/skills-estimate/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "51b2315b5a2e87eb828b1070a43fd6edfcec49df",
+      "referenceBlob": "2f035e1da8729b8ee13a4b7e9371f7bfbd9937a7"
+    },
+    {
+      "entry": "skills/verification-before-completion/SKILL.md",
+      "reference": "skills/verification-before-completion/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "c2c22062ceea173e622fe2aff30f97d93fefc091",
+      "referenceBlob": "1accbdc3dafe570fa4539bc97c517054d556b8a1"
+    },
+    {
+      "entry": "skills/agentic-architecture/SKILL.md",
+      "reference": "skills/agentic-architecture/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "e24c5aa254d57482315225e16382f3fb96bbbc52",
+      "referenceBlob": "4ea986a93e8e4548e934f34748c269a0d5a9b724"
+    },
+    {
+      "entry": "skills/biz-experts/SKILL.md",
+      "reference": "skills/biz-experts/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "f76088c630fd66206cac31dda90f090c2547c3c3",
+      "referenceBlob": "9681e556fd5f61bee182c64b16d996de1e0ff750"
+    },
+    {
+      "entry": "skills/dev-experts/SKILL.md",
+      "reference": "skills/dev-experts/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "87f1516221f2bce4c06e53afe9adac07809227a9",
+      "referenceBlob": "694d641da705aa0ccf66f04e4a7e8fa6103f5d82"
+    },
+    {
+      "entry": "skills/diagram-design/SKILL.md",
+      "reference": "skills/diagram-design/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "73ed0df31f3855bd6f7a5e1097b507ec9cab9328",
+      "referenceBlob": "80ec7704a0e39aa3bfa1d7bc89c239e989d16b56"
+    },
+    {
+      "entry": "skills/find-skills/SKILL.md",
+      "reference": "skills/find-skills/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "d251ebae83673e43b7e9cccc2c7d5a6d0347ad68",
+      "referenceBlob": "93997c62725cb7e4f8fc60d63aa87f6c414da8db"
+    },
+    {
+      "entry": "skills/handoff/SKILL.md",
+      "reference": "skills/handoff/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "3154a066c1274fe37669a9de6c7612cfb5b6f0a3",
+      "referenceBlob": "61baa809e217fa75a41e5954ffec3a0936e1c4ae"
+    },
+    {
+      "entry": "skills/html-report/SKILL.md",
+      "reference": "skills/html-report/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "2211414509b1ec4c9450ccdd207d7fc83a25ca62",
+      "referenceBlob": "16c71f9b9ceaa346bf91fec8025bad5b35ffa2c0"
+    },
+    {
+      "entry": "skills/life-experts/SKILL.md",
+      "reference": "skills/life-experts/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "d88dc77f03fd9acde813379cd047cb280306f732",
+      "referenceBlob": "24f36b3af7d0df41e03a119cbcb7d847c0275e8d"
+    },
+    {
+      "entry": "skills/mcp-builder/SKILL.md",
+      "reference": "skills/mcp-builder/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "efec09832aaf522077490a49b87900dd128826de",
+      "referenceBlob": "5c752d106e894833631b4c4ffcdb3a1f4eed05d3"
+    },
+    {
+      "entry": "skills/new-writer/SKILL.md",
+      "reference": "skills/new-writer/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "f91a2fcd2f8fa92f74e90008f4ec9c0f2572293b",
+      "referenceBlob": "5a90354b9e41c04fbf2dd7da164b64e025880c17"
+    },
+    {
+      "entry": "skills/stock-experts/SKILL.md",
+      "reference": "skills/stock-experts/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "7fcdfff8554267c7fa6ccdb4429c860257d17798",
+      "referenceBlob": "07ffa3d402a9eaeecb7cd86dbbfc9d1d24b6014a"
+    },
+    {
+      "entry": "skills/systematic-debugging/SKILL.md",
+      "reference": "skills/systematic-debugging/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "c38f525486ec45a8bc7a2a70746d7bb81800554f",
+      "referenceBlob": "74dadb9f7c7e08fbe1ef773524285d5fe944090c"
+    },
+    {
+      "entry": "skills/test-driven-development/SKILL.md",
+      "reference": "skills/test-driven-development/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "5a33718c09dcb873ed2b653fd4c0876d1f854be8",
+      "referenceBlob": "4129851e1cd933299626e05c657bb6ea10eb620f"
+    },
+    {
+      "entry": "skills/ui-refine-loop/SKILL.md",
+      "reference": "skills/ui-refine-loop/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "dce2580e0cf5217423a28d5d1232d8ac7fa95c63",
+      "referenceBlob": "047eb22a19bd9bd50caa4040fb119d0e88f5b1e5"
+    },
+    {
+      "entry": "skills/web-browse/SKILL.md",
+      "reference": "skills/web-browse/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "3309b3cf419457ac3910270c02356af4c0d749d5",
+      "referenceBlob": "55114b1e51a741e4650a2adde9e249e188a82cf5"
+    },
+    {
+      "entry": "skills/webapp-testing/SKILL.md",
+      "reference": "skills/webapp-testing/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "dc5df010625bfb0416f6dd252b6a4c24ed1f257c",
+      "referenceBlob": "bac563da617b87130a91d2a67ee88aa3ece29e4c"
+    },
+    {
+      "entry": "sub-skills/caveman/SKILL.md",
+      "reference": "sub-skills/caveman/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "2461dd173d7e32a0a99bd07616fe6a80faec4da6",
+      "referenceBlob": "b88d556db01d3d4617532d837cc18325d78acaab"
+    },
+    {
+      "entry": "sub-skills/code-walkthrough/SKILL.md",
+      "reference": "sub-skills/code-walkthrough/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "d118bb530cfa8cbb2aac5d32f2d70c57f59d56fd",
+      "referenceBlob": "86e6a71e52a32affb7c406fc9a1d95b53f1c27b9"
+    },
+    {
+      "entry": "workflows-skills/lite-research/SKILL.md",
+      "reference": "workflows-skills/lite-research/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "53292ea8c1b8478a73018c5ff027eaff25efbd33",
+      "referenceBlob": "ffd1d5ea331aeb5bec25c9b69fe2046205727707"
+    },
+    {
+      "entry": "workflows-skills/senior-detail-reviewer/SKILL.md",
+      "reference": "workflows-skills/senior-detail-reviewer/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "272fc6a9007ffa34d37698db38ee2f72c58072b9",
+      "referenceBlob": "d6d564d7b000f8fe49e1f90118cbec56b975e114"
+    },
+    {
+      "entry": "workflows-skills/senior-loop-developer/SKILL.md",
+      "reference": "workflows-skills/senior-loop-developer/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "7fdf6fe4fa7e3f855d87a595a2dede3cf8552ee1",
+      "referenceBlob": "d32507e3cf3b0715670528beec4cbd660c982318"
+    },
+    {
+      "entry": "workflows-skills/senior-review/SKILL.md",
+      "reference": "workflows-skills/senior-review/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "fecfa7c994df98fcd13bae2037d15381fc046137",
+      "referenceBlob": "3993346dfb8780e92d37451946aa551769595354"
+    },
+    {
+      "entry": "workflows-skills/spar/SKILL.md",
+      "reference": "workflows-skills/spar/references/evidence-deep-dive.md",
+      "mode": "DIRECT_TEXT_REFERENCE",
+      "entryContentChecked": true,
+      "entryBlob": "8017125e083178d046bbea57ca25c0ef8c55ea99",
+      "referenceBlob": "d9c2f02417ac379f4e51b88a7c59f50020440176"
+    },
+    {
+      "entry": "skills/web-design-guidelines/SKILL.md",
+      "reference": "skills/web-design-guidelines/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "ceae92ab319216a68274168fba9b63b998b65997",
+      "referenceBlob": "feb1f0285674a6a24fe0012e5e1676a18661e19f"
+    },
+    {
+      "entry": "sub-skills/animate/SKILL.md",
+      "reference": "sub-skills/animate/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "89933bfb586c612b77a7c0a527a94afc76a56573",
+      "referenceBlob": "c2cdc61ec2999ed71f1d038d15ee5d3042142e18"
+    },
+    {
+      "entry": "sub-skills/canvas-design/SKILL.md",
+      "reference": "sub-skills/canvas-design/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "9f63fee82de84cd4230e1d0e322247b61eb4c94c",
+      "referenceBlob": "e4b0da4cfa0c5637c9c08710999e24058f16dc04"
+    },
+    {
+      "entry": "sub-skills/docx/SKILL.md",
+      "reference": "sub-skills/docx/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "2951e559989765293b6fbf83942378a3c2d0cba6",
+      "referenceBlob": "63b5f6ee920b2ef995043b8e32e279726182fbb3"
+    },
+    {
+      "entry": "sub-skills/frontend-design/SKILL.md",
+      "reference": "sub-skills/frontend-design/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "5be498e2585843c7137bf9a74e262f57415de5ce",
+      "referenceBlob": "bbe7dbfe772ab95ff6c0278ef5dfbcc6faa08220"
+    },
+    {
+      "entry": "sub-skills/next-best-practices/SKILL.md",
+      "reference": "sub-skills/next-best-practices/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "437896b40cc30d87f617661c4f12ba424d303fe4",
+      "referenceBlob": "e3791bdab3777e74ce0616332281fb144053c149"
+    },
+    {
+      "entry": "sub-skills/pdf/SKILL.md",
+      "reference": "sub-skills/pdf/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "d3e046a5ae107a6cb23cfb16c219837094ab35d3",
+      "referenceBlob": "f26f584ff61e5badaba3407b2d8f1a2aeb2c0b93"
+    },
+    {
+      "entry": "sub-skills/pptx/SKILL.md",
+      "reference": "sub-skills/pptx/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "df5000e17ef60ecf400e65bfcd3c58ff88b604c3",
+      "referenceBlob": "591da8e45c50eb4c77dd79b4dc855fe68a848246"
+    },
+    {
+      "entry": "sub-skills/vercel-react-best-practices/SKILL.md",
+      "reference": "sub-skills/vercel-react-best-practices/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "237988de4a66dd8a71d30a2c24ebe1a86b58d04e",
+      "referenceBlob": "aefef3c441739f884b29e70ecbc57e139b8bb29b"
+    },
+    {
+      "entry": "sub-skills/xlsx/SKILL.md",
+      "reference": "sub-skills/xlsx/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "c5c881be9ebaa2bfcdd02f97de2ebd711ab78803",
+      "referenceBlob": "f1dd04a7fc5cfd249a8ff0afe88601c491587104"
+    },
+    {
+      "entry": "imported-sub-skills/brainstorming/SKILL.md",
+      "reference": "imported-sub-skills/brainstorming/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "06cd0a21ee771f6bb7aaba9341a77ca09a8c7d04",
+      "referenceBlob": "970cfa7ccf2140ce473bf2e569348f34f932b6a3"
+    },
+    {
+      "entry": "imported-sub-skills/gemini-agents-api/SKILL.md",
+      "reference": "imported-sub-skills/gemini-agents-api/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "42a280b48f3d6d3202da5298b1ae2ed690e97643",
+      "referenceBlob": "db4a7f1f7ce7478c0cc2ab4d7146a765d412f3d0"
+    },
+    {
+      "entry": "imported-sub-skills/gemini-api/SKILL.md",
+      "reference": "imported-sub-skills/gemini-api/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "6862f816f630f1b24d0731ac89e90b4c84ed0845",
+      "referenceBlob": "5a730a96dcbfad35e51a28183b5185f91f57b60b"
+    },
+    {
+      "entry": "imported-sub-skills/gemini-interactions-api/SKILL.md",
+      "reference": "imported-sub-skills/gemini-interactions-api/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "e985c8c49c8af0014f6bf3d1110e173fa57f6f16",
+      "referenceBlob": "82d256f751bdf0c21c5eb7aa5cf416f976b506ef"
+    },
+    {
+      "entry": "imported-sub-skills/next-cache-components/SKILL.md",
+      "reference": "imported-sub-skills/next-cache-components/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "26e5ae3c8884387bc5e4c9410edf332cf84a39c2",
+      "referenceBlob": "8af4b4bb9ca5f619a133730158d6d59b167e7592"
+    },
+    {
+      "entry": "imported-sub-skills/nextjs/SKILL.md",
+      "reference": "imported-sub-skills/nextjs/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "07fae3076ccbd64f443f80ff8c85887abc7523b6",
+      "referenceBlob": "a1775af4d8c777cd8d2994932385e65c12394fdb"
+    },
+    {
+      "entry": "imported-sub-skills/pr-review/SKILL.md",
+      "reference": "imported-sub-skills/pr-review/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "3b9fe07686eec9ab9575186368136441db33a48c",
+      "referenceBlob": "c9d77868fbde3a20124043e243420161b0ba8dd4"
+    },
+    {
+      "entry": "imported-sub-skills/self-review/SKILL.md",
+      "reference": "imported-sub-skills/self-review/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "039bc6a849bb9808c67cb03d1d64eb990270b79d",
+      "referenceBlob": "eccaf58c2c6bb69013fc32bd25d0fbaeb07ef155"
+    },
+    {
+      "entry": "imported-sub-skills/session-distill/SKILL.md",
+      "reference": "imported-sub-skills/session-distill/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "5fdec065f92c8a03735e957c21c2f2b28f53511b",
+      "referenceBlob": "d86ff45745cab41cfd2cdad1aa1ad8ac8af4a475"
+    },
+    {
+      "entry": "imported-sub-skills/shadcn/SKILL.md",
+      "reference": "imported-sub-skills/shadcn/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "25cad97b3668ea846253e514bd6baf2cfe5c3797",
+      "referenceBlob": "57f8778ad867475e82a68f0fc977fc6c3b9a010f"
+    },
+    {
+      "entry": "imported-sub-skills/supabase-postgres-best-practices/SKILL.md",
+      "reference": "imported-sub-skills/supabase-postgres-best-practices/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "d9ef1949f807d0b41ca85d9a0837ad78bf1c58de",
+      "referenceBlob": "174c3461e970eb3b69f33cc31a6d3547178178b2"
+    },
+    {
+      "entry": "imported-sub-skills/turbopack/SKILL.md",
+      "reference": "imported-sub-skills/turbopack/references/evidence-deep-dive.md",
+      "mode": "MANUAL_COMPANION_ONLY",
+      "entryContentChecked": true,
+      "entryBlob": "0cad1fdf74f9969f08eaf1202377eb67337acb89",
+      "referenceBlob": "2b2a9acfd42b9e4e0ca8592bf075f99d34e527c7"
+    },
+    {
+      "entry": "docs/refactoring-plan-v2/staging/product-release-audit/SKILL.draft.md",
+      "reference": "docs/refactoring-plan-v2/staging/product-release-audit/references/evidence-deep-dive.md",
+      "mode": "STAGED_DIRECT_NOT_REGISTERED",
+      "entryContentChecked": true,
+      "entryBlob": "3b719b17bf2778b95913a29ede897b1615273bfe",
+      "referenceBlob": "58d0511431c65dfd4a2473fce48f2a10c485962f"
+    },
+    {
+      "entry": "imported-sub-skills/next-cache-components/upstream/SKILL.md",
+      "reference": "docs/refactoring-plan-v2/staging/imported-audit/next-cache-components-upstream/evidence-deep-dive.md",
+      "mode": "SNAPSHOT_AUDIT_ONLY",
+      "entryContentChecked": false,
+      "entryBlob": "13a8961d94881f9d92323f51f11be4731dd475d9",
+      "referenceBlob": "f760cc29bd411cd555e1015515d1fdf4fd2ac024"
+    },
+    {
+      "entry": "imported-sub-skills/nextjs/upstream/SKILL.md",
+      "reference": "docs/refactoring-plan-v2/staging/imported-audit/nextjs-upstream/evidence-deep-dive.md",
+      "mode": "SNAPSHOT_AUDIT_ONLY",
+      "entryContentChecked": false,
+      "entryBlob": "437896b40cc30d87f617661c4f12ba424d303fe4",
+      "referenceBlob": "d64912aeae5eebf0ed7e558c8c1d3172ea5dcea9"
+    }
+  ],
+  "originals": [
+    {
+      "file": "global_contracts_a.cjs",
+      "blob": "bb8b0029eaa172bb6de7baecfe685fb388059d13",
+      "checks": [
+        "verification-no-claim-without-matching-proof",
+        "estimate-static-cannot-offset-critical",
+        "creator-staged-not-accepted",
+        "agent-cost-tie",
+        "router-active-file-both-required",
+        "diagram-conservation",
+        "report-denominator-distinct",
+        "tool-empty-distinct-permission",
+        "writer-no-invented-verification",
+        "handoff-next-and-pending"
+      ],
+      "execution": "retrieved function body in V8; CLI not run"
+    },
+    {
+      "file": "global_contracts_b.cjs",
+      "blob": "3612453e8289652736538a23e575143f2b63bf17",
+      "checks": [
+        "debug-bug-misses-shallow-check",
+        "tdd-same-contract-red-and-green",
+        "browse-empty-v-error",
+        "research-deduplicate-origin",
+        "review-valid-finding",
+        "review-proven-false-positive",
+        "review-missing-caller-not-dismissed",
+        "loop-group-by-root-retain-findings",
+        "loop-verification-pending",
+        "release-failed-blocker",
+        "release-unrun-is-not-go",
+        "release-unapproved-condition",
+        "release-conditional",
+        "release-synthetic-go"
+      ],
+      "execution": "retrieved function body in V8; CLI not run"
+    },
+    {
+      "file": "imported-contract-lab/contracts.cjs",
+      "blob": "d14cae2d29a3b2df7a72d7f67333661ce1eb7d1e",
+      "checks": [
+        "managed-resource-unknown",
+        "managed-execution-separate",
+        "gemini-schema-valid-not-grounded",
+        "gemini-invalid-shape",
+        "gemini-valid-fixture",
+        "interactions-disconnect-not-terminal",
+        "interactions-explicit-terminal",
+        "cache-isolated-explicit-model",
+        "cache-versioned-refresh-model",
+        "next-explicit-public-projection",
+        "self-review-happy-path-false-green",
+        "review-public-contract-fixed",
+        "distill-distinct-session-count",
+        "database-expected-role-fixture",
+        "bundler-reject-incomparable",
+        "bundler-matched-median"
+      ],
+      "execution": "retrieved function body in V8; CLI not run"
+    },
+    {
+      "file": "sub-skill-studio-lab/contracts.cjs",
+      "blob": "c65c3cd185daba92d93f37326597e265a36b01ed",
+      "checks": [
+        "animate-reduced-retains-state",
+        "animate-pending-not-success",
+        "canvas-required-copy",
+        "compression-critical-qualifiers",
+        "walkthrough-reserve",
+        "walkthrough-reject-preserves",
+        "presentation-growth-not-pp",
+        "react-serial-parallel-model",
+        "react-dependency-contract",
+        "xlsx-zero-v-null",
+        "xlsx-formula-v-cache"
+      ],
+      "execution": "retrieved function body in V8; CLI not run"
+    }
+  ],
+  "newFixture": {
+    "path": "docs/refactoring-plan-v2/staging/examples/global_integration_contracts.cjs",
+    "checks": [
+      {
+        "id": "old-empty-check-false-green",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "empty-checks-not-verified",
+        "actual": false,
+        "expected": false,
+        "status": "PASS"
+      },
+      {
+        "id": "not-run-not-resolved",
+        "actual": false,
+        "expected": false,
+        "status": "PASS"
+      },
+      {
+        "id": "explicit-all-pass",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "old-empty-critical-false-green",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "critical-required-set",
+        "actual": "REVIEW_CANDIDATE",
+        "expected": "REVIEW_CANDIDATE",
+        "status": "PASS"
+      },
+      {
+        "id": "critical-missing-id",
+        "actual": "INSUFFICIENT_EVIDENCE",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "status": "PASS"
+      },
+      {
+        "id": "critical-duplicate-id",
+        "actual": "INSUFFICIENT_EVIDENCE",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "status": "PASS"
+      },
+      {
+        "id": "critical-not-run",
+        "actual": "INSUFFICIENT_EVIDENCE",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "status": "PASS"
+      },
+      {
+        "id": "critical-effect-unrun",
+        "actual": "INSUFFICIENT_EVIDENCE",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "status": "PASS"
+      },
+      {
+        "id": "old-even-median-upper-middle",
+        "actual": 20,
+        "expected": 20,
+        "status": "PASS"
+      },
+      {
+        "id": "median-even",
+        "actual": 15,
+        "expected": 15,
+        "status": "PASS"
+      },
+      {
+        "id": "median-empty",
+        "actual": null,
+        "expected": null,
+        "status": "PASS"
+      },
+      {
+        "id": "median-nonfinite",
+        "actual": null,
+        "expected": null,
+        "status": "PASS"
+      },
+      {
+        "id": "old-known-empty-evidence-false-green",
+        "actual": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "id": "known-empty-evidence-rejected",
+        "actual": "KNOWN_WITHOUT_EVIDENCE",
+        "expected": "KNOWN_WITHOUT_EVIDENCE",
+        "status": "PASS"
+      },
+      {
+        "id": "unknown-empty-permitted",
+        "actual": "REFERENCE_CHECK_ONLY",
+        "expected": "REFERENCE_CHECK_ONLY",
+        "status": "PASS"
+      },
+      {
+        "id": "valid-id-not-semantic-proof",
+        "actual": "REFERENCE_CHECK_ONLY",
+        "expected": "REFERENCE_CHECK_ONLY",
+        "status": "PASS"
+      },
+      {
+        "id": "missing-id",
+        "actual": "UNKNOWN_EVIDENCE_ID",
+        "expected": "UNKNOWN_EVIDENCE_ID",
+        "status": "PASS"
+      },
+      {
+        "id": "review-not-edit",
+        "actual": "OUT_OF_SCOPE",
+        "expected": "OUT_OF_SCOPE",
+        "status": "PASS"
+      },
+      {
+        "id": "staging-not-register",
+        "actual": "OUT_OF_SCOPE",
+        "expected": "OUT_OF_SCOPE",
+        "status": "PASS"
+      },
+      {
+        "id": "distill-not-mutate",
+        "actual": "OUT_OF_SCOPE",
+        "expected": "OUT_OF_SCOPE",
+        "status": "PASS"
+      },
+      {
+        "id": "unknown-authority-not-granted",
+        "actual": "CHECK_EXISTING_AUTHORIZATION",
+        "expected": "CHECK_EXISTING_AUTHORIZATION",
+        "status": "PASS"
+      }
+    ],
+    "execution": "V8 function body"
+  },
+  "runtime": "NOT_RUN",
+  "independentABC": "NOT_RUN",
+  "acceptance": "NOT_DECIDED"
+}

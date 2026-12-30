@@ -61,3 +61,6 @@
 
 ## 2차 검증 현재 체크포인트 (2026-12-30)
 [Phase 2 integrity checkpoint](evidence/phase2-integrity-20261230/audit.md) · [원전 검증 범위](evidence/phase2-integrity-20261230/source-provenance-policy.md) · [원전 재확인](evidence/phase2-integrity-20261230/source-recheck.tsv). 266/266은 1차 지식 문서 보강 범위이며 최종 수락 0/266. 외부 원본 보존, 신규 12개 미등록. 실제 모델 A/B/C·실물/런타임 및 전체 원전 검증은 별도. 2차 read-only 검증 도구: `tools/audit-phase2.mjs`.
+
+## Phase 2 global and imported companion discovery (2026-12-30)
+[Integration audit](evidence/phase2-global-integration-20261230/audit.md) · [manual discovery index](evidence/phase2-global-integration-20261230/discovery-index.tsv). This is a refactor review aid, not automatic registration, a new runtime router, or evidence of actual skill activation. 22 protected entrypoints have no direct companion path; resolve installation/precedence and independent evaluation before acceptance.
