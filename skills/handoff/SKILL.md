@@ -14,6 +14,8 @@ argument-hint: "다음 세션 초점 + 선택 옵션 (예: '테스트 작성', '
 
 비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청일 때만 로드하며 기존 책임·검증·권한 계약을 보존한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조, 반례 및 검증 범위.
+
 ## 0단계 — 두 종류 중 무엇인지 먼저 정한다 (가장 먼저, 건너뛰지 말 것)
 
 handoff에는 **일반 handoff**와 **task-handoff** 두 종류가 있다. 작성 전에 반드시 어느 쪽인지 결정한다.

@@ -15,6 +15,8 @@ description: Claude Code 스킬(SKILL.md + 번들)을 새로 만들거나 이미
 
 전문가 스킬은 실행 매뉴얼에 그치지 않고 지식·판단·실물 사례를 제공할 수 있다. 트리거 정확성은 필수 조건이지 전문성의 대리 지표가 아니다. 전문가 스킬 개편/생성 시 [전문 지식과 효과 검증](references/knowledge-and-effect-gate.md)을 적용한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조, 반례 및 검증 범위.
+
 ## 번들 안내 — 필요할 때만 연다
 
 | 이걸 할 때 | 읽는다 |

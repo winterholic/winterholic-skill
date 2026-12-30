@@ -1,0 +1,14 @@
+skill	url	scope	locator
+skill-creator	https://github.com/agentskills/agentskills	SEARCH_EXCERPT_ONLY	Agent Skills overview: on-demand knowledge bundles
+skills-estimate	https://github.com/agentskills/agentskills	SEARCH_EXCERPT_ONLY	공통 포맷과 선택적 로딩; 효과 평가의 근거는 별도
+verification-before-completion	https://playwright.dev/docs/best-practices	SEARCH_EXCERPT_ONLY	실제 사용자가 보는 행동을 검증
+agentic-architecture	https://www.anthropic.com/research/building-effective-agents	SEARCH_EXCERPT_ONLY	workflows vs agents; 단순한 구성부터 복잡도 증가
+biz-experts	https://www.anthropic.com/research/building-effective-agents	SEARCH_EXCERPT_ONLY	분류가 명확할 때 routing이 유용
+dev-experts	https://www.anthropic.com/research/building-effective-agents	SEARCH_EXCERPT_ONLY	routing과 예측 불가한 하위 업무의 분업
+diagram-design	https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast	SEARCH_EXCERPT_ONLY	비텍스트 정보와 조작 상태 대비
+find-skills	https://github.com/agentskills/agentskills	SEARCH_EXCERPT_ONLY	버전관리 가능한 폴더와 클라이언트 호환 포맷
+handoff	https://www.anthropic.com/research/building-effective-agents	CANDIDATE_NOT_VERIFIED	에이전트 상태 보존 관련 후속 원전 확인 후보
+html-report	https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast	SEARCH_EXCERPT_ONLY	시각 정보 및 컴포넌트 구별에 필요한 대비
+life-experts	https://www.cdc.gov/stroke/signs-symptoms/index.html	CANDIDATE_NOT_VERIFIED	응급 신호의 공인 지침 재검토 후보
+mcp-builder	https://modelcontextprotocol.io/specification/2025-11-25/server/tools	SEARCH_EXCERPT_ONLY	tool execution errors와 protocol errors의 구분(2025-11-25 문서)
+new-writer	https://korean.go.kr/	CANDIDATE_NOT_VERIFIED	국립국어원 규범 및 실제 사용례 조사 후보

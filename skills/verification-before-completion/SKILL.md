@@ -27,6 +27,8 @@ description: >-
 
 fresh evidence는 해당 주장에 직접 대응해야 한다. 단위 테스트·빌드·정적 검증·실제 제품/사용자 평가의 범위를 바꾸어 주장하지 않는다. 복합 결과나 출시 판단은 [증거 범위와 수락](references/evidence-scope-and-release.md)을 참고한다. 미실행 표기는 정직한 제한 설명이지 완료/합격 면제가 아니다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조, 반례 및 검증 범위.
+
 
 ## 트리거 키워드 (자동 발동)
 

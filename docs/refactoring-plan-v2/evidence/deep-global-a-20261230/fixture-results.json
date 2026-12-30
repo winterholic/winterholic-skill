@@ -1,0 +1,32 @@
+{
+  "checked": [
+    "skill-creator",
+    "skills-estimate",
+    "verification-before-completion",
+    "agentic-architecture",
+    "biz-experts",
+    "dev-experts",
+    "diagram-design",
+    "find-skills",
+    "handoff",
+    "html-report",
+    "life-experts",
+    "mcp-builder",
+    "new-writer"
+  ],
+  "executed": [
+    "verification-no-claim-without-matching-proof",
+    "estimate-static-cannot-offset-critical",
+    "creator-staged-not-accepted",
+    "agent-cost-tie",
+    "router-active-file-both-required",
+    "diagram-conservation",
+    "report-denominator-distinct",
+    "tool-empty-distinct-permission",
+    "writer-no-invented-verification",
+    "handoff-next-and-pending"
+  ],
+  "htmlSource": "AUTHORED_NOT_RENDERED",
+  "realRuntime": "NOT_RUN",
+  "independentABC": "NOT_RUN"
+}

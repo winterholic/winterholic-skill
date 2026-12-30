@@ -25,6 +25,8 @@ description: >-
 
 비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청일 때만 로드하며 기존 책임·검증·권한 계약을 보존한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조, 반례 및 검증 범위.
+
 ## 0. 진입 — 두 갈래다
 
 ### (A) 증상으로 들어왔다 → `references/debugging.md`부터

@@ -1,0 +1,2 @@
+# Global skill comparison studies
+study.html is an original static HTML/SVG source using fictional counts, not a real incident report. Compare the operator's state graph and the executive's distribution / audit table. Open locally and review at 320px/desktop, print, keyboard, contrast, meaning and readability. No browser rendering or perceptual review performed in this pass. global_contracts_a.cjs was executed as a JS isolate and tests only narrow synthetic contracts. A/B/C on actual artifacts remains pending.

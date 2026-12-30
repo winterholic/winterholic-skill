@@ -12,6 +12,8 @@ license: Complete terms in LICENSE.txt
 
 비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청일 때만 로드하며 기존 책임·검증·권한 계약을 보존한다. 이 절의 안전·사용자 작업 보존 원칙은 상충하는 구형 문구보다 우선한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조, 반례 및 검증 범위.
+
 ## Overview
 
 Create MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. The quality of an MCP server is measured by how well it enables LLMs to accomplish real-world tasks.

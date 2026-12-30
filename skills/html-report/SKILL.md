@@ -15,6 +15,8 @@ description: "마크다운 대신 가독성과 시각적 밀도가 높은 단일
 
 비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청일 때만 로드하며 기존 책임·검증·권한 계약을 보존한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조, 반례 및 검증 범위.
+
 ## Quick Start — 5분 만에 한 장 (긴급용)
 
 급한 경우 아래 네 줄로 골격까지 도달:

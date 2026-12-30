@@ -29,6 +29,8 @@ description: "이미 만들어진 Claude Code 스킬(SKILL.md)의 완성도를 1
 
 기존 14항목 점수와 시나리오 충족도는 문서·번들의 정적 품질을 평가한다. 실제 발동·전문 판단·산출물·비용의 개선을 입증하는 점수가 아니다. 전문성 비교나 리팩토링 수락 여부를 묻는 경우 [효과 증거 보조 규약](references/effect-evidence-companion.md)을 추가로 읽고, 실행하지 못한 평가를 NOT_RUN으로 표시한다. 읽기 전용 원칙을 유지한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조, 반례 및 검증 범위.
+
 
 ## Quick Start — 5분 안에 한 개 채점하기
 

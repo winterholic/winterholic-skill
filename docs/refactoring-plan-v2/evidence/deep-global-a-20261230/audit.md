@@ -1,0 +1,2 @@
+# Global A
+Baseline 5a5c51c1312b2b3f7b3360326b3e6a56947b9894. Thirteen entrypoints and companion references inspected. Existing frontmatter and harness left unchanged. Thirteen selective references, source ledger, actual HTML/SVG source, 10 executed synthetic assertions. 10 actual returned search-excerpt entries (shared works counted separately), 3 unverified research candidates. No full source or SDK protocol/runtime/model evaluation, no browser render or independent A/B/C. All remain partial verification pending.

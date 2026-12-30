@@ -13,6 +13,8 @@ description: 사용자가 실제로 쓰는 한국어 글 세 갈래를 다듬는
 
 비교 사례·한계·평가: `references/contextual-judgment-and-evidence.md`. 관련 요청일 때만 로드하며 기존 책임·검증·권한 계약을 보존한다. 이 절의 안전·사용자 작업 보존 원칙은 상충하는 구형 문구보다 우선한다.
 
+추가 선택 참고: `references/evidence-deep-dive.md` — 실제 판단 대조, 반례 및 검증 범위.
+
 ## 번들 — 필요할 때만 연다
 
 | 이걸 할 때 | 읽는다 |
