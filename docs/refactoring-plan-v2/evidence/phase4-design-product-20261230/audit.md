@@ -1,0 +1,13 @@
+# Phase 4 — design and product decision depth
+Baseline aa3ec0ad39648708cec201a89520ef7c0421472f. Six targeted knowledge documents were read and extended in their existing companions, with distinct ownership: UI composition, UX asynchronous recovery, design-system role/recipe constraints, product mechanism selection, service-state semantics, PRD evidence mapping. These are selective reference chapters, not new mandatory workflows or triggers. Main, harness, original imported entrypoints and staged registrations unchanged.
+
+## Original-source scope
+[Six source sections](source-recheck.tsv) actually returned visible body text on 2026-12-30: WAI APG table/grid, GOV.UK error summary/error message/check answers, DTCG 2025.10. See bounded claims and locators. Do not treat them as universal product rules, whole-document review, current implementation compliance, or validation of example effects. No external screenshot or visual reference was copied. Product examples are original synthetic cases.
+
+## Actual counterexample execution
+[design_product_depth.cjs](../../staging/examples/design_product_depth.cjs), [result](result.json): 26 named checks executed in V8. Node CLI not run; committed source contains the executed function body. Frozen selection remains r1/r2 when a new eligible r5 arrives. A partially completed request has one done, one rejected, one pending and one unknown; it is not complete. Selected known total and missing count remain separate. Error/empty/stale/denied states do not collapse. Two semantic theme maps yield eight selected opaque text pair calculations; a valid blue-on-blue pair has ratio 1. Composition examples distinguish native table from a composite focus-managed grid and frozen destructive targets. Two arithmetic layout widths are examples, not measured layouts.
+ 
+## Evidence gaps
+No actual browser, screen-reader, keyboard, server request or customer trial; no full DTCG compiler, perceptual validation or design judgment score. The illustrative retry set assumes a retryable rejection; real cause/authority/deduplication require separate checks. The shared lab is not a runtime policy engine. Independent model invocation/evaluator is not available from the discovered tools in this session; independent A/B/C NOT_RUN. No acceptance or numerical performance-improvement claim. The new public transfer brief is not a secret holdout. Keep original evaluation framework and use independently authored holdouts and actual artifacts when available.
+
+The substantive knowledge additions are stored directly in six expert companions rather than a separate workflow requirement. Read on demand for the actual design or planning problem.

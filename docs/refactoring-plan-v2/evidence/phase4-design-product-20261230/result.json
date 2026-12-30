@@ -1,0 +1,291 @@
+{
+  "baseline": "aa3ec0ad39648708cec201a89520ef7c0421472f",
+  "execution": "Actual V8 function body executed, Node CLI not run",
+  "checks": [
+    {
+      "id": "frozen-selection",
+      "actual": [
+        "r1",
+        "r2"
+      ],
+      "expected": [
+        "r1",
+        "r2"
+      ]
+    },
+    {
+      "id": "live-filter-new-row",
+      "actual": [
+        "r1",
+        "r2",
+        "r5"
+      ],
+      "expected": [
+        "r1",
+        "r2",
+        "r5"
+      ]
+    },
+    {
+      "id": "new-row-not-confirmed",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "id": "mixed-known-missing",
+      "actual": {
+        "count": 2,
+        "known": 1,
+        "missing": 1,
+        "total": 50
+      },
+      "expected": {
+        "count": 2,
+        "known": 1,
+        "missing": 1,
+        "total": 50
+      }
+    },
+    {
+      "id": "observed-zero",
+      "actual": {
+        "count": 1,
+        "known": 1,
+        "missing": 0,
+        "total": 0
+      },
+      "expected": {
+        "count": 1,
+        "known": 1,
+        "missing": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "partial-result",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "id": "already-done-excluded",
+      "actual": [
+        "r2"
+      ],
+      "expected": [
+        "r2"
+      ]
+    },
+    {
+      "id": "missing-receipt-is-unknown",
+      "actual": [
+        "r4"
+      ],
+      "expected": [
+        "r4"
+      ]
+    },
+    {
+      "id": "pending-unknown-status-first",
+      "actual": [
+        "r4",
+        "r3"
+      ],
+      "expected": [
+        "r4",
+        "r3"
+      ]
+    },
+    {
+      "id": "full-success-only",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "contradictory-receipt-rejected",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "first-use-empty",
+      "actual": "empty-dataset",
+      "expected": "empty-dataset"
+    },
+    {
+      "id": "filtered-empty",
+      "actual": "no-match",
+      "expected": "no-match"
+    },
+    {
+      "id": "refresh-failed-with-cache",
+      "actual": "stale-with-error",
+      "expected": "stale-with-error"
+    },
+    {
+      "id": "denied-does-not-show-cache",
+      "actual": "access",
+      "expected": "access"
+    },
+    {
+      "id": "all-eight-selected-text-pairs",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "role-kept-when-palette-changes",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "missing-role-target-rejected",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "valid-palette-but-invalid-pair",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "id": "plain-table-native-controls",
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "table-cell-navigation-not-native",
+      "actual": [
+        "requires-composite-grid-contract"
+      ],
+      "expected": [
+        "requires-composite-grid-contract"
+      ]
+    },
+    {
+      "id": "grid-no-keyboard-contract",
+      "actual": [
+        "grid-without-keyboard-contract"
+      ],
+      "expected": [
+        "grid-without-keyboard-contract"
+      ]
+    },
+    {
+      "id": "unfrozen-dangerous-scope",
+      "actual": [
+        "unfrozen-destructive-target",
+        "missing-review"
+      ],
+      "expected": [
+        "unfrozen-destructive-target",
+        "missing-review"
+      ]
+    },
+    {
+      "id": "reviewed-frozen-scope",
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "desktop-12-column-example",
+      "actual": 70,
+      "expected": 70
+    },
+    {
+      "id": "mobile-4-column-example",
+      "actual": 78,
+      "expected": 78
+    }
+  ],
+  "observations": {
+    "frozen": [
+      "r1",
+      "r2"
+    ],
+    "liveAfterInsert": [
+      "r1",
+      "r2",
+      "r5"
+    ],
+    "partialOutcome": {
+      "groups": {
+        "done": [
+          "r1"
+        ],
+        "rejected": [
+          "r2"
+        ],
+        "unknown": [
+          "r4"
+        ],
+        "pending": [
+          "r3"
+        ]
+      },
+      "complete": false,
+      "canRetry": [
+        "r2"
+      ],
+      "checkStatus": [
+        "r4",
+        "r3"
+      ]
+    },
+    "contrast": {
+      "work": [
+        {
+          "a": "text",
+          "b": "surface",
+          "ratio": 14.34
+        },
+        {
+          "a": "onAction",
+          "b": "action",
+          "ratio": 6.67
+        },
+        {
+          "a": "warning",
+          "b": "surface",
+          "ratio": 6.6
+        },
+        {
+          "a": "danger",
+          "b": "surface",
+          "ratio": 7.2
+        }
+      ],
+      "field": [
+        {
+          "a": "text",
+          "b": "surface",
+          "ratio": 11.9
+        },
+        {
+          "a": "onAction",
+          "b": "action",
+          "ratio": 7.31
+        },
+        {
+          "a": "warning",
+          "b": "surface",
+          "ratio": 5.48
+        },
+        {
+          "a": "danger",
+          "b": "surface",
+          "ratio": 5.97
+        }
+      ]
+    },
+    "gridWidthExample": {
+      "desktop": 70,
+      "mobile": 78
+    }
+  },
+  "limits": [
+    "Synthetic data and manually authored decision contracts; no browser, backend action, accessibility audit, real customer research or independent evaluation.",
+    "Contrast pairs are selected opaque sRGB foreground/background values; no whole rendered screen certification.",
+    "Composition constraints are product-specific illustrative rules, not a general design standard or DTCG validation.",
+    "Retry classification assumes rejection is authoritative and retryable in this fictional contract; real error reasons and deduplication must be checked."
+  ],
+  "independentABC": "NOT_RUN",
+  "acceptance": "NOT_DECIDED"
+}
