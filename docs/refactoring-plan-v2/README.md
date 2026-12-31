@@ -92,3 +92,5 @@
 - [44-life-completion-wave16.md](44-life-completion-wave16.md): 잔여 LIFE 13종 초도 개정, LIFE 38/38 및 계산·라우팅 구조 검증.
 
 - [45-stock-completion-wave17.md](45-stock-completion-wave17.md): STOCK 공개 기준선 22종 초도 개정 및 합성 계산·시점 계약 검증.
+
+- [46-global-workflows-wave18.md](46-global-workflows-wave18.md): 글로벌 20종·워크플로우 5종 초도 개정 및 실제 브라우저/합성 계약 검증.
