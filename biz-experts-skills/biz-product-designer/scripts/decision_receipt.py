@@ -58,29 +58,70 @@ def esc(s: str) -> str:
     return " ".join(str(s).replace("|", "／").split())
 
 
-def parse_table(text: str) -> tuple[list[dict], list[str]]:
-    """(정상 행, 형식이 깨진 행) 을 함께 돌려준다.
+def receipt_table_bounds(text: str) -> tuple[list[str], int | None, int | None]:
+    """Locate only the receipt table, excluding fenced examples and unrelated tables."""
+    lines = text.splitlines(keepends=True)
+    headers = []
+    fence = None
+    for i, line in enumerate(lines):
+        m = re.match(r'^\s*(`{3,}|~{3,})(.*)$', line.rstrip('\r\n'))
+        if m:
+            marker, rest = m.groups()
+            if fence is None:
+                fence = (marker[0], len(marker))
+            elif marker[0] == fence[0] and len(marker) >= fence[1] and not rest.strip():
+                fence = None
+            continue
+        if fence is None and line.strip() == HEADER:
+            headers.append(i)
+    if not headers:
+        return lines, None, None
+    if len(headers) != 1:
+        raise ValueError('결정 영수증 머리글이 여러 개다: 대상 표를 하나로 정리해야 한다')
+    start = headers[0]
+    if start + 1 >= len(lines):
+        raise ValueError('결정 영수증 구분 행이 없다')
+    sep = [x.strip() for x in lines[start + 1].strip().strip('|').split('|')]
+    if len(sep) != COLS or any(not re.fullmatch(r':?-{3,}:?', x) for x in sep):
+        raise ValueError('결정 영수증 구분 행이 손상됐다')
+    end = start + 2
+    while end < len(lines) and lines[end].lstrip().startswith('|'):
+        end += 1
+    return lines, start, end
 
-    깨진 행을 조용히 버리면 이 도구의 존재 이유가 그 경로에서 무너진다 — 손으로 파이프
-    하나를 빠뜨린 영수증이 만기 목록에서 통째로 사라지고, 아무도 그 사실을 모른다.
-    """
-    rows: list[dict] = []
-    malformed: list[str] = []
-    for line in text.splitlines():
-        if not line.strip().startswith("|"):
+
+def parse_table(text: str) -> tuple[list[dict], list[str]]:
+    rows, malformed = [], []
+    try:
+        lines, start, end = receipt_table_bounds(text)
+    except ValueError as exc:
+        return [], [str(exc)]
+    if start is None:
+        return [], ['결정 영수증 머리글을 찾지 못했다']
+    for line in lines[start + 2:end]:
+        raw = line.strip()
+        if not raw.endswith('|'):
+            malformed.append(raw)
             continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if cells and (cells[0] in {"날짜", "---"} or set(cells[0]) <= {"-", ":"}):
-            continue
+        cells = [c.strip() for c in raw[1:-1].split('|')]
         if len(cells) != COLS:
-            malformed.append(line.strip())
+            malformed.append(raw)
             continue
-        rows.append({
-            "date": cells[0], "area": cells[1], "decision": cells[2], "hypothesis": cells[3],
-            "metric": cells[4], "check_at": cells[5], "reverse_if": cells[6],
-            "rollback": cells[7], "result": cells[8], "raw": line,
-        })
+        rows.append(dict(zip(('date','area','decision','hypothesis','metric','check_at','reverse_if','rollback','result'), cells)) | {'raw':line})
     return rows, malformed
+
+
+def insert_receipt_row(text: str, row: str) -> str:
+    lines, start, end = receipt_table_bounds(text)
+    if start is None:
+        return (text.rstrip() + '\n\n' if text.strip() else '') + f'{TITLE}\n\n{HEADER}\n{SEP}\n{row}\n'
+    _, malformed = parse_table(text)
+    if malformed:
+        raise ValueError('손상된 결정 영수증 표를 먼저 고쳐야 한다')
+    if end and not lines[end - 1].endswith(('\n','\r')):
+        lines[end - 1] += '\n'
+    lines.insert(end, row + '\n')
+    return ''.join(lines)
 
 
 def is_empty(v: str) -> bool:
@@ -107,13 +148,16 @@ def cmd_new(a: argparse.Namespace) -> int:
     path = Path(a.file)
     path.parent.mkdir(parents=True, exist_ok=True)
     existing = path.read_text(encoding="utf-8") if path.exists() else ""
-    if HEADER not in existing:
-        existing = (existing.rstrip() + "\n\n" if existing.strip() else "") + f"{TITLE}\n\n{HEADER}\n{SEP}\n"
     row = "| " + " | ".join(esc(x) for x in [
         today.isoformat(), a.area, a.decision, a.hypothesis, a.metric,
         a.check_at, a.reverse_if, a.rollback or "미정", a.result or "",
     ]) + " |"
-    path.write_text(existing.rstrip() + "\n" + row + "\n", encoding="utf-8")
+    try:
+        updated = insert_receipt_row(existing, row)
+    except ValueError as exc:
+        print(f"발행 거부: {exc}")
+        return 2
+    path.write_text(updated, encoding="utf-8")
     print(f"발행: {path}")
     print(row)
     if is_empty(a.rollback or ""):
@@ -147,17 +191,17 @@ def cmd_due(a: argparse.Namespace) -> int:
             print("  ", line[:120])
     if due:
         print(f"\n[확인 시점이 지났는데 결과가 빈 것 {len(due)}건] — 지금 채워야 사후 채점이 성립한다")
-        for when, r in sorted(due):
+        for when, r in sorted(due, key=lambda pair: pair[0]):
             print(f"  {when}  [{r['area']}] {r['decision']}")
             print(f"           가설: {r['hypothesis']}  /  지표: {r['metric']}")
             print(f"           뒤집을 조건: {r['reverse_if']}")
     else:
-        print("\n만기 지난 미기입 없음.")
+        print("\n확인 가능한 정상 행 중 만기 지난 미기입 없음.")
     if broken:
         print(f"\n[날짜를 못 읽은 행 {len(broken)}건]")
         for r in broken:
             print("  ", r["raw"][:120])
-    return 1 if due or broken else 0
+    return 1 if due or broken or malformed else 0
 
 
 def cmd_check(a: argparse.Namespace) -> int:
@@ -237,6 +281,15 @@ def self_test() -> int:
             failures.append("열 개수가 틀린 행을 형식 오류로 잡지 못했다 (침묵 삭제)")
         if cmd_check(argparse.Namespace(file=str(f))) != 1:
             failures.append("손상 행이 check 결함으로 보고되지 않았다")
+
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "same-date.md"
+        f.write_text(f"{HEADER}\n{SEP}\n| 2026-09-01 | A | D | H | M | 2026-09-15 | R | RB |  |\n| 2026-09-01 | B | E | H | M | 2026-09-15 | R | RB |  |\n", encoding="utf-8")
+        if cmd_due(argparse.Namespace(file=str(f), today=date(2026, 9, 20))) != 1:
+            failures.append("같은 만기일의 복수 행 처리 실패")
+        f.write_text(f"{HEADER}\n{SEP}\n| broken |\n", encoding="utf-8")
+        if cmd_due(argparse.Namespace(file=str(f), today=date(2026, 9, 20))) != 1:
+            failures.append("손상된 행만 있는 경우 due 실패 상태를 내지 않음")
 
     print("SELF-TEST PASS" if not failures else "SELF-TEST FAIL")
     for f2 in failures:
