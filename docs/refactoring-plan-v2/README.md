@@ -1,3 +1,5 @@
+> **SUPERSEDED — 2026-12-31:** 이 디렉토리는 v2 초도 처리의 역사적 기록이다. 현재 실행 정본은 [심층 고도화 v3](../refactoring-plan-v3/README.md), 현재 작업 큐는 [v3 원장](../refactoring-plan-v3/10-skill-work-queue.tsv). 아래 PLAN_DRAFT 및 과거 진행 숫자는 당시 기록이며 현행 상태가 아니다. 개별 연구/실물 계획은 v3의 역사적 입력으로만 사용한다. 증거·원본을 삭제하지 않는다.
+
 # Winterholic Skill 2.0 — 전체 스킬 리팩토링 계획
 
 작성일: 2026-12-29 (KST) · 기준 커밋: [67e2bf36](https://github.com/winterholic/winterholic-skill/commit/67e2bf36d01933e0eacade9a0e40cf14f9b2dfb9) · 상태: PLAN_DRAFT (코드/스킬 미수정, 리서치·실측 미실행).

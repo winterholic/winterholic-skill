@@ -1,5 +1,7 @@
 # winterholic-skill
 
+> **현재 개편 정본 (2026-12-31):** [심층 전문 지식 고도화 v3](docs/refactoring-plan-v3/README.md). v2의 254개 초도 처리는 최종 품질 수락이 아니다. [v2 기록](docs/refactoring-plan-v2/README.md)은 역사적 근거이며, 현재 작업 상태는 [v3 원장](docs/refactoring-plan-v3/10-skill-work-queue.tsv)을 따른다.
+
 > LLM을 활용하는 작업환경에서 저에게 맞는 가장 효율적인 방법으로 클로드의 목줄을 붙잡고 굴리기 위해  다듬은 **개인 하네스 공개판**입니다.
 > **그대로 통째로 복사하는 것보다, 철학을 읽고 필요한 조각만 가져가는 방식**을 권장합니다.
 
