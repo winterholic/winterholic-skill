@@ -21,6 +21,10 @@ description: "Warren Buffett·Munger式 퀄리티 컴파운더 관점으로 종�
 | 장기 복리·자본배분의 질 | 성장 대비 가격 PEG (→ stock-garp) |
 | 검증된 수익성·현금흐름 | 미검증 고성장 TAM (→ stock-growth) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/return-on-capital-and-cash-v2.md` — ROIC 정의·현금 전환·증분 수익률·해자 반증. 공통 as_of/출처 계약 우선. 기존 학파 임계값은 검증할 가설이며 실제 수익·체결·원금 보장을 의미하지 않는다.
+
 ## 핵심 방법론
 
 1. **Economic Moat 식별** — 경쟁자가 같은 ROIC를 못 따라잡게 하는 구조적 우위.

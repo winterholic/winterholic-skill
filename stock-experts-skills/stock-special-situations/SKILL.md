@@ -23,6 +23,10 @@ description: "Joel Greenblatt式 이벤트드리븐·특수상황 관점으로 �
 
 **호출 순서·후속**: 이벤트(분사·M&A·구조조정) 촉매가 확인되면 이 스킬로 시작. 분석 후 ① downside floor 정밀화가 필요하면 → `stock-deepvalue`(청산·자산가치), ② 포지션 사이징·헤지는 → `stock-portfolio-risk`, ③ 진입 후 사후 검증은 → `stock-scorecard`로 이어간다. 반대로 촉매가 없는 단순 저평가로 판명되면 즉시 `stock-deepvalue`로 넘긴다.
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/event-tree-and-conditional-value-v2.md` — 공시 상태·조건부 결과·지연·회수. 공통 as_of/출처 계약 우선. 기존 학파 임계값은 검증할 가설이며 실제 수익·체결·원금 보장을 의미하지 않는다.
+
 ## 두 갈래
 
 ### A. Magic Formula (정량, 대중용 단순화)

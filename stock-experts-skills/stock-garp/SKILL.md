@@ -21,6 +21,10 @@ description: "Peter Lynch式 GARP(합리적 가격의 성장주) 관점으로 �
 | 적정가 성장주 | 가격 무관 최고 해자 (→ stock-quality) |
 | 검증된 EPS 성장 15~25% | 미검증 초고성장 TAM (→ stock-growth) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/growth-price-and-denominator-v2.md` — PEG 단위·정상화 성장·가격과 가정. 공통 as_of/출처 계약 우선. 기존 학파 임계값은 검증할 가설이며 실제 수익·체결·원금 보장을 의미하지 않는다.
+
 ## 핵심 지표
 
 ```
@@ -28,7 +32,7 @@ PEG  = PER ÷ 연간 EPS 성장률(%)
 PEGY = PER ÷ (EPS 성장률 + 배당수익률)   # 배당 큰 stalwart용
 ```
 - 성장률 분모는 **trailing 3~5년 평활 CAGR**(시작·끝을 인접연도와 평균) 기본, forward 컨센서스는 교차검증용.
-- PEG < 1.0 저평가 후보 · ≈1.0 정당 · > 2.0 과대평가.
+- PEG 구간은 학파의 선별 참고값이며 성장·위험·현금창출 조건에 따라 판단.
 - Lynch 선호 영역: **EPS 성장 15~25%, PEG ≤ 1.0.**
 - **GARP 규칙**: 성장만 높고 PEG도 높으면 제외, PEG 낮아도 성장 0이면 제외. 둘 다 충족해야 함.
 

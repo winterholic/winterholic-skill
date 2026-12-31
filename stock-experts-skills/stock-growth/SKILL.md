@@ -19,7 +19,11 @@ description: "Philip Fisher式 고성장·혁신 성장주 관점으로 분석�
 |---|---|
 | 미래 성장 잠재력·정성 우위 | 성장 대비 가격 PEG (→ stock-garp) |
 | 미검증 고성장 허용(스토리) | 검증된 ROIC·해자 (→ stock-quality) |
-| 장기 보유, 가격 비싸도 OK | 절대 저평가 (→ stock-deepvalue) |
+| 장기 성장 가설과 내포 가치/가격 검토 | 절대 저평가 (→ stock-deepvalue) |
+
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/growth-and-reverse-valuation-v2.md` — 성장 원천·단위경제·희석·역산 가치. 공통 as_of/출처 계약 우선. 기존 학파 임계값은 검증할 가설이며 실제 수익·체결·원금 보장을 의미하지 않는다.
 
 ## 핵심 방법론
 

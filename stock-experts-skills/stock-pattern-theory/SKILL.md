@@ -19,6 +19,10 @@ description: "Elliott Wave·Wyckoff式 고전 패턴/파동 이론으로 차트 
 | 피보 되돌림·확장 타깃 | 모멘텀 돌파 (→ swing) |
 | 기관 축적/분산 행동 | 분 단위 진입 (→ intraday) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/annotation-and-falsification-v2.md` — 패턴 주관성·대체 카운트·독립 검증. 공통 as_of/출처 계약 우선. 기존 학파 임계값은 검증할 가설이며 실제 수익·체결·원금 보장을 의미하지 않는다.
+
 ## Elliott Wave — 5-3 구조
 
 - 추세 방향 **5파(충격/motive)** → 조정 **3파(A-B-C)** = 한 사이클(5-3). 프랙탈(상위~하위 단위 반복).
