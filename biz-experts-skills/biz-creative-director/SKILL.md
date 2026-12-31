@@ -13,6 +13,7 @@ description: "여러 매체와 창작 분야의 결과물을 하나의 표현 �
 - 레이아웃/에셋: biz-graphic-designer, biz-illustrator, biz-3d-designer, biz-3d-character-artist, biz-motion-designer. 게임 규칙·영상·사운드의 신규 전문 후보는 채택 상태를 확인하고 미채택 시 현재 담당자에게 명세를 전달한다.
 
 ## 지식 라우팅
+- `references/art-direction-as-generative-grammar.md`: 표현 방향을 시각 언어·매체·관계·제작 계약으로 설계하는 원전 기반 판단, 방향 비교/실제 결과 비평 및 권리·제작 제약.
 - `references/direction-and-language.md`: 브리프, 방향 대안, 표현 문법, style bible, 세계관 변주.
 - `references/reference-and-critique.md`: 실제 제작자 사례, 관계 결함, 최소 수정, 인계와 검증.
 - `examples/field-notes-directions.md`: 합성 동일 브리프 3방향과 near-miss; 실물 검증 과제 CD-01~03.
