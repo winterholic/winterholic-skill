@@ -35,7 +35,7 @@ description: "Java 언어 코어 작업 시 사용. 현대 Java 문법(record·s
 
 ### 2. 옛 Java로 새 코드 (record·sealed 미사용)
 ❌ 값 덩어리에 보일러플레이트 클래스(필드+생성자+getter+equals 80줄) / 타입 분기를 instanceof 체인으로
-✅ `record Candle(String code, LocalDate day, long close) {}` — 불변+계약+toString 공짜. 닫힌 변형은 `sealed interface` + 패턴 매칭 switch(컴파일러가 완전성 검사 — dev-typescript 구별된 유니언의 Java판)
+✅ `record Candle(String code, LocalDate day, long close) {}` — 얕은 불변·구성요소 동등성·toString 자동 생성(깊은 불변/비밀값 보호는 별도). 닫힌 변형은 `sealed interface` + 패턴 매칭 switch(컴파일러가 완전성 검사 — dev-typescript 구별된 유니언의 Java판)
 **왜**: 보일러플레이트는 양이 아니라 버그 표면이다(수동 equals의 필드 누락). sealed+switch는 "새 변형 추가 시 처리 누락"을 컴파일 에러로 만든다 — 2026년에 이걸 안 쓰는 새 코드는 안전장치를 끄고 달리는 것.
 
 ### 3. 예외 삼키기·만능 checked
@@ -45,7 +45,7 @@ description: "Java 언어 코어 작업 시 사용. 현대 Java 문법(record·s
 
 ### 4. Optional 오남용
 ❌ 필드 타입을 Optional로 / 파라미터로 받기 / `opt.get()` 생호출 / 컬렉션을 Optional로 감싸기
-✅ Optional은 **"없을 수 있는 반환값"** 전용. 소비는 `orElse/orElseThrow/map` — get()은 isPresent 확인 직후라도 피한다(orElseThrow가 의도 명시). 컬렉션은 빈 컬렉션 반환
+✅ Optional은 주로 **없을 수 있는 반환값**에 적합. 필드/인자는 언어상 금지 아님; API/직렬화/프레임워크 계약에 따라 결정. 소비는 `orElse/orElseThrow/map` — get()은 isPresent 확인 직후라도 피한다(orElseThrow가 의도 명시). 컬렉션은 빈 컬렉션 반환
 **왜**: Optional은 직렬화·메모리 비용이 있는 반환 신호 장치다. 필드·파라미터 Optional은 null 문제를 한 겹 미룰 뿐(Optional 자체가 null일 수 있다!). 설계자(Brian Goetz) 본인이 반환 전용 의도를 명시한 사항.
 
 ### 5. 가변 공유 (불변 미설계)
@@ -60,7 +60,7 @@ description: "Java 언어 코어 작업 시 사용. 현대 Java 문법(record·s
 
 ### 7. 스레드별 플랫폼 스레드·수동 풀 (가상 스레드 시대)
 ❌ I/O 대기 작업에 `new Thread()` 남발 또는 200개짜리 스레드풀 튜닝
-✅ Java 21+ I/O 바운드 동시 작업은 **가상 스레드**(`Executors.newVirtualThreadPerTaskExecutor()`) — 풀 크기 고민 자체가 사라짐. `synchronized` 블록 내 I/O 피닝은 **JDK 24의 JEP 491로 해소**(synchronized·Object.wait()에서 블로킹해도 캐리어를 더는 점유하지 않음). Java 24/25 잔여 피닝은 ① 네이티브 코드(FFM/네이티브 메서드)가 다시 Java 블로킹을 호출하는 경우 ② 클래스 초기화자뿐 — 진단은 `-Djdk.tracePinnedThreads`(JDK 24에서 제거됨) 대신 JFR `jdk.VirtualThreadPinned` 이벤트(기본 20ms 임계, 항상 활성)
+✅ Java 21+ I/O 바운드 동시 작업은 **가상 스레드**(`Executors.newVirtualThreadPerTaskExecutor()`) — 스레드 풀을 자원 제한 장치로 쓰지 않아도 되지만 DB pool·외부 API·메모리/queue 등 실제 자원 제한과 deadline은 반드시 별도 설계. `synchronized` 블록 내 I/O 피닝은 **JDK 24의 JEP 491로 해소**(synchronized·Object.wait()에서 블로킹해도 캐리어를 더는 점유하지 않음). Java 24/25 잔여 피닝은 ① 네이티브 코드(FFM/네이티브 메서드)가 다시 Java 블로킹을 호출하는 경우 ② 클래스 초기화자뿐 — 진단은 `-Djdk.tracePinnedThreads`(JDK 24에서 제거됨) 대신 JFR `jdk.VirtualThreadPinned` 이벤트(기본 20ms 임계, 항상 활성)
 **왜**: 가상 스레드는 dev-python의 async가 풀던 문제(I/O 동시성)를 코드 변경 없이 푼다 — async 전염(색깔 함수) 없이. 옛 스레드풀 튜닝 지식으로 새 코드를 짜는 것이 전형적 "옛 Java" 함정.
 
 ## 정량 기준 (출발점)
@@ -69,8 +69,8 @@ description: "Java 언어 코어 작업 시 사용. 현대 Java 문법(record·s
 |---|---|---|
 | 값 클래스 | record 기본 (가변 필요가 예외) | 안티패턴 2·5 |
 | null 전략 | 반환=Optional 또는 빈 컬렉션 / 내부=명시 어노테이션(@Nullable) 일관 | 안티패턴 4 |
-| 컬렉션 반환 | 불변 뷰(List.copyOf) | 안티패턴 5 |
-| I/O 동시성 | 가상 스레드 기본 (CPU 바운드만 플랫폼 풀) | 안티패턴 7 |
+| 컬렉션 반환 | 얕은 unmodifiable snapshot(List.copyOf; 내부 요소의 가변성 별도) | 안티패턴 5 |
+| I/O 동시성 | Java 21+ blocking I/O에 가상 스레드 후보; CPU·실제 외부 자원은 별도 제한 | 안티패턴 7 |
 | 린트 | ErrorProne 또는 IDE 검사 + `-Werror` 검토 | equals류 계약 위반 기계 검출 |
 
 ## 워크플로우 (구현·검증)
@@ -144,3 +144,6 @@ Log4Shell(CVE-2021-44228)은 Java 생태계 최대 사고로, 본질은 "로깅 
 ## 한계
 
 언어 코어만 — 프레임워크·영속성·빌드 도구는 경계 표로. Java 8 레거시 환경에선 안티패턴 2·7의 처방이 불가(제약 명시로 대응). 성능 미세 튜닝(JIT·GC 선택)은 dev-performance + 실측 영역이며 이 스킬은 기본값(G1/ZGC 기본 신뢰)을 권한다.
+
+## v3 실제 언어 계약
+`references/value-thread-contracts-v2.md`의 소유권·배열 동등성·Optional 평가 시점·가상 스레드 자원 제한 및 실제 Java 21 실행 표본 참조. 버전별 pinning/JFR 및 실제 서비스 부하는 미측정.

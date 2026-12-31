@@ -51,11 +51,11 @@ description: "Python 언어 코어 작업 시 사용. 파이썬다운(Pythonic) 
 
 ### 5. naive datetime
 ❌ `datetime.now()` 를 저장·비교에 사용 (tzinfo 없음)
-✅ `datetime.now(tz=timezone.utc)` 저장은 UTC aware, 표시할 때만 로컬 변환 (`zoneinfo.ZoneInfo("Asia/Seoul")`)
+✅ `datetime.now(tz=timezone.utc)` instant 저장/비교는 UTC aware, 일정/현지 날짜의 wall-time·zone ID는 별도 보존 (`zoneinfo.ZoneInfo("Asia/Seoul")`)
 **왜**: naive와 aware는 비교 자체가 TypeError. DST·서버 로캘이 끼는 순간 "1시간 어긋나는" 버그가 데이터에 영구히 박힌다. 주식 시세 타임스탬프가 정확히 이 지뢰밭.
 
 ### 6. Windows 기본 인코딩 의존 (사용자 환경 1순위 함정)
-❌ `open(path)` / `open(path, "w")` — Windows에선 **cp949**로 열린다
+❌ `open(path)` / `open(path, "w")` — Windows 기본은 locale/UTF-8 mode·interpreter/config에 따라 다르며 cp949일 수 있다
 ✅ `open(path, encoding="utf-8")` 항상 명시. 콘솔 출력엔 이모지·em-dash(—) 금지(ASCII만)
 **왜**: 리눅스에서 멀쩡한 코드가 Windows에서 UnicodeEncodeError/DecodeError. 읽을 땐 조용히 깨진 한글이 들어온다(에러조차 안 남). PEP 686(UTF-8 모드 기본화)은 3.14에서도 아직 opt-in(`-X utf8`·`PYTHONUTF8=1`) — 기본 활성은 미래 버전 예정이라 `encoding=` 명시는 계속 필수(확인 필요: 활성 버전 미정).
 
@@ -71,7 +71,7 @@ description: "Python 언어 코어 작업 시 사용. 파이썬다운(Pythonic) 
 | 포매터·린터 | ruff (포맷+린트 통합) | 2026 현재 사실상 표준, black+flake8+isort 대체 |
 | 줄 길이 | 88 | black/ruff 기본값 — 바꿀 이유 없으면 유지 |
 | 타입 체크 | mypy(CI 기본), 신규 코드만 strict부터 | 전체 strict 일괄 도입은 실패 패턴(Dropbox도 점진). Astral `ty`는 2025-12 beta·stable 미출시(2026 목표)·플러그인 없음(Django/Pydantic v1 미지원) → CI 단독 대체 금지, 에디터 빠른 피드백 병용만. Meta `pyrefly`는 1.0 stable(2026-05) |
-| HTTP 타임아웃 | **항상 명시** (예: 10s) | requests/httpx 기본 타임아웃 없음 → 행 걸면 영원히 대기 |
+| HTTP 타임아웃 | 클라이언트 기본값 확인·작업별 timeout/deadline 명시 | requests 기본 timeout 없음; HTTPX 기본 5초 network inactivity. connect/read/write/pool 및 전체 deadline은 별도 |
 | f-string | 문자열 포매팅 기본값 | %·format()보다 빠르고 읽기 좋음. 로깅만 예외: `logger.info("x=%s", x)` (지연 평가) |
 | dataclass vs dict | 필드 3개+ 구조면 dataclass | dict는 오타 키가 런타임까지 침묵 |
 
@@ -156,3 +156,6 @@ Instagram은 uWSGI fork 기반 배포에서 CPython의 가비지 컬렉션이 co
 ## 한계
 
 언어 코어만 담당 — 프레임워크·테스트 전략·성능 진단은 경계 표의 전문가로. CPython 기준이며 PyPy·미세 최적화는 다루지 않는다(그 수준이면 dev-performance + 실측). free-threaded(GIL 제거) 빌드는 3.14에서 "공식 지원"(PEP 779 Phase II)으로 격상됐으나 **기본은 여전히 GIL on**(별도 `python3.14t` 빌드)이고, C-확장 휠의 thread-safety가 채택 병목이라 프로덕션 적용은 "확인 필요"(라이브러리 호환 확인 후). Phase III(기본화)는 미정.
+
+## v3 실제 언어 계약
+`references/runtime-contracts-v2.md`의 frozen alias, DST fold, TaskGroup와 to_thread 취소, timeout 의미를 참고. 실제 Python 3.13 실행 결과와 3.14 free-threaded 공식 지원을 구분.

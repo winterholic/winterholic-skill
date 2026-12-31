@@ -25,7 +25,7 @@ record Candle(String code, LocalDate day, long close) {
 }
 ```
 
-- 검증은 compact constructor에 — 생성 즉시 불변+유효(dev-ddd 값 객체의 Java 구현).
+- 검증은 compact constructor에 — 생성 시 선언한 조건 검증(깊은 불변/모든 도메인 유효성 자동 보장 아님)(dev-ddd 값 객체의 Java 구현).
 - 컬렉션 필드는 생성자에서 `List.copyOf(items)` — record여도 참조 필드의 가변성은 직접 막아야 한다.
 - JPA 엔티티로는 못 쓴다(기본 생성자·프록시 요구) — DTO·도메인 값에 쓰고 엔티티는 dev-spring-jpa 규칙.
 
@@ -55,8 +55,8 @@ try (var ex = Executors.newVirtualThreadPerTaskExecutor()) {
 ```
 
 - **풀링하지 않는다** — 가상 스레드는 1작업 1스레드가 설계 의도(만들고 버린다).
-- 피닝: `synchronized` 블록 안 블로킹 I/O는 캐리어 스레드를 묶는다 → `ReentrantLock`으로 교체(확인 필요: 25에서 synchronized 피닝 완화 적용 여부 — JEP 491). 진단: `-Djdk.tracePinnedThreads=full`.
-- CPU 바운드엔 이득 없음 — 거기는 여전히 플랫폼 풀(코어 수 크기).
+- 피닝은 JDK별: 21~23 monitor 안 blocking에서 발생할 수 있고 24+ JEP491 개선은 기존 SKILL의 버전별 설명 참조. 실제 JFR/버전 확인 후 필요한 경우에만 lock 변경. 진단 플래그도 버전별 지원 확인.
+- CPU 바운드의 CPU 처리량이 virtual thread만으로 늘지 않는다. 코어/작업·메모리와 실제 executor 제한을 측정.
 - ThreadLocal 남용 코드와 궁합 나쁨(수백만 스레드 × ThreadLocal) — ScopedValue(25 시점 상태 확인 필요)가 후속.
 
 ## 스트림 컬렉터 레시피
@@ -68,5 +68,5 @@ Map<String, Long> lastClose = candles.stream()
 double avg = candles.stream().mapToLong(Candle::close).average().orElse(0);
 ```
 
-- `toMap`은 merge 함수 3번째 인자 습관화 — 중복 키 예외가 운영에서 터지는 단골.
+- 중복 키가 불변식 위반이면 toMap의 예외 유지. 합치기가 도메인 계약이면 명시적 merge(순서/결정성/병렬 결합 검증).
 - 스트림 안 검사 예외는 시그니처 지옥 — 그 지점만 루프로 풀거나 언체크 래핑 헬퍼.

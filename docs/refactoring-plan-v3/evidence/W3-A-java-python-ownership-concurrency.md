@@ -1,0 +1,2 @@
+# W3-A Java/Python
+2027-01-01. base dc4e9504efe9ae795d864eb716dcff16d27c51c1. 네 SKILL 주요 절과 Java/Python selected v2/legacy refs 감사. 기존 body의 record/Optional/자원·HTTPX timeout/encoding 일반화 및 3.14 free-threaded 상태 교정. 실제 Java 21/Python 3.13 실행은 W3-A-language-runtime-probes.md의 source hashes와 결과 참조. 이번 커밋 신규 runtime 실행 없음. Oracle Record, Python asyncio 3.13, HTTPX 공식 관련 본문 및 datetime/free-threading 관련 발췌 확인; JEP 원문 접근 실패 및 24+ 실행 불가. 모든 기존 bundle/원전/실제 framework·DB 부하/독립 평가 미완료.
