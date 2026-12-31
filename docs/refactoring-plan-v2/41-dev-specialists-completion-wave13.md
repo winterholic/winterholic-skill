@@ -8,4 +8,4 @@ OWASP Authorization, NIST SP 800-63B-4/Authenticator, RFC 9700/9309, WHATWG SSE,
 ## 라우터
 활성 91종과 신규 DEV 후보 6종(전체 신규 후보 12종)을 분리. 기존 6개 case 보존 및 6개 합성 case 추가. 동일 JS 검증 함수 인메모리 정상 5/5, 의도된 결함 5/5 검출. 실제 모델 라우팅/설치 필터·독립 A/B/C 미실행. 
 ## 상태
-기존 BIZ 52/52, DEV 92/92, 전체 144/254 초도 전문 지식 개정. 신규 12/12 구현 유지(수락 미완료). 실제 실행 fixture는 후속 동일 wave 검증 기록에서 별도 확인. 다음은 나머지 기존 LIFE/STOCK/WORKFLOW 등 카탈로그 및 작업 큐 대조 후 진행. 초도 지식 개정과 최종 품질 인증은 별개.
+기존 BIZ 52/52, DEV 92/92, 전체 144/254 초도 전문 지식 개정. 신규 12/12 구현 유지(수락 미완료). [실행 fixture](fixtures/wave13/README.md) 실제 Python 8/8 통과: SQLite 결제 원장, cryptography 라이브러리, HTMLParser, 나머지 합성 판단. 실제 결제·발송·인증 공급자·보안 감사·실시간 네트워크·IoT 등 미검증. 실행 파일의 Git blob을 저장소 재조회로 대조한다. 다음은 나머지 기존 LIFE/STOCK/WORKFLOW 등 카탈로그 및 작업 큐 대조 후 진행. 초도 지식 개정과 최종 품질 인증은 별개.
