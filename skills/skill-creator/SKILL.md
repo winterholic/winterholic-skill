@@ -11,7 +11,11 @@ description: Claude Code 스킬(SKILL.md + 번들)을 새로 만들거나 이미
 2. **명확한 실행 지침** — 읽고 바로 행동할 수 있다
 3. **적정 크기** — 상시 비용은 최소, 깊이는 번들에
 
-이 셋 중 **트리거링이 압도적으로 중요하다.** 안 열리는 스킬은 존재하지 않는 것과 같다. 그리고 스킬은 하나의 파일이 아니라 **폴더**다 (Anthropic: *"A skill is a folder, not just a markdown file."*).
+이 셋 중 **트리거 정확도와 실제 과업 성과를 독립적으로 확인한다.** 안 열리는 스킬은 존재하지 않는 것과 같다. 그리고 스킬은 하나의 파일이 아니라 **폴더**다 (Anthropic: *"A skill is a folder, not just a markdown file."*).
+
+## v2 판단 보강 (필요 시 로드)
+
+- `references/skill-type-and-evaluation-v2.md` — 기존 책임 경계와 적용 조건 및 실제 검증 범위를 확인한다.
 
 ## 번들 안내 — 필요할 때만 연다
 

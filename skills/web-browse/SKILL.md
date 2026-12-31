@@ -5,11 +5,15 @@ description: "WebFetch가 빈 껍데기만 가져오는 JS 렌더링 페이지(S
 
 # web-browse — JS 렌더링 페이지 fetch
 
+## v2 판단 보강 (필요 시 로드)
+
+- `references/authorized-content-and-provenance-v2.md` — 기존 책임 경계와 적용 조건 및 실제 검증 범위를 확인한다.
+
 ## 언제 쓰는가
 
 내장 `WebFetch`는 정적 HTML만 가져온다. React/Vue/Svelte/Next(CSR) 같은 SPA는 `<div id="root"></div>`만 받아오고 실제 콘텐츠는 빈 상태로 돌아온다. 이때 이 스킬을 사용해 헤드리스 브라우저로 페이지를 실제 렌더링한 뒤 본문을 추출한다.
 
-**기본 브라우저는 실제 설치된 Google Chrome다 (적극 권장).** `fetch.py`는 `--channel chrome`이 기본값이라 번들 Chromium이 아니라 사용자가 실제로 쓰는 Chrome 바이너리로 렌더링한다. 실제 Chrome은 봇 차단·렌더링 차이가 사용자 환경과 가장 가깝고, 번들 Chromium보다 우회 탐지에 덜 걸린다. Chrome이 설치돼 있지 않으면 자동으로 번들 Chromium으로 폴백한다(stderr에 `[web-browse] channel 'chrome' unavailable; falling back...` 경고). 번들 Chromium을 강제하려면 `--channel chromium`.
+**기본 브라우저는 실제 설치된 Google Chrome다 (적극 권장).** `fetch.py`는 `--channel chrome`이 기본값이라 번들 Chromium이 아니라 사용자가 실제로 쓰는 Chrome 바이너리로 렌더링한다. 실제 Chrome은 사용자 환경의 렌더 차이를 확인하는 선택지다. 접근 제한을 회피할 목적으로 선택하지 않는다. Chrome이 설치돼 있지 않으면 자동으로 번들 Chromium으로 폴백한다(stderr에 `[web-browse] channel 'chrome' unavailable; falling back...` 경고). 번들 Chromium을 강제하려면 `--channel chromium`.
 
 **전형적인 신호:**
 - WebFetch 결과에 본문 텍스트가 거의 없고 `<script>` 태그만 잔뜩 보임
@@ -20,7 +24,7 @@ description: "WebFetch가 빈 껍데기만 가져오는 JS 렌더링 페이지(S
 **쓰지 말아야 할 때:**
 - 정적 HTML/마크다운 문서, GitHub README, MDN 같이 WebFetch로 충분한 경우 (속도 차이가 10배 이상)
 - 검색 결과 자체가 필요할 때 → 내장 `WebSearch` 사용. 그 결과의 링크 본문 추출에만 이 스킬을 합쳐 쓴다.
-- 로그인이 필요한 페이지, Cloudflare/Akamai 챌린지가 떠 있는 페이지 → 한계 있음. 시도는 가능하나 막히면 사용자에게 알리고 다른 방법(공식 API, RSS, 사용자가 직접 복붙) 제안.
+- 로그인이 필요한 페이지, Cloudflare/Akamai 챌린지가 떠 있는 페이지 → 권한/공식 접근 경로 확인. 막히면 사용자에게 알리고 다른 방법(공식 API, RSS, 사용자가 직접 복붙) 제안.
 
 ## 실행 방법
 
@@ -153,7 +157,7 @@ python3 ~/.claude\skills\web-browse\scripts\fetch.py "URL" \
 - **로그인 필요 페이지**: 쿠키/세션 수동 주입이 필요. 이 스킬은 기본적으로 익명 세션만 쓴다.
 - **reCAPTCHA / hCaptcha**: 풀 수 없다.
 - **DRM 콘텐츠 / 결제 페이지**: 동작 보장 안 함.
-- **JS가 무한 polling 하는 사이트**: `networkidle`이 끝나지 않을 수 있음 → `--wait-state domcontentloaded`로 우회.
+- **JS가 무한 polling 하는 사이트**: `networkidle`이 끝나지 않을 수 있음 → `--wait-state domcontentloaded`로 로딩 조건 변경.
 
 ## 디버깅
 

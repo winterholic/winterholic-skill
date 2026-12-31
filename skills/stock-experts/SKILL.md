@@ -9,8 +9,12 @@ description: "주식·종목·투자 분석 질문의 진입점(디스패처). �
 
 1. `~/.claude\stock-experts\stock-chief-strategist\SKILL.md`를 Read한다(CIO 라우터). 라우터가 질문의 시간축·목적·스타일을 분해해 전문가 1~3명을 정한다.
 2. 학파·방법이 이미 특정된 질문(예: "엘리어트로", "PEG로", "켈리 사이징으로")은 라우터를 건너뛰고 해당 전문가 `~/.claude\stock-experts\stock-<이름>\SKILL.md`를 직접 Read한다. 전문가 목록·트리거는 라우터의 라우팅 표 또는 `~/.claude\stock-experts\README.md` 카탈로그 참조.
-3. 읽은 매뉴얼의 분석 워크플로우·출력 템플릿을 그대로 따른다. 공통 규칙(데이터 부재 처리·대용 지표 폴백·결과 저장·Quick Start)은 `~/.claude\stock-experts\README.md`에 있다.
+3. 실제 활성 경로와 공통 as_of/출처 계약을 확인하고 목적에 맞는 분석 워크플로우를 적용한다. 공통 규칙(데이터 부재 처리·대용 지표 폴백·결과 저장·Quick Start)은 `~/.claude\stock-experts\README.md`에 있다.
 4. **묵은 채점 확인**: 분석을 시작하기 전에 `~/.claude\stock-experts\analyses\ledger.md`와 미채점 분석 파일들의 점검일을 확인 — **도래한 점검일이 있으면 사용자에게 알리고 stock-scorecard 채점을 먼저(또는 병행) 제안**한다. 사용이 곧 피드백 루프의 트리거다. (ledger·analyses가 아직 없으면 건너뛴다.)
+
+## v2 판단 보강 (필요 시 로드)
+
+- `references/routing-and-as-of-v2.md` — 기존 책임 경계와 적용 조건 및 실제 검증 범위를 확인한다.
 
 ## 주의
 

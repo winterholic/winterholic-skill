@@ -13,6 +13,10 @@ To test local web applications, write native Python Playwright scripts.
 
 **Always run scripts with `--help` first** to see usage. DO NOT read the source until you try running the script first and find that a customized solution is abslutely necessary. These scripts can be very large and thus pollute your context window. They exist to be called directly as black-box scripts rather than ingested into your context window.
 
+## v2 판단 보강 (필요 시 로드)
+
+- `references/journey-and-recovery-v2.md` — 기존 책임 경계와 적용 조건 및 실제 검증 범위를 확인한다.
+
 ## Decision Tree: Choosing Your Approach
 
 ```
@@ -26,7 +30,7 @@ User task → Is it static HTML?
         │        Then use the helper + write simplified Playwright script
         │
         └─ Yes → Reconnaissance-then-action:
-            1. Navigate and wait for networkidle
+            1. Navigate and wait for the expected user-visible state
             2. Take screenshot or inspect DOM
             3. Identify selectors from rendered state
             4. Execute actions with discovered selectors
@@ -57,7 +61,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch(headless=True) # Always launch chromium in headless mode
     page = browser.new_page()
     page.goto('http://localhost:5173') # Server already running and ready
-    page.wait_for_load_state('networkidle') # CRITICAL: Wait for JS to execute
+    page.wait_for_load_state('domcontentloaded') # Then assert the task-specific visible state
     # ... your automation logic
     browser.close()
 ```
@@ -84,7 +88,7 @@ with sync_playwright() as p:
         errors = []
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.goto("http://localhost:5173")
-        page.wait_for_load_state("networkidle")
+        page.wait_for_load_state("domcontentloaded")
         page.screenshot(path=f"/tmp/cross-{name}.png", full_page=True)
         print(f"[{name}] console errors: {errors}")
         # ... add DOM/layout assertions here; compare per engine
@@ -112,8 +116,8 @@ If `channel="chrome"` errors with "Chromium distribution 'chrome' is not found",
 
 ## Common Pitfall
 
-❌ **Don't** inspect the DOM before waiting for `networkidle` on dynamic apps
-✅ **Do** wait for `page.wait_for_load_state('networkidle')` before inspection
+❌ **Don't** equate a load event with application readiness
+✅ **Do** wait for the expected locator or user-visible state with a bounded timeout
 
 ## Best Practices
 

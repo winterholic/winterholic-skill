@@ -11,6 +11,10 @@ metadata:
 
 Review files for compliance with Web Interface Guidelines.
 
+## v2 판단 보강 (필요 시 로드)
+
+- `references/local-review-judgment-v2.md` — 기존 책임 경계와 적용 조건 및 실제 검증 범위를 확인한다.
+
 ## How It Works
 
 1. Fetch the latest guidelines from the source URL below
