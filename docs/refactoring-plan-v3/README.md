@@ -30,6 +30,10 @@ Winterholic Skill은 지시를 많이 쌓아 모델의 사고를 억지로 제�
 | [09-execution-roadmap.md](09-execution-roadmap.md) | 우선순위, 웨이브, 상태와 증거, 지속 실행/통합 |
 | [10-skill-work-queue.tsv](10-skill-work-queue.tsv) | 267 경로의 v3 작업 원장; 개별 v2 연구 질문은 과거 입력 링크 |
 | [11-evidence-templates.md](11-evidence-templates.md) | 감사·연구·사례·평가·인계의 최소 증거 스키마 |
+| [12-executable-batches.md](12-executable-batches.md) | 266개 경로별 실행 배치·의존성·작업 묶음 |
+| [13-preserved-path-review.md](13-preserved-path-review.md) | 보존 대상 23개 경로별 권리·호환성 및 실물 검증 |
+| [14-vertical-pilot-and-judgment-anchors.md](14-vertical-pilot-and-judgment-anchors.md) | 실제 산출물 파일럿·근접 실패·품질 판정 앵커 |
+| [15-research-closure-and-evaluation-operations.md](15-research-closure-and-evaluation-operations.md) | 심층 연구 종료 기준·지식 효과 검증·독립 평가 운영 |
 
 ## 4. 첫 행동
 09에서 현재 우선순위와 실행 방식을 읽고 10에서 대상 ID를 잡는다. 01의 잔존 결함을 재현하고 02·08의 계약 및 해당 도메인 문서를 적용한다. v2의 기존 상세 workpack은 해당 스킬 절만 읽는다. 하나의 영역을 원리→사례→판단→검증까지 수직 완결한 뒤 인접 스킬로 확장한다. 상시 description이나 하네스를 무지성 변경하지 않는다. 실제 작업의 증거와 상태를 원장에 저장하고 큰 작업 단위로 통합한다.

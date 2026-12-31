@@ -41,3 +41,6 @@ docx/pdf/pptx/xlsx의 proprietary 제한, frontend-design 권리 미확인 등�
 
 ## 5. 하네스 1 제외
 harness-engineering과 evidence/harness-engineering-20261227은 수정하지 않는다. 내부 지식 구조/탐색/시효성/근거 분류를 참고만. 기존 글로벌 규칙·설치/권한 보호·개인 하네스의 철학은 임의 변경 금지. 후보 격리 개선을 위해 설치기를 바꿔야 한다면 범위와 회귀를 명시하고 안전한 변경만 진행한다.
+
+## 6. 보존 대상 개별 실행 지시
+[13 보존 경로별 검토](13-preserved-path-review.md)에 기존 23개 경로를 ID 단위로 명시했다. 그룹 지침만 적용하고 개별 권리/호환 상태를 추정하지 않는다.
