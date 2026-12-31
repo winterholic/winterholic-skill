@@ -15,3 +15,6 @@ Carbon Motion https://www.carbondesignsystem.com/building-blocks/foundations/mot
 동작 시작/목표 상태, duration/curve, delay, interruption/reversal, 연속 클릭, 취소, reduced-motion 대안을 정의한다. 중간에 반대 입력이 오면 가능한 현재 위치/속도에서 새 목표로 전환한다. 포커스·스크롤·레이아웃과 의미 상태의 완료 시점을 분리한다. 애니메이션 종료 이벤트만 핵심 작업 완료의 근거로 쓰지 않는다. 선형 이징은 일정 속도의 의미가 필요할 때도 적절하다.
 ## 합성 비교
 동일 성공 상태 A: 120ms 상태 변화와 접근 가능한 텍스트; B: 약 450ms의 의도적 형태 변주와 여운, 버튼은 즉시 활성. 두 수치는 샘플 값이다. 하루 100번 수행하는 업무라면 A, 드물게 완성되는 선물 경험이면 B를 우선 가설로 검토. 실패 후 재시도에는 축하를 붙이지 않는다. 실제 클립을 프레임별로 보고 텍스트 가독, 시선 이동, 프레임 타임, 입력 중단, reduced-motion, 저사양, 반복 피로를 별도 확인한다. 영상 제작 전체는 별도 디렉팅 책임. 실제 재생/사용자 검증 없으면 NOT_RUN.
+
+## v3 연결
+`time-continuity-and-interruption.md`와 [공통 실물](../../../docs/refactoring-plan-v3/pilots/lantern-discovery/README.md). 실제 영상 프레임 생성은 UI의 입력 중단/reduced motion을 검증했다는 뜻이 아니다.
