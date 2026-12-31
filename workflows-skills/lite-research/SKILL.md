@@ -7,6 +7,10 @@ description: "deep-research를 부르기엔 과한 단발 조사·검증을 이�
 
 deep-research(대규모 fan-out 리포트 공장)와 메인 즉답 사이의 빈 자리를 메운다: **이질역할 2~4 에이전트, 딱 1라운드**로 "30분짜리 질문"을 수 분에 처리하는 정찰대. /spar(게이팅·이질역할·1라운드 하드캡·인라인 1회·메인 종합)와 /senior-review(배치 검증·모드 스케일·fail-loud)의 검증된 원리를 조사 도메인에 이식했다.
 
+## v2 판단 보강 (필요 시 로드)
+
+- `references/source-independence-v2.md` — 기존 workflow의 실행 경계·권한·예산을 보존하며, 실제 관측과 합성 검증 및 미실행을 구분한다.
+
 ## 왜 이 형태인가 (원리 — spar·senior-review에서 실측 검증됨)
 
 - **동질 fan-out은 역효과, 이질역할 소수는 이득** (arXiv 2509.05396, deep-research 종합): 같은 검색을 N번 시키는 게 아니라 **각도가 다른** 수집자(공식 문서 vs 현장 반례)를 소수만.
