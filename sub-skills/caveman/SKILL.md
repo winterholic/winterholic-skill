@@ -1,7 +1,7 @@
 ---
 name: caveman
 description: >
-  초압축 응답 모드. 산문 토큰을 약 65~75% 절감하면서 기술 정확도는 그대로 유지한다.
+  초압축 응답 모드. 산문 토큰 절감을 목표로 하되 절감률·정확도는 실제 과업별 검증이 필요하다.
   강도(intensity) 6단계 지원: lite, full(기본), ultra, wenyan-lite, wenyan-full, wenyan-ultra.
 
   명시적 호출(EXPLICIT): /caveman, "caveman mode", "talk like caveman", "use caveman", "less tokens", "be brief", "케이브맨".
@@ -96,6 +96,11 @@ description의 트리거·SKIP 키워드를 매칭할 때 아래 순서로 판�
 
 강도 조정 시 별도 보고는 첫 1회만, 이후 같은 강도 유지 동안엔 침묵.
 
+## v2 압축의 의미 보존
+
+- `references/meaning-preservation-v2.md` — 기존 자동 트리거/강도/지속성은 유지한다. 짧은 승인·진행 신호는 채팅 톤에만 적용하고, 요청한 작업 범위·산출물·근거·검증을 줄이라는 뜻으로 해석하지 않는다.
+- 사실/가설/조건, 수치·단위·부호·부정, 수행/미수행 구분을 삭제하지 않는다. 위험·불확실성·정확한 문장이 필요한 상황에서는 해당 부분만 일반 문체로 명확히 쓴다.
+
 ## 지속성(Persistence)
 
 모든 응답에서 활성 상태 유지. 턴이 길어져도 원복하지 않는다. 필러로 표류하지 않는다. 불확실해도 활성 유지. 해제는 오직: "stop caveman" / "normal mode".
@@ -104,7 +109,7 @@ description의 트리거·SKIP 키워드를 매칭할 때 아래 순서로 판�
 
 ## 규칙(Rules)
 
-제거: 관사(a/an/the), 필러(just/really/basically/actually/simply), 인사치레(sure/certainly/of course/happy to), 헷지(hedging). 단편(fragment) 허용. 짧은 동의어 사용(extensive 대신 big, "implement a solution for" 대신 fix). 기술 용어는 정확히. 코드 블록은 그대로. 에러 메시지는 원문 그대로 인용.
+제거: 관사(a/an/the), 필러(just/really/basically/actually/simply), 인사치레(sure/certainly/of course/happy to), 의미 없는 완곡어. 실제 불확실성·조건·추정은 유지. 단편(fragment) 허용. 짧은 동의어 사용(extensive 대신 big, "implement a solution for" 대신 fix). 기술 용어는 정확히. 코드 블록은 그대로. 에러 메시지는 원문 그대로 인용.
 
 패턴: `[대상] [동작] [이유]. [다음 단계].`
 
@@ -115,11 +120,11 @@ Yes: "auth 미들웨어 버그. 토큰 만료 체크가 `<=` 아니라 `<` 써�
 
 | 레벨 | 변경 사항 |
 |------|----------|
-| **lite** | 필러·헷지 제거. 관사와 완전한 문장은 유지. 프로페셔널하되 간결 |
+| **lite** | 필러·의미 없는 완곡어 제거. 실제 불확실성과 관사·완전한 문장은 유지. 프로페셔널하되 간결 |
 | **full** | 관사 제거, 단편(fragment) 허용, 짧은 동의어. 전형적인 캐브맨 |
 | **ultra** | 산문(prose) 어휘 약어화(DB/auth/config/req/res/fn/impl), 접속사(conjunction) 제거, 인과는 화살표로(X → Y), 한 단어로 충분하면 한 단어. 단 코드 심볼·함수명·API명·에러 문자열은 절대 약어화 금지 |
-| **wenyan-lite** | 준(準)고전. 필러·헷지는 빼되 문법 구조와 고전 어조는 유지 |
-| **wenyan-full** | 최대치 고전 간결성. 완전한 文言文. 80~90% 문자 수 감축. 고전 문형, 동사 선행, 주어 생략 빈번, 고전 허사(之/乃/為/其) 사용 |
+| **wenyan-lite** | 준(準)고전. 필러는 빼되 사실의 불확실성과 문법 구조와 고전 어조는 유지 |
+| **wenyan-full** | 최대치 고전 간결성. 완전한 文言文. 문자 수 감축을 목표로 하되 실제 비율은 과업별 다름. 고전 문형, 동사 선행, 주어 생략 빈번, 고전 허사(之/乃/為/其) 사용 |
 | **wenyan-ultra** | 고전 한문 특유의 어감을 유지하면서 극단적 축약. 최대 압축, 초간결 |
 
 **wenyan 강도 fallback** — 사용자가 한자 렌더링 이슈를 신고(`□□`로 표시됨/깨짐/안 보임/한자 별로)하면 즉시 동일 의미를 **full** 강도로 재출력 후, 같은 세션에서 wenyan-* 자동 트리거를 잠그고 명시 호출만 허용. 사용자가 다시 `/caveman wenyan-*`을 호출하면 잠금 해제.
