@@ -17,14 +17,14 @@ ASCII output only. Standard library only.
 import sys
 
 HEURISTICS = [
-    ("Visibility of system status", "Does every action get immediate, clear feedback?"),
+    ("Visibility of system status", "Is meaningful feedback timely and truthful about acceptance, progress and outcome?"),
     ("Match system & real world", "Do words/flows match users' language and expectations?"),
     ("User control & freedom", "Is there an obvious undo / exit / cancel?"),
     ("Consistency & standards", "Same thing named/placed the same way? Follows platform conventions?"),
     ("Error prevention", "Are destructive/likely mistakes blocked before they happen?"),
     ("Recognition over recall", "Are options/info visible, not memorized from a prior screen?"),
     ("Flexibility & efficiency", "Shortcuts for experts without burdening novices?"),
-    ("Aesthetic & minimalist", "Any element that competes with the essential ones is removed?"),
+    ("Aesthetic & minimalist", "Does each element support the task, context or intended experience without unnecessary interference?"),
     ("Help users with errors", "Plain-language error + cause + how to recover (no codes)?"),
     ("Help & documentation", "If help is needed, is it findable and task-focused?"),
 ]
@@ -35,7 +35,7 @@ def print_list():
     for i, (name, probe) in enumerate(HEURISTICS, 1):
         print(f"{i:>2}. {name}")
         print(f"    probe: {probe}")
-    print("\nReminder: confirm with 5 real users (finds ~most issues) - checklist is not proof.")
+    print("\nReminder: use risk- and task-appropriate user research; a checklist and fixed sample size are not proof.")
 
 
 def score(marks):

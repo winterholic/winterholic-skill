@@ -6,7 +6,7 @@
 
 ## 1. 3계층 토큰 아키텍처 (실제 설계)
 
-성숙한 시스템은 예외 없이 **3계층 참조 체인**을 쓴다. 사용처(컴포넌트 CSS)는 절대 원시 값을 직접 참조하지 않는다.
+3계층 참조 체인은 하나의 유용한 모델이다. 시스템 규모·변경 비용·독립 자산에 따라 2계층/지역 계약/문맥별 매핑 등도 가능. 의미 있는 역할을 원시 리터럴과 분리하되 합리적 예외를 인정한다.
 
 ```
 원시(Primitive/Global/Reference)  →  시맨틱(Semantic/Alias/System)  →  컴포넌트(Component)
@@ -61,7 +61,7 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
 
 ## 3. DTCG 포맷 모듈 구조 상세 (Design Tokens Format Module 2025.10)
 
-출처(1차): [designtokens.org/tr/drafts/format](https://www.designtokens.org/tr/drafts/format/)
+출처(1차): [designtokens.org/tr/drafts/format](https://www.designtokens.org/tr/2025.10/format/)
 
 ### 3.1 지위 (불변 사실)
 스펙 본문 원문 그대로: **"This is not a W3C Standard nor is it on the W3C Standards Track."** → W3C **Community Group** 산출물(정식 표준 아님). 2025.10이 첫 안정판(2025-10-28 발표).
@@ -70,7 +70,7 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
 ```jsonc
 {
   "token-name": {
-    "$value": "#3B82F6",        // 필수 — 실제 값
+    "$value": { "colorSpace": "srgb", "components": [0.231372549, 0.509803922, 0.964705882] }, // 색 값
     "$type": "color",            // 선택 — 카테고리(생략 시 그룹에서 상속)
     "$description": "…",         // 선택 — 목적 설명(plain text)
     "$deprecated": true,         // 선택 — 폐기 표시(문자열로 사유·대체 안내 가능)
@@ -78,7 +78,7 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
   }
 }
 ```
-- **필수**: `$value` + 토큰 이름(부모 객체 키)
+- **토큰**: `$value` 또는 명세가 허용하는 `$ref` 참조. 이름/경로 제약을 확인한다.
 - **선택**: `$type`, `$description`, `$extensions`, `$deprecated`
 - `$` 접두: DTCG 예약어. 접두 없는 키는 그룹/토큰 이름.
 
@@ -86,7 +86,7 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
 그룹은 토큰을 계층으로 묶는다. 그룹의 `$type`은 자식 토큰의 **기본값**이 된다.
 - `$extends`: JSON Schema 방식 그룹 상속
 - `$description`, `$deprecated`: 그룹 단위로도 적용
-- **타입 해석 순서**: 토큰의 명시 `$type` → 상속된 그룹 `$type` → 상위 그룹 `$type` → 없으면 invalid
+- **타입 해석**: 명시 `$type` 우선. 없으면 참조 대상의 타입, 그 외에는 가장 가까운 그룹의 `$type`을 확인. 값의 겉모양으로 타입 추측 금지. 정확한 참조/그룹 상속 규칙은 2025.10 §5.2.2.
 
 ### 3.4 별칭(Alias) — DTCG의 핵심 가치
 "DTCG가 중요한 가장 큰 이유는 alias다."([tasteprofile](https://tasteprofile.io/blog/w3c-dtcg-design-tokens-practical-guide))
@@ -97,9 +97,9 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
 여러 하위 값을 묶는 구조 토큰:
 | 타입 | 하위 필드 |
 |---|---|
-| `typography` | fontFamily, fontSize, fontWeight, lineHeight |
+| `typography` | fontFamily, fontSize, fontWeight, letterSpacing, lineHeight |
 | `shadow` | color, offsetX, offsetY, blur, spread (단일 또는 배열=다중 그림자) |
-| `gradient` | color stops + 방향 |
+| `gradient` | color와 position의 stop 배열; CSS 방향은 이 포맷의 필드가 아님 |
 | `border` | color, width, style |
 | `transition` | duration, delay, timingFunction |
 | `strokeStyle` | dashArray, lineCap |
@@ -109,18 +109,18 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
 {
   "color": {
     "$type": "color",                                  // 그룹 기본 타입
-    "blue": { "500": { "$value": "#3B82F6" } },        // 원시(타입 상속)
+    "blue": { "500": { "$value": { "colorSpace": "srgb", "components": [0.231372549, 0.509803922, 0.964705882] } } },        // 원시(타입 상속)
     "action": {
       "primary":   { "$value": "{color.blue.500}", "$description": "주 액션 배경" },
       "primary-old": { "$value": "{color.blue.500}", "$deprecated": "action.primary로 이관" }
     }
   },
   "space": {
-    "4": { "$value": "16px", "$type": "dimension" }
+    "4": { "$value": { "value": 16, "unit": "px" }, "$type": "dimension" }
   },
   "typography": {
     "heading": { "$type": "typography", "$value": {
-      "fontFamily": "Inter", "fontSize": "24px", "fontWeight": 700, "lineHeight": 1.3
+      "fontFamily": "Inter", "fontSize": { "value": 24, "unit": "px" }, "fontWeight": 700, "letterSpacing": { "value": 0, "unit": "px" }, "lineHeight": 1.3
     }}
   }
 }
@@ -130,7 +130,7 @@ Curtis는 토큰 이름을 4개 그룹의 조합으로 정의한다. 출처: [Na
 
 ## 4. 다크모드·멀티브랜드 토큰 전략 (시맨틱에서만 분기)
 
-**철칙: 원시는 고정, 분기는 시맨틱에서만.** 컴포넌트·원시는 무수정.
+원시/시맨틱/컴포넌트는 분리의 도구이지 철칙이 아니다. 테마별 primitive set, semantic mapping, density/component override가 필요할 수 있다. 우선순위와 실제 렌더를 검사.
 
 - **다크모드**: `md.ref.*`(원시)는 그대로, `md.sys.color.surface`(시맨틱)가 light/dark 각각 다른 원시를 참조. "컴포넌트 토큰이 리터럴 원시가 아니라 시맨틱 시스템 토큰을 가리키므로 UI 전체가 자동 갱신."([MD3 overview](https://m3.material.io/foundations/design-tokens/overview))
   - 구현: `md` 모드 축 또는 CSS `:root` / `[data-theme=dark]` 스코프 오버라이드 + `prefers-color-scheme`.

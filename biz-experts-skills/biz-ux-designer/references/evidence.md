@@ -34,3 +34,6 @@
 - Don Norman, *The Design of Everyday Things* 개정판(Basic Books, 2013) — 어포던스/시그니파이어/7단계 행동 모델.
 - Jakob Nielsen, "10 Usability Heuristics"(NN/g, 1994). · Alan Cooper, *About Face* 4판(2014, goal-directed design).
 - 슬립/실수 구분·심각도 등급·실전 위반 예: `heuristics-playbook.md` 참조.
+
+## 8. v3 원전 재확인 (2026-12-31)
+Nielsen의 2000년 5명 연구 글은 반복적 형성 평가의 맥락과 발견 모델을 제시한다. 집단/과업이 다르거나 희귀·심각 오류, 통계적 성공률 추정에는 동일한 수를 일반화하지 않는다. GOV.UK Error summary 및 Check answers의 본문/HTML 예제, W3C APG Modal Dialog의 초점·복귀·위험 선택 기준을 직접 확인. 구체적인 적용과 한계는 `task-state-and-recovery.md`. 이전 원전/사고의 전체 재검증은 별도 범위.
