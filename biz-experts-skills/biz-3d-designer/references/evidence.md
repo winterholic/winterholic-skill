@@ -18,10 +18,10 @@
 실시간=래스터화(+하이브리드 RT), 오프라인=패스트레이싱(몬테카를로 GI). 텍셀 밀도 일관. https://blog.chaos.com/real-time-ray-traced-and-rasterized-rendering-explained
 
 ## 5. 텍스처·색공간 (실무 확장) ✅ 검증
-- **베이스컬러/알베도 = sRGB 인코딩**(감마), **나머지 맵(노멀·러프니스·메탈릭·AO·height)은 리니어/Non-Color** — 값을 셰이더 수식에 직접 투입하므로 감마 보정하면 안 됨. 이걸 틀리면 재질이 전부 어긋남(최빈 실수).
-- **알베도 값 범위**: 비금속(dielectric) 실제 알베도는 대략 **sRGB 50~240**(숯 ~50, 신설 ~240). 순수 검정/흰색은 물리적으로 없음 — 벗어나면 비사실적.
-- **ORM 패킹**(관행): R=AO, G=Roughness, B=Metallic 한 텍스처에 채널 패킹 → 메모리·드로우콜 절감(실시간).
-- **텍셀 밀도(texel density)**: 표면 1단위당 픽셀 수. **에셋 간 일관** 유지해야 왜곡·흐림 없음(예: 512px/m 통일). UDIM으로 고해상 다중 타일.
+- **glTF core base/emissive RGB = sRGB 인코딩, alpha·데이터 채널·factor = linear** — 값을 셰이더 수식에 직접 투입하므로 감마 보정하면 안 됨. 이걸 틀리면 재질이 전부 어긋남(최빈 실수).
+- **알베도 검증**: 재질·실측·인코딩·색관리/목적. 고정 8bit 범위가 보편 법칙 아님.
+- **ORM 패킹**(관행): R=AO, G=Roughness, B=Metallic 한 텍스처에 채널 패킹 → texture fetch/저장·대역폭 최적화 후보. draw call 감소는 직접 보장하지 않음.
+- **텍셀 밀도(texel density)**: 표면 1단위당 픽셀 수. 카메라·표면 중요도·예산에 맞춰 목표 밀도와 실제 렌더 확인(예: 512px/m 통일). UDIM으로 고해상 다중 타일.
 
 ## 6. 노멀맵·베이크 (실무)
 - **노멀맵은 지오메트리를 추가하지 않음** — 빛 반사 각도만 속임(디테일 착시). 실제 굴곡은 displacement/tessellation.
@@ -29,7 +29,10 @@
 - 탄젠트 스페이스 노멀(대부분) vs 오브젝트 스페이스(변형 없는 것). 하드엣지는 UV 심(seam)으로 분리해 베이크.
 
 ## 7. 교정
-PBR은 재질 응답을 지배(사실감엔 IBL+선형색공간+텍셀해상도 필요). USDZ 비압축. 패스트레이싱 ⊃ 실시간 "RT"(보통 제한적 하이브리드). 베이스컬러만 sRGB, 데이터맵은 리니어. 노멀맵≠지오메트리 추가.
+PBR은 재질 응답을 지배(사실감엔 IBL+선형색공간+텍셀해상도 필요). USDZ 비압축. 패스트레이싱 ⊃ 실시간 "RT"(보통 제한적 하이브리드). glTF core base/emissive RGB texture는 sRGB, 데이터/alpha는 linear. 노멀맵≠지오메트리 추가.
 
 ## 8. 출처
 - Burley(Disney, SIGGRAPH 2012). · Khronos glTF 2.0/USDZ. · Paul Debevec(IBL, SIGGRAPH 1998). · Catmull-Clark 서브디비전(1978). · Polycount Wiki(텍스처 베이킹).
+
+## v3 원전 확인
+Khronos glTF 2.0 관련 본문 직접 확인(2026-12-31). 실제 DCC/엔진/색관리·원전 그림 미검증. 상세 `lighting-material-camera-contract.md`.

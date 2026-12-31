@@ -14,3 +14,6 @@ Blender Studio lighting breakdown https://studio.blender.org/blog/Sprite-Fright-
 가상의 설원 광장: 카메라/모델 동일 A=균일 ambient, B=방향성 주광·환경광·접촉 그림자와 절제된 지역 색조. 지면과 물체 접촉, 깊이, 원거리 랜드마크, 재질 읽기, 야간 시야를 비교. 별도 비용 variant는 shadow resolution/cascade, LOD/instance, texture size/compression, draw call 수 등을 장치와 엔진의 실제 측정으로 선택. 비가시 영역/실루엣·투명 표면의 오류도 확인. 광원·그림자를 없애고 FPS가 올라간 것만으로 개선이라 하지 않는다.
 ## 인계
 단위·pivot·좌표·카메라·색공간/톤매핑·재질 채널·지원 확장·LOD·collision 별도 자산·권리·대상 하드웨어를 명세한다. 동일 장면의 frame time, 메모리, 텍스처/셰이더 비용과 실제 화면을 같이 비교하며 실기기/렌더 없으면 미검증.
+
+## v3 연계
+`lighting-material-camera-contract.md` — 장면·카메라·빛/재질·색관리/채널. [공통 실물](../../../docs/refactoring-plan-v3/pilots/lantern-discovery/README.md)의 flat/directional 실제 analytic render는 물리적 BRDF나 엔진 검증 아님.

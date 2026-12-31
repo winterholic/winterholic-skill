@@ -10,3 +10,6 @@ quad 기반 편집·변형 토폴로지는 유용하지만 최종 렌더 메시�
 가상 겨울 동물 3종: 느린 길잡이, 빠른 탐험 동물, 경계하다 인사하는 동물. 실루엣, 귀/꼬리와 보폭, 정지 자세, gaze, 이동 및 상호작용의 예측 가능한 변화로 성격을 구분한다. idle→walk→turn→greet→idle 전환에서 발 미끄러짐, ground contact, joint collapse, root motion, 눈/입 충돌, 카메라 거리별 실루엣, 동일 지형에서 속도 차를 확인. 귀여움 점수 하나로 통과하지 않는다.
 ## 전달물과 검증
 turnaround/표정/극한 pose, 리그·bone naming·bind pose·skin weight, 애니메이션 clip/loop·root motion 기준, 메시/텍스처·재질·LOD/예산, 엔진 import와 권리. 폴리수는 장치/동시 표시 수/셰이더/메모리와 함께 평가한다. 모델이 실제로 움직이지 않으면 변형/연기 품질 NOT_RUN. 기술 검증과 art critique를 분리한다.
+
+## v3 연계
+`deformation-performance-and-budget.md` — 변형 모델, 연기의 관찰 단위, 예산·LOD·전달 계약. [공통 실물](../../../docs/refactoring-plan-v3/pilots/lantern-discovery/README.md)는 rigid 구체 조합이며 skin/foot lock/표정 검증이 아니다.

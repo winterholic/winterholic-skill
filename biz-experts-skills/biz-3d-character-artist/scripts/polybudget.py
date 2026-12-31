@@ -1,68 +1,43 @@
 #!/usr/bin/env python3
-"""Polycount budget guide + over-budget check for game-ready characters.
+"""Illustrative per-mesh triangle ranges, not validated platform budgets."""
+import argparse
 
-Gives a STARTING-POINT triangle budget per target tier, and checks whether a
-given mesh's triangle count fits. These are industry rules of thumb, not laws:
-the project's technical artist and engine guidelines always win (how many
-characters on screen at once, target platform, LOD strategy).
-
-Tiers (triangles), per common industry references (verify per project):
-  mobile        : 5,000 - 15,000
-  pc_npc        : 30,000 - 50,000
-  aaa_hero      : 80,000 - 120,000
-
-Why a range, not a number: budget depends on concurrent character count and
-LODs. A hero shown alone affords more than 20 NPCs in a crowd.
-
-Usage:
-  polybudget.py                     # show tiers
-  polybudget.py mobile 18000        # check a mesh against a tier
-  polybudget.py check <tris>        # which tier does <tris> fit?
-
-ASCII output only. Standard library only.
-"""
-import sys
-
-TIERS = {
-    "mobile":   (5_000, 15_000),
-    "pc_npc":   (30_000, 50_000),
-    "aaa_hero": (80_000, 120_000),
-}
+TIERS = {'mobile': (5000,15000), 'pc_npc': (30000,50000), 'aaa_hero': (80000,120000)}
 
 
-def show():
-    print("Triangle budget tiers (starting points - TA/engine guideline wins):\n")
-    for name, (lo, hi) in TIERS.items():
-        print(f"  {name:<10} {lo:>8,} - {hi:>8,} tris")
-    print("\nTip: spend triangles on deformation/silhouette; fake surface detail with normal maps.")
+def nonnegative_int(value):
+    try:
+        n=int(value.replace(',',''))
+    except ValueError:
+        raise argparse.ArgumentTypeError('expected a nonnegative integer') from None
+    if n<0:
+        raise argparse.ArgumentTypeError('expected a nonnegative integer')
+    return n
 
 
-def check_tier(tier, tris):
-    if tier not in TIERS:
-        print(f"unknown tier '{tier}' (use: {', '.join(TIERS)})")
-        sys.exit(1)
-    lo, hi = TIERS[tier]
-    if tris < lo:
-        v = f"UNDER budget ({tris:,} < {lo:,}) - fine, or add detail where it deforms"
-    elif tris > hi:
-        v = f"OVER budget ({tris:,} > {hi:,}) - retopo / move detail to normal map"
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('tier',nargs='?',choices=[*TIERS,'check'])
+    p.add_argument('tris',nargs='?',type=nonnegative_int)
+    p.add_argument('--instances',type=nonnegative_int,default=1)
+    p.add_argument('--max-tris',type=nonnegative_int,help='explicit per-mesh limit; exceeding it returns 1')
+    a=p.parse_args(argv)
+    if a.instances<1:p.error('--instances must be positive')
+    if a.tier is None:
+        if a.tris is not None or a.max_tris is not None:p.error('tier and triangle count required')
+        for name,(lo,hi) in TIERS.items():print(f'{name}: {lo:,}–{hi:,} illustrative tris')
+        return 0
+    if a.tris is None:p.error('triangle count required')
+    if a.tier=='check':
+        print('Illustrative ranges:',', '.join(n for n,(lo,hi) in TIERS.items() if lo<=a.tris<=hi) or 'none')
     else:
-        v = f"within budget ({lo:,}-{hi:,})"
-    print(f"{tier}: {tris:,} tris -> {v}")
+        lo,hi=TIERS[a.tier]
+        verdict='below illustrative range' if a.tris<lo else 'above illustrative range' if a.tris>hi else 'inside illustrative range'
+        print(f'{a.tier}: {a.tris:,} tris — {verdict} (not performance acceptance)')
+    print(f'Estimated submitted base triangles (before passes/culling/LOD): {a.tris*a.instances:,}')
+    if a.max_tris is not None:
+        print('Explicit per-mesh triangle limit:', 'EXCEEDED' if a.tris>a.max_tris else 'within limit (not performance acceptance)')
+        return int(a.tris>a.max_tris)
+    return 0
 
-
-def which(tris):
-    fits = [n for n, (lo, hi) in TIERS.items() if lo <= tris <= hi]
-    print(f"{tris:,} tris fits tier(s): {', '.join(fits) if fits else 'none (between/over tiers)'}")
-
-
-if __name__ == "__main__":
-    if len(sys.argv) == 1:
-        show()
-    elif len(sys.argv) == 3 and sys.argv[1] in TIERS:
-        check_tier(sys.argv[1], int(sys.argv[2].replace(",", "")))
-    elif len(sys.argv) == 3 and sys.argv[1] == "check":
-        which(int(sys.argv[2].replace(",", "")))
-    else:
-        print("usage: polybudget.py | <tier> <tris> | check <tris>")
-        sys.exit(1)
+if __name__=='__main__':raise SystemExit(main())
