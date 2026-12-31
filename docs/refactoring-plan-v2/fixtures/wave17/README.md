@@ -1,0 +1,4 @@
+# Wave 17 executable STOCK examples
+Python 3.13.5, 11/11 tests passed in 0.001s on 2026-12-31. Run: python docs/refactoring-plan-v2/fixtures/wave17/check.py. Git blob of executed file: a9c214a8b8dcf68f068001981d451f29159bf2dc.
+All inputs synthetic: NCAV and haircut recovery, incremental ROIC and PEG, terminal value guard, conditional event value and total return, gap risk and OHLC ambiguity, publication vintage and overlapping labels, implementation shortfall, monotonic AR(1) half-life guard, HHI and correlation stress, long put payoff and cost drag, Brier and unresolved events.
+No actual financial data, real trades, account access, market replay, historical strategy returns, independent holdout, calibration performance, or model A/B/C. These are arithmetic and boundary examples, not validations of predictive value. Existing scripts were not comprehensively audited or executed in this wave.
