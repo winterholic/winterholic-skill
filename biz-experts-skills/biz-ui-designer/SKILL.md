@@ -24,6 +24,8 @@ description: "UI(비주얼) 디자이너 작업 시 사용. 시각 위계, 타�
 
 ## 전문 판단 지식 (질문별 필요 시 로드)
 
+- `references/type-surface-and-expressive-moments.md` — Carbon의 과업별 타입 전략, Atlassian의 표면·깊이·색 역할에서 도출한 판단, 네 장면의 독자 렌더 비평.
+
 - `references/hierarchy-and-composition.md` — 위계의 범위, 동등한 항목, 비교/조작/검토 과업, 색과 접근성, 경계 및 반응형 선택. 기존 일반론을 맥락화하는 정본. `examples/hierarchy-lab/hierarchy-lab.html`에서 자체 합성 비교 실물과 실패 예를 재현한다.
 
 - `examples/design-judgment/design-comparison.html` — 자체 제작 합성 장면: 운영 표/카드 비교 및 별도 브랜드 랜딩. 기능을 고정하고 표현의 목적·트레이드오프를 실제 화면으로 비교한다. `examples/design-judgment/test_pilot.py`로 환경별 기능 재현(품질 향상 증명 아님).

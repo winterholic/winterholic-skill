@@ -56,9 +56,9 @@
 | **Material Design 3**(Google) | 3계층 명시: `md.ref.*`(reference) → `md.sys.*`(system) → `md.comp.*`(component). 이름은 일반→구체 순, `system.class.purpose` (예 `md.sys.color.primary`). | Dynamic Color(배경화면에서 팔레트 생성), 컴포넌트는 시맨틱 참조로 자동 테마. 출처 [m3.material.io](https://m3.material.io/foundations/design-tokens/overview) |
 | **IBM Carbon** | 역할 기반 시맨틱 토큰(`text-*`, `layer-*`, `background`, `interactive`, `support`). 동일 토큰명이 4개 테마(White/Gray 10/90/100)별로 다른 값에 매핑. | v11에서 토큰·테마·사이즈 네이밍 대개편, 접근성 강화. 린트 플러그인 제공. 출처 [carbondesignsystem.com](https://carbondesignsystem.com/elements/color/tokens/) |
 | **Shopify Polaris** | 잘 문서화된 토큰 + 일관된 컴포넌트 API. | 예외적으로 상세한 **콘텐츠 가이드라인**(보이스·톤·문법·에러 문구). 출처 [uxpin 사례집](https://www.uxpin.com/studio/blog/best-design-system-examples/) |
-| **Atlassian** | 토큰·거버넌스·기여 모델 공개(공개 DS 중 성숙 사례로 자주 인용). | 상세 스펙은 확인 필요 — 공식 atlassian.design 참조 권장. |
+| **Atlassian** | 토큰·거버넌스·기여 모델 공개(공개 DS 중 성숙 사례로 자주 인용). | 공식 Color/Elevation 가이드의 property/role/emphasis/state, surface-shadow pair 및 z-index 구분을 확인. `scene-composition-casebook.md` 참조. |
 
-공통점: **예외 없이 시맨틱 계층에서 테마 분기**, 컴포넌트는 원시 직접참조 금지, 파괴 변경은 MAJOR + 마이그레이션 가이드.
+공통점은 의미 있는 스타일 계약과 변경의 파급 관리다. 테마 해석 계층/원시 사용은 시스템별 선택이며 동일한 3층 강제는 아니다. 공개 계약의 파괴 변경은 해당 버전 정책과 마이그레이션을 적용한다.
 
 ---
 

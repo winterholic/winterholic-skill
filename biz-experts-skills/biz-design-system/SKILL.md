@@ -24,6 +24,8 @@ description: "디자인 시스템 작업 시 사용. 디자인 토큰(색·간�
 
 ## 전문 판단 지식 (필요 시 로드)
 
+- `references/scene-composition-casebook.md` — 같은 역할 토큰/부품으로 운영·카탈로그·에디토리얼·스튜디오를 다르게 조립하는 실제 브라우저 표본과 한계.
+
 - `references/token-resolution-and-composition.md` — 팔레트 다대다 매핑, 문맥 해석/alias 오류, 부품 의미·조립·확장, 실제 DTCG 2025.10 형식과 검증 범위.
 
 - `references/composition-grammar-v2.md` — 토큰/팔레트 설계, 조립 자유도, 컴포넌트 조합·variant·확장성·테마의 의사결정 시 읽는다. 토큰 수나 컴포넌트 수로 품질을 판정하지 않는다.

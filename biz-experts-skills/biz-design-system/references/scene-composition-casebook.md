@@ -1,0 +1,18 @@
+# 장면 중심 조립 사례집 — 구조·표현·토큰의 분리
+2026-12-31 / W1-A 실물 첫 확장. `token-resolution-and-composition.md` 및 UI의 `type-surface-and-expressive-moments.md`와 함께 사용한다.
+## 1. 시스템의 표현력은 부품 수가 아니다
+원전 비교: Carbon은 생산적/표현적 타이포 역할을 과업의 순간별로 혼합할 수 있게 한다. Atlassian은 표면/그림자·색 역할/강도/상태를 독립적인 의미로 정리한다. 두 시스템의 세부 규칙을 섞어 새 표준으로 만들지 않는다. 공통 전이는 동일한 시각 자산을 쓰더라도 화면의 의도·관계·조작·정보량에 따라 조합이 달라진다는 것.
+모델: 공통 기초(색/타입/간격/경계/깊이) → 역할 및 문맥 → 행동/상태 계약이 있는 부품 → 장면별 구성. 특정 장면의 타입/레이아웃을 button에 하드코딩하지 않고 recipe에서 제공. 독립 작업 단위의 카드는 자산 탐색에 적합, 연속 표의 비교축은 운영 업무, 큰 읽기 영역은 편집/브랜드의 서사, 캔버스는 제작 중심.
+## 2. 네 장면의 실제 HTML
+[scenes.html](../examples/composition-scenes/scenes.html): 자체 제작, 외부 이미지/데이터 없이 실행. 라이트/다크, teal/plum 브랜드 후보, comfortable/compact 밀도와 4개 장면 전환. 실제 색은 CSS custom property 문맥 우선순위로 정해지며 brand×mode의 교차 override를 명시. danger의 의미는 브랜드 변화와 분리. button, dialog, focus, 상태·표면 역할 공유; native modal의 Escape/복귀, studio range와 reset 구현. 이는 full token compiler나 배포용 부품 라이브러리가 아닌 수직 실험이다.
+| 장면 | 조립 의도 | 공유/개별 계약 | 근접 실패 |
+|---|---|---|---|
+| 운영 | 한 번에 비교하고 위험 식별 | 숫자 정렬, 연속 표, 동등 행 조작, 전역 review | 모든 행을 카드로 분할하여 열 비교 상실 |
+| 자산 catalog | 이미지/이름 중심의 독립 선택 | 공통 button, 자산별 영역, 동일 inspect | 카드 제거 후 이미지-설명-행동 관계 소실 |
+| editorial | 서사/인상과 행동 | expressive title, 읽기 폭, 동일 action | 업무형 스케일 강제 또는 과도한 여백으로 본문/행동 소실 |
+| studio | 작업물에 면적/위계를 우선 | 작업 캔버스, inspector, range/reset | 모든 도구를 강조 카드로 만듦 또는 범위 구분 삭제 |
+## 3. 실제 검사와 한계
+`python examples/composition-scenes/test_scenes.py` (Python Playwright + 시스템 chromium). 4 viewport(320/390/768/1440), 각각 하나의 서로 다른 brand/mode/density 조합에서 네 장면, 합계 16 표본. 전체 데카르트 곱 128은 초기 실행 제한으로 중단; 전부 통과 아님. sampled body 및 보이는 장면 button의 computed foreground/background 대비 최저 8.016, 문서 가로 넘침 없음, 선택 장면 표시, 실제 키보드 Enter/Escape modal 및 초점 복귀, studio ArrowRight/reset 확인, 페이지 오류 없음. 장면 버튼은 테스트 시간을 줄이기 위해 DOM click 호출. 전체 상태/모달/헤더/포커스 대비·스크린리더·실기기/확대·실제 제품 데이터·독립 조립자·미감은 미검증. 자체 screenshot의 구조 직접 관찰; 3행 운영 표/기하학 placeholder/단순 편집은 실제 고품질 제품 사례가 아니다.
+다음: 동일 부품 정의를 독립 앱/컴포넌트로 소비하는 과제, 대량 데이터/실제 콘텐츠/다국어, 같은 과업의 서로 다른 철학 A/B/C, 변형·오류·조립 실패와 실제 비용. 상태/기능 및 시각 품질을 독립 평가. 허용 조합의 전수 검사는 위험 기반으로 나눠 실제 재현. 기존 `token_lint.py`의 값 수/중복은 감사 신호만.
+## 4. 원전
+Carbon Typography Style strategies https://www.carbondesignsystem.com/building-blocks/foundations/typography/style-strategies, Atlassian Color https://atlassian.design/foundations/color/, Elevation https://atlassian.design/foundations/elevation/. 2026-12-31 관련 가이드 본문 직접 읽음; 제3자 실물 픽셀과 실제 사용자는 미관측. 자체 구현의 선택과 원전 시스템 규칙은 구분. UI 상세 분석은 [타입·표면](../../biz-ui-designer/references/type-surface-and-expressive-moments.md).
