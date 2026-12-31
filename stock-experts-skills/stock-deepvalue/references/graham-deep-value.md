@@ -9,14 +9,15 @@
 > "The function of the margin of safety is, in essence, that of rendering unnecessary an accurate estimate of the future." — *The Intelligent Investor*, Ch.20
 
 - `MOS% = ((내재가치 − 시장가격) / 내재가치) × 100`
-- 미래 추정의 부정확성과 시장 변동으로부터 원금을 지키는 완충재.
+- 추정 오차의 완충재이지 원금 보장이 아니다. 가치가 양수일 때만 MOS를 계산하며, 장부 NCAV를 proxy로 사용할 때는 명시한다.
 - 대공황(1929–32) 손실 경험에서 정립.
 - 실무: 딥밸류는 보통 **MOS 33~50% 이상**을 요구(자산형일수록 크게).
 
 ## 2. Net-Net (NCAV) 정밀 정의
 
-- NCAV = 유동자산 − 총부채 (장기자산을 0으로 간주하는 초보수적 청산가치).
-- 매수: 시총 < NCAV × 2/3. 청산해도 유동자산만으로 부채 갚고 남는 잉여 > 시총.
+- 단순 장부 NCAV = 유동자산 − 총부채. 장기자산을 0으로 놓는 선별 기준이지 실제 청산 회수액은 아니다.
+- 엄격한 선별: NCAV > 0, 시총 < NCAV × 2/3. 선별 통과는 실제 매수나 회수 가능성을 보장하지 않는다.
+- NCAV 1,200·시총 800이면 NCAV proxy MOS 33.3%, cutoff 대비 할인율 0%, strict screen 미통과. 회수 추정액을 따로 계산하지 않으면 경제적 MOS 미확정. cutoff 대비 할인율은 (cutoff−시총)/cutoff이며 MOS와 혼용하지 않는다. 상세는 `asset-recovery-and-value-traps-v2.md`.
 - 변형: **NNWC(Net Net Working Capital)** — 자산 항목별 회수율 차등(현금 100%, 매출채권 75%, 재고 50%)으로 더 보수적.
 - 출현 위치: 소외된 소형주, 일시적 악재 종목.
 
