@@ -15,3 +15,6 @@ Pentagram Scenario https://www.pentagram.com/work/scenario (2026-12-30 본문 �
 W3C WAI informative images https://www.w3.org/WAI/tutorials/images/informative/ (본문 확인): 이미지 목적에 맞는 정보 전달을 대체 텍스트/본문에 제공. 복잡한 수치 도표의 핵심 데이터를 대체 텍스트 한 줄에 전부 몰아넣지 않는다.
 ## 합성 브리프
 가상 지역 도서전: 제목·일시·장소·관람 조건 동일. A는 큰 글자와 여백으로 차분한 문학 행사, B는 대조되는 크기의 이미지와 비대칭으로 활발한 탐색 경험. 전시 포스터·모바일 커버·안내 카드로 변주하며 의미와 필수 사실이 유지되는지 검토. 실제 렌더의 축소판/원본, 가독 시간, 긴 한글/영문 교체, 안전 영역, 실제 출력물을 비교. 형태의 독창성, 정보 정확성, 접근성을 분리하며 특정 폰트 수·색 수·그리드 수로 평가하지 않는다.
+
+## v3 실물과 제작 심화
+`editorial-composition-and-production.md`에 MoMA 1930/1937 Tschichold 작품의 실제 이미지 직접 판독을 추가. 동일 제작자의 다른 목적/시대 표현 비교, 인쇄 프로파일과 effective PPI, 독자 포스터·정방형·가로 티켓의 구성을 연결. 외부 작품을 복제하지 않음.

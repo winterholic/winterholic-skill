@@ -11,3 +11,6 @@ Blender Studio, Sprite Fright의 Chunkification 및 Illusion of Simplicity, http
 W3C WAI https://www.w3.org/WAI/tutorials/images/decorative/ 및 https://www.w3.org/WAI/tutorials/images/informative/ (검색 결과 및 informative 본문 확인): 정보성/장식성은 이미지 자체가 아니라 쓰이는 목적에 따라 달라진다.
 ## 합성 시리즈
 가상 숲 안내 서비스의 캐릭터 3개: 길잡이(세로형 실루엣과 방향 제스처), 수집가(넓은 몸통과 도구), 관찰자(작은 몸체와 큰 시선 요소). 모두 같은 재질/음영 언어를 공유하되 역할이 흑백 실루엣으로도 구분되게 설계. 포즈 3개, 상반신/전신, 24px 아이콘, 넓은 배경, 밝고 어두운 표면을 비교한다. 점검: 어색한 관절, 일관되지 않은 원근, 반복 포즈, 분리되지 않는 전경, 맥락과 무관한 장식. 필요 시 raster/벡터를 목적에 맞게 선택하고 원본·권리·색 변형을 인계. 실제 이미지와 독립 평가자 없으면 품질 향상 미검증.
+
+## v3 실물/원전 확장
+`visual-language-and-illustration-craft.md`에서 IBM line style 도표·nested corners 이미지 직접 관찰, 실제 획 두께와 여백/곡률, hybrid UI 충실도·설명과 장식의 책임을 분석. Afterlight의 원본 SVG 식물/나방/등불 시리즈는 의도적 실루엣 차이와 공통 조형 언어를 연구하기 위한 표본이지 실제 시장 인지나 최고 수준 작화의 증거가 아님.

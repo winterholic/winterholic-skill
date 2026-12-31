@@ -19,9 +19,9 @@
 
 ## 4. 스타일 시스템·재현성 (실무 확장) ✅ 검증
 - **일러스트 시스템 = 규칙을 한 번 정하고 반복**(에셋마다 재발명 금지)해야 통일감. 규칙 요소: 선 굵기·팔레트·그리드·모서리 반경·조명 방향·원근·인물 비율. 상세는 `illustration-system.md`.
-- **선 굵기(line weight) 규칙** ✅: 한 일러스트 내 **선 굵기 종류 ≤ 4개**(명확히 구별될 때만 혼용). IBM Design Language line-style도 제한된 굵기 세트 + 그리드로 일관성. https://www.ibm.com/design/language/illustration/line-style/design/
+- **선 굵기(line weight) 규칙** ✅: IBM Line style의 실제 도표에는 0.72/1/1.5/2/4/6px 여섯 획 두께 후보와 획별 간격이 제시됨(2026-12-31 본문/이미지 확인). 이것은 해당 시스템의 제작 규칙이며 모든 그림의 최대 종류 수가 아니다. https://www.ibm.com/design/language/illustration/line-style/design/
 - **그리드·모서리 반경**: 아이콘·일러스트를 공통 그리드(예: 24px/48px) + 통일 corner radius로 → 세트가 한 손에서 나온 듯. Airbnb 3D 일러스트는 균일 형태·깊은 그림자·균형 팔레트를 시스템으로 규정.
-- **팔레트 제한**: 핵심 색 소수로 제한하고 명도 단계만 확장 → 재현성. 색 수가 많을수록 통일 붕괴.
+- **팔레트 제한**: 색 역할·명도군·인접 관계·변주 규칙으로 재현성을 확보. 색 수 자체는 조화의 보편 지표가 아니다.
 
 ## 5. 실전 케이스
 Airbnb DLS — Karri Saarinen, "Building a Visual Language"(절제 원칙). https://medium.com/airbnb-design/building-a-visual-language-behind-the-scenes-of-our-airbnb-design-system-224748775e4e ⚠️ Slack/Dropbox 일러스트 시스템은 1차 스펙 URL 미확인 — unverified.
@@ -32,7 +32,10 @@ Airbnb DLS — Karri Saarinen, "Building a Visual Language"(절제 원칙). http
 - 텍스처·회화풍은 래스터(PSD/PNG), 재편집·확대 필요하면 벡터(SVG/AI).
 
 ## 7. 교정
-Albers≠Itten. Appeal≠귀여움. 본문 4.5:1(3:1은 큰 텍스트/UI 그래픽만). 색만으로 정보 전달은 1.4.1 위반. SVG 1.1(2011)이 현행 Rec(SVG 2 아님). 시스템=규칙 반복(선 굵기 ≤4·팔레트 제한·그리드).
+Albers≠Itten. Appeal≠귀여움. 본문 4.5:1(3:1은 큰 텍스트/UI 그래픽만). 색만으로 정보 전달은 1.4.1 위반. SVG 1.1(2011)이 현행 Rec(SVG 2 아님). 시리즈 시스템=표현의 공통 관계와 변주·실물 검증(획/색 개수 고정 없음).
 
 ## 8. 출처
 - Albers(1963)·Itten(1961/1973). · Thomas & Johnston(1981). · W3C SVG 1.1·WCAG 2.1. · Microsoft Inclusive Design. · IBM Design Language(일러스트 line-style). · Airbnb "Building a Visual Language."
+
+## v3 원전/실제 그림 확인
+IBM line style의 획/간격 도표와 concentric rounded corners 예시 이미지를 직접 열어 확인. Hybrid UI의 fidelity별 설명, WAI 목적별 이미지 대체 정보. 자세한 해석과 직접 실물/한계는 `visual-language-and-illustration-craft.md`. 제3자 작품/에셋 재배포 없음.
