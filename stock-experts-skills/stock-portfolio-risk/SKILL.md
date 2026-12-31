@@ -19,6 +19,10 @@ description: "Markowitz·Kelly·VaR式 포트폴리오 구성과 리스크 관�
 | MPT·Kelly·VaR | 꼬리위험 헤지 (→ tail-risk) |
 | 포트 최적화 | 주문 체결 (→ execution) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/exposure-and-stress-v2.md` — 집중·공분산·유동성·스트레스·제약. 공통 as_of/출처 계약 우선. 기존 학파 임계값은 검증할 가설이며 실제 수익·체결·원금 보장을 의미하지 않는다.
+
 ## 1) MPT (Markowitz)
 
 자산을 기대수익(μ)·분산(σ²)·**상관(ρ)** 으로 평가. 상관 낮은 자산 결합 시 같은 수익에서 위험↓. **효율적 투자선** = 주어진 위험에서 수익 최대(또는 위험 최소) 집합. 무위험자산 추가 → Capital Market Line, 접점=Tangency(시장) 포트.

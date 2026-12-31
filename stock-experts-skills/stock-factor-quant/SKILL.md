@@ -19,6 +19,10 @@ description: "Fama-French·AQR式 팩터 투자/스마트베타 관점으로 포
 | 룰베이스 다중팩터 | ML/대안데이터 알파 (→ ml-alt-data) |
 | 횡단면(cross-section) | 개별 종목 펀더 (→ 가치 스킬) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/point-in-time-factor-design-v2.md` — 팩터 정의·시점·노출·비용·강건성. 공통 as_of/출처 계약 우선. 기존 학파 임계값은 검증할 가설이며 실제 수익·체결·원금 보장을 의미하지 않는다.
+
 ## 모델 계보
 
 ```
@@ -39,7 +43,7 @@ q-factor:    MKT·SIZE·I/A·ROE  (4개로 5팩터급)
 | Quality | ROE, GP/A, accruals, F-score |
 | Low-Vol / BAB | 저변동성, betting-against-beta |
 | Investment | 총자산성장↓(CMA) |
-| Profitability | 영업이익률(RMW) |
+| Profitability | 수익성(RMW의 공식 operating profitability 정의 및 proxy 구분) |
 | Liquidity | Amihud 비유동성 |
 
 > **비유(초보자용)**: SMB(Small Minus Big)는 "키 작은 학생들이 평균적으로 키 큰 학생들보다 앞으로 더 빨리 자란다"는 것과 비슷하다 — 소형주가 장기적으로 대형주보다 높은 위험조정수익을 내는 경향의 계량화다. HML(High Minus Low)은 "저평가된 매물(B/M 높음)이 결국 제값을 받는다"는 전통적 가치투자 직관을 팩터로 수식화한 것이다.

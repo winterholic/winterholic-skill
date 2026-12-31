@@ -19,6 +19,10 @@ description: "Sam Stovall·Fidelity式 섹터 로테이션 관점으로 경기�
 | 11 섹터 상대 포지셔닝 | 개별 종목 (→ 가치·기술) |
 | RS 기반 진입 | 포트 최적화 (→ portfolio-risk) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/sector-composition-and-relative-return-v2.md` — 섹터 구성·상대성과·이익 수정·회전 비용. 공통 as_of/출처 계약 우선. 기존 학파 임계값은 검증할 가설이며 실제 수익·체결·원금 보장을 의미하지 않는다.
+
 ## 경기사이클 4국면 (Fidelity 모델)
 
 5지표(소비자기대·산업생산·인플레·금리·수익률곡선)로 국면 판정:

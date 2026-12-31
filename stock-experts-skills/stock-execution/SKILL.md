@@ -17,6 +17,10 @@ description: "Larry Harris·Robert Kissell式 실행/시장 마이크로스트�
 | 시장충격·슬리피지 최소화 | 포지션 크기 (→ portfolio-risk) |
 | 실행 알고리즘 선택 | 시그널 생성 (→ statarb/factor) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/fill-accounting-and-shortfall-v2.md` — 체결 상태·미체결 기회비용·벤치마크. 공통 as_of/출처 계약 우선. 기존 학파 임계값은 검증할 가설이며 실제 수익·체결·원금 보장을 의미하지 않는다.
+
 ## 거래비용 분해
 
 - **명시적**: 수수료·세금·거래소 수수료.
