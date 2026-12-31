@@ -86,3 +86,10 @@
 
 ## v3 원전 재확인 (2026-12-31)
 W3C CSS Text Module Level 3 §5.1(2026-08-14 Candidate Recommendation Draft)에는 한국어 음절/어절 단위의 두 스타일 및 일본어 짧은 제목의 의도적 구절 줄바꿈이 명시됨: https://www.w3.org/TR/2026/CRD-css-text-3-20260814/#word-break-property. §5.5 overflow-wrap의 intrinsic sizing 차이도 참고. W3C KLReq(2026-03-21 Group Note Draft)는 한국어 조판 요구사항 조사 후보이며 이번에는 문서 개요만 확인. 이전 실사용 회고는 보존하되 보편 규범/접근성 합격과 구분한다.
+
+## v3 한글 조판 원전 심화: 글꼴·행 분할의 실제 관계 (2026-12-31)
+W3C KLReq https://www.w3.org/TR/klreq/ §7.1.1 및 문서 지위 관련 본문을 직접 확인. 2026-03-21 Group Note Draft이며 W3C Recommendation이 아님. 한글은 글자/어절 기반 줄 나눔을 문단 또는 문서 단위로 선택할 수 있다는 기술 요구를 설명한다. §6.1.2의 가로/세로쓰기 문장부호 기본값의 차이도 확인. 영어 버전이 authoritative라고 명시. 원전 조판 그림 픽셀 직접 판독은 하지 않음.
+### 제품에서의 전이
+한글의 어절 보존은 줄길이/열폭/글자 크기/단어 길이와 상호 작용한다. 같은 텍스트라도 긴 제목은 문맥 단위를 보존하는 방식, 좁은 고밀도 셀은 글자 단위 줄바꿈/확장 상세의 방식, 장문은 내용/서체에 적합한 행간과 폭을 선택할 수 있다. 유창한 읽기와 빈 여백의 리듬, 끊기는 위치, 긴 URL·영문·제품 코드의 실제 intrinsic size를 별도로 비교. 금칙/문장 부호/숫자+단위는 실제 원문과 용도에 맞게 점검한다. Western serif를 지정했다고 한글 serif가 보장되지 않는다. script별 font fallback, 실제 한글·라틴·수치의 광학 중량/line metrics를 렌더에서 확인; 폰트 로딩 전후, 확대와 좁은 폭, 숫자의 tabular alignment가 지원되는지 검사. 단순 'keep-all 없는 한글'이나 '1.0 미만 행간' 신호로 실패 판정 금지.
+### 직접 관찰한 합성 사례
+[Fieldnote](../../../docs/refactoring-plan-v3/pilots/fieldnote/fieldnote.html) 공예 방향의 Georgia 지정은 실제 한글 glyph를 보장하지 않아 원한 분위기와 다른 fallback이 보일 수 있다. 1440px 자체 화면에서 형태와 제목/본문의 관계를 관찰; 두 방향과 4개 viewport의 실제 기능/가로 overflow 검사는 24/24. 한글 폰트별 조형/읽기 성능·사용자 확대/실제 iOS 렌더는 미검증. 실험용 UI이며 미적 모범으로 수락하지 않음.

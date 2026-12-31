@@ -19,3 +19,7 @@ Carbon Typography Style strategies https://www.carbondesignsystem.com/building-b
 
 ## 5. 전체 조합의 후속 기능 표본 검사 (2026-12-31)
 `../examples/composition-scenes/test_matrix.py`로 브라우저 DOM에서 장면/문맥 변경을 묶어 실행, 4×4×2×2×2=128/128 조합 통과. 최저 표본 대비 8.016189: body 및 보이는 장면 button의 computed colors. 문서 너비, 장면 표시, 문맥 설정, DOM-triggered modal 열기/닫기 및 studio reset, 페이지 오류 검사. 기존 16 표본의 실제 키보드 조작 검사와 구별한다. 모든 조합의 실제 키보드/포커스/스크린리더, 미감·성능·모든 텍스트 대비·독립 조립자는 미검증. 원본 HTML 변경 없음.
+
+## 6. 제품 의도에서 조립으로의 연결 (2026-12-31)
+[Fieldnote](../../../docs/refactoring-plan-v3/pilots/fieldnote/README.md)는 제품 가설(개인 완성과 선택적 공유), 서비스의 실제 상태 계약, PRD 수용기준, creative의 두 표현 방향을 같은 HTML에서 연결한다. 공통 semantic role(ground/surface/ink/muted/accent/on/line)과 native form/button, 상태 구조는 유지하고 방향별 색·타입·기하학을 변경. 24 실제 Chromium 시나리오에서 같은 저장/확인/재시도·결과·공유 준비 계약이 유지되며 가로 overflow가 없다. 독립 조립자/패키지/API·전체 조합 접근성·성능·실제 이미지/한글 font 품질은 미검증. 이 사례의 토큰 구조는 단순 CSS 변수의 두 문맥 구현이지 다대다 팔레트/Resolver 전체 적합성의 증거가 아님.
+실제 카탈로그는 scene/intent→역할과 상태/정책→recipe→유효 슬롯/조합→토큰·예외 순으로 읽게 하며, 원자 목록에서 무작위 조합을 해도 레이블·입력·상태·읽기 순서·책임이 깨지지 않도록 계약을 제공한다. 디자이너가 공통 부품의 표현 한계를 넘는 요구를 발견하면 기능/의미/접근성 계약을 보존하는 새 조합 또는 독립 부품을 후보로 둔다. 동일 값/모양이라는 이유만으로 역할 merge하지 않는다. 원래 scene 128 DOM 조합 검증과 이 24 사례는 독립 조립자 생산성·표현력의 성능 비교가 아니다.
