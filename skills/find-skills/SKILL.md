@@ -7,6 +7,10 @@ description: Helps users discover and install agent skills when they ask questio
 
 This skill helps you discover and install skills from the open agent skills ecosystem.
 
+## v2 판단 보강 (필요 시 로드)
+
+- `references/provenance-and-installation-v2.md` — 기존 실행 계약과 함께 사용하며 미검증 결과를 완료로 표시하지 않는다.
+
 ## When to Use This Skill
 
 Use this skill when the user:

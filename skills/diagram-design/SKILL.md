@@ -21,6 +21,10 @@ If validation or delivery fails, preserve the last known-good output, report the
 
 ---
 
+## v2 판단 보강 (필요 시 로드)
+
+- `references/semantic-and-perceptual-v2.md` — 기존 실행 계약과 함께 사용하며 미검증 결과를 완료로 표시하지 않는다.
+
 ## 0. First-time setup — style guide gate
 
 **Before generating your first diagram in a new project, verify the style guide has been customized.**
@@ -37,7 +41,7 @@ After customization or an explicit default choice, skip this gate. Detect and sa
 
 ## 1. Philosophy
 
-**The highest-quality move is usually deletion.**
+**Preserve the intended relationships; simplify only when it improves understanding.**
 
 Applied to schematics:
 

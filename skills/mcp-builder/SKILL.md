@@ -6,6 +6,10 @@ license: Complete terms in LICENSE.txt
 
 # MCP Server Development Guide
 
+## v2 판단 보강 (필요 시 로드)
+
+- `references/tool-contract-and-compatibility-v2.md` — 기존 실행 계약과 함께 사용하며 미검증 결과를 완료로 표시하지 않는다.
+
 ## Overview
 
 Create MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. The quality of an MCP server is measured by how well it enables LLMs to accomplish real-world tasks.
