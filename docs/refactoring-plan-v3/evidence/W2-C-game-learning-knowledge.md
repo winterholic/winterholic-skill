@@ -1,0 +1,2 @@
+# W2-C / 게임·교육 전문 지식 심화
+2027-01-01, base f2c51362661709a069619fced99f1993d58d0461. 기존 두 후보 8개 blob 전문 확인. MDA 논문 관련 본문과 PDF 2–3쪽 도표, Xbox XAG108 공개 구현 지침, CMU Eberly alignment, IES WWC practice guide 권고/등급, CAST UDL 3.0 관련 본문 직접 접근. 기존 초록/발췌 상태를 실제 접근 범위에 맞게 갱신. PDF 전체 IES 및 개별 연구/실제 교과·게임의 효과 미검증. 신규 전문 reference 2개, 기존 8개 문서와 실제 Frost trail 연결. 실제 브라우저 8/8 및 파일 hash 확인은 W2-C-frost-trail-pilot.md. 이번 커밋 신규 런타임 실행 없음. 무료 귀환, graph 비용 혼입, 고정 공개 문제/힌트와 전이 구분, 초점/실제 학습자·3D 플레이 및 독립 비교 미완료 명시. 후보 비활성 유지. 자동 설치/라우팅 수정 없음.

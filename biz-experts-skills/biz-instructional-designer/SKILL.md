@@ -9,6 +9,7 @@ description: "교육과정·실습·평가·튜터·학습자 피드백 설계 �
 관찰 가능한 역량을 교육·실습·평가로 연결한다. 개인의 공부 전략은 life-learning, 교육 제품의 시장·사용자 가치는 PM/product designer, 교과 사실 및 공식 출제 범위는 도메인 전문가, 채점기 구현은 개발 담당의 책임이다. 단일 질문 풀이 또는 개인 공부 일정에 자동 사용하지 않는다.
 기존 사용자 목표와 프로젝트 불변식을 우선한다. 신규 후보의 구현은 채택/자동 설치의 승인과 동일하지 않다.
 ## 지식 라우팅
+- `references/competency-transfer-and-assessment-validity.md` — 역량의 구성 기술, 지원/연습과 인출·전이, 평가의 타당성·채점/힌트 및 학습 효과의 근거 수준.
 - `references/learning-architecture.md` — 핵심 이론, 원전, 판단 분기, 반례.
 - `references/assessment-and-tutoring.md` — 실제 제작/검증 계약, 전달, 실패와 복구.
 - `examples/pilot-brief.md` — ID-01~03 개발용 합성 과제(holdout 아님).

@@ -1,7 +1,7 @@
 # 플레이 경험, 규칙과 선택
 2026-12-31 · 설계 지식 / 합성 예시는 실제 이용자 결과가 아니다.
 ## 경험에서 역산
-Hunicke·LeBlanc·Zubek, MDA (2004), https://aaai.org/papers/ws04-04-001-mda-a-formal-approach-to-game-design-and-game-research/ (2026-12-31 검색 결과의 원전 초록 확인, 전문 미열람). 규칙(mechanics), 규칙이 상호작용하며 생기는 행동(dynamics), 플레이어의 체험(aesthetics)을 구별한다. 설계자는 경험 가설에서 역으로 규칙을 고르되 실제 플레이는 그 가설을 뒤집을 수 있다. 모든 게임에 MDA만 적용할 필요는 없다.
+Hunicke·LeBlanc·Zubek, MDA (2004), https://aaai.org/papers/ws04-04-001-mda-a-formal-approach-to-game-design-and-game-research/ (2027-01-01 원전 본문 MDA/Aesthetic/Dynamic Models/Mechanics/Tuning 및 PDF 2–3쪽 도표 직접 확인). 규칙(mechanics), 규칙이 상호작용하며 생기는 행동(dynamics), 플레이어의 체험(aesthetics)을 구별한다. 설계자는 경험 가설에서 역으로 규칙을 고르되 실제 플레이는 그 가설을 뒤집을 수 있다. 모든 게임에 MDA만 적용할 필요는 없다.
 | 목표 경험 | 규칙의 후보 | 나쁜 근접 사례 |
 |---|---|---|
 | 호기심·발견 | 시야 속 단서, 선택 가능한 우회, 새로운 정보 | 지도에 모든 정답 표시 |
@@ -14,4 +14,7 @@ Hunicke·LeBlanc·Zubek, MDA (2004), https://aaai.org/papers/ws04-04-001-mda-a-f
 ## NPC와 상호작용
 의도를 상태와 반응으로 연결한다: 낯섦→접근→인사→친밀/거리 유지→복귀. 인사 결과를 음성만으로 전달하지 않고 자세·아이콘/텍스트 등 적절한 대안을 둔다. NPC마다 행동 특성이 달라도 상호작용 가능 조건은 예측할 수 있어야 한다. 장식 오브젝트와 작동 가능한 대상을 구분하며 발견의 즐거움이 핵심인 경우 직접 표시 대신 환경 단서와 실패 없는 탐색을 설계한다. 플레이어가 거절/이탈해도 주요 진행이 막히지 않아야 한다.
 ## 조절 가능한 어려움
-Microsoft Xbox Accessibility Guideline 108 https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-108-difficulty-options (검색 발췌 확인 2026-12-31). 난이도를 하나의 수치가 아닌 조준·시간 제한·기억·자원 등 메커니즘별 변수로 다루는 방법을 제안한다. 해석: 이동 보조·카메라·타이밍·경쟁 공정성은 각각 다른 제약이다. 단순한 편의 기능이 의도한 탐험을 파괴할지 실제 플레이로 확인하고, 접근성 선택을 이유로 불필요하게 보상을 박탈하지 않는다.
+Microsoft Xbox Accessibility Guideline 108 https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-108-difficulty-options (2027-01-01 Overview/Scoping/Implementation guidelines 직접 열람). 난이도를 하나의 수치가 아닌 조준·시간 제한·기억·자원 등 메커니즘별 변수로 다루는 방법을 제안한다. 해석: 이동 보조·카메라·타이밍·경쟁 공정성은 각각 다른 제약이다. 단순한 편의 기능이 의도한 탐험을 파괴할지 실제 플레이로 확인하고, 접근성 선택을 이유로 불필요하게 보상을 박탈하지 않는다.
+
+## v3 전문 판단 연결
+`player-agency-systems-and-level-craft.md`의 실제 동학·피드백/플레이 선택/난도 변수 및 레벨 craft를 참고. MDA의 aesthetics는 시각 미감만이 아니라 경험적 정서의 범주다. 평균 획득량으로 완료시간의 분포를 알 수 없으며 실제 재미·동작은 플레이 관찰에서 확인.

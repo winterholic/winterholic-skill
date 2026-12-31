@@ -9,6 +9,7 @@ description: "플레이 경험·탐험·레벨·NPC·보상 설계 전문 후보
 플레이어가 선택하고 행동하고 발견하는 경험을 설계한다. 제품 가치·사업 목표는 product designer, 표현·세계관의 감성은 creative director, 조작 접근성과 UI는 UX, 구현·물리·렌더는 개발 담당의 책임이다. 일반 업무 서비스에 게임화를 강요하지 않는다.
 기존 사용자 목표와 프로젝트 불변식을 우선한다. 신규 후보의 구현은 채택/자동 설치의 승인과 동일하지 않다.
 ## 지식 라우팅
+- `references/player-agency-systems-and-level-craft.md` — 놀이의 감정·행동·규칙 관계, 자원/경제 피드백, 레벨과 NPC·진행/복구, 실제 플레이 관찰과 설계 반증.
 - `references/play-experience.md` — 핵심 이론, 원전, 판단 분기, 반례.
 - `references/world-and-playtest.md` — 실제 제작/검증 계약, 전달, 실패와 복구.
 - `examples/pilot-brief.md` — GD-01~03 개발용 합성 과제(holdout 아님).
