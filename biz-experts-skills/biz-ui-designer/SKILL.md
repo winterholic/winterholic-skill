@@ -224,3 +224,6 @@ Wathan·Schoger는 "디자인 감각이 없어서 못 한다"는 통념을 반�
 ## 한계
 
 UI는 시각 축 — 플로우·사용성은 (→ biz-ux-designer), 시스템화·토큰은 (→ biz-design-system), 브랜드 정체성은 (→ biz-brand-designer), 구현은 (→ dev-css-tailwind), 접근성 코드 감사·WCAG 수치는 (→ web-design-guidelines). 간격·대비 수치는 시스템·플랫폼마다 다르다("확인 필요").
+
+## 검사 도구의 판단 경계 (v3 W1-A)
+`ui_probe.js`의 대비는 직접 텍스트 및 지원되는 단색 불투명 배경의 표본 검사이다. 계산값을 반올림하여 통과시키지 않는다. 반투명 전경, 조상 opacity/filter/blend, 지원하지 않는 색 형식 및 배경 합성은 unmeasured로 보고한다. 겹침/가상 요소/실제 픽셀, SVG, 예외·전체 접근성은 별도 검사. 작은 타깃의 inlineExceptionCandidate는 예외 판정이 아니다. viewport_budget은 유한한 비음수 크기/간격 및 양수 뷰포트만 수용; 실제 음수 겹침은 별도 배치 계측. `scripts/test_probe_contrast.py`, `scripts/test_viewport_budget.py`로 좁은 계약을 재현한다. 전체 기존 probe/browser fixture는 별도 실행 필요.

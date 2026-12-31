@@ -16,3 +16,6 @@
 다음: 동일 부품 정의를 독립 앱/컴포넌트로 소비하는 과제, 대량 데이터/실제 콘텐츠/다국어, 같은 과업의 서로 다른 철학 A/B/C, 변형·오류·조립 실패와 실제 비용. 상태/기능 및 시각 품질을 독립 평가. 허용 조합의 전수 검사는 위험 기반으로 나눠 실제 재현. 기존 `token_lint.py`의 값 수/중복은 감사 신호만.
 ## 4. 원전
 Carbon Typography Style strategies https://www.carbondesignsystem.com/building-blocks/foundations/typography/style-strategies, Atlassian Color https://atlassian.design/foundations/color/, Elevation https://atlassian.design/foundations/elevation/. 2026-12-31 관련 가이드 본문 직접 읽음; 제3자 실물 픽셀과 실제 사용자는 미관측. 자체 구현의 선택과 원전 시스템 규칙은 구분. UI 상세 분석은 [타입·표면](../../biz-ui-designer/references/type-surface-and-expressive-moments.md).
+
+## 5. 전체 조합의 후속 기능 표본 검사 (2026-12-31)
+`../examples/composition-scenes/test_matrix.py`로 브라우저 DOM에서 장면/문맥 변경을 묶어 실행, 4×4×2×2×2=128/128 조합 통과. 최저 표본 대비 8.016189: body 및 보이는 장면 button의 computed colors. 문서 너비, 장면 표시, 문맥 설정, DOM-triggered modal 열기/닫기 및 studio reset, 페이지 오류 검사. 기존 16 표본의 실제 키보드 조작 검사와 구별한다. 모든 조합의 실제 키보드/포커스/스크린리더, 미감·성능·모든 텍스트 대비·독립 조립자는 미검증. 원본 HTML 변경 없음.

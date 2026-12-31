@@ -238,8 +238,9 @@
       small.push({
         selector: shortSelector(el),
         w: px(r.width), h: px(r.height),
-        inlineException: !!inSentence,
-        note: inSentence ? '인라인 예외 대상 — 세로 여백을 억지로 늘리지 말 것' : '최소 24px 미만',
+        inlineException: false, // no automatic WCAG exception verdict
+        inlineExceptionCandidate: !!inSentence,
+        note: inSentence ? '인라인 예외 후보 — 문장/line-height 및 실제 예외 조건을 수동 확인' : '24px 미만 후보 — 간격/등가/UA/필수 등 예외 수동 확인',
       });
     }
     return cap(small, 25, '작은 터치 타깃');
@@ -247,62 +248,63 @@
 
   // ── 8. 대비 — 잴 수 있는 것만 재고 나머지는 unmeasured 로 ──────────────────
   function parseRGB(s) {
-    const m = String(s).match(/rgba?\(([^)]+)\)/);
+    const m = String(s).match(/^rgba?\(([^)]+)\)$/);
     if (!m) return null;
-    const p = m[1].split(',').map((x) => parseFloat(x));
-    if (p.length >= 4 && p[3] === 0) return null;     // 투명
-    return { r: p[0], g: p[1], b: p[2], a: p.length >= 4 ? p[3] : 1 };
+    const p = m[1].split(',').map(x => Number(x.trim()));
+    if ((p.length !== 3 && p.length !== 4) || p.some(x => !Number.isFinite(x))) return null;
+    const [r,g,b,a=1] = p;
+    if ([r,g,b].some(x=>x<0||x>255)||a<0||a>1) return null;
+    return {r,g,b,a};
   }
   function lum({ r, g, b }) {
-    const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    const f = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
   }
   function ratio(a, b) {
     const l1 = lum(a), l2 = lum(b);
-    return px((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05));
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
   }
-  /** 배경을 위로 올라가며 찾되, gradient·이미지를 만나면 **측정을 포기하고 그 사실을 남긴다.**
-   *  backgroundColor 만 읽으면 gradient 위 텍스트를 페이지 배경과 비교해 오탐이 대량 발생한다. */
+  // Conservative sampling: unsupported compositing is unknown, not pass.
   function effectiveBg(el) {
-    let cur = el;
-    while (cur && cur !== document.documentElement) {
-      const cs = getComputedStyle(cur);
-      if (cs.backgroundImage && cs.backgroundImage !== 'none') {
-        return { unmeasurable: true, reason: 'background-image/gradient', at: shortSelector(cur) };
-      }
-      const c = parseRGB(cs.backgroundColor);
-      if (c && c.a === 1) return { color: c };
-      if (c && c.a > 0) return { unmeasurable: true, reason: '반투명 배경 합성', at: shortSelector(cur) };
-      cur = cur.parentElement;
+    const unknown = (reason, cur) => ({unmeasurable:true,reason,at:shortSelector(cur)});
+    for (let cur=el;cur;cur=cur.parentElement) {
+      const cs=getComputedStyle(cur);
+      if (Number(cs.opacity)!==1 || cs.filter!=='none' || cs.mixBlendMode!=='normal' ||
+          (cs.backdropFilter && cs.backdropFilter!=='none')) return unknown('opacity/filter/blend 합성',cur);
     }
-    const c = parseRGB(getComputedStyle(document.documentElement).backgroundColor);
-    return c ? { color: c } : { unmeasurable: true, reason: '배경 미상', at: 'html' };
+    for (let cur=el;cur;cur=cur.parentElement) {
+      const cs=getComputedStyle(cur);
+      if (cs.backgroundImage && cs.backgroundImage!=='none') return unknown('background-image/gradient',cur);
+      const c=parseRGB(cs.backgroundColor);
+      if (!c) return unknown('지원하지 않는 배경 색 형식',cur);
+      if (c.a===1) return {color:c};
+      if (c.a>0) return unknown('반투명 배경 합성',cur);
+    }
+    return unknown('배경 미상',document.documentElement);
   }
   function contrast(rootEl) {
-    const fails = [], unmeasured = [];
-    const els = cap(Array.from(rootEl.querySelectorAll('*')), 1500, '요소 표본(대비 검사)');
+    const fails=[],unmeasured=[];
+    const els=cap([rootEl,...rootEl.querySelectorAll('*')],1500,'요소 표본(대비 검사)');
     for (const el of els) {
-      const cs = getComputedStyle(el);
-      if (!isVisible(el, cs)) continue;
-      const t = firstTextNode(el);
-      if (!t) continue;
-      const fg = parseRGB(cs.color);
-      if (!fg) continue;
-      const bg = effectiveBg(el);
-      if (bg.unmeasurable) {
-        unmeasured.push({ selector: shortSelector(el), reason: bg.reason, at: bg.at });
+      const cs=getComputedStyle(el);
+      if (!isVisible(el,cs)) continue;
+      if (!Array.from(el.childNodes).some(n=>n.nodeType===3&&n.nodeValue.trim())) continue;
+      const fg=parseRGB(cs.color);
+      if (!fg || fg.a!==1) {
+        unmeasured.push({selector:shortSelector(el),reason:'반투명 전경/지원하지 않는 색 형식',at:shortSelector(el)});
         continue;
       }
-      const fs = parseFloat(cs.fontSize);
-      const bold = parseInt(cs.fontWeight, 10) >= 700;
-      const large = fs >= 24 || (bold && fs >= 18.66);
-      const need = large ? 3 : 4.5;
-      const r = ratio(fg, bg.color);
-      if (r < need) {
-        fails.push({ selector: shortSelector(el), ratio: r, need, fontSize: px(fs), large });
+      const bg=effectiveBg(el);
+      if (bg.unmeasurable) {
+        unmeasured.push({selector:shortSelector(el),reason:bg.reason,at:bg.at});
+        continue;
       }
+      const fs=parseFloat(cs.fontSize),bold=parseInt(cs.fontWeight,10)>=700;
+      const large=fs>=24||(bold&&fs>=14*96/72);
+      const need=large?3:4.5,r=ratio(fg,bg.color);
+      if (r<need) fails.push({selector:shortSelector(el),ratio:r,need,fontSize:fs,large});
     }
-    return { fails: cap(fails, 25, '대비 미달'), unmeasured: cap(unmeasured, 25, '대비 측정 불가') };
+    return {fails:cap(fails,25,'대비 미달'),unmeasured:cap(unmeasured,25,'대비 측정 불가')};
   }
 
   // ── 9. 미디어쿼리 컨텍스트 — 지금 폭이 어떤 쿼리에 걸리는가 ─────────────────
@@ -333,7 +335,7 @@
     document.querySelectorAll('iframe').forEach((f) => {
       let ok = false;
       try { ok = !!f.contentDocument; } catch (e) { ok = false; }
-      if (!ok) out.push({ kind: 'cross-origin iframe', selector: shortSelector(f), effect: '내부를 측정하지 못했다' });
+      out.push({ kind: ok ? 'same-origin iframe' : 'cross-origin iframe', selector: shortSelector(f), effect: '이 계측기는 iframe 내부를 재지 않는다' });
     });
     let shadowCount = 0;
     document.querySelectorAll('*').forEach((el) => { if (el.shadowRoot) shadowCount++; });
@@ -381,7 +383,7 @@
     const notes = [];
     if (_trunc.length) notes.push('⚠ 목록이 잘렸다(truncated 참조). 상한에 걸린 항목은 "이게 전부"가 아니다.');
     if (result.unmeasured.length) notes.push('⚠ unmeasured 항목은 "문제 없음"이 아니라 "확인 못함"이다 — 보고에 그대로 옮길 것.');
-    notes.push('이 계측기는 시각 판단(조화·인상)을 대체하지 않는다.');
+    notes.push('대비는 제한된 직접 텍스트/단색 표본의 계산이다. 겹침, 가상 요소, SVG, 실제 합성, 예외 및 전체 접근성은 수동 확인. 작은 타깃은 후보이며 예외 확정이 아니다. 시각 판단(조화·인상)을 대체하지 않는다.');
     result.readMe = notes.join(' ');
     return result;
   }

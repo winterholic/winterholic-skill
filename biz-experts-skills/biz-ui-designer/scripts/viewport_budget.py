@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 import sys
 
 # Windows 콘솔(cp949)에서 한국어가 깨지지 않게. 파일 자체는 항상 UTF-8이다.
@@ -44,38 +45,50 @@ DEVICES: dict[str, tuple[int, int, str]] = {
 
 
 def parse_items(values: list[str] | None) -> list[tuple[float, str]]:
-    """'359:카드' 또는 '359' 형태를 (값, 라벨)로. '12x3' 은 12px 간격 3개."""
+    """Nonnegative finite occupied sizes; negative overlap needs separate geometry."""
     out: list[tuple[float, str]] = []
     for raw in values or []:
         item, _, label = raw.partition(":")
         item = item.strip()
-        if "x" in item:
-            size, _, count = item.partition("x")
-            try:
+        try:
+            if "x" in item:
+                size, _, count = item.partition("x")
                 size_f, count_i = float(size), int(count)
-            except ValueError:
-                raise SystemExit(f"간격 표기를 읽지 못했다: {raw!r} (예: 12x3)")
-            out.append((size_f * count_i, label or f"간격 {size}px × {count}"))
-        else:
-            try:
-                out.append((float(item), label or "이름 없음"))
-            except ValueError:
-                raise SystemExit(f"숫자를 읽지 못했다: {raw!r} (예: 359:카드)")
+                if not math.isfinite(size_f) or size_f < 0 or count_i < 0:
+                    raise ValueError
+                value = size_f * count_i
+                name = label or f"간격 {size}px × {count}"
+            else:
+                value = float(item)
+                name = label or "이름 없음"
+            if not math.isfinite(value) or value < 0:
+                raise ValueError
+        except (ValueError, OverflowError):
+            raise SystemExit(f"유한한 비음수 크기/간격 개수가 필요하다: {raw!r}") from None
+        out.append((value, name))
     return out
 
 
 def budget(viewport_h: float, fixed: list[tuple[float, str]],
            gaps: list[tuple[float, str]], worst: list[tuple[float, str]]) -> dict:
+    if not math.isfinite(viewport_h) or viewport_h <= 0:
+        raise ValueError("뷰포트 높이는 유한한 양수여야 한다")
+    for group in (fixed, gaps, worst):
+        if any(not math.isfinite(v) or v < 0 for v, _ in group):
+            raise ValueError("차지하는 크기는 유한한 비음수여야 한다")
     used_fixed = sum(v for v, _ in fixed)
     used_gaps = sum(v for v, _ in gaps)
     used_worst = sum(v for v, _ in worst)
+    total = used_fixed + used_gaps + used_worst
+    if not math.isfinite(total):
+        raise ValueError("크기 합이 유한하지 않다")
     return {
         "viewport": viewport_h,
         "fixed": used_fixed,
         "gaps": used_gaps,
         "worst": used_worst,
         "remaining": viewport_h - used_fixed - used_gaps,
-        "remaining_worst": viewport_h - used_fixed - used_gaps - used_worst,
+        "remaining_worst": viewport_h - total,
     }
 
 
@@ -122,6 +135,19 @@ def self_test() -> int:
     except SystemExit:
         pass
 
+    for raw in ('-1', 'nan', 'inf', '12x-1', '-1x0', '1e308x10', '-inf'):
+        try:
+            parse_items([raw])
+            failures.append(f'비정상 입력 통과: {raw}')
+        except SystemExit:
+            pass
+    for h in (0, -1, math.nan, math.inf):
+        try:
+            budget(h, [], [], [])
+            failures.append(f'비정상 뷰포트 통과: {h}')
+        except ValueError:
+            pass
+
     if not DEVICES or any(h >= 700 for _, (_, h, _) in list(DEVICES.items())[:3]):
         failures.append("기기 표가 기기 해상도로 오염됐다 (실제 웹 뷰포트여야 한다)")
 
@@ -155,11 +181,13 @@ def main() -> int:
 
     # 둘 다 오면 어느 쪽이 이겼는지 사용자가 알 수 없다. 침묵 무시가 이 도구의 존재
     # 이유(잰 줄 알았던 것과 실제로 잰 것이 다름)를 그대로 재현하므로 거부한다.
-    if a.viewport and a.device:
+    if a.viewport is not None and a.device:
         p.error("--viewport 와 --device 는 함께 쓸 수 없다. 실측값을 쓰려면 --viewport 만, 기기 표를 쓰려면 --device 만 넘긴다.")
 
+    if a.viewport is not None and (not math.isfinite(a.viewport) or a.viewport <= 0):
+        p.error('--viewport 는 유한한 양수여야 한다')
     rows: list[tuple[str, str, dict]] = []
-    if a.viewport:
+    if a.viewport is not None:
         rows.append(("실측", "직접 지정", budget(a.viewport, fixed, gaps, worst)))
     else:
         items = DEVICES.items() if not a.device else [(a.device, DEVICES[a.device])] if a.device in DEVICES else []
