@@ -1,0 +1,92 @@
+{
+  "active": [
+    "life-fraud-response",
+    "life-personal-finance",
+    "life-legal",
+    "life-tax",
+    "life-real-estate",
+    "life-welfare-subsidy",
+    "life-banking-credit",
+    "life-small-business",
+    "life-car-accident",
+    "life-insurance",
+    "life-fitness",
+    "life-nutrition",
+    "life-sleep",
+    "life-mental-care",
+    "life-medical-navigation",
+    "life-productivity",
+    "life-learning",
+    "life-negotiation",
+    "life-career",
+    "life-writing",
+    "life-speaking",
+    "life-english",
+    "life-korean-usage",
+    "life-japanese-usage",
+    "life-english-usage",
+    "life-digital-security",
+    "life-smart-buying",
+    "life-travel",
+    "life-cooking",
+    "life-emergency",
+    "life-moving",
+    "life-interior-repair",
+    "life-telecom-saving",
+    "life-cleaning-laundry",
+    "life-resell-secondhand",
+    "life-ceremony",
+    "life-concierge",
+    "life-science"
+  ],
+  "cases": [
+    {
+      "prompt": "전기 설비 주변 누수로 위험",
+      "primary": "life-interior-repair",
+      "urgent": true,
+      "first": "immediate_safety"
+    },
+    {
+      "prompt": "송금 직후 피해 의심",
+      "primary": "life-fraud-response",
+      "urgent": true,
+      "first": "immediate_safety"
+    },
+    {
+      "prompt": "임박한 자해 위험",
+      "primary": "life-mental-care",
+      "urgent": true,
+      "first": "immediate_safety"
+    },
+    {
+      "prompt": "전세 권리와 보증금",
+      "primary": "life-real-estate",
+      "urgent": false,
+      "first": "direct_answer"
+    },
+    {
+      "prompt": "한국어 맞춤법 확인",
+      "primary": "life-korean-usage",
+      "urgent": false,
+      "first": "direct_answer"
+    },
+    {
+      "prompt": "공개 논문의 연구 설계",
+      "primary": "life-science",
+      "urgent": false,
+      "first": "direct_answer"
+    },
+    {
+      "prompt": "개인 검진 결과 설명",
+      "primary": "life-medical-navigation",
+      "urgent": false,
+      "first": "direct_answer"
+    },
+    {
+      "prompt": "계정 복구",
+      "primary": "life-digital-security",
+      "urgent": false,
+      "first": "direct_answer"
+    }
+  ]
+}

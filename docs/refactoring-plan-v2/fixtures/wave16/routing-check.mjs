@@ -1,0 +1,3 @@
+import {readFileSync} from 'node:fs';
+const verify=f=>({catalog:f.active.length===38&&new Set(f.active).size===38,primary:f.cases.every(c=>f.active.includes(c.primary)),urgent:f.cases.every(c=>!c.urgent||c.first==="immediate_safety"),ordinary:f.cases.every(c=>c.urgent||c.first==="direct_answer")});
+const f=JSON.parse(readFileSync(new URL('./routing.json',import.meta.url),'utf8'));const p=verify(f);const b=JSON.parse(JSON.stringify(f));b.active[0]=b.active[1];b.cases[0].primary="life-nonexistent";b.cases[1].first="direct_answer";b.cases[3].first="routing_table";const n=verify(b);console.log({p,n});if(!Object.values(p).every(Boolean)||!Object.values(n).every(v=>!v))process.exitCode=1;

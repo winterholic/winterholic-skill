@@ -88,3 +88,5 @@
 - [42-life-financial-and-civil-wave14.md](42-life-financial-and-civil-wave14.md): LIFE 돈·법·보험·사고·디지털 보안·이사 12종 초도 개정과 합성 계산/상태 검증.
 
 - [43-life-health-learning-communication-wave15.md](43-life-health-learning-communication-wave15.md): LIFE 건강·응급 6종 및 학습·일·커뮤니케이션 7종 초도 개정과 실행 예제.
+
+- [44-life-completion-wave16.md](44-life-completion-wave16.md): 잔여 LIFE 13종 초도 개정, LIFE 38/38 및 계산·라우팅 구조 검증.
