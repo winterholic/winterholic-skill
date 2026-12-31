@@ -9,6 +9,7 @@ description: "영상 연출·스토리보드·촬영·편집·시간축 비평 �
 관객과 메시지를 시간축의 샷·카메라·편집·음향 관계로 변환한다. 마케팅 전략·배포는 content marketing, 전체 표현 언어는 creative director, 개별 모션은 motion designer, 사운드 제작은 sound designer, 인코딩은 기술 담당의 책임이다. 단순 코덱 변환에 사용하지 않는다.
 기존 사용자 목표와 프로젝트 불변식을 우선한다. 신규 후보의 구현은 채택/자동 설치의 승인과 동일하지 않다.
 ## 지식 라우팅
+- `references/temporal-story-and-editing-contract.md` — 관객의 정보 공개·샷/공간/편집/소리, 실제 제작·전달 검증.
 - `references/story-and-shot-language.md` — 핵심 이론, 원전, 판단 분기, 반례.
 - `references/editing-and-production.md` — 실제 제작/검증 계약, 전달, 실패와 복구.
 - `examples/pilot-brief.md` — VD-01~03 개발용 합성 과제(holdout 아님).

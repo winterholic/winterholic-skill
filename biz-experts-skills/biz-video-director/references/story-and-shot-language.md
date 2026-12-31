@@ -15,3 +15,6 @@
 Blender Studio Storyboard https://studio.blender.org/tools/pipeline-overview/pre-production/storyboard 및 Project Gold: Storyboarding in Blender https://studio.blender.org/blog/project-gold-storyboarding-in-blender/ (2026-12-31 검색 발췌 확인, 직접 영상 재생/전문 열람 안 함). 제작진이 샷의 아이디어를 낮은 충실도로 시각화하고, 방향 피드백 후 발전시키며 3D 공간을 스토리보드와 연결하는 접근을 확인했다. 해석: 저렴한 단계에서 공간/서사 결함을 찾고 실제 미감 가설은 필요한 해상도의 샷으로 확인한다. 원본 이미지나 영상 재배포 없음.
 ## 대조 방향
 동일 제품 사실을 가진 20초 세로 홍보는 상황→변화→결과 증거→행동으로 압축할 수 있다. 50초 설명은 전제→실제 사용→결과→제약→다음 행동을 충분히 보여준다. 앞 영상의 컷을 단순 늘인 버전을 후 영상으로 취급하지 않는다. 타이틀은 발화와 충돌하지 않도록 실제 읽기 시간을 재고 대상 언어·글자 크기·기기별 여백을 확인한다.
+
+## v3 원전/실물
+Adobe Premiere J/L cut 관련 본문(2026-12-02 갱신) 직접 확인. `temporal-story-and-editing-contract.md`에서 편집과 소리의 선후 관계 및 관객의 정보 공개를 설명. [공통 실물](../../../docs/refactoring-plan-v3/pilots/lantern-discovery/README.md)는 3 shot/144 frame의 좁은 합성 영상이며 J/L 편집·관객 이해·미감 미검증.

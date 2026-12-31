@@ -13,3 +13,6 @@ treatment는 의도·관객·서사, storyboard는 샷의 시각 관계, animati
 작은 결함이 감정·정보 이해를 훼손하는지 판단한다. 필터·효과를 추가해 의미 없는 장면을 가리지 않는다. 특정 영상 생성 도구 사용 자체는 성과가 아니다.
 ## 인계 및 평가
 동일 목적/사실/예산에서 20초 홍보와 50초 설명의 서로 다른 샷 전략, 컷/음향 관계, 실제 텍스트 가독, 색/음향/자막·무음 재생, 9:16/16:9 crop, 화면 안전 영역을 검사한다. 타임라인만으로 영상 품질 합격 금지. 실제 영상이 없으면 frame·continuity·청취·시청자 이해 NOT_RUN. VD-01~03의 독립 블라인드 비교 전 자동 라우팅 비활성.
+
+## v3 적용
+실제 AV mux/ffprobe의 기술 검증과 편집 품질/AV perceptual sync/자막·세로 구도·실제 시청을 구분. `temporal-story-and-editing-contract.md` 및 [공통 실물](../../../docs/refactoring-plan-v3/pilots/lantern-discovery/README.md).

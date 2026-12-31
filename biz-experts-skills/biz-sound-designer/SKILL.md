@@ -9,6 +9,7 @@ description: "사운드 디자인·환경음·효과음·믹스·인터랙티브
 소리의 감각·의미·시점·공간·상호작용과 청각 피로를 설계한다. 영상 전체 연출·플레이 규칙은 각각 담당 전문가, 오디오 실행·인코딩은 개발/기술 담당의 책임이다. 동의 없는 음성 복제, 무단 샘플, 타인의 음악 복제를 금지한다.
 기존 사용자 목표와 프로젝트 불변식을 우선한다. 신규 후보의 구현은 채택/자동 설치의 승인과 동일하지 않다.
 ## 지식 라우팅
+- `references/psychoacoustics-event-mix-and-delivery.md` — 음향 역할·시간/주파수/공간, 사건 기반 cue·믹스, meter/실제 청취, 출력/권리 계약.
 - `references/sonic-language.md` — 핵심 이론, 원전, 판단 분기, 반례.
 - `references/interactive-mix-delivery.md` — 실제 제작/검증 계약, 전달, 실패와 복구.
 - `examples/pilot-brief.md` — SD-01~03 개발용 합성 과제(holdout 아님).
