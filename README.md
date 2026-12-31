@@ -666,3 +666,7 @@ winterholic-skill/
 ## v2 신규 후보 주의
 
 `docs/refactoring-plan-v2/new-skills-inventory.tsv`의 `IMPLEMENTED_UNVALIDATED` 12개는 검증용 후보다. 수동/자동 설치, 자동 발견 및 일반 라우팅에 포함시키지 말고, 별도 후보 평가에서만 명시적으로 읽는다. 신규 workflow `workflows-skills/product-release-audit/`도 동일. 설치/동기화 도구의 실제 필터 동작은 별도 확인해야 하며 본 표기만으로 런타임 비활성화를 보장하지 않는다.
+
+## v2 온디맨드 및 외부 원본 검토
+
+[독립 적용 가이드와 출처/라이선스 상태](docs/skill-adapters-v2/README.md)를 먼저 확인한다. 25개 경로 중 2개 로컬 스킬 개정, 나머지 23개 기존 subtree 보존. docx/pdf/pptx/xlsx의 로컬 proprietary 라이선스는 복제·개작·배포 제한을 명시하므로 권리 확인 전 해당 원본의 신규 배포/설치/개작을 보류한다. 기존 파일의 존재는 허가가 아니다. frontend-design 등 미확인 권리 및 upstream pin도 별도 검토 필요. 독립 가이드는 원본의 배포나 자동 활성화를 승인하지 않는다.

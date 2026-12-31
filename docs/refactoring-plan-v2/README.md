@@ -94,3 +94,5 @@
 - [45-stock-completion-wave17.md](45-stock-completion-wave17.md): STOCK 공개 기준선 22종 초도 개정 및 합성 계산·시점 계약 검증.
 
 - [46-global-workflows-wave18.md](46-global-workflows-wave18.md): 글로벌 20종·워크플로우 5종 초도 개정 및 실제 브라우저/합성 계약 검증.
+
+- [47-sub-imported-wave19.md](47-sub-imported-wave19.md): 서브 11개·외부 14개 초도 검토, 독립 가이드 및 Git 원본 보존 검증. 254개 경로의 초도 처리 범위 도달(독립 수락·라이선스 및 원본 전수 감사 미완료).
