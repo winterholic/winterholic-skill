@@ -25,7 +25,7 @@ async function fetchCandles(code: string): Promise<Candle[]> {
 ```
 
 - `parse`(throw) vs `safeParse`(Result) — 경계 한 곳에서 throw하고 위에서 잡는 게 기본, 부분 허용 흐름만 safeParse.
-- 검증은 **경계 한 번만** — 내부 함수마다 재검증은 비용·소음. 경계 통과 후엔 타입을 믿는다(그래서 경계가 새면 안 된다).
+- 신뢰 경계에서 검증하고 내부 불변식을 유지한다. 새 외부 경계·역직렬화·mutation·의미가 달라지는 도메인 연산은 필요한 검증을 별도로 적용. 위 합성 zod 예시는 날짜 변환 결과의 유효성 및 오류 schema/응답 처리·안전 정수/실제 API 계약 검증을 추가해야 하는 축약본이며 실제 zod 실행 미검증.
 - 적용 대상 전수: fetch 응답·localStorage·URLSearchParams·postMessage·JSON.parse 전부 — "내가 직렬화한 것"도 버전이 다르면 남이다.
 
 ## tsconfig 핵심 해설 (strict 패밀리)
@@ -33,7 +33,7 @@ async function fetchCandles(code: string): Promise<Candle[]> {
 ```jsonc
 {
   "compilerOptions": {
-    "strict": true,                      // 아래 전부 포함하는 스위치
+    "strict": true,                      // strict 계열만 포함; 아래 개별 옵션은 별도
     "noUncheckedIndexedAccess": true,    // arr[i]가 T | undefined - 인덱스 구멍 봉쇄 (strict 밖!)
     "noEmit": true,                      // 번들러가 빌드하면 tsc는 검사만
     "target": "ES2022",
@@ -43,7 +43,7 @@ async function fetchCandles(code: string): Promise<Candle[]> {
 }
 ```
 
-- `noUncheckedIndexedAccess`는 strict에 **포함 안 됨** — 켜면 초기 에러가 늘지만 배열 인덱스·동적 키 접근의 undefined를 잡는 마지막 조각.
+- `noUncheckedIndexedAccess`와 `exactOptionalPropertyTypes`는 strict에 **포함 안 됨** — 켜면 초기 에러가 늘지만 배열 인덱스·동적 키 접근의 undefined를 잡는 마지막 조각.
 - 프레임워크(Next 등)가 생성한 tsconfig는 그쪽 기본을 따르되 strict 패밀리만 확인(우선순위 사다리).
 
 ## 점진 마이그레이션 사다리 (JS→TS / loose→strict)
@@ -63,3 +63,6 @@ async function fetchCandles(code: string): Promise<Candle[]> {
 | `Property 'x' does not exist on type 'never'` | 내로잉이 모든 케이스를 소거 — 유니언 정의와 가드 조건 모순 |
 | `Type instantiation is excessively deep` | 타입 체조 한계 초과 — 구조 단순화 신호(절제 가이드) |
 | 라이브러리 타입과 싸움 | 내 코드 문제 아닐 수 있음 — DefinitelyTyped 버전 vs 라이브러리 버전 정합부터 확인 |
+
+## v3 보완
+`type-runtime-contract-v2.md`: type guard 자체의 정확성, 날짜/범위·변환 검증, 누락과 undefined·실제 compiler/host 계약. 빌드 성공과 런타임 검증은 분리.

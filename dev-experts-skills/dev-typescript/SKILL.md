@@ -35,12 +35,12 @@ description: "TypeScript 언어 작업 시 사용. 타입 설계(유니언·제�
 
 ### 2. as 단언으로 컴파일러 입막음
 ❌ `const user = res.data as User` — 컴파일러가 아니라 희망을 믿는 코드
-✅ 좁히기(타입 가드 함수 `function isUser(x: unknown): x is User`), 형태 검증 라이브러리(zod 등), 또는 `satisfies`(타입 검사하되 추론 유지)
+✅ 실제 값 조건을 검사하는 가드/런타임 schema를 사용. `satisfies`는 이미 정적으로 알려진 표현식의 assignability 검사이지 외부 입력 검증이 아님. 명시적 type predicate 자체도 잘못 구현할 수 있다.
 **왜**: as는 "내가 책임진다"는 선언인데 책임질 근거(런타임 확인)가 없는 곳에 쓰인다. 단언이 틀려도 컴파일은 통과 — 에러는 멀리 떨어진 사용처에서 터져 원인 추적이 안 된다. `as unknown as X` 이중 단언은 항상 설계 문제의 신호.
 
 ### 3. 컴파일 타임 타입을 런타임 보장으로 착각
 ❌ `const data: ApiResponse = await res.json()` — json()은 any, 타입 표기는 소원일 뿐
-✅ 경계에서 런타임 검증: zod 스키마 `ApiResponse.parse(await res.json())` — 검증 통과 = 타입 보장, 스키마에서 타입 추론(`z.infer`)으로 이중 정의 제거
+✅ 경계에서 런타임 검증: zod 스키마 `ApiResponse.parse(await res.json())` — 검증한 schema의 조건 및 parser 결과에 한정한 보증(의미·범위·변환 결과·후속 mutation 별도), 스키마에서 타입 추론(`z.infer`)으로 이중 정의 제거
 **왜**: 타입은 컴파일하면 사라진다. 외부 데이터(API·로컬스토리지·URL 파라미터)는 타입스크립트가 본 적 없는 세계 — 거기서 온 값의 타입 표기는 검증이 아니라 가정이다. dev-fastapi의 "경계에는 모델"과 같은 원리(Pydantic의 TS 짝이 zod).
 
 ### 4. enum
@@ -49,7 +49,7 @@ description: "TypeScript 언어 작업 시 사용. 타입 설계(유니언·제�
 **왜**: 리터럴 유니언이 enum의 효익(자동완성·완전성 검사)을 런타임 코드 0으로 제공한다. enum은 TS가 JS에 없는 런타임 구조물을 만드는 드문 기능이라 도구 생태계(번들러·erasableSyntaxOnly)와 마찰이 누적돼 왔다.
 
 ### 5. 가능한 상태를 다 열어두는 모델링
-❌ `{ loading: boolean; data?: Data; error?: Error }` — loading=true && data 존재 같은 불가능 상태가 표현 가능
+❌ `{ loading: boolean; data?: Data; error?: Error }` — 의도한 배타 상태 외의 조합도 표현 가능(이전 데이터 유지·background refetch가 의도된 경우에는 유효할 수 있음)
 ✅ 구별된 유니언: `type State = {status:"loading"} | {status:"ok"; data:Data} | {status:"error"; error:Error}` — switch에서 자동 내로잉 + `never` 완전성 검사
 **왜**: 옵셔널 필드 조합은 2^n 상태를 만들고 그 대부분이 버그다. 구별된 유니언은 불가능 상태를 컴파일 에러로 만든다 — 타입 설계의 단일 최대 레버리지.
 
@@ -148,3 +148,6 @@ Airbnb는 대규모 TS 전환 분석에서 **포스트모템상 버그의 38%가
 ## 한계
 
 언어·타입 설계만 담당 — 런타임 의미론(이벤트루프·this)은 dev-javascript, 프레임워크 관행은 해당 스킬로. 타입 체조(조건부 타입 5단 중첩)는 읽는 비용이 잡는 버그보다 커지는 지점이 온다 — "이 타입을 신입이 읽을 수 있나"가 절제 기준. 컴파일러를 이기는 타입은 없다: 추론이 안 되면 코드 구조를 바꾸는 게 보통 정답이다.
+
+## v3 실제 언어 계약
+`references/type-runtime-contract-v2.md`: 명시적 가드의 거짓 보증, unknown→실제 parser, 누락/undefined/null과 index 접근, module scope 및 compile/runtime 분리의 실제 TS 5.8.3 검증. 상단 역사적 버전/성능 비교는 현재 설치 버전 및 공식 릴리스로 별도 확인.

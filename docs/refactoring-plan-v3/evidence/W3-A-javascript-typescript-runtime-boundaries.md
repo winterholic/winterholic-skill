@@ -1,0 +1,2 @@
+# W3-A JS/TS
+2027-01-01. base 568eedcc2156e3472dc9fd8f10f7aa40ef231851. 기존 SKILL과 execution/type-runtime v2 및 selected legacy refs 감사. Promise.all fail-fast와 실제 sibling 수명, single-flight error recovery, safe integer, 거짓 predicate, optional/index flags, script/module 충돌을 실제 runtime probe의 범위로 연결. JavaScript/TypeScript 파일·실행 결과는 W3-A-language-runtime-probes.md의 hashes/versions 참조. 이번 커밋 신규 실행 없음. MDN Promise.all과 TS exactOptionalPropertyTypes 관련 본문 확인. 실제 Zod, remote IO, TS6/7, framework/bundler compatibility·large load 및 전체 기존 bundle·독립 효과·설치 미검증.

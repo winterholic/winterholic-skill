@@ -13,7 +13,7 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 
 핵심 신조: ===를 기본으로 하고 의도된 nullish 비교는 명시 · this는 호출부가 정한다 · await는 떠 있는 Promise를 남기지 않는다 · 신규 코드는 TS로(이 스킬은 기존 JS·언어 원리 담당).
 
-비유 — 이벤트 루프는 **원무대 하나뿐인 극장**이다: 무대(콜 스택)는 한 번에 한 배우만 서고, 대기실이 둘(마이크로태스크 줄이 항상 매크로태스크 줄보다 먼저)이다. "왜 setTimeout(0)보다 Promise.then이 먼저냐"는 미스터리가 아니라 대기실 규칙이다.
+비유 — 이벤트 루프는 **원무대 하나뿐인 극장**이다: 무대(콜 스택)는 한 번에 한 배우만 서고, 대기실이 둘(현재 작업 뒤 microtask checkpoint가 수행되는 브라우저의 전형적 모델; Node의 nextTick·I/O·타이머는 host/version별 계약)이다. "왜 setTimeout(0)보다 Promise.then이 먼저냐"는 미스터리가 아니라 대기실 규칙이다.
 
 ## 언제 발동 / 경계
 
@@ -37,7 +37,7 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 
 ### 2. 루프 안 await 직렬화 (또는 반대로 무한 동시)
 ❌ `for (const id of ids) { await fetch(id); }` — 100건이면 100배 직렬 / `await Promise.all(ids.map(fetch))` — 1만 건 동시 발사로 상대 서버·소켓 고갈
-✅ 독립 작업은 `Promise.all`로 묶되 **동시성 한도**를 둔다(N개씩 청크 또는 p-limit류). 의존 작업만 직렬
+✅ 독립 작업이라도 오류 전파·순서·외부 자원 및 대기열을 고려해 bounded concurrency를 선택. 순차 실행도 유효하며 Promise.all 자체는 시작을 제한하거나 sibling을 취소하지 않는다.
 **왜**: 직렬 await는 이벤트 루프의 장점을 버리는 것이고, 무제한 all은 자초 DoS다. "몇 개씩 동시에가 적정한가"는 상대 시스템의 한도가 정한다 — 기본 5~10에서 시작해 실측.
 
 ### 3. this를 정의 위치로 추론
@@ -52,13 +52,13 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 
 ### 5. 부동소수점으로 돈 계산
 ❌ `0.1 + 0.2 === 0.3` → false / 금액을 number로 합산
-✅ 돈·수량은 **정수 최소 단위**(원·센트)로 계산하거나 BigInt/정밀 라이브러리. 표시 직전에만 나누기
+✅ 돈·수량은 통화/상품 단위와 반올림 정책을 먼저 확정. 정수 최소 단위 Number는 중간 결과까지 safe integer인 경우 사용; 범위를 넘으면 BigInt/정밀 decimal. 표시 및 직렬화 정책 별도.
 **왜**: IEEE754 이진 부동소수점은 0.1을 정확히 표현 못 한다. 합계가 1원 어긋나는 정산서는 신뢰 사고다 — 발견도 클레임으로 된다. (Number.MAX_SAFE_INTEGER 초과 ID도 같은 부류 — 64-bit ID는 문자열로 받기.)
 
 ### 6. 비동기 사이의 공유 상태 경합
 ❌ `const cur = cache.get(k); if (!cur) { cache.set(k, await build(k)); }` — await 사이에 다른 요청이 끼어들어 이중 빌드/덮어쓰기
-✅ 진행 중 Promise 자체를 캐시(`cache.set(k, buildPromise)`)해 동시 요청이 같은 Promise를 기다리게
-**왜**: JS는 싱글 스레드지만 **await 지점마다 인터리빙**된다 — "락 없이 안전"은 동기 코드까지만. read-modify-write가 await를 품으면 경쟁 조건이다(Redis stampede의 인프로세스판).
+✅ 진행 중 Promise를 먼저 캐시해 동일 key의 동시 요청을 합친다. reject 후 재시도/eviction, 성공 TTL, 오래된 entry가 새 값을 삭제하지 않는 조건, 취소·사용자별 key 경계를 명시.
+**왜**: JS는 싱글 스레드지만 **await로 제어권을 양보하면 다른 작업과 인터리빙 가능**된다 — "락 없이 안전"은 동기 코드까지만. read-modify-write가 await를 품으면 경쟁 조건이다(Redis stampede의 인프로세스판).
 
 ### 7. 배열 메서드 의미 오용
 ❌ `arr.map(x => { sideEffect(x); })` (반환 버림) / `arr.sort()`로 숫자 정렬(사전순!) / sort가 원본 변경임을 잊음
@@ -71,7 +71,7 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 |---|---|---|
 | lint | ESLint `eqeqeq`, `no-floating-promises`(TS), `prefer-const` 의무 | 안티패턴 1·4 기계 검출 |
 | 동시성 한도 | 외부 API 병렬 호출 기본 5~10, 실측 조정 | 안티패턴 2 |
-| 돈 계산 | number 금지 — 정수 최소 단위 | 안티패턴 5 |
+| 돈 계산 | 안전 범위의 정수 최소 단위 Number 또는 BigInt/decimal + 반올림 계약 | 안티패턴 5 |
 | == 허용 | `x == null` 1패턴만 | 안티패턴 4 |
 | 신규 파일 | .js 신규 작성 전 TS 가능 여부 1회 확인 (→ dev-typescript) | 경계 규칙 |
 
@@ -141,3 +141,6 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 - 신규 코드의 1순위 답은 대개 "TypeScript로 쓰세요"다(→ dev-typescript) — 이 스킬은 기존 JS, 언어 원리 해석, TS가 막아주지 못하는 런타임 함정(이벤트 루프·경합) 담당.
 - 브라우저 API(DOM·fetch 세부)·번들러 설정은 프레임워크 스킬 영역.
 - 성능 문제는 "JS가 느려서"인 경우보다 알고리즘·렌더링·네트워크인 경우가 많다 — 측정은 dev-performance.
+
+## v3 실제 언어 계약
+`references/execution-and-value-v2.md`의 Promise 집합 실패/취소, single-flight 실패 복구, 소유권·safe integer 및 실제 Node 22 검증을 함께 본다. 런타임 성공만으로 운영의 데이터 정합성·부하·외부 효과를 보증하지 않는다.
