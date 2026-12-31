@@ -82,3 +82,5 @@
 - [39-dev-infrastructure-operations-wave11.md](39-dev-infrastructure-operations-wave11.md): 인프라·운영 및 스케줄 15종 개정, 로컬 복원/프로세스/시간 계약 fixture.
 
 - [40-dev-ai-data-tools-wave12.md](40-dev-ai-data-tools-wave12.md): AI·데이터·CS·개발 도구 16종 개정 및 9개 실행 fixture.
+
+- [41-dev-specialists-completion-wave13.md](41-dev-specialists-completion-wave13.md): 잔여 DEV 12종+라우터 초도 개정, DEV 92/92. 합성 라우팅 계약 및 실행 fixture.

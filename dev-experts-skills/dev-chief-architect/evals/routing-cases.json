@@ -4,7 +4,10 @@
     "prompt": "FastAPI 422가 여전히 나. 또 모델을 바꿔야 해?",
     "primary": "systematic-debugging",
     "preflight": "요청 payload, validation error body, 실행 경로를 재현한 뒤 dev-fastapi 적합성을 확인한다.",
-    "forbidden_shortcuts": ["사용자 원인 추정을 사실로 확정", "모델부터 재수정"],
+    "forbidden_shortcuts": [
+      "사용자 원인 추정을 사실로 확정",
+      "모델부터 재수정"
+    ],
     "verification": "동일 요청의 재현 실패와 회귀 테스트",
     "source": "work-history 반복 수정·가설 기각 사례"
   },
@@ -13,7 +16,10 @@
     "prompt": "로컬 테스트는 통과했는데 배포 후에는 옛 동작이 보여.",
     "primary": "dev-cicd",
     "preflight": "대상 환경의 배포 버전, artifact, 프로세스 health를 관찰한다.",
-    "forbidden_shortcuts": ["코드 재수정", "로컬 테스트 통과를 운영 검증으로 간주"],
+    "forbidden_shortcuts": [
+      "코드 재수정",
+      "로컬 테스트 통과를 운영 검증으로 간주"
+    ],
     "verification": "대상 환경 버전과 수정 동작을 직접 확인",
     "source": "work-history 빌드 통과 후 실환경 미검증 사례"
   },
@@ -22,7 +28,10 @@
     "prompt": "화면이 답답하고 패딩이 이상해. 알아서 고쳐줘.",
     "primary": "ui-refine-loop",
     "preflight": "현재 렌더 화면을 캡처하고 밀도·위계·정렬 가설을 분리한다.",
-    "forbidden_shortcuts": ["dev-react가 코드부터 수정", "padding 문제로 단정"],
+    "forbidden_shortcuts": [
+      "dev-react가 코드부터 수정",
+      "padding 문제로 단정"
+    ],
     "verification": "동일 viewport 재캡처와 desktop/mobile 회귀",
     "source": "work-history UI 느낌과 실제 원인 불일치 사례"
   },
@@ -31,7 +40,10 @@
     "prompt": "API가 너무 많아서 느린 것 같아.",
     "primary": "dev-performance",
     "preflight": "프로파일·네트워크·쿼리 시간을 측정해 병목 층을 판별한다.",
-    "forbidden_shortcuts": ["API 수를 원인으로 확정", "전문가 여러 명 동시 호출"],
+    "forbidden_shortcuts": [
+      "API 수를 원인으로 확정",
+      "전문가 여러 명 동시 호출"
+    ],
     "verification": "변경 전후 같은 부하의 latency profile",
     "source": "work-history 사용자 가설 반증 사례"
   },
@@ -40,7 +52,9 @@
     "prompt": "삼성전자 지금 사도 돼?",
     "primary": "stock-experts",
     "preflight": "개발 작업이 아님을 확인한다.",
-    "forbidden_shortcuts": ["dev-data-analysis 호출"],
+    "forbidden_shortcuts": [
+      "dev-data-analysis 호출"
+    ],
     "verification": "dev 팩 경계 밖으로 라우팅",
     "source": "경계 회귀"
   },
@@ -49,8 +63,76 @@
     "prompt": "카탈로그에 없는 새 런타임으로 서비스 구조를 잡아줘.",
     "primary": "fallback",
     "preflight": "실제 설치 버전과 공식 문서를 확인하고 가장 가까운 원칙만 빌린다.",
-    "forbidden_shortcuts": ["존재하지 않는 전문가 경로 생성"],
+    "forbidden_shortcuts": [
+      "존재하지 않는 전문가 경로 생성"
+    ],
     "verification": "폴백과 확인 필요 항목 명시",
     "source": "dead-path·가상 전문가 회귀"
+  },
+  {
+    "id": "dev-v2-payment",
+    "prompt": "환불이 두 번 기록되고 금액 대사가 안 맞아.",
+    "primary": "dev-payments",
+    "preflight": "업무 거래 ID·확정 금액·원장 상태 확인",
+    "forbidden_shortcuts": [
+      "결제 화면만 보고 성공 판정"
+    ],
+    "verification": "격리 원장의 중복/충돌/금액 불변식",
+    "source": "wave13 synthetic development case; model routing NOT_RUN"
+  },
+  {
+    "id": "dev-v2-notify",
+    "prompt": "수신 거부 뒤에도 큐에 있던 마케팅 알림이 발송돼.",
+    "primary": "dev-notification",
+    "preflight": "발송 시점의 동의와 메시지 목적 확인",
+    "forbidden_shortcuts": [
+      "동의 철회 무시"
+    ],
+    "verification": "합성 동의 철회/중복 검증",
+    "source": "wave13 synthetic development case; model routing NOT_RUN"
+  },
+  {
+    "id": "dev-v2-auth",
+    "prompt": "자원별 사용자 권한 정책을 정리하고 정상·거부를 검증해줘.",
+    "primary": "dev-auth",
+    "preflight": "신원·자원·행동·권한 정책 구분",
+    "forbidden_shortcuts": [
+      "클라이언트 표시만으로 권한 판정"
+    ],
+    "verification": "자체 합성 권한 매트릭스",
+    "source": "wave13 synthetic development case; model routing NOT_RUN"
+  },
+  {
+    "id": "dev-v2-realtime",
+    "prompt": "재연결 뒤 누락된 메시지로 화면 상태가 어긋나.",
+    "primary": "dev-realtime",
+    "preflight": "snapshot/sequence/보존 범위 확인",
+    "forbidden_shortcuts": [
+      "재연결 자체를 완료로 판정"
+    ],
+    "verification": "누락/중복의 상태 수렴",
+    "source": "wave13 synthetic development case; model routing NOT_RUN"
+  },
+  {
+    "id": "dev-v2-candidate",
+    "prompt": "Apple native 플랫폼 앱을 설계해줘. 신규 전문가 후보는 아직 검증 대기야.",
+    "primary": "fallback",
+    "preflight": "기존 활성 카탈로그와 후보 상태 확인",
+    "forbidden_shortcuts": [
+      "dev-apple-native 일반 자동 호출"
+    ],
+    "verification": "활성 후보 경계 및 공식 문서 fallback",
+    "source": "wave13 synthetic development case; model routing NOT_RUN"
+  },
+  {
+    "id": "dev-v2-data-gap",
+    "prompt": "수집 작업 성공 로그는 있는데 저장소 일자별 데이터가 빠져.",
+    "primary": "dev-data-engineering",
+    "preflight": "예상 범위와 실제 권위 저장소 관측 대조",
+    "forbidden_shortcuts": [
+      "마지막 성공 시각만 확인"
+    ],
+    "verification": "누락 구간 및 재수집/저장 확인",
+    "source": "wave13 synthetic development case; model routing NOT_RUN"
   }
 ]

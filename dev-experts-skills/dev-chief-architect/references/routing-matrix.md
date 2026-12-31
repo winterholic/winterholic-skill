@@ -142,3 +142,7 @@ CCTV 파이프라인: dev-computer-vision + dev-media-ffmpeg → dev-iot-raspber
 | "UI가 이상해, 화면 봐줘" | ui-refine-loop가 화면 관찰 → 구현 필요 시 프론트 전문가 → 재캡처 | dev-react가 코드부터 수정 |
 
 새 사례는 `사용자 원문 / 당시 증거 / 부르면 안 되는 전문가 / 불변식 / 기대 행동 / 과거 실패`를 함께 보존한다. 라우팅 표 수정 뒤 이전 구현 설명을 숨긴 fresh 세션에서 실제 행동을 확인한다.
+
+## v2 후보 상태 및 검증
+
+기존 활성 카탈로그만 일반 후보로 사용하며 IMPLEMENTED_UNVALIDATED 후보는 명시적 평가에서만 참조한다. 위 표 및 과거 사례는 활성 상태 확인을 생략하는 근거가 아니다. 기계 검증 fixture의 expected primary는 실제 모델 판정 성능이 아니다.
