@@ -24,6 +24,10 @@ description: "개발자 영어 상황에 사용. 기술 문서 독해, GitHub �
 | 영어 회의·스탠드업 대응 | 한국어 발표 구조 (→ life-speaking) |
 | 기술 영어 관용·표현 | 영어 협상 대사 (→ life-negotiation) |
 
+## v2 전문 판단 지식 (필요 시 로드)
+
+- `references/communication-and-language-practice-v2.md` — 실무 의도·장르·언어 수준·피드백. 사용자 목표와 맥락에 맞춰 적용하며 예시와 실제 성과를 구분한다.
+
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. 입력 없이 문법·단어책만
