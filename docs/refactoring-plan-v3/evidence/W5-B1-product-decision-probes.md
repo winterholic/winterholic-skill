@@ -1,0 +1,2 @@
+# W5-B1 product decision probes
+2027-01-01 base 905b317197492ddad1ce1a6ad8bdce18710d45dd. Ten SKILL main sections and ten v2 references reviewed. Two calculators plus six actual Python/SQLite tests PASS; see pilot README for exact hashes, reproduction, limitations. Microsoft SRM/data quality, GOV.UK research/experience maps, Stripe NRR/GRR and Intercom RICE relevant official search excerpts consulted. Full bundles and actual user/business results NOT_RUN. No acceptance.
