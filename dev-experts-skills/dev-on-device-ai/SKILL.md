@@ -22,4 +22,7 @@ description: "로컬 모델 추론·변환·양자화·메모리·품질과 성�
 ## 증거 계약
 사용자 목표/지원 범위와 불변식을 고정한다. 실제 증상과 원인 가설을 구분하고 버전·환경을 명시한 최소 재현 및 대조를 선택한다. 정적·합성 검증과 실제 환경 결과를 구분. 증거·재현 방법·잔여 위험 및 미검증을 남긴다. 기존 조합 대비 A/B/C 독립 평가와 별도 holdout 전 수락하지 않는다. 실제 프로젝트 비공개 소스/키/데이터의 공개 저장소 반입 금지.
 ## 개발용 평가
-OD-01~03: 모델/quant·기기·실험 manifest, 실제 생성/임베딩 및 품질 비교, 손상된 모의 번들 복구. 공통 fixture는 단순 KV 메모리 계산과 품질 gate만 검사. 실제 모델/런타임 실행 NOT_RUN.
+OD-01~03: 모델/quant·기기·실험 manifest, 실제 생성/임베딩 및 품질 비교, 손상된 모의 번들 복구. 실제 CPU PyTorch의 작은 합성 신경망 FP32/INT8 추론과 파일 무결성 거부·활성 pointer 변경을 검증. 훈련된 모델·LLM 생성/임베딩 및 모바일 런타임 NOT_RUN.
+
+## v3 전문 판단
+`references/model-runtime-memory.md`의 weight/KV/activation·실행 backend 및 실제 수명, `references/benchmark-delivery.md`의 품질/성능 Pareto 및 인증·검증·활성화/복구 계약을 연결. 후보 비활성 유지.
