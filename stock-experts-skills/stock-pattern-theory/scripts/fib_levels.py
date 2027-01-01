@@ -1,34 +1,30 @@
-"""피보나치 레벨 — 되돌림·확장 목표 + 무효화 레벨. (표준 라이브러리만)
-
-사용: python fib_levels.py             # 데모
-임포트: from fib_levels import retracements, extensions
-"""
-
-RETRACE = [0.236, 0.382, 0.5, 0.618, 0.786]
-EXTEND = [1.0, 1.272, 1.618, 2.618]
+"""Ascending swing arithmetic, not a forecast. Return unrounded prices."""
+from math import isfinite
+RETRACE=[0.236,0.382,0.5,0.618,0.786]
+EXTEND=[1.0,1.272,1.618,2.618]
 
 
-def retracements(swing_low, swing_high):
-    """상승 파동(저점->고점)의 되돌림 레벨. 2파≈0.618, 4파≈0.382가 빈도 높음(타깃 아닌 '구간')."""
-    rng = swing_high - swing_low
-    return {f"{r:.3f}": round(swing_high - rng * r, 1) for r in RETRACE}
+def _range(low,high):
+    if not all(isfinite(x) for x in (low,high)) or not 0<low<high: raise ValueError('invalid ascending swing')
+    return high-low
 
 
-def extensions(swing_low, swing_high, retrace_low=None):
-    """확장 목표. retrace_low(되돌림 저점) 주어지면 그 지점부터 투영(3파 목표 등)."""
-    rng = swing_high - swing_low
-    base = retrace_low if retrace_low is not None else swing_low
-    return {f"{e:.3f}": round(base + rng * e, 1) for e in EXTEND}
+def retracements(swing_low,swing_high):
+    rng=_range(swing_low,swing_high)
+    return {f'{r:.3f}':swing_high-rng*r for r in RETRACE}
 
 
-def invalidation(wave1_start, label="Wave 2"):
-    """엘리어트 무효화: 2파는 1파 시작점을 100% 하향 돌파할 수 없다."""
-    return {f"{label} 무효화 레벨": wave1_start,
-            "규칙": "이 가격 하향 시 카운트 폐기 -> 대안 카운트 채택"}
+def extensions(swing_low,swing_high,retrace_low=None):
+    rng=_range(swing_low,swing_high)
+    base=swing_low if retrace_low is None else retrace_low
+    if not isfinite(base) or not swing_low<=base<=swing_high: raise ValueError('invalid retracement anchor')
+    return {f'{e:.3f}':base+rng*e for e in EXTEND}
 
 
-if __name__ == "__main__":
-    print("== 데모: (가상) 지수 2,350 -> 2,720 상승 파동 ==")
-    print("되돌림:", retracements(2350, 2720))
-    print("확장(되돌림 저점 2,580 기준):", extensions(2350, 2720, retrace_low=2580))
-    print(invalidation(2350))
+def invalidation(wave1_start,label='Wave 2'):
+    if not isfinite(wave1_start) or wave1_start<=0: raise ValueError('invalid anchor')
+    return {f'{label} 무효화 레벨':wave1_start,'규칙':'상승 Wave 2 가정: 시작점 하향 돌파 시 해당 카운트 무효; 대안은 별도 검증'}
+
+
+if __name__=='__main__':
+    print(retracements(2350,2720),extensions(2350,2720,2580))
