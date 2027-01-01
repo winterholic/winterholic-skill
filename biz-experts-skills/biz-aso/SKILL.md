@@ -118,3 +118,6 @@ description: "ASO(앱스토어 최적화) 작업 시 사용. 앱스토어 키워
 ## 한계
 
 부패 빠름 — 스토어 정책·알고리즘은 공식 가이드(App Store/Play Console)가 항상 이긴다. 웹 SEO는 (→ biz-seo-marketing), 유료 앱 광고(UA)는 (→ biz-performance-marketing), 앱 개발은 (→ dev-mobile-*), 앱 내 리텐션은 (→ biz-growth-pm). 스토어 전술은 수시로 변하니 원리(발견+전환) 위주, 세부는 공식 확인.
+
+## v3 전문 판단
+`references/store-discovery-conversion-v2.md`: 스토어별 노출·획득의 정의, 제품 페이지 실험의 배정·소재·설치 후 가치. 고정 임계값과 학파 예시는 검증 가설이며 실제 성과나 품질 보장 아님.

@@ -1,0 +1,2 @@
+# W5-B2 brand, content, copy, ASO, CRM
+2027-01-02 base a5b8fd08a44be4eb8803d8f32c9d8905f4db839e. Five SKILL and v2 refs inspected; Apple PPO relevant body directly read, Play experiments, Gmail guidelines/FAQ, ONS and GOV.UK writing, Google Ads lift official search excerpts. Added platform-specific store experiments, brand memory vs availability, editorial evidence and maintenance, copy claim/context, messaging eligibility and lifecycle. Actual copy linter tests recorded separately. No real store test, copy comprehension, brand study, CRM sending or legal/whole-bundle audit.

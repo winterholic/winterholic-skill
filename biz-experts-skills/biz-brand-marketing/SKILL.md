@@ -171,3 +171,6 @@ description: "브랜드 마케터 작업 시 사용. 브랜드 전략, 정신적
 ## 한계
 
 브랜드는 장기·도달 축 — 비주얼 아이덴티티는 (→ biz-brand-designer), 제품 포지셔닝은 (→ biz-product-marketing), 광고 집행은 (→ biz-performance-marketing). Ehrenberg-Bass 법칙은 다수 실증이나 카테고리·신생 브랜드엔 예외가 있다("확인 필요"). 브랜드 효과는 측정이 느리고 간접적이다.
+
+## v3 전문 판단
+`references/memory-and-availability-v2.md`: 브랜드 자산의 기억·구별성, 구매 상황, 물리적 가용성, 장단기 평가. 고정 임계값과 학파 예시는 검증 가설이며 실제 성과나 품질 보장 아님.

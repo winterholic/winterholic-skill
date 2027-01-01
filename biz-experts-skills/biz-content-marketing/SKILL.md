@@ -146,3 +146,6 @@ description: "콘텐츠 마케터 작업 시 사용. 콘텐츠 전략, 콘텐츠
 ## 한계
 
 콘텐츠는 전략·기획 축 — 키워드·기술 SEO는 (→ biz-seo-marketing), 세일즈 카피는 (→ biz-copywriter), SNS 운영은 (→ biz-social-media), CMS 구현은 (→ dev-experts). 콘텐츠 ROI는 장기·간접이라 단기 판단 주의(부패 중간 — 검색·AI 검색 환경 변화 추적).
+
+## v3 전문 판단
+`references/editorial-value-v2.md`: 독자의 과업과 편집 우선순위, 증거의 수명, 콘텐츠별 성과·유지 비용. 고정 임계값과 학파 예시는 검증 가설이며 실제 성과나 품질 보장 아님.

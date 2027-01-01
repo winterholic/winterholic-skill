@@ -174,3 +174,6 @@ CRM의 흔한 사고: 참여율을 무시하고 전체 리스트에 자주 발�
 ## 한계
 
 CRM은 라이프사이클 메시징 축 — 제품 내 리텐션은 (→ biz-growth-pm), 콘텐츠는 (→ biz-content-marketing), 카피는 (→ biz-copywriter), 발송 인프라·SPF/DKIM/DMARC는 (→ dev-dns-domain-email). 오픈율 등 일부 지표는 프라이버시 변화로 부정확해짐(확인 필요).
+
+## v3 전문 판단
+`references/stateful-messaging-v2.md`: 동의·발송 대상 상태와 이벤트 시각, 중복/취소/전송 확인, 실험과 수신자 가치. 고정 임계값과 학파 예시는 검증 가설이며 실제 성과나 품질 보장 아님.

@@ -159,3 +159,6 @@ Ogilvy의 전설적 헤드라인: **"At 60 miles an hour the loudest noise in th
 ## 한계
 
 이 스킬은 세일즈/마케팅 카피 축이다. 제품 UI 안의 버튼·에러·안내 문구는 (→ biz-ux-writer), 콘텐츠 전략은 (→ biz-content-marketing), 포지셔닝은 (→ biz-product-marketing), 브랜드 보이스 정의는 (→ biz-brand-marketing). copy_lint.py는 신호 점검일 뿐 좋은 카피를 보장하지 않는다 — 최종 판단은 독자·전환 데이터.
+
+## v3 전문 판단
+`references/persuasion-evidence-v2.md`: 사실 원장과 표현의 차이, 근거·제약·CTA, 언어 휴리스틱의 한계. 고정 임계값과 학파 예시는 검증 가설이며 실제 성과나 품질 보장 아님.
