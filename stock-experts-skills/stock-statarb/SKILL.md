@@ -181,3 +181,6 @@ python scripts/pair_stats.py   # 데모: 가상 페어로 β·z-score·half-life
 본 스킬은 **투자 분석·판단 보조 도구이지 투자자문이 아니다.** 모든 결론은 참고용이며, 실제 매매 판단과 그 결과에 대한 책임은 전적으로 사용자에게 있다. 과거 사례·임계값은 미래 수익을 보장하지 않는다.
 
 **관계 붕괴(decoupling)** — 공적분은 과거 통계 성질일 뿐, 구조 변화로 깨지면 발산·큰 손실. 거래비용·차입비용이 우위 잠식. 군집(crowding)으로 알파 감소(2007 quant quake). 과적합 위험 → 엄격 검증 필요.
+
+## v3 전문 판단
+`references/spread-regime-and-cost-v2.md`의 실제 데이터 정의와 검증 조건을 우선 읽는다. 기존 수치·등급·자산 map은 학파 가설로서만 해석하며 계산기 반환 변경과 한계는 [W4-C 검증 기록](../../docs/refactoring-plan-v3/pilots/quant-risk-contracts/README.md) 참조. 현재 시장 판단 또는 투자 성과 검증이 아님.

@@ -60,7 +60,7 @@ q-factor:    MKT·SIZE·I/A·ROE  (4개로 5팩터급)
 ## 알파 vs 베타 (운용 의미)
 
 - 팩터 노출 수익 = systematic risk premium(스마트베타), **알파 아님**.
-- 진짜 알파 = 팩터로 설명 안 되는 잔차. 펀드 평가 시 4~5팩터 회귀로 α 분해, **α의 t-stat 유의해야 실력**.
+- 회귀 alpha는 해당 모형의 절편 추정치이며 개별 잔차와 다르다. t-stat은 가정에 따른 통계적 증거일 뿐 운용 실력의 충분조건 아님.
 
 ## 출력 템플릿
 
@@ -85,7 +85,7 @@ q-factor:    MKT·SIZE·I/A·ROE  (4개로 5팩터급)
 ```
 
 ```python
-# 5팩터 회귀로 알파 분해 (t-stat 유의해야 진짜 실력)
+# 5팩터 회귀로 알파 분해 (t-stat의 모형·표본·오차 가정 확인)
 import statsmodels.api as sm
 X = sm.add_constant(factors[['MKT','SMB','HML','RMW','CMA']])
 fit = sm.OLS(port_ret - rf, X).fit()
@@ -145,7 +145,7 @@ alpha, tstat = fit.params['const'], fit.tvalues['const']
 |---|---|
 | 팩터 히스토리 <5년 또는 데이터 결측 | 정식 팩터로 부르지 말고 "근사치(proxy)"로 명시(§스크리너 가드레일 2). 정식 α 결론은 보류 |
 | α 회귀 실행 불가(샘플 부족·`scripts/factor_alpha.py` 미실행) | 회귀 없이 알파/베타 구분을 확정하지 말고, 과거 팩터 수익률과의 수동 비교로 대체 + 결과에 `확인 필요` 태그(위 4요소 형식) |
-| α의 t-stat이 유의하지 않음(예: t<2) | 판단을 미루지 말고 "알파 아님, 팩터 노출(스마트베타)"로 즉시 결론 확정 |
+| α의 t-stat이 유의하지 않음 | 해당 모형과 표본에서 영가설을 기각할 증거 부족. alpha=0이나 스마트베타를 확정하지 않음 |
 | 사용자가 근거 부족한 결론에 반박(예: "그래도 편입해줘") | 리스크(크라우딩·다년 드로다운)를 재고지하되, 강행 여부는 사용자 책임임을 명시. 강행 시 포지션 사이징 축소·손절선 설정을 권고안에 추가하고 진행 |
 
 ## 레퍼런스
@@ -159,3 +159,6 @@ alpha, tstat = fit.params['const'], fit.tvalues['const']
 ## 한계
 
 팩터는 in-sample 과적합·"팩터 zoo"(300+ 보고, t-stat hacking) 위험. 팩터 프리미엄은 수년간 부진(value drawdown 2018~2020 등) 가능 → 장기·분산·인내 필수. 군집화로 프리미엄 감소.
+
+## v3 전문 판단
+`references/point-in-time-factor-design-v2.md`의 실제 데이터 정의와 검증 조건을 우선 읽는다. 기존 수치·등급·자산 map은 학파 가설로서만 해석하며 계산기 반환 변경과 한계는 [W4-C 검증 기록](../../docs/refactoring-plan-v3/pilots/quant-risk-contracts/README.md) 참조. 현재 시장 판단 또는 투자 성과 검증이 아님.

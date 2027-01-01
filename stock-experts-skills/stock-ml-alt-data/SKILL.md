@@ -98,7 +98,7 @@ from scripts.ml_validation import triple_barrier, deflated_sharpe
 label = triple_barrier(prices, entry_idx=0, tp_pct=0.05, sl_pct=0.03, max_hold=10)
 
 # DSR: 관측 샤프 0.12, 50회 시도, 관측기간 1250봉(일간 5년)
-dsr = deflated_sharpe(sr_hat=0.12, n_trials=50, T=1250)
+dsr = deflated_sharpe(sr_hat=0.12, n_trials=50, T=1250, var_across_trials=0.01) # synthetic variance only
 print(f"DSR={dsr:.3f} -> {'신뢰 가능(>0.95)' if dsr > 0.95 else '과적합 의심'}")
 ```
 
@@ -163,3 +163,6 @@ Zillow는 자사 주택 가격예측 모델(Zestimate 기반)로 집을 직접 �
 ## 한계
 
 방법론이 정교해도 **신호대잡음이 근본적으로 낮은** 시장에서 알파 보장 없음. 대안데이터는 비싸고 수명 짧음(alpha decay)·생존편향. 구현 난도 높아 소규모 운용엔 비용 대비 효과 의문.
+
+## v3 전문 판단
+`references/temporal-label-and-baseline-v2.md`의 실제 데이터 정의와 검증 조건을 우선 읽는다. 기존 수치·등급·자산 map은 학파 가설로서만 해석하며 계산기 반환 변경과 한계는 [W4-C 검증 기록](../../docs/refactoring-plan-v3/pilots/quant-risk-contracts/README.md) 참조. 현재 시장 판단 또는 투자 성과 검증이 아님.

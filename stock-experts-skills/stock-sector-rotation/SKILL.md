@@ -66,7 +66,7 @@ benchmark = [...]          # 시장 벤치마크 종가 리스트 (예: SPY)
 
 for row in rs_rank(sectors, benchmark, ratio_window=50, mom_window=10):
     print(row)
-# {'섹터': '에너지', 'RS-Ratio': 104.2, 'RS-Mom': 1.8, '국면': 'Leading(강세 지속)'}
+# {'섹터': '에너지', 'RS-Ratio': 104.2, 'RS-Mom': 1.8, '국면': 'Leading'}
 ```
 
 **python 환경이 없을 때**: RS-Ratio = (섹터/벤치마크 종가 비율의 현재값) ÷ (50일 이동평균) × 100 공식을 엑셀·HTS 화면으로 수동 계산해도 동일 판정 가능 — 100 초과면 시장 대비 강세, RS-Momentum(10일 변화율)이 양전환하면 개선 신호.
@@ -165,3 +165,6 @@ for row in rs_rank(sectors, benchmark, ratio_window=50, mom_window=10):
 본 스킬은 **투자 분석·판단 보조 도구이지 투자자문이 아니다.** 모든 결론은 참고용이며, 실제 매매 판단과 그 결과에 대한 책임은 전적으로 사용자에게 있다. 과거 사례(2022 에너지 등)는 미래 수익을 보장하지 않으며, 국면 타이밍 섹터 로테이션의 초과수익은 학술적으로 입증되지 않았다(위 평결 참조).
 
 **국면 판정의 사후성** — 지금이 mid인지 late인지는 보통 지나봐야 안다 → 실시간 타이밍 어려움. 학계 실증 엇갈림(일부는 "경기사이클 섹터 로테이션 초과수익은 신화"라 반박 — 확인 필요). 거래비용·세금이 빈번 로테이션 수익 잠식.
+
+## v3 전문 판단
+`references/sector-composition-and-relative-return-v2.md`의 실제 데이터 정의와 검증 조건을 우선 읽는다. 기존 수치·등급·자산 map은 학파 가설로서만 해석하며 계산기 반환 변경과 한계는 [W4-C 검증 기록](../../docs/refactoring-plan-v3/pilots/quant-risk-contracts/README.md) 참조. 현재 시장 판단 또는 투자 성과 검증이 아님.
