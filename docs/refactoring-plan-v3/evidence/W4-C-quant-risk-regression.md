@@ -1,0 +1,2 @@
+# W4-C calculator evidence
+2027-01-01. Four scripts and test source exact hashes f75aec126acd945ce512a61878bc8fa045afad8b / 3a122489b68da51cd14787f015cb2575264c8b1a / 66859e9afb9ea1bbec13c34ea414a42f478b07d6 / 3bc3aa78986993e01434f4972a00b26f4cad8e2d / 9bc44983fdc4250e516a08d78890fced9c6d2805. Actual 7/7 local Python tests passed. Real BEA release values in synthetic selection fixture; no actual model/market backtest. See pilot README for assumptions and compatibility. Audit in progress.
