@@ -1,0 +1,2 @@
+# W4-C additional calculator regression
+2027-01-01. Five additional scripts and exact test blob ef47568b711c5857d17d22b72f8f26fa94956501 / 528856e7b88b2337283d48c836d01a4936a5fb8f / 8250be1b745d0ec4f99a51db20ace4cc664178b2 / 00f04989d117bf1df32bf6f6d76e18be0e0d48d1 / ab091490f45ce8008aa23184fe80bb0c5aed51dd / 74fe126412048425b48b7ae26dda8ff76c112c1b. Actual local 5/5 unittest passed; total 12/12. See pilot README for limitations. No actual market/backtest or independent acceptance.

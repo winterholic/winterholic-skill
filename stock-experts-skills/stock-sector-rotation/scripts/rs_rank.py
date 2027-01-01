@@ -1,41 +1,21 @@
-"""섹터 상대강도 랭킹 — RS-Ratio·RS-Momentum 단순화 버전. (표준 라이브러리만)
-
-사용: python rs_rank.py                # 데모
-임포트: from rs_rank import rs_rank
-입력: {섹터명: 종가 리스트}, 벤치마크 종가 리스트 (같은 길이, 일/주 단위 동일).
-"""
+"""Own relative-price proxy, not proprietary RRG; caller aligns actual timestamps."""
+from math import isfinite
 
 
-def rs_rank(sectors, benchmark, ratio_window=50, mom_window=10):
-    """RS-Ratio = (섹터/벤치 비율)의 현재값/이동평균 x 100. >100이면 시장 대비 강세.
-    RS-Momentum = RS-Ratio의 mom_window 기간 변화율. 둘 다 양이면 'Leading'."""
-    out = []
-    for name, closes in sectors.items():
-        ratio = [c / b for c, b in zip(closes, benchmark)]
-        ma = sum(ratio[-ratio_window:]) / ratio_window
-        rs_now = ratio[-1] / ma * 100
-        ma_prev = sum(ratio[-ratio_window - mom_window:-mom_window]) / ratio_window
-        rs_prev = ratio[-1 - mom_window] / ma_prev * 100
-        mom = rs_now - rs_prev
-        if rs_now > 100 and mom > 0:
-            phase = "Leading(강세 지속)"
-        elif rs_now > 100:
-            phase = "Weakening(강세 약화)"
-        elif mom > 0:
-            phase = "Improving(개선)"
-        else:
-            phase = "Lagging(약세)"
-        out.append({"섹터": name, "RS-Ratio": round(rs_now, 1), "RS-Mom": round(mom, 2), "국면": phase})
-    return sorted(out, key=lambda r: -r["RS-Ratio"])
+def rs_rank(sectors,benchmark,ratio_window=50,mom_window=10):
+    if type(ratio_window) is not int or type(mom_window) is not int or min(ratio_window,mom_window)<1 or len(benchmark)<ratio_window+mom_window: raise ValueError('insufficient history or invalid windows')
+    if not all(isfinite(x) and x>0 for x in benchmark): raise ValueError('invalid benchmark')
+    out=[]
+    for name,closes in sectors.items():
+        if len(closes)!=len(benchmark) or not all(isfinite(x) and x>0 for x in closes): raise ValueError('unaligned or invalid prices')
+        ratio=[c/b for c,b in zip(closes,benchmark)]
+        now=ratio[-1]/(sum(ratio[-ratio_window:])/ratio_window)*100
+        prev=ratio[-1-mom_window]/(sum(ratio[-ratio_window-mom_window:-mom_window])/ratio_window)*100
+        mom=now-prev
+        phase='경계' if abs(now-100)<1e-10 or abs(mom)<1e-10 else 'Leading' if now>100 and mom>0 else 'Weakening' if now>100 else 'Improving' if mom>0 else 'Lagging'
+        out.append({'섹터':name,'RS-Ratio':now,'RS-Mom':mom,'국면':phase})
+    return sorted(out,key=lambda r:(-r['RS-Ratio'],r['섹터']))
 
 
-if __name__ == "__main__":
-    print("== 데모: 합성 3섹터 (80일) ==")
-    bench = [100 + i * 0.1 for i in range(80)]
-    sectors = {
-        "에너지": [100 + i * 0.30 for i in range(80)],
-        "IT": [100 + i * 0.10 for i in range(80)],
-        "필수소비재": [100 + i * 0.02 for i in range(80)],
-    }
-    for row in rs_rank(sectors, bench):
-        print(row)
+if __name__=='__main__':
+    print(rs_rank({'same':[100]*60},[100]*60))
