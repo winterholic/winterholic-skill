@@ -26,9 +26,16 @@ def magic_rank(stocks):
         if ey is None or r is None or s['ebit']<=0:
             invalid.append({'name':name,'EY%':None,'ROC%':None,'종합순위점수':None,'reason':'inapplicable denominator or nonpositive EBIT'})
         else: valid.append((name,ey,r))
+    def competition(values):
+        ranks={}
+        for rank,value in enumerate(sorted(values,reverse=True),1):
+            ranks.setdefault(value,rank)
+        return ranks
+    ey_rank=competition(ey for _,ey,_ in valid)
+    roc_rank=competition(r for _,_,r in valid)
     out=[]
     for name,ey,r in valid:
-        rank=2+sum(a>ey for _,a,_ in valid)+sum(b>r for _,_,b in valid)
+        rank=ey_rank[ey]+roc_rank[r]
         out.append({'name':name,'EY%':round(ey*100,1),'ROC%':round(r*100,1),'종합순위점수':rank})
     return sorted(out,key=lambda s:(s['종합순위점수'],s['name']))+invalid
 

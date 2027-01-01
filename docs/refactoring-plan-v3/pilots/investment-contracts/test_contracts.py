@@ -52,6 +52,8 @@ class Contracts(unittest.TestCase):
         before=deepcopy(rows); out=magic_rank(rows)
         self.assertEqual(rows,before);self.assertEqual([r['종합순위점수'] for r in out],[2,2,None])
         with self.assertRaises(ValueError): magic_rank(rows+[rows[0]])
+        rows.append(dict(name='d',ebit=5,ev=50,nwc=10,nfa=10))
+        self.assertEqual([r['종합순위점수'] for r in magic_rank(rows)],[2,2,6,None])
 
 
 if __name__=='__main__': unittest.main(verbosity=2)
