@@ -11,7 +11,7 @@
 
 - **C** Current: 분기 EPS YoY ≥+25%, 매출 +25% 동반, 마진 개선이면 신뢰↑.
 - **A** Annual: 3년 EPS 매년 성장 평균 +25%, ROE ≥17%.
-- **N** New: 신제품·신경영·신시장·신고가 중 1+. 큰 상승주 95%가 "변화" 동반.
+- **N** New: 신제품·신경영·신시장·신고가 중 1+. 승자 표본 기반 가설; 전체 표본의 예측 성과/해당 수치 원전 미검증.
 - **S** Supply/Demand: 적은 유통주식, 자사주·경영진 지분, 상승일 거래량>하락일.
 - **L** Leader: 산업 1·2위, RS Rating ≥80, 산업군 상위 20%.
 - **I** Institutional: 기관 신규매수 증가(over-owned 주의), smart money 가중.
@@ -27,7 +27,7 @@ Cup-with-handle(손잡이 고점+0.10) / Double bottom(중간 고점 돌파) / F
 
 ## 5. 매도 규율
 
-- 손절: −7~8% 무조건(가장 중요한 단일 규칙).
+- 계획 stop: −7~8% (학파 규율). 실제 손실의 상한이나 체결 보장 아님.
 - 익절: +20~25% 부분. 단 8주 내 +20% 도달 시 최소 8주 보유.
 - 매도 신호: climax top, distribution days, 50일선 거래량 동반 이탈, 3개월 추세선 하향.
 
@@ -46,12 +46,12 @@ Minervini *Trade Like a Stock Market Wizard*(SEPA), David Ryan, Dan Zanger. 한�
 ## 9. KRX 적용
 
 거래세 부담→손익비·손절로 보완. RS·기관 데이터는 국내 RS·외국인/기관 순매수로 대용. ±30% 가격제한으로 돌파 양상 상이.
-- **RS Rating의 구조적 한계**: IBD RS Rating은 원래 시총가중 벤치마크(SPY) 대비다. 코스피처럼 삼성전자·SK하이닉스 비중이 큰 지수를 그대로 쓰면 메가캡 랠리 국면에서 L(주도주) 기준이 반도체로 편중되거나 전멸한다(2023–2024 미국 Magnificent 7 실증). 동일가중/ex-메가캡 벤치마크 병행 산출 필요 — `references/benchmark-guardrails.md`.
+- **RS Rating의 구조적 한계**: IBD RS Rating과 benchmark-relative price/return ratio 및 자체 percentile을 구별한다. 원지표의 정확한 proprietary 방법 미재확인. 코스피처럼 삼성전자·SK하이닉스 비중이 큰 지수를 그대로 쓰면 메가캡 랠리 국면에서 L(주도주) 기준이 반도체로 편중되거나 전멸한다(2023–2024 미국 Magnificent 7 실증). 동일가중/ex-메가캡 벤치마크 병행 산출 필요 — `references/benchmark-guardrails.md`.
 - 2026-05-27 국내 삼성전자·SK하이닉스 단일종목 레버리지 ETF/ETN 18종 상장으로 이 두 종목의 변동성·수급 쏠림이 더 커질 수 있음(확인 필요: 실제 유동성·베이시스 영향).
 
 ## 9.5 심화 — SKILL.md 비중복
 
-- **Base 카운팅**: 강세장 시작 후 **1~2번째 base가 성공률 최고**, 3번째부터는 'late-stage base'로 실패율 급증(이미 다 아는 주도주 = over-owned). 몇 번째 base인지 세는 습관이 추격 매수를 거른다.
+- **Base 카운팅**: 강세장 시작 후 **1~2번째 base의 유리함은 학파의 가설**, 3번째 이후 late-stage base의 실패율 변화는 사전 정의한 전체 표본에서 검증(이미 다 아는 주도주 = over-owned). 몇 번째 base인지 세는 습관이 추격 매수를 거른다.
 - **Shakeout 재진입**: −7~8% 손절은 재진입 금지가 아니다 — 손절 후 종목이 다시 base를 만들고 재돌파하면 신규 셋업으로 취급(O'Neil 본인도 같은 종목 2~3회 재진입). 손절의 비용은 보험료.
 - **Climax top 정량 신호**: 장기 상승 말기에 **2~3주에 +25~50% 급등**, 상장 후 최대 일간 상승, exhaustion gap, 최대 거래량 — 가장 좋아 보이는 날이 파는 날(확인 필요: 임계 수치).
 - **50일선 운용**: 기관의 방어선 — 첫 50일선 터치는 추가매수 기회, **거래량 동반 이탈**은 기관 이탈 신호로 매도. '터치'와 '이탈'을 거래량으로 구분.
@@ -74,3 +74,6 @@ Minervini *Trade Like a Stock Market Wizard*(SEPA), David Ryan, Dan Zanger. 한�
 ```
 
 SKILL.md 출력 템플릿(§"출력 템플릿")을 이 예시대로 채우면 된다. 위 값은 전부 가상이며 실데이터로 대체할 것.
+
+## v3 연결
+`setup-evidence-and-gap-v2.md`의 point-in-time·RS 및 gap. 기존 성과·ETF 사례/정확한 원학파 수치 미재감사.

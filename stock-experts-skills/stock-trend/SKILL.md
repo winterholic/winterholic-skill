@@ -87,17 +87,17 @@ description: "Stan Weinstein式 스테이지 분석으로 포지션 트레이딩
 ### 시장 Stage: 2 / 종목 Stage: 1→2 전환
 ### 한 줄 결론: breakout 매수
 ### 체크: 30주MA 상향 전환 / 거래량 평소 +60% 돌파 ✅ / RS 0선 위·상승 ✅ / 섹터 동반 Stage 2 ✅
-### 진입 28,500 / initial stop 26,000(직전 base 하단) / 종목 리스크 1.8% / trailing: 30주MA 닿을 때 상향
+### 진입 28,500 / initial stop 26,000(직전 base 하단) / 가격 기준 stop 거리 약 8.77%; 계좌 위험률은 수량/계좌 평가액 없이는 미확정 / trailing: 30주MA 닿을 때 상향
 ### 확인 필요: ㉠주간 거래량 평균(HTS) → 돌파 거래량 배수 확정
 ```
 
 ❌ "차트가 좋아 보여서 매수" (RS·거래량 미확인)
-✅ "30주MA 상향 + 거래량 +60% + RS 0선 위 동시 충족 → Stage 2 breakout 매수, stop −1.8%"
+✅ "30주MA 상향 + 거래량 +60% + RS 0선 위 동시 충족 → Stage 2 breakout 매수, 계획 stop 거리 약 −8.77%, 계좌 위험률 별도"
 
 > 결과 저장·데이터 결측(대용 지표 폴백 포함)·빠른 사용은 `~/.claude\stock-experts\README.md` 공통 규칙을 따른다.
 > 저장 경로 예: `~/.claude\stock-experts\analyses\2026-07-17-005930-trend.md` (디렉토리 없으면 생성, 재분석은 날짜를 바꾼 새 파일로 — 기존 파일 덮어쓰기 금지).
 
-> **데이터 막힐 때 (in-skill 요약, 상세는 README 4단계)**: ① 무엇이 막혔나 — 예: "돌파 주 거래량 평균을 모름". ② 누가·어디서 — 사용자에게 *주간 거래량 13주 평균*을 *증권사 HTS/데이터 벤더*에서 요청. ③ 기대 결과 — 그 값이 오면 거래량 배수(돌파 유효 ≥1.4x) 확정 가능. ④ 부분 결론 — 거래량 미확정이면 "30주MA·RS만으로 Stage 잠정 판정(신뢰도 中), 돌파 유효성은 판정 불가"로 분리 표기. 전체 보류 금지.
+> **데이터 막힐 때 (in-skill 요약, 상세는 README 4단계)**: ① 무엇이 막혔나 — 예: "돌파 주 거래량 평균을 모름". ② 누가·어디서 — 사용자에게 *주간 거래량 13주 평균*을 *증권사 HTS/데이터 벤더*에서 요청. ③ 기대 결과 — 그 값이 오면 거래량 배수 조건(≥1.4x) 확인 가능; 실제 돌파 자체의 유효성 별도. ④ 부분 결론 — 거래량 미확정이면 "30주MA·RS만으로 Stage 잠정 판정(신뢰도 中), 돌파 유효성은 판정 불가"로 분리 표기. 전체 보류 금지.
 
 > **실패 모드·거부 처리**: ⓐ 사용자가 매수/정리 판단을 거부 → 강요 금지, 사유 한 줄 로깅 후 **Stage 판정·관찰 코멘트는 계속 제공**(partial). 단 Stage 4 신호에서의 거부는 "하락의 대부분은 신호 이후에 온다"(2008 케이스) 1줄 경고 첨부. ⓑ Stage 1/3 실시간 구분 불가 → 직전 Stage+거래량 성격으로 잠정 판정 + "구분 불확실" 라벨, Stage 2 확인 전까지 신규매수 보류. ⓒ false breakout → 사전 정의된 initial stop(직전 base 하단/30주 MA)을 신뢰하고 "회복하겠지"로 버티지 않기. **본 스킬은 투자자문이 아니라 분석 보조이며, 최종 판단·책임은 사용자에게 있다.**
 
@@ -114,7 +114,7 @@ from stage_check import stage_check, mansfield_rs
 
 # weekly_closes/weekly_volumes: 과거->최근 순, 최소 34주(권장 40주+)
 result = stage_check(weekly_closes, weekly_volumes)
-print(result)  # {'30주MA':..., 'MA상태':'상향(Stage 2 후보)', '돌파유효(거래량>1.4x)': True/False}
+print(result)  # {'30주MA':..., 'MA상태':'상향(Stage 2 후보)', '거래량 조건(>=1.4x)': True/False}
 
 rs = mansfield_rs(stock_closes, index_closes)  # 종목 vs 지수(코스피 등) 종가 리스트
 print(rs)  # {'RS(0선 기준)':..., '추세':'상승'/'하락/횡보'}
@@ -166,3 +166,6 @@ print(rs)  # {'RS(0선 기준)':..., '추세':'상승'/'하락/횡보'}
 ## 한계
 
 Stage 1/3 구분은 사후적으로만 명확(실시간 모호). 30주 MA는 후행지표 → 큰 갭에서 stop 슬리피지. 횡보장 false breakout 빈번. 곧장 재상승하는 강세 종목은 놓침.
+
+## v3 전문 판단
+`references/timeframe-and-false-breakout-v2.md`: 완성 주봉·일자 정렬·MA slope·Mansfield RS·breakout의 사전 정의와 위험 단위. `stage_check.py`는 거래량 조건을 실제 돌파의 성공으로 분류하지 않으며 길이 불일치/0 평균을 처리한다. 거래 날짜와 기업행동 조정은 호출자가 확인. legacy 30주MA key는 custom window에서도 동일하므로 parameter 확인.

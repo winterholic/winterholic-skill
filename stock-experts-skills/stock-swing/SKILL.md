@@ -31,7 +31,7 @@ description: "William O'Neil式 CAN SLIM으로 스윙·중기 모멘텀 성장�
 |---|---|
 | **C** Current 분기실적 | 최근 분기 EPS YoY **≥ +25%**, 매출 +25% 동반 이상 |
 | **A** Annual 성장 | 최근 3년 EPS 매년 성장, 평균 +25%, ROE ≥ 17% |
-| **N** New | 신제품·신경영·신시장·**신고가** 중 하나 이상 (큰 상승주 95%가 "변화" 동반) |
+| **N** New | 신제품·신경영·신시장·**신고가** 중 하나 이상 (원래 승자 표본에서 유래한 가설; 전체 표본의 예측 확률 아님) |
 | **S** Supply/Demand | 적은 유통주식, 자사주·경영진 지분↑, **상승일 거래량 > 하락일 거래량** |
 | **L** Leader | 산업 1·2위만, **RS Rating ≥ 80**, 산업군 상위 20% |
 | **I** Institutional | 기관 신규 매수 증가(단 over-owned 역효과 주의) |
@@ -60,7 +60,7 @@ description: "William O'Neil式 CAN SLIM으로 스윙·중기 모멘텀 성장�
 
 ## 매도 규율
 
-- **손절: 매수가 −7~8% 무조건. 예외 없음** (가장 중요한 단일 규칙).
+- **계획 손절 기준: 매수가 −7~8%** (학파 규율). 실제 청산은 갭·호가·거래정지로 다른 가격 또는 미체결 가능.
 - 익절: 보통 +20~25% 부분 익절. 단 8주 내 +20% 도달 시 최소 8주 보유(대형주 후보 신호).
 - 매도 신호: climax top(폭등+거래량 폭증+위꼬리), distribution days, 50일선 거래량 동반 이탈, 3개월 추세선 하향 돌파.
 
@@ -72,7 +72,7 @@ description: "William O'Neil式 CAN SLIM으로 스윙·중기 모멘텀 성장�
 4. 거래량 동반 돌파 확인 → 진입가·−7~8% 손절가·사이즈 산출.
 5. 결론 — 7기준 충족도 + base 패턴 + 진입/손절/익절 계획.
 
-> 정량 4기준(C·A·L)·base 깊이·pivot·손절가는 계산기로 즉시 검산(python 없으면 아래 "手 계산" 사용):
+> 정량 5개 항목(C·A·L)·base 깊이·pivot·손절가는 계산기로 즉시 검산(python 없으면 아래 "手 계산" 사용):
 > ```bash
 > cd ~/.claude\stock-experts\stock-swing
 > python scripts/canslim_check.py        # 데모 실행
@@ -80,7 +80,7 @@ description: "William O'Neil式 CAN SLIM으로 스윙·중기 모멘텀 성장�
 > 임포트해 자기 값 대입: `from canslim_check import canslim_quant, base_and_stops`
 > `canslim_quant(eps_qoq_yoy_pct=32, sales_yoy_pct=27, eps_3y_cagr_pct=28, roe_pct=21, rs_percentile=88)` → `{'C': True, 'A': True, 'L': True, 'pass_count': 3}` 형태 반환
 > `base_and_stops(base_high=45200, base_low=36500)` → base깊이·pivot·−7.5% 손절가
-> **手 계산(스크립트 없을 때)**: base깊이 = (base_high−base_low)/base_high; pivot = base_high+0.10; 손절가 = 진입가×(1−0.075). 스크립트는 검산용일 뿐 필수 의존성 아님.
+> **手 계산(스크립트 없을 때)**: base깊이 = (base_high−base_low)/base_high; pivot = base_high×1.001 (스크립트의 합성 0.1% 가정; 원학파의 고정 $0.10 및 거래 tick과 구별); 손절가 = 진입가×(1−0.075). 스크립트는 검산용일 뿐 필수 의존성 아님.
 
 ## 출력 템플릿
 
@@ -119,7 +119,7 @@ description: "William O'Neil式 CAN SLIM으로 스윙·중기 모멘텀 성장�
 
 - **pivot point**: base(횡보 구간) 상단의 돌파 기준선. 야구의 "출발선"처럼, 이 선을 거래량 동반해 넘는 순간이 진입 신호다.
 - **base / cup-with-handle**: 주가가 한동안 쉬며 만든 바닥 다지기 패턴. 찻잔(cup) 모양 후 오른쪽에 작은 손잡이(handle)가 달린 형태 — 손잡이 고점 돌파가 매수점.
-- **RS Rating**: 다른 모든 종목 대비 상대강도 순위(1~99). 80 = 상위 20%, "반에서 상위 20% 성적"에 해당.
+- **RS Rating**: IBD의 proprietary 상대강도 순위(1~99). 자체 수익률 백분위는 유니버스/기간/정렬 정의를 붙인 proxy이며 원지표와 동일하지 않다.
 - **distribution day**: 지수가 거래량 늘며 하락한 날 = 기관이 파는 흔적. 4주에 4~5번 쌓이면 천장 경고등.
 - **extended**: pivot에서 이미 +5% 넘게 오른 상태. "버스가 이미 출발한" 상태라 추격 진입 금지.
 
@@ -181,3 +181,6 @@ description: "William O'Neil式 CAN SLIM으로 스윙·중기 모멘텀 성장�
 
 - 강한 추세장(2003·2009·2020)에 강하고 횡보장 false breakout 빈번. 신고가 매수라 항상 비싸 보임(가치 심리와 반대). 거래 빈도·세금 부담. M 신호 후행성.
 - **이 스킬은 교육·분석 프레임워크이며 투자 자문·매매 권유가 아니다.** 모든 임계값은 출발점일 뿐 최신 실데이터로 재확인해야 하고, 미래 수익을 보장하지 않는다. 챔피언십 수익(+334%)은 생존편향·초집중·고위험 환경의 결과로 자기 계좌에 대입 금지. 최종 투자 판단과 손익은 전적으로 사용자 책임이다.
+
+## v3 전문 판단
+`references/setup-evidence-and-gap-v2.md`: 시점별 C/A 성장·유니버스, RS proxy, base·pivot 및 체결 계약. `canslim_check.py`의 결측은 미확정, 가격은 unrounded, legacy stop label은 호환용이므로 실제 stop_pct 확인. 5개 산술 기준만으로 CAN SLIM 전체나 수익성 검증이 되지 않는다.
