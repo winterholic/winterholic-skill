@@ -22,4 +22,7 @@ description: "SDK·프레임워크 공개 계약·확장성·호환성·개발�
 ## 증거 계약
 사용자 목표/지원 범위와 불변식을 고정한다. 실제 증상과 원인 가설을 구분하고 버전·환경을 명시한 최소 재현 및 대조를 선택한다. 정적·합성 검증과 실제 환경 결과를 구분. 증거·재현 방법·잔여 위험 및 미검증을 남긴다. 기존 조합 대비 A/B/C 독립 평가와 별도 holdout 전 수락하지 않는다. 실제 프로젝트 비공개 소스/키/데이터의 공개 저장소 반입 금지.
 ## 개발용 평가
-SDK-01~03: 작은 provider SDK 및 두 독립 소비자, 공개 symbol/behavior/upgrade 계약, clean install. fixture는 제거/추가 symbol 감지와 요구 version bump만 확인하며 실제 package/consumer 실행은 NOT_RUN.
+SDK-01~03: 작은 provider SDK 및 두 독립 소비자, 공개 symbol/behavior/upgrade 계약, clean install. 기존 symbol fixture에 더해 실제 로컬 npm pack/install 및 두 소비자의 6개 기대 결과를 확인. 외부 registry/ABI·TypeScript·plugin·독립 quickstart 및 전체 SDK-01~03은 미완료. 후보 비활성 유지.
+
+## v3 판단 연결
+`references/public-contracts.md`의 행동 호환성/기본값·오류 의미와 `references/consumer-quality-release.md`의 실제 tarball 설치 반례를 참고. 내부 구현의 변경과 공개 계약의 변경, 버전 숫자 및 실제 consumer evidence를 구분.
