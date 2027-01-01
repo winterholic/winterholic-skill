@@ -45,7 +45,7 @@ description: "Larry Harris·Robert Kissell式 실행/시장 마이크로스트�
 | 알고 | 특징 | 적합 |
 |---|---|---|
 | TWAP | 시간 균등 분할 | 단순·예측 가능 |
-| VWAP | 거래량 프로파일에 맞춰 분할 | 시장충격 최소화 표준 |
+| VWAP | 거래량 프로파일에 맞춰 분할 | 거래량 가중 벤치마크 추적 후보 |
 | POV/Participation | 실시간 거래량 일정 비율 | 유동성 추종 |
 | IS/Adaptive | 충격 vs 타이밍 동적 균형 | urgency 조절 |
 
@@ -82,7 +82,7 @@ description: "Larry Harris·Robert Kissell式 실행/시장 마이크로스트�
 ```
 
 ❌ "한 번에 시장가로 체결" (시장충격 폭증)
-✅ "ADV 25%는 며칠 분할 필요 → VWAP 3일(일 8%)로 시장충격 35bp 축소, IS로 사후 측정"
+✅ "ADV 25% 주문의 3일 분할은 가정. 참여율·긴급도·미체결 및 timing risk를 포함해 대안 비교, 실제 IS로 사후 측정"
 
 > 결과 저장·데이터 결측(대용 지표 폴백 포함)·빠른 사용은 `~/.claude\stock-experts\README.md` 공통 규칙을 따른다.
 
@@ -147,3 +147,6 @@ description: "Larry Harris·Robert Kissell式 실행/시장 마이크로스트�
 ## 한계
 
 VWAP는 대량주문이 벤치마크를 끌고 가는 자기참조 문제. 시장충격 모델은 추정치 — 변동성 급변·유동성 증발 시 빗나감. HFT·다크풀·정보 누출로 실제 비용은 모델보다 큼.
+
+## v3 전문 판단
+`references/fill-accounting-and-shortfall-v2.md`의 목표 notional, 실제 체결·미체결·비용, benchmark와 주문 상태 복구를 우선 확인. `impact_calc.py`는 명시 비용 bp를 별도 받으며 invalid side/filled ratio를 거부한다. 고정 ADV 스케줄과 제곱근 충격은 추정이지 실행 승인·가격 보장 아님.
