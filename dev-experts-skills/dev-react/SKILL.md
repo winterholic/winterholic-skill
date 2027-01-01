@@ -35,7 +35,7 @@ react.dev 신공식 문서(Dan Abramov 멘탈모델 — "Thinking in React"·"Yo
 
 ### 2. 이벤트 로직을 Effect로
 ❌ `useEffect(() => { if (submitted) sendAnalytics(); }, [submitted])` — "제출했다"는 이벤트를 상태+Effect로 재구성
-✅ 제출 핸들러에서 직접 `sendAnalytics()` — **사용자 행동에 반응하는 코드는 이벤트 핸들러**, Effect는 "화면에 보이는 것과 외부 시스템의 동기화"만
+✅ 제출 핸들러에서 직접 `sendAnalytics()` — **사용자 행동에 반응하는 코드는 이벤트 핸들러**, Effect는 렌더된 상태와 외부 시스템을 동기화하는 도구. 렌더 순수성 및 cleanup 계약을 고려
 **왜**: 이벤트→상태→Effect 경유는 인과를 시간축으로 흩뿌린다 — StrictMode 2회 실행·리렌더에 의한 중복 발화가 전부 여기서 나온다. "이 코드는 왜 도는가"의 답이 "사용자가 X를 해서"면 핸들러다.
 
 ### 3. 의존성 배열 거짓말
@@ -68,10 +68,10 @@ react.dev 신공식 문서(Dan Abramov 멘탈모델 — "Thinking in React"·"Yo
 | 항목 | 기준값 | 근거 |
 |---|---|---|
 | 컴포넌트 길이 | ~150줄 넘으면 분리 검토 (강제 아님 — 응집 우선) | 추출 기준은 줄 수보다 "이름 붙는 덩어리" |
-| useEffect 개수 | 컴포넌트당 0~2개가 정상권, 3개+는 설계 재검토 신호 | Effect 안티패턴 농도 지표 |
+| useEffect 개수 | 개수보다 독립적인 외부 동기화의 책임·수명·cleanup 검토 | Effect 안티패턴 농도 지표 |
 | eslint-plugin-react-hooks | exhaustive-deps **경고 0** (끄기 금지) | 안티패턴 3 |
-| 전역 상태 도입 | props 3단 드릴링 + 2곳 이상 공유부터 | 그 전엔 끌어올리기로 충분(YAGNI) |
-| StrictMode | 개발에서 항상 on | Effect 이중 실행이 버그 검출기로 작동 |
+| 전역 상태 도입 | 소유권·공유 범위·갱신 빈도/구독과 실제 비용에 따라 | 그 전엔 끌어올리기로 충분(YAGNI) |
+| StrictMode | 개발 시 추가 검증에 사용, root/하위 적용과 버전별 동작 확인 | Effect 이중 실행이 버그 검출기로 작동 |
 
 ## 워크플로우 A (컴포넌트 신설)
 
@@ -119,7 +119,7 @@ $ npx eslint && tsc --noEmit → 통과
 ```
 
 ❌ "데이터 오면 setState하는 useEffect 5개로 동기화" (렌더 폭포 + 경쟁 조건)
-✅ "파생은 계산, 이벤트는 핸들러, 서버 데이터는 Query — Effect 0~2개"
+✅ "파생은 계산, 이벤트는 핸들러, 서버 데이터는 Query — 각 Effect의 실제 동기화 책임과 cleanup"
 
 ### 사용자가 권고를 거부하면
 
@@ -156,3 +156,6 @@ react.dev 개편(2023)에서 React 팀은 이례적으로 **"You Might Not Need 
 ## 한계
 
 클라이언트 React만 담당 — 서버 컴포넌트·스트리밍·라우팅은 dev-nextjs(React 19의 절반은 프레임워크 쪽에 산다). 부패 빠름 등급: 컴파일러는 1.0 stable(2025-10)로 안정화 완료 — 이제 채택 여부가 프로젝트 변수, use() 등 잔여 진행 기능은 분기 점검으로 라벨 갱신, 이 문서의 원칙(상태 최소·Effect 절제·key 의미론)은 그보다 오래 간다. 상태 라이브러리 선택(Zustand/Jotai/Redux)은 비교 프레임(라우터) 사안.
+
+## v3 전문 판단
+`references/identity-and-rendering-v2.md`의 상태 identity, render/commit과 외부 자원 수명, snapshot/구독 계약 및 실제 legacy React 반례. 현대 hooks/동시 렌더/Compiler는 별도 실행 검증.

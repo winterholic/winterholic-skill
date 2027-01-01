@@ -9,12 +9,12 @@
 ├─ 부모/자식에게 알리려고 → 핸들러에서 콜백 호출 / 상태 끌어올리기 - Effect 아님
 ├─ 서버 데이터가 필요해서 → 데이터 라이브러리 / 프레임워크 로더 - 직접 Effect는 최후
 └─ "이 컴포넌트가 화면에 있는 동안" 외부 시스템과 동기화
-   (구독·타이머·차트 인스턴스·document title) → ✅ useEffect가 맞는 유일한 경우
+   (구독·타이머·차트 인스턴스·document title) → ✅ useEffect의 대표적인 목적
 ```
 
 ## cleanup 규칙 (Effect를 쓰기로 했다면)
 
-- **set과 unset은 쌍** — 구독했으면 해지, 타이머 걸었으면 clear, 연결했으면 끊기. cleanup 없는 구독은 StrictMode에서 2중 구독으로 즉시 드러난다(고마운 일이다).
+- **set과 unset은 쌍** — 구독했으면 해지, 타이머 걸었으면 clear, 연결했으면 끊기. cleanup 없는 구독은 StrictMode의 개발용 추가 setup/cleanup 등에서 드러날 수 있다. root/버전과 실제 구독 수를 확인.
 - fetch 직접 구현 시 경쟁 차단 표준형:
   ```jsx
   useEffect(() => {
@@ -38,10 +38,13 @@
 
 ## StrictMode 이중 실행과 화해하기
 
-- 개발 전용·마운트 Effect만 2회 — "두 번 fetch돼요"는 버그 신고가 아니라 **멱등 아님 신고**다.
-- 대응: cleanup 정합(위) 또는 데이터 라이브러리(자체 dedupe). `useRef(didRun)` 가드로 1회 강제는 문제를 숨기는 것 — 진짜 1회 보장이 필요한 앱 초기화는 컴포넌트 밖(모듈 레벨·엔트리)으로.
+- 현대 React StrictMode는 개발 중 render·Effect·ref callback의 추가 검증을 수행. root가 아닌 하위 트리 적용 시 최초 Effect 추가 실행의 예외가 있으며, 실제 중복 fetch는 cleanup/dedupe 및 mutation 여부를 따로 판단.
+- 대응: cleanup 정합(위) 또는 데이터 라이브러리(자체 dedupe). `useRef(didRun)` 가드로 1회 강제는 문제를 숨기는 것 — 앱 초기화는 실제 앱/요청/프로세스 수명과 중복 실행 계약에 맞게 설계. 모듈 평가가 모든 환경에서 한 번임을 보장하지 않는다.
 
 ## useLayoutEffect / useSyncExternalStore (드문 도구)
 
 - useLayoutEffect: 그리기 전에 DOM 측정→동기 반영이 필요할 때만(툴팁 위치 등) — 기본은 useEffect, 깜빡임이 보이면 승격.
 - useSyncExternalStore: 외부 스토어(브라우저 API·전역 객체) 구독의 정석 — `window.matchMedia`·온라인 상태 등을 Effect+setState로 짜고 있다면 이것으로.
+
+## v3 보완
+위 fetch 예시는 늦은 성공의 무시만 보여준다. rejection, abort, 요청 identity, pending/error 및 unmount 후 외부 변경 여부를 별도 처리. cleanup 없는 callback ref로 차트 인스턴스를 연결하면 자원이 누적될 수 있다. React 19 callback ref의 반환 cleanup 등은 설치 버전 확인. `identity-and-rendering-v2.md` 참고.

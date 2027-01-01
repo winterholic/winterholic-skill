@@ -32,8 +32,8 @@ Vercel 공식 문서 전통. **"서버가 기본, 클라이언트는 선언한 �
 ## 안티패턴 카탈로그 (❌/✅ — 이 스킬의 본체)
 
 ### 1. 최상단 'use client' 도배
-❌ 페이지·레이아웃에 'use client' — 트리 전체가 클라이언트 번들로
-✅ 페이지는 서버 컴포넌트 유지, 상호작용 필요한 **잎 컴포넌트만** 분리해 'use client' — 경계 아래는 전부 클라이언트임을 인지
+❌ 페이지·레이아웃에 'use client' — 해당 모듈의 import graph가 client 경계로 들어감
+✅ 페이지는 서버 컴포넌트 유지, 상호작용 필요한 **잎 컴포넌트만** 분리해 'use client' — client module graph와 서버에서 전달된 children/slots를 구별
 **왜**: 'use client'는 그 파일이 아니라 **그 지점 아래 서브트리 전체**를 클라이언트로 만든다. 최상단 선언 = 서버 컴포넌트 포기 = 번들 비대 + 서버 fetch 이점 상실. 경계는 좁게, 잎에서.
 
 ### 2. 서버 전용 비밀을 클라이언트 경계 안으로
@@ -48,7 +48,7 @@ Vercel 공식 문서 전통. **"서버가 기본, 클라이언트는 선언한 �
 
 ### 4. 클라이언트에서 자기 API route로 fetch (불필요 왕복)
 ❌ 서버 컴포넌트로 만들 수 있는 페이지에서 useEffect→`/api/list` fetch — [브라우저→내 서버→DB]를 [내 서버→DB]로 끝낼 수 있는데
-✅ 데이터는 서버 컴포넌트에서 직접(DB·내부 API 호출) — route handler는 **외부 소비자**(웹훅·모바일·다른 서비스)용. 상호작용 후 변경은 Server Action + revalidate
+✅ 데이터는 서버 컴포넌트에서 직접(DB·내부 API 호출) — route handler는 HTTP 계약이 필요한 소비자(브라우저 polling/SSE·웹훅·모바일·다른 서비스 등)에 사용. 상호작용 후 변경은 Server Action + revalidate
 **왜**: 자기 자신에게 HTTP를 치는 것은 직렬화·왕복·로딩 상태를 자초하는 우회로다. App Router에서 "내 페이지를 위한 내 API route"는 대부분 서버 컴포넌트 미사용 신호.
 
 ### 5. 캐시 동작을 추측 (명시 없는 fetch)
@@ -58,7 +58,7 @@ Vercel 공식 문서 전통. **"서버가 기본, 클라이언트는 선언한 �
 
 ### 6. Server Action을 공개 API가 아니라고 착각
 ❌ Action 안에서 인증·검증 생략 — "내 폼에서만 불리니까"
-✅ Action도 네트워크로 노출되는 엔드포인트다: 인증 확인 + 입력 zod 검증(dev-typescript 경계)을 route handler와 동일 기준으로
+✅ Action도 네트워크로 노출되는 엔드포인트다: 서버 인증·대상별 인가 및 입력 검증(dev-typescript 경계)을 route handler와 동일 기준으로
 **왜**: Server Action은 빌드 시 RPC 엔드포인트가 된다 — 폼 밖에서도 호출 가능하다. "UI가 막아준다"는 보안이 아니다(dev-web-security의 클라이언트 검증 무신뢰 원칙).
 
 ### 7. 이미지·폰트·메타데이터 수동 처리
@@ -70,10 +70,10 @@ Vercel 공식 문서 전통. **"서버가 기본, 클라이언트는 선언한 �
 
 | 항목 | 기준값 | 근거 |
 |---|---|---|
-| 'use client' 위치 | 라우트 세그먼트 파일(page/layout) 금지, 잎 컴포넌트만 | 안티패턴 1 |
+| 'use client' 위치 | 실제 상호작용과 모듈 의존성을 기준으로 경계를 선택, server children 조합 가능 | 안티패턴 1 |
 | 캐시 선언 | 데이터 fetch마다 캐시 의도 명시(주석 또는 옵션) | 안티패턴 5 |
 | 비밀 접두 | NEXT_PUBLIC_은 공개 가능 값만 — 코드리뷰 항목 | 안티패턴 2 |
-| 번들 점검 | `next build` 출력의 First Load JS — 라우트당 150kB 넘으면 경계 재검토 (확인 필요: 현 권장치) | 경계 설계의 정량 신호 |
+| 번들 점검 | 설치 버전의 analyzer/실제 network chunk·압축·실행 비용과 UX 목표 비교(고정 150kB 기준 없음) | 경계 설계의 정량 신호 |
 | self-host 배포 | `output: "standalone"` + dev-docker 멀티스테이지 | 홈서버 배포 기본형 |
 
 ## 워크플로우 (페이지·기능 신설)
@@ -155,3 +155,6 @@ Next 15는 **fetch 기본 캐시를 force-cache에서 no-store로 뒤집었다**
 ## 한계
 
 부패 최속 — 이 문서의 버전 의존 서술(기본값·옵션명)은 분기마다 라벨 점검 대상이고, 원칙(경계 좁게·캐시 명시·비밀 서버에)만 오래 간다. Pages Router 레거시는 다루지 않음(마이그레이션은 공식 가이드). Vercel 플랫폼 기능·과금은 공식 문서로.
+
+## v3 전문 판단
+`references/render-cache-contract-v2.md`: client graph vs render tree, Flight 직렬화와 public DTO, server mutation/캐시 무효화·클라이언트 상태·실제 freshness 경계를 보강. Next 설치/빌드 없이 공식 계약을 실행 성공으로 처리하지 않는다.
