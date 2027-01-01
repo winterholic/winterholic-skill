@@ -40,12 +40,12 @@ description: "JPA·Hibernate·Spring Data JPA 작업 시 사용. 영속성 컨�
 
 ### 3. LazyInitializationException을 EAGER로 "해결"
 ❌ 터지니까 `fetch = EAGER`로 전부 변경 — 모든 조회가 모든 연관을 끌고 다님
-✅ 원인은 **트랜잭션(영속성 컨텍스트) 밖에서 LAZY 접근** — 처방은 ① 필요한 데이터를 경계 안에서 DTO로 완성 ② 그 용도의 fetch join 추가. EAGER는 전역 처방이 아니라 N+1의 변종(예측 불가 조인)을 낳는다
+✅ 원인은 **필요한 lazy 속성을 초기화할 수 없는 닫힌/분리된 persistence context에서 접근** — 처방은 ① 필요한 데이터를 경계 안에서 DTO로 완성 ② 그 용도의 fetch join 추가. EAGER는 전역 처방이 아니라 N+1의 변종(예측 불가 조인)을 낳는다
 **왜**: EAGER는 "이 엔티티를 어디서 조회하든 항상" 끌고 온다 — 용도별 최적화가 불가능해지고 JPQL에선 EAGER도 N+1을 일으킨다. 기본 LAZY + 용도별 명시가 유일하게 확장 가능한 규율.
 
 ### 4. 양방향 연관 남발·주인 혼동
-❌ 모든 연관을 양방향으로 + mappedBy 반대편에 값 설정 — DB에 반영 안 됨(주인 아닌 쪽은 읽기 전용)
-✅ **단방향 ManyToOne이 기본값** — 양방향은 객체 그래프 탐색이 실제 필요한 곳만. 양방향이면 연관관계 편의 메서드로 양쪽 동기화 + 주인(FK 보유 = ManyToOne 쪽)에만 쓰기
+❌ 모든 연관을 양방향으로 + mappedBy 반대편에 값 설정 — DB에 반영 안 됨(inverse side 변경만으로 관계 DB 갱신을 보장할 수 없음)
+✅ **단방향 ManyToOne이 기본값** — 양방향은 객체 그래프 탐색이 실제 필요한 곳만. 양방향이면 연관관계 편의 메서드로 양쪽 동기화 + 관계의 owning side를 갱신하고 메모리 양쪽을 일관되게 유지. 일반 bidirectional OneToMany/ManyToOne의 owner는 ManyToOne이며 다른 매핑은 계약 확인
 **왜**: 양방향은 공짜가 아니다(toString/직렬화 무한 루프·동기화 부담). "주인 아닌 쪽에 set했는데 저장이 안 돼요"는 JPA 입문의 통과의례 — 단방향 기본이면 그 함정 자체가 없다.
 
 ### 5. 엔티티에 setter 전부 + 기본 생성자 public
@@ -55,18 +55,18 @@ description: "JPA·Hibernate·Spring Data JPA 작업 시 사용. 영속성 컨�
 
 ### 6. saveAll 루프 + flush 무지 (벌크 작업을 단건 패턴으로)
 ❌ 10만 행을 `repo.save()` 루프 — 영속성 컨텍스트에 10만 엔티티 누적(메모리) + 단건 INSERT 10만 방
-✅ 벌크는 JPA의 일이 아니다: `@Modifying` JPQL 벌크 연산 또는 JDBC batch(`saveAll` + `hibernate.jdbc.batch_size` + ID 전략 주의 — IDENTITY는 batch 불가) — 대량 적재는 아예 dev-data-engineering 경로(JDBC/COPY)로
+✅ 대량 변경의 entity lifecycle/검증·SQL·메모리 비용을 비교: `@Modifying` JPQL 벌크 연산 또는 JDBC batch(`saveAll` + `hibernate.jdbc.batch_size` + ID 전략 주의 — IDENTITY는 batch 불가) — 대량 적재는 아예 dev-data-engineering 경로(JDBC/COPY)로
 **왜**: 영속성 컨텍스트는 화면 단위 작업의 장부지 ETL 버퍼가 아니다. 벌크 연산 후엔 컨텍스트와 DB가 어긋남 — `clearAutomatically = true`로 장부를 비워야 이후 조회가 정확하다.
 
 ## 정량 기준 (출발점)
 
 | 항목 | 기준값 | 근거 |
 |---|---|---|
-| fetch 전략 | 전 연관 LAZY 명시 (ToOne도 — 기본 EAGER라 반드시) | 안티패턴 3 |
+| fetch 전략 | 용도별 fetch 계획, LAZY/EAGER와 provider의 실제 SQL 확인 | 안티패턴 3 |
 | 양방향 | 객체 탐색 필요 입증 시만 | 안티패턴 4 |
 | 쿼리 카운트 테스트 | 핵심 조회 메서드에 "쿼리 N개 이하" 단언 | N+1 회귀 방지 — 예방의 기계화 |
 | batch_fetch_size | 전역 100 | 컬렉션 IN 로딩 기본기 |
-| 벌크 임계 | 1천 행+ 는 JPA 루프 금지 | 안티패턴 6 |
+| 벌크 임계 | 행 수·메모리·lifecycle·batch/DB 비용 실측에 따라 선택 | 안티패턴 6 |
 
 ## 워크플로우 (조회·매핑 작업)
 
@@ -135,3 +135,6 @@ Hibernate 공식 문서가 N+1을 별도 절로 다루고, 페이징+컬렉션 f
 ## 한계
 
 Hibernate ORM 7.4(2026-05 최신 안정) / Jakarta Persistence 3.2(Spring Boot 4.0이 끌고 오는 Jakarta EE 11 라인) 기준 — 6→7 변경(`SessionFactory.getCriteriaBuilder` 등 일부 API 정리·JDK 17 베이스라인)은 docs.hibernate.org/orm/7.0 migration-guide가 1차. Hibernate 8.0은 개발 중이라 라벨은 7.x로 유지(확인 필요: 프로젝트의 실제 Hibernate 버전 — Boot 3.x면 6.x). JPA는 화면·도메인 단위 CRUD의 도구다 — 통계·벌크·리포팅 쿼리는 JPQL로 싸우지 말고 네이티브/jOOQ/MyBatis 병용이 정직하다(한 프로젝트에 둘 공존은 정상). 2차 캐시는 다루지 않음(분산 무효화 복잡도가 소규모 효익을 넘는다 — 필요 시 공식 문서). Python ORM(SQLAlchemy/Django ORM)은 개념 대응만 — 구체 함정은 해당 스킬(dev-django) 영역.
+
+## v3 전문 판단
+`references/fetch-consistency-v2.md`에 identity/merge/flush/commit 및 bulk 변경 후 stale 객체, 버전과 쿼리 grain, 실제 runtime 검증 기준을 보강. SQLAlchemy 사례는 ORM 개념의 독립 실물이며 Hibernate/JPA 실행은 아님.

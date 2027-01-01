@@ -35,17 +35,17 @@ description: "Spring·Spring Boot 작업 시 사용. DI(생성자 주입), 빈 �
 
 ### 2. 같은 클래스 내부 호출에 @Transactional
 ❌ `this.saveAll()` — public 메서드에 @Transactional 붙었는데 트랜잭션이 안 걸림
-✅ 트랜잭션 메서드는 **빈 바깥에서 호출**되게 구조화(별도 빈으로 분리) — AOP는 프록시 경유 호출만 가로챈다, this 호출은 프록시를 우회한다
+✅ 트랜잭션 메서드는 **빈 바깥에서 호출**되게 구조화(별도 빈으로 분리) — 기본 proxy mode에서 외부 proxy 경유 호출을 가로챈다. this 호출은 해당 advice를 우회하나 이미 열린 외부 transaction까지 사라지는 것은 아님
 **왜**: Spring AOP는 객체를 감싼 프록시가 부가기능을 끼워 넣는 구조다. 내부 호출은 프록시를 안 거치므로 @Transactional·@Cacheable·@Async 전부 무시 — "어노테이션 붙였는데 동작 안 함"의 1순위 원인. (private 메서드 @Transactional도 동일하게 무효.)
 
 ### 3. 트랜잭션 경계 무의식 (서비스 전체 @Transactional)
 ❌ 클래스 레벨 @Transactional로 외부 API 호출·파일 I/O까지 트랜잭션 안에
-✅ 경계는 "원자적이어야 하는 DB 작업 묶음"만 — 외부 호출은 트랜잭션 밖으로(커밋 후 이벤트 — dev-event-driven #1). 읽기 전용 조회는 `readOnly = true`
+✅ 경계는 "원자적이어야 하는 DB 작업 묶음"만 — 외부 호출은 트랜잭션 밖으로(커밋 후 이벤트 — dev-event-driven #1). 읽기 전용 조회는 `readOnly = true`를 검토하되 transaction manager/DB의 힌트/실제 강제 여부를 확인
 **왜**: 트랜잭션 안의 외부 API 대기 = 커넥션 점유 + 락 유지(dev-postgres idle in transaction과 동일 메커니즘). readOnly는 영속성 컨텍스트 더티체킹 생략으로 성능 + 의도 문서화.
 
 ### 4. 예외 타입과 롤백 규칙 불일치
-❌ 검사 예외(checked) 던지고 "롤백되겠지" — 기본 규칙상 **언체크만 롤백**
-✅ 기본 규칙을 알고 설계: 비즈니스 실패도 롤백이 필요하면 unchecked로 던지거나 `rollbackFor` 명시. catch로 삼키면 롤백 마크만 남아 `UnexpectedRollbackException`이 바깥에서 터진다
+❌ 검사 예외(checked) 던지고 "롤백되겠지" — 기본 설정에서는 RuntimeException/Error에 rollback, checked는 기본 commit 대상. 버전별 전역/메서드 rollback 설정 확인
+✅ 기본 규칙을 알고 설계: 비즈니스 실패도 롤백이 필요하면 unchecked로 던지거나 `rollbackFor` 명시. 이미 참여한 내부 proxy scope나 resource가 rollback-only로 표시한 경우 바깥 commit 시 UnexpectedRollbackException 가능. 단순 catch 자체가 반드시 rollback-only를 설정하는 것은 아님
 **왜**: "예외는 났는데 절반만 커밋"·"잡았는데 롤백 예외" 둘 다 이 규칙 모름에서 온다. 트랜잭션 전파(REQUIRES_NEW 등)와 얽히면 더 미묘해진다 — 기본(REQUIRED) 유지 + 경계 단순화가 처방.
 
 ### 5. 빈에 가변 상태 (싱글톤 망각)
@@ -143,3 +143,6 @@ Spring 공식 문서는 프록시 기반 AOP 절에서 **"자기 호출(self-inv
 ## 한계
 
 부트 4.0/프레임워크 7.0 시점 기준(둘 다 2025-11 GA) — 6→7 변경점(베이스라인 Java 17·Jakarta EE 11·자체 HTTP 인터페이스 클라이언트·널 안전성 JSpecify 도입 등)은 공식 Spring Boot 4.0 Release Notes(github wiki)와 Framework 7.0 Release Notes가 1차(부패 보통). 부트 3.x는 2026-06 시점에도 광범위하게 쓰이므로 프로젝트의 실제 버전 확인 필요 — 4.0 전제로 답하기 전 빌드 파일의 boot 버전을 본다. 영속성(JPA)은 함정 밀도가 별개 스킬급이라 dev-spring-jpa로 완전 분리 — 이 스킬에서 JPA 답을 찾지 말 것. WebFlux(리액티브)는 다루지 않음 — 가상 스레드(Java 21+ Loom 정식) 시대에 신규 채택 근거가 약해졌다(확인 필요: 팀 표준이면 그쪽 문서).
+
+## v3 전문 판단
+`references/proxy-resource-contract-v2.md`의 logical/physical transaction, resource ownership, rollback-only·REQUIRES_NEW·NESTED 및 commit 후 응답/외부 효과의 실패 계약 참고. 실제 Spring context+DB 검증은 별도 필요.

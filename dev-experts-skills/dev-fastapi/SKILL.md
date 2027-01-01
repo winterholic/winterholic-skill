@@ -51,12 +51,12 @@ tiangolo 공식 문서 + full-stack-fastapi-template 전통. **"타입힌트가 
 
 ### 5. BackgroundTasks에 필수 작업 위임
 ❌ 결제 확정·데이터 적재를 `BackgroundTasks`로 — 프로세스 재시작·배포 시 **조용히 유실**
-✅ BackgroundTasks는 유실돼도 되는 것만(알림 메일 등). 유실 불가 작업은 큐(→ dev-messaging-queue) 또는 동기 처리
+✅ BackgroundTasks는 프로세스 장애 시 유실을 허용할 수 있는 작업만. 알림도 업무상 필수일 수 있다. 유실 불가 작업은 명시적 commit/동기 처리 또는 durable outbox·queue 및 재시도/중복 방지
 **왜**: BackgroundTasks는 같은 프로세스 메모리에서 응답 후 실행될 뿐 — 재시도도 영속성도 없다. 이름이 주는 안심이 함정.
 
 ### 6. @app.on_event / 모듈 임포트 시점 초기화
 ❌ `@app.on_event("startup")` (deprecated) 또는 모듈 최상단에서 DB 연결 생성
-✅ lifespan 컨텍스트: `@asynccontextmanager async def lifespan(app): pool = await create_pool(); yield {"pool": pool}; await pool.close()`
+✅ lifespan 컨텍스트: lifespan async context manager에서 공유 pool을 생성, try/finally 또는 async with로 정상/예외 종료 시 정리. app.state 또는 lifespan state의 실제 전달 경계 확인
 **왜**: on_event는 deprecated이고 정리(teardown) 보장이 약하다. 임포트 시점 초기화는 테스트에서 임포트만 해도 DB에 붙는 부작용 — lifespan은 생성·정리가 한 함수에 묶인다.
 
 ### 7. CORS 와일드카드 + credentials
@@ -68,8 +68,8 @@ tiangolo 공식 문서 + full-stack-fastapi-template 전통. **"타입힌트가 
 
 | 항목 | 기준값 | 근거 |
 |---|---|---|
-| uvicorn 워커 수 | CPU 코어 × 2 + 1 부터 실측 | gunicorn 권고의 이식 — I/O 비중 따라 조정, 확인 필요: 실측 |
-| DB 커넥션 풀 | pool_size 5 + overflow 10 (SQLAlchemy 기본) | 워커 수 × 풀 크기 ≤ DB max_connections 확인 의무 |
+| uvicorn 워커 수 | 실제 CPU/I/O·메모리·pool·부하 기준으로 비교 | gunicorn 권고의 이식 — I/O 비중 따라 조정, 확인 필요: 실측 |
+| DB 커넥션 풀 | QueuePool의 기본값은 5+10(다른 pool/설정은 별도) | replica·worker별 모든 엔진의 pool_size+max_overflow 및 관리/배치 연결·DB 여유 합산 |
 | 페이지네이션 | limit 기본 50, 최대 200, **무제한 금지** | 전체 테이블 직렬화가 메모리 사고의 단골 |
 | 요청 본문 크기 | 명시 제한(예: 10MB) — 리버스 프록시(nginx)에서 1차 차단 | FastAPI 자체 기본 제한 없음 |
 | 응답 직렬화 | Pydantic 모델 반환 유지 | 0.128+ 는 Rust 경로 직렬화로 dict 반환보다 빠름 (확인 필요: 워크로드별) |
@@ -154,3 +154,6 @@ Pydantic 2.1이 나오자 상한 없이 `pydantic>=2.0`으로 열어둔 FastAPI 
 ## 한계
 
 FastAPI 구현 레이어만 담당 — API 설계 규약·DB·인증 프로토콜·배포는 경계 표의 전문가로. 대규모 트래픽 튜닝(수천 RPS+)은 dev-performance와 실측이 우선이며 이 스킬의 기준값은 소규모 서비스 출발점이다. WebSocket·SSE 실시간은 dev-realtime 소관.
+
+## v3 전문 판단
+`references/request-lifetime-and-commit-v2.md`의 자원과 transaction/response 수명, yield scope 및 실패의 시점, receipt/outbox·재전송 계약과 실제 FastAPI 0.128.2 실행 사례를 함께 확인. 입력 DTO 검증만으로 업무 불변식/인가/내구성은 보장되지 않는다.
