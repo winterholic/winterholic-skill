@@ -22,4 +22,7 @@ Three.js/WebGL/WebGPU 중심의 렌더링 기술·성능·장애 진단. 조형�
 ## 증거 계약
 사용자 목표/지원 범위와 불변식을 고정한다. 실제 증상과 원인 가설을 구분하고 버전·환경을 명시한 최소 재현 및 대조를 선택한다. 정적·합성 검증과 실제 환경 결과를 구분. 증거·재현 방법·잔여 위험 및 미검증을 남긴다. 기존 조합 대비 A/B/C 독립 평가와 별도 holdout 전 수락하지 않는다. 실제 프로젝트 비공개 소스/키/데이터의 공개 저장소 반입 금지.
 ## 개발용 평가
-RG-01~03: 동일 장면의 병합/instancing/LOD 및 색공간·자산 수명 대조. fixture는 frame budget과 참조 수명 규칙만 검사; 실제 GPU 렌더·프로파일·기기 호환 NOT_RUN.
+RG-01~03: 동일 장면의 병합/instancing/LOD 및 색공간·자산 수명 대조. 기존 fixture에 더해 실제 Chromium에서 WebGL context 생성 실패와 Canvas2D 출력/강제 fallback 확인. 실제 GPU 렌더·프로파일·기기 호환 NOT_RUN.
+
+## v3 전문 판단
+`references/rendering-and-assets.md`의 공간 변환·linear 조명·asset 비용과 `references/performance-lifecycle.md`의 CPU/GPU pipeline·자원 소유권·fallback 및 context 복원 계약을 연결. 후보 비활성 유지.
