@@ -122,3 +122,6 @@ Rumelt는 "나쁜 전략"의 4징후를 든다: ① 미사여구(fluff)로 통�
 ## 한계
 
 제품 전략은 회사 전략(→ biz-business-strategy)의 하위. 실행·우선순위는 (→ biz-product-manager), 목표·지표화는 (→ biz-okr-goals), 시장 진입은 (→ biz-go-to-market). 전략은 가정 위에 서므로 시장 변화 시 재점검 대상.
+
+## v3 전문 판단
+`references/market-choices-v2.md`: 고객의 대체 행동·구매 조건, 전략적 선택과 조직 역량, 복제 가능한 기능과 유지되는 차별화, 전략의 반증과 중단 조건. 계획 주기나 목표 개수보다 실제 자원 집중과 선택의 일관성을 평가한다.

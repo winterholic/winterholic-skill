@@ -72,7 +72,7 @@ Marty Cagan(SVPG) 전통의 PM. **PM의 일은 기능을 출시하는 것(output
 | 가벼운 우선순위 | **ICE** = Impact × Confidence × Ease (1~10) | Sean Ellis |
 | 요구 정렬 | **기회비용**: 이걸 하면 무엇을 못 하나 | Cagan |
 | 가치 검증 4리스크 | 가치/사용성/실현성/사업성 | Cagan INSPIRED |
-| 기능 사용률 경계 | 출시 기능의 다수는 저사용 — 사용률 추적 의무 | Standish(확인 필요, 표본 작음) |
+| 기능 사용률 경계 | 실제 적격 대상의 사용/과업 성공·운영 가치·유지 비용을 검토 | 고정 미사용률 및 원 표본 미검증 |
 | MVP 정의 | "가장 위험한 가정을 가장 싸게 검증" | Ries 린스타트업 |
 
 > RICE의 Confidence는 추측 방지 장치다 — 50/80/100%는 예시 척도이며 자료 종류만으로 확정하지 않는다. 근거 적합성·불확실성과 민감도를 함께 확인한다.
@@ -128,3 +128,6 @@ Standish Group의 Jim Johnson이 4개 내부 애플리케이션을 분석해, �
 ## 한계
 
 이 스킬은 "권한 있는 제품팀"을 전제한 SVPG 모델이다. 외주/SI·하향식 조직에선 PM이 기능 목록을 받는 구조라 일부 원칙(empowered team)이 안 맞을 수 있다 — 그 경우 outcome 언어로 재협상을 제안하되 조직 현실을 존중한다. 비전·전략 수립은 (→ biz-product-strategy), 발견·인터뷰 실행은 (→ biz-product-discovery), 문서화는 (→ biz-prd-writing)로.
+
+## v3 전문 판단
+`references/portfolio-decisions-v2.md`: 필수 약속과 선택 가능한 과제의 분리, 시간·자원·의존성, 점수의 민감도와 가치 위험. `rice.py`는 유한한 양의 effort·0~1 confidence 및 비음수 reach/impact만 지원. 점수 동점·민감도는 결정 보류/추정 검토의 단서이며 자동 우선순위 명령이 아니다.
