@@ -1,0 +1,2 @@
+# W5-B3 operations probes
+2027-01-02 base 290abd4d925c25ed13ecc5d72e7dbaed5c460371. Eight v2 references, selected SKILL sections and two scripts inspected. Seven local synthetic tests pass; hashes and limitations in pilot README. No real organizational or customer outcomes. DORA, SRE, Team Topologies and GOV.UK official relevant pages inspected; Harvard tradeoffs page direct access blocked. No acceptance.

@@ -1,0 +1,12 @@
+# W5-B3 operations decision contracts
+2027-01-02. Seven actual Python unittest cases, including SQLite in-memory event queries, all PASS on synthetic fixtures. Exact tested Git blobs 66005a38feb719e3b6742924a5f28c62574f5a45 / 481a25d39b6923031bf9f1c2c191af040a17101e / 0aa6b981e7d24f497539c7088a11f67b56ba93e8. Reproduce from repo root (POSIX):
+`PYTHONPATH=biz-experts-skills/biz-business-development/scripts:biz-experts-skills/biz-cto/scripts python docs/refactoring-plan-v3/pilots/operations-decision-contracts/test_contracts.py`
+Actual run used adjacent flat files; repo-layout invocation not separately run.
+- Partner scorecard rejects unknown type, invalid/NaN/bool rating and treats absent rating as unknown; weak axis is review condition, never contract approval. Weight dictionary is copied. Score weights and cutoffs are illustrative ordinal judgments.
+- Org sizing rejects span<2 (old span=1 can fail to terminate for 12+ engineers), fractional/negative/bool inputs. Balanced tree capacity model assumes existing root, identical span at every layer, engineers as leaves; no staffing prescription. 40/6 yields 7+2 additional managers; existing root excluded, layers=3 below root including engineering leaves. No 12-engineer threshold in computation; 7 engineers yields two managers under that model. This is not a minimum-manager proof for arbitrary trees, nor team topology. CLI output and old heuristic semantics changed.
+- Monthly cash 120, outgo20, receipts total80 across ten periods: regular 8/month and delayed 0 for six months then 8,8,8,56 both end at zero, but delayed reaches zero at month6 and negative at month7. Negative balances indicate unmet financing requirement, not available overdraft. No intramonth timing.
+- Partner contribution 3500 before foregone direct contribution4000 gives -500 under full displacement assumption. Actual incrementality unknown.
+- 1000 manual cases at 6 min =100h; 90% normal auto1 min and 10% exceptions20 min plus15h operation =63.33h. At 30% exceptions =126.67h. Neither actual savings nor automation reliability.
+- SQLite event log 10 tickets, 8 ever closed and 2 reopened gives 6 latest closed; neither proves lasting resolution. Synthetic integer seq represents authoritative event order.
+- Community workload 60*5+10*20 minutes=8.33h vs available6h, excludes peak timing and other duties.
+No real deals, financing, deployments, customers, support or moderation. External CLI consumers and independent model effect not audited.
