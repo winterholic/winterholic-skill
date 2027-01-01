@@ -36,7 +36,7 @@ Markus Winand(*Use The Index, Luke*) + Bill Karwin(*SQL Antipatterns*) 전통. *
 **왜**: 인덱스는 원본 값으로 정렬돼 있다. 컬럼에 함수를 씌우면 옵티마이저는 모든 행에 함수를 적용해봐야 하므로 full scan — 인덱스가 있어도 못 쓴다.
 
 ### 2. 암시적 형변환
-❌ `WHERE phone = 01012345678` (phone은 VARCHAR) — 엔진이 컬럼 쪽을 숫자로 변환 → 인덱스 무효 + '010...'의 선행 0 소실
+❌ `WHERE phone = 01012345678` (phone은 VARCHAR) — 엔진/타입에 따라 암시적 변환·비교 오류 또는 의미/인덱스 사용 변화. 전화번호 같은 식별자는 문자열로 유지
 ✅ 리터럴 타입을 컬럼에 맞춘다: `WHERE phone = '01012345678'`. 애플리케이션 바인딩 파라미터 타입도 점검
 **왜**: 변환 방향이 컬럼 쪽이면 안티패턴 1과 동일하게 전 행 변환이다. 조용히 풀스캔이 되고 에러도 없어 가장 늦게 발견되는 부류 — JOIN 키 양쪽 타입 불일치도 같은 죄.
 
@@ -52,7 +52,7 @@ Markus Winand(*Use The Index, Luke*) + Bill Karwin(*SQL Antipatterns*) 전통. *
 
 ### 5. NULL 3치 논리 무시
 ❌ `WHERE status != 'done'` 으로 "done 아닌 것 전부"를 기대 — status가 NULL인 행은 **빠진다**
-✅ `WHERE status != 'done' OR status IS NULL` / `NOT IN (서브쿼리)`는 서브쿼리에 NULL이 하나라도 있으면 전체 공집합 — `NOT EXISTS`로
+✅ `WHERE status != 'done' OR status IS NULL` / 단일 scalar 비교의 NOT IN에서 RHS NULL 및 일치값 없음은 UNKNOWN이므로 WHERE에서 빠짐. anti-match 의도에 맞게 NOT EXISTS 및 LHS NULL 정책을 확인(복합 row 비교는 별도)
 **왜**: NULL과의 모든 비교는 TRUE도 FALSE도 아닌 UNKNOWN이고, WHERE는 TRUE만 통과시킨다. "어제는 맞던 집계가 오늘 틀리는" 미스터리의 단골 원인이며 에러가 안 나서 못 잡는다.
 
 ### 6. SELECT * 와 JOIN 폭발
@@ -62,14 +62,14 @@ Markus Winand(*Use The Index, Luke*) + Bill Karwin(*SQL Antipatterns*) 전통. *
 
 ### 7. int PK 고갈 방치
 ❌ `id INT` (max 2,147,483,647) 시퀀스가 침묵 속에 한도 접근 — 도달 순간 모든 INSERT 실패
-✅ 신규는 BIGINT 기본. 기존 테이블은 분기 1회 점검: 현재 max(id) / 한도 비율 모니터링
+✅ 신규 ID는 예상 발급량·수명·분산·storage/index/FK 비용에 따라 BIGINT 등 선택. 실제 sequence/identity 발급 위치·증분·max/cycle/cache 및 소비 속도와 여유 기간을 감시(max(id)만으로 불충분)
 **왜**: Basecamp 2018 장애의 원인 — "그 테이블이 21억 행이 될 리가"는 행이 아니라 **시퀀스 소모**(롤백·삭제 포함)의 문제라 직관보다 빨리 온다. 마이그레이션은 무중단으로 하기 어렵고 커서 더 어려워진다.
 
 ## 정량 기준 (출발점)
 
 | 항목 | 기준값 | 근거 |
 |---|---|---|
-| 튜닝 진입 | EXPLAIN(가능하면 ANALYZE) 출력 확보 후에만 | 추측 튜닝 금지 |
+| 튜닝 진입 | plan 및 workload 근거; ANALYZE는 안전한 실행 환경에서만 | 추측 튜닝 금지 |
 | OFFSET 허용 | ~수백 행까지(관리자 화면 등), 사용자 무한스크롤은 keyset | 안티패턴 4 |
 | PK 타입 | 신규 BIGINT 기본 / INT 잔존분은 사용률 50% 경보 | 안티패턴 7 |
 | IN 리스트 | 수천 개 넘으면 임시 테이블/JOIN 전환 검토 (한계치 엔진별 확인 필요) | 플랜 품질 저하 |
@@ -144,3 +144,6 @@ Basecamp 3가 약 5시간 장애 — events 테이블의 `id INT`가 2,147,483,6
 - 최후 수단까지 sargable화해도 안 되는 워크로드(임의 조합 필터·전문검색·대규모 집계)는 쿼리의 문제가 아니다 — 구체화 뷰·검색엔진(→ dev-search)·OLAP 분리로 승격.
 - 엔진별 옵티마이저 세부(PG 통계·MySQL 힌트)는 본 스킬 범위 밖 — PG는 dev-postgres가 본진.
 - 락·격리수준·트랜잭션 설계는 dev-database-modeling·해당 프레임워크 스킬과 협업 영역.
+
+## v3 전문 판단
+`references/grain-and-query-semantics-v2.md`에 실제 join fanout/동일 금액의 별개 주문/nullable anti-match, 시간과 cursor의 계약, sequence 고갈 관측을 추가. W3-B 실제 SQLite 실행은 엔진별 optimizer/동시성을 보장하지 않음.

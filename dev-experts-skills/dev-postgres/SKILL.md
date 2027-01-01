@@ -36,12 +36,12 @@ description: "PostgreSQL 작업 시 사용. 쿼리 튜닝(EXPLAIN 읽기), 인�
 
 ### 2. 복합 인덱스 컬럼 순서 무지
 ❌ `CREATE INDEX ON candles (base_date, code)` 인데 쿼리는 `WHERE code = ? AND base_date BETWEEN ...`
-✅ **등호 조건 컬럼 먼저, 범위 조건 나중**: `(code, base_date)` — 왼쪽 접두사가 등호로 고정돼야 범위 스캔이 연속 구간이 된다
+✅ **등호 조건 컬럼 먼저, 범위 조건 나중**: `(code, base_date)` — 선행 등호와 첫 범위 조건은 일반적으로 B-tree 탐색 구간을 줄인다. 후행 조건도 index 내부 필터/PG18 skip scan으로 활용 가능하므로 실제 비용과 정렬 요구를 확인
 **왜**: 복합 인덱스는 전화번호부다 — (성, 이름) 순서 책에서 "이름이 김인 사람"은 전체를 뒤져야 한다. 순서가 틀린 복합 인덱스는 있어도 못 탄다. 단 **PG 18부터 B-tree skip scan**으로, 선행 컬럼 카디널리티가 낮고 후행이 `=` 조건일 때 플래너가 선행 distinct 값을 건너뛰며 인덱스를 탈 수 있다(자동·`=` 한정, 범위·부등호엔 무효) — 여전히 컬럼 순서 설계가 기본이고 skip scan은 안전망일 뿐. EXPLAIN에 "Index Skip Scan" 노드로 확인.
 
 ### 3. 인덱스 컬럼을 함수로 감싸기
 ❌ `WHERE date(created_at) = '2026-06-11'` / `WHERE code::int = 5930`
-✅ 범위로 풀기: `WHERE created_at >= '2026-06-11' AND created_at < '2026-06-12'` — 또는 표현식 인덱스(`ON (date(created_at))`)를 의도적으로
+✅ 범위로 풀기: `WHERE created_at >= '2026-06-11' AND created_at < '2026-06-12'` — 또는 데이터 타입/시간대와 expression immutability를 확인한 표현식 인덱스. timestamptz의 date 변환은 세션 시간대에 의존하므로 그대로 immutable index expression이 아님
 **왜**: 컬럼에 함수·형변환이 붙는 순간 일반 인덱스는 무효(인덱스엔 원값이 저장돼 있다). 암시적 형변환(문자 컬럼 = 숫자 리터럴)도 같은 함정 — 에러 없이 Seq Scan으로 조용히 추락한다.
 
 ### 4. OFFSET 페이지네이션
@@ -51,7 +51,7 @@ description: "PostgreSQL 작업 시 사용. 쿼리 튜닝(EXPLAIN 읽기), 인�
 
 ### 5. 커넥션 무관리
 ❌ 요청마다 새 연결 / 워커 수 × 풀 크기 > max_connections / 트랜잭션 열고 외부 API 대기(`idle in transaction`)
-✅ 앱 풀(SQLAlchemy pool 등) 수명은 lifespan(dev-fastapi #3) · 총 연결 수 예산표 작성 · 트랜잭션 안에서 네트워크 I/O 금지 · `idle_in_transaction_session_timeout` 설정
+✅ 앱 풀(SQLAlchemy pool 등) 수명은 lifespan(dev-fastapi #3) · 총 연결 수 예산표 작성 · 불필요한 외부 I/O 대기를 transaction 밖으로 분리. 필요한 동기화·업무 계약과 timeout/lock 비용은 명시 · `idle_in_transaction_session_timeout` 설정
 **왜**: PG 연결은 프로세스 단위라 비싸다(수천 연결 불가). idle in transaction은 vacuum을 막아(오래된 스냅숏) 테이블을 비대화시키는 2차 피해까지.
 
 ### 6. autovacuum 방치·비활성화
@@ -70,10 +70,10 @@ description: "PostgreSQL 작업 시 사용. 쿼리 튜닝(EXPLAIN 읽기), 인�
 |---|---|---|
 | shared_buffers | RAM의 25% | 공식 권고 출발점 — 컨테이너면 컨테이너 한도 기준 |
 | io_method (PG 18+) | `worker`(기본·크로스플랫폼) / Linux 5.1+면 `io_uring` 검토 | 신규 AIO 서브시스템 — seq/bitmap scan·vacuum에 최대 3배 읽기 향상(공식). 기존엔 `sync` 동작이었음 |
-| 총 연결 예산 | 워커 수 × 풀 크기 + 여유 ≤ max_connections(기본 100) | 안티패턴 5 — 예산표를 적어라 |
+| 총 연결 예산 | 모든 replica×worker×(pool_size+overflow 또는 해당 pool 최대) + 배치·관리·예약 여유 ≤ 실제 연결 한도 | 안티패턴 5 — 예산표를 적어라 |
 | statement_timeout | 앱 레벨 30s (배치 세션만 해제) | 폭주 쿼리가 전체를 끌고 내려가는 것 차단 |
 | idle_in_transaction_session_timeout | 60s | 안티패턴 5의 2차 피해 차단 |
-| 인덱스 제거 후보 | idx_scan = 0 (한 달 관측 후) | 쓰기 비용만 내는 인덱스 |
+| 인덱스 제거 후보 | 대표 업무 주기의 통계/리셋·replica 및 제약/업무 의존성 확인 후 제거 후보 | 쓰기 비용만 내는 인덱스 |
 | 파티셔닝 도입 | 단일 테이블 수천만 행+ 또는 오래된 데이터 일괄 삭제 필요 시 | 그 전엔 인덱스로 충분(YAGNI) — 확인 필요: 실측 행수 |
 
 ## 워크플로우 (느린 쿼리 처방)
@@ -151,3 +151,6 @@ Sentry는 "Transaction ID Wraparound in Postgres" 공개 포스트모템에서 �
 단일 인스턴스 운영 중심 — 복제·고가용·샤딩은 규모가 정당화할 때 별도 검토(dev-distributed-systems). 플래너 동작은 버전·데이터 분포 의존이라 이 스킬의 처방도 **재측정 없이는 가설**이다. MySQL·SQLite에는 상당수 규칙이 이식되지 않는다(MVCC·vacuum 구조가 다름).
 
 PG 18 메이저 업그레이드 시: `pg_upgrade`가 옵티마이저 통계를 **보존**해 업그레이드 직후 성능 저하(과거 재-ANALYZE 전까지의 침체)가 사라졌다 — 단 dump/restore 또는 pg_upgrade/논리복제 자체는 여전히 필요. 신규 ID는 랜덤 UUIDv4 대신 시간순 정렬되는 `uuidv7()`(PG 18 내장)이 인덱스 지역성에 유리(B-tree 단편화 완화).
+
+## v3 전문 판단
+`references/isolation-and-operational-cost-v2.md`의 statement snapshot/조건부 쓰기·다중 row 불변식·lock wait와 retry, 실제 비용 및 index 선택을 참고. W3-B의 SQLite 실행은 PG runtime 검증이 아니다. PG18 공식 명세 기반 지식과 설치 환경에서의 실제 plan/lock 검증을 구분.
