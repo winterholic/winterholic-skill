@@ -1,78 +1,50 @@
 #!/usr/bin/env python3
-"""Performance-marketing unit-economics calculator.
-
-Computes the numbers that gate whether to scale paid spend:
-  ROAS      = revenue / ad_spend                 (per-channel return)
-  MER       = total_revenue / total_ad_spend     (blended; catches what last-click hides)
-  CAC       = ad_spend / new_customers
-  LTV:CAC   = ltv / cac                           (>= ~3 is a common healthy target)
-  Payback   = cac / monthly_gross_margin_per_cust (months to recover CAC)
-
-Why payback matters: a 3:1 LTV:CAC over 5 years can still bankrupt you if the
-cash takes 20 months to come back. Scale needs both ratio AND payback.
-
-Usage:
-  ad_metrics.py                                   # demo
-  ad_metrics.py roas REVENUE SPEND
-  ad_metrics.py cac SPEND NEW_CUSTOMERS
-  ad_metrics.py unit LTV CAC MONTHLY_MARGIN_PER_CUST
-
-ASCII output only. Standard library only.
-"""
+"""Conditional marketing arithmetic, not a spending decision."""
+import math
 import sys
 
 
-def roas(rev, spend):
-    if spend <= 0:
-        raise ValueError("spend must be > 0")
-    return rev / spend
+def roas(rev,spend):
+    if not all(math.isfinite(x) for x in (rev,spend)) or spend<=0: raise ValueError('invalid revenue/spend')
+    return rev/spend
 
 
-def cac(spend, customers):
-    if customers <= 0:
-        raise ValueError("customers must be > 0")
-    return spend / customers
+def cac(spend,customers):
+    if not all(math.isfinite(x) for x in (spend,customers)) or spend<0 or customers<0 or customers!=int(customers): raise ValueError('invalid spend/customer count')
+    return spend/customers if customers else None
 
 
-def unit(ltv, cac_v, monthly_margin):
-    ratio = ltv / cac_v if cac_v else float("inf")
-    payback = cac_v / monthly_margin if monthly_margin > 0 else float("inf")
-    return ratio, payback
+def unit(ltv,cac_v,monthly_margin):
+    """LTV is contribution value, not revenue; constant margin payback proxy."""
+    if not all(math.isfinite(x) for x in (ltv,cac_v,monthly_margin)) or cac_v<0: raise ValueError('invalid contribution/cost')
+    return (ltv/cac_v if cac_v else None, cac_v/monthly_margin if monthly_margin>0 else None)
 
 
 def verdict_ratio(r):
-    if r >= 3:
-        return "healthy (>=3)"
-    if r >= 1:
-        return "thin (1-3): improve LTV/CAC before scaling"
-    return "LOSS (<1): each customer loses money"
+    if r is None: return 'N/A'
+    if r>=3: return 'at/above illustrative 3x benchmark; not approval'
+    if r>=1: return 'at/above acquisition cost under assumptions'
+    return 'below acquisition cost under assumptions'
+
+
+def incremental_profit(incremental_revenue,contribution_rate,incremental_spend):
+    if not all(math.isfinite(x) for x in (incremental_revenue,contribution_rate,incremental_spend)) or not 0<=contribution_rate<=1 or incremental_spend<0: raise ValueError('invalid scenario')
+    return incremental_revenue*contribution_rate-incremental_spend
 
 
 def demo():
-    print("=== ROAS / MER demo ===")
-    print(f"  channel A ROAS = 8000/2000 = {roas(8000,2000):.1f}")
-    print(f"  blended  MER  = 30000/12000 = {roas(30000,12000):.1f}  (blended catches last-click inflation)\n")
-    print("=== CAC demo ===")
-    c = cac(12000, 150)
-    print(f"  CAC = 12000/150 = {c:.0f}\n")
-    print("=== unit economics demo ===")
-    ratio, payback = unit(240, 80, 12)
-    print(f"  LTV=240, CAC=80, monthly margin/cust=12")
-    print(f"  LTV:CAC = {ratio:.1f}  -> {verdict_ratio(ratio)}")
-    print(f"  payback = {payback:.1f} months  (cash recovery time)")
+    print('Attributed ROAS:',roas(400,100),'incremental contribution:',incremental_profit(150,.6,100))
+    r,p=unit(240,80,12);print(r,verdict_ratio(r),'constant-margin payback:',p)
 
 
-if __name__ == "__main__":
-    a = sys.argv
-    if len(a) == 1:
-        demo()
-    elif a[1] == "roas" and len(a) == 4:
-        print(f"ROAS = {roas(float(a[2]), float(a[3])):.2f}")
-    elif a[1] == "cac" and len(a) == 4:
-        print(f"CAC = {cac(float(a[2]), float(a[3])):.2f}")
-    elif a[1] == "unit" and len(a) == 5:
-        r, p = unit(float(a[2]), float(a[3]), float(a[4]))
-        print(f"LTV:CAC = {r:.2f} ({verdict_ratio(r)}); payback = {p:.1f} months")
-    else:
-        print("usage: ad_metrics.py | roas REV SPEND | cac SPEND CUST | unit LTV CAC MONTHLY_MARGIN")
-        sys.exit(1)
+if __name__=='__main__':
+    a=sys.argv
+    try:
+        if len(a)==1: demo()
+        elif a[1]=='roas' and len(a)==4: print(roas(*map(float,a[2:])))
+        elif a[1]=='cac' and len(a)==4: print(cac(*map(float,a[2:])))
+        elif a[1]=='unit' and len(a)==5:
+            r,p=unit(*map(float,a[2:]));print(r,verdict_ratio(r),'payback:',p)
+        else: raise ValueError('usage: ad_metrics.py | roas REV SPEND | cac SPEND CUST | unit LTV CAC MONTHLY_MARGIN')
+    except ValueError as e:
+        print(e,file=sys.stderr);sys.exit(1)

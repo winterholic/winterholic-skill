@@ -1,80 +1,41 @@
 #!/usr/bin/env python3
-"""AARRR funnel drop-off analyzer + viral k-factor calculator.
-
-Two tools growth marketers use constantly:
-
-1) Funnel: given counts at each stage, show step conversion and find the biggest
-   leak. The biggest leak (not the top of funnel) is usually where to work.
-
-2) Viral k-factor: k = invites_per_user * invite_conversion_rate.
-   k >= 1 means each user brings >=1 new user -> self-sustaining viral growth.
-   Most products have k < 1; viral loops then *amplify* paid/organic, not replace.
-
-Why find-the-leak first: pouring acquisition into a funnel that leaks at
-activation just scales the loss (SKILL.md antipattern 3).
-
-Usage:
-  funnel.py                          # demo
-  funnel.py funnel 1000 400 250 120  # stage counts (top->bottom)
-  funnel.py k 1.5 0.3                # invites_per_user, conversion_rate
-
-ASCII output only. Standard library only.
-"""
+"""Ordered, nested unique-person funnel; caller verifies cohort and time window."""
+import math
 import sys
 
-AARRR = ["Acquisition", "Activation", "Retention", "Revenue"]
+AARRR = ['Acquisition','Activation','Retention','Revenue']
 
 
 def funnel(counts):
-    if len(counts) < 2:
-        raise ValueError("need >= 2 stage counts")
-    steps = []
-    worst = (1.0, 0)  # (conv, index)
-    for i in range(1, len(counts)):
-        prev, cur = counts[i - 1], counts[i]
-        conv = cur / prev if prev else 0.0
-        steps.append(conv)
-        if conv < worst[0]:
-            worst = (conv, i - 1)
-    return steps, worst
+    if len(counts)<2 or not all(math.isfinite(x) and x>=0 and x==int(x) for x in counts) or any(b>a for a,b in zip(counts,counts[1:])):
+        raise ValueError('invalid nested cohort counts')
+    steps=[b/a if a else None for a,b in zip(counts,counts[1:])]
+    candidates=[(v,i) for i,v in enumerate(steps) if v is not None and v<1]
+    return steps,min(candidates,default=(None,None))
 
 
-def kfactor(invites_per_user, conv):
-    return invites_per_user * conv
+def kfactor(invites_per_user,conv):
+    if not all(math.isfinite(x) for x in (invites_per_user,conv)) or invites_per_user<0 or not 0<=conv<=1:
+        raise ValueError('invalid invitation assumptions')
+    return invites_per_user*conv
+
+
+def show(counts):
+    steps,worst=funnel(counts)
+    print('Step rates:',steps,'lowest observed rate/index:',worst)
+    print('Overall:',counts[-1]/counts[0] if counts[0] else None)
+    print('Lowest rate is not necessarily the most valuable intervention.')
 
 
 def demo():
-    counts = [1000, 400, 250, 120]
-    print("=== AARRR funnel demo ===")
-    steps, (wc, wi) = funnel(counts)
-    for i, conv in enumerate(steps):
-        a = AARRR[i] if i < len(AARRR) else f"stage{i}"
-        b = AARRR[i + 1] if i + 1 < len(AARRR) else f"stage{i+1}"
-        flag = "  <== biggest leak" if i == wi else ""
-        print(f"  {a:>12} -> {b:<12} {counts[i]:>5} -> {counts[i+1]:<5} ({conv*100:5.1f}%){flag}")
-    overall = counts[-1] / counts[0]
-    print(f"  overall: {overall*100:.1f}% ({counts[0]} -> {counts[-1]})")
-    print("  action: fix the biggest leak before buying more top-of-funnel.\n")
-
-    print("=== viral k-factor demo ===")
-    for inv, c in [(1.5, 0.3), (3.0, 0.4)]:
-        k = kfactor(inv, c)
-        verdict = "self-sustaining (k>=1)" if k >= 1 else "sub-viral (amplifies other channels)"
-        print(f"  invites/user={inv}, conv={c}  -> k={k:.2f}  {verdict}")
+    show([1000,400,250,120]);print('Conditional k:',kfactor(1.5,.3))
 
 
-if __name__ == "__main__":
-    if len(sys.argv) == 1:
-        demo()
-    elif sys.argv[1] == "funnel" and len(sys.argv) >= 4:
-        counts = [float(x) for x in sys.argv[2:]]
-        steps, (wc, wi) = funnel(counts)
-        for i, conv in enumerate(steps):
-            print(f"  step {i+1}: {counts[i]:.0f} -> {counts[i+1]:.0f} = {conv*100:.1f}%")
-        print(f"  biggest leak at step {wi+1} ({wc*100:.1f}%)")
-    elif sys.argv[1] == "k" and len(sys.argv) == 4:
-        k = kfactor(float(sys.argv[2]), float(sys.argv[3]))
-        print(f"k = {k:.2f} ({'self-sustaining' if k >= 1 else 'sub-viral'})")
-    else:
-        print("usage: funnel.py | funnel C1 C2 .. | k INVITES CONV")
-        sys.exit(1)
+if __name__=='__main__':
+    try:
+        if len(sys.argv)==1: demo()
+        elif sys.argv[1]=='funnel' and len(sys.argv)>=4: show(list(map(float,sys.argv[2:])))
+        elif sys.argv[1]=='k' and len(sys.argv)==4: print('Conditional k:',kfactor(*map(float,sys.argv[2:])))
+        else: raise ValueError('usage: funnel.py | funnel C1 C2 .. | k INVITES CONV')
+    except ValueError as e:
+        print(e,file=sys.stderr);sys.exit(1)

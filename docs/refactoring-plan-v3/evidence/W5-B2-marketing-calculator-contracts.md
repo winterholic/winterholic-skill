@@ -1,0 +1,2 @@
+# W5-B2 marketing calculators
+2027-01-02 base 193335ad01cb2526031e92d1ab9c0d9629a9e7c9. All thirteen v2 reference texts and selected SKILL sections, five original script bodies inspected. Actual six Python unittest cases pass; exact hashes above in pilot README. Official platform sources checked separately; no actual campaign, spend, sending, store or user evidence. Whole-bundle audit and independent skill effect pending.
