@@ -47,7 +47,7 @@ K&R + *Effective Modern C++*(Meyers) 전통. **"C++의 위험은 어려워서가
 
 ### 4. 경계 없는 버퍼 조작
 ❌ `char buf[64]; strcpy(buf, input);` / `memcpy` 길이 산정 실수 — 스택 파괴·보안 취약점 직행
-✅ C++: `std::string`·`std::vector`·`std::span`(경계 있는 뷰) — C 경계: `snprintf`·길이 명시 API + 길이 산정을 sizeof로(매직넘버 금지)
+✅ C++: `std::string`·`std::vector`·`std::span`(길이를 보유하는 비소유 뷰; 자동 범위 검사·수명 연장을 보장하지 않음) — C 경계: `snprintf`·길이 명시 API + 길이 산정을 sizeof로(매직넘버 금지)
 **왜**: 버퍼 오버플로는 40년째 보안 취약점 1군이다(Heartbleed가 경계 검사 한 줄 부재 — evidence). "입력이 64자를 넘을 리 없다"는 모든 가정은 공격자의 명세서가 된다.
 
 ### 5. 예외·에러 경로의 자원 줄줄

@@ -32,7 +32,7 @@ description: "Go 코드 작성·리뷰 시 사용. 고루틴 수명 관리(누�
 
 ### 1. 종료 경로 없는 고루틴 (누수의 표준형)
 ❌ `go func() { for { process(<-ch) } }()` — 이 고루틴을 멈출 방법이 코드에 없다
-✅ `go func() { for { select { case v := <-ch: process(v); case <-ctx.Done(): return } } }()` — 시작하는 줄에서 종료 조건이 보여야 한다
+✅ `go func() { for { select { case v, ok := <-ch: if !ok { return }; process(v); case <-ctx.Done(): return } } }()` — 입력 close와 취소를 모두 처리하고 process 자체도 필요한 경우 ctx를 받아 중단해야 한다
 **왜**: 고루틴은 GC 대상이 아니다 — 블로킹된 채로 영원히 산다. 요청당 1개씩 새면 메모리·스케줄러가 차오르다 OOM. "이 고루틴은 언제 끝나는가"에 답 못 하면 작성 금지.
 
 ### 2. 에러 무시·맨손 반환
@@ -52,7 +52,7 @@ description: "Go 코드 작성·리뷰 시 사용. 고루틴 수명 관리(누�
 
 ### 5. 채널 방향·close 규약 위반
 ❌ 수신자가 채널을 close / 닫힌 채널에 send (panic) / nil 채널에 송수신 (영원 블로킹)
-✅ **close는 송신자만, 그것도 "더 보낼 게 없다"는 신호로만**. 함수 시그니처에 방향 명시(`func consume(ch <-chan T)`). 종료 신호는 데이터 채널 close가 아니라 context로
+✅ **close는 송신자만, 그것도 "더 보낼 게 없다"는 신호로만**. 함수 시그니처에 방향 명시(`func consume(ch <-chan T)`). 데이터 채널 close는 정상 EOF, context는 조기 중단 신호로 구분한다
 **왜**: close 규약 위반은 컴파일러가 못 잡는 런타임 panic이다. 방향 타입(`<-chan`/`chan<-`)을 쓰면 절반은 컴파일 타임으로 끌어내려진다.
 
 ### 6. context 비전파·오용

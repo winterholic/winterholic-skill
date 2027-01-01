@@ -41,7 +41,7 @@ Kotlin 공식 문서 + *Kotlin in Action* 전통. **"Kotlin의 가치는 짧아�
 **왜**: 자바 직역은 코틀린의 보일러플레이트 제거를 전부 놓치고 두 언어의 단점만 합친다. 특히 빌더·util 클래스는 코틀린에선 언어 기능(기본값 인자·확장)이 대체하는 화석 패턴.
 
 ### 3. GlobalScope — 구조적 동시성 파괴
-❌ `GlobalScope.launch { ... }` — 부모 없는 코루틴: 취소 안 되고, 예외는 미아 되고, 화면/요청이 끝나도 계속 돈다
+❌ `GlobalScope.launch { ... }` — 요청/화면의 부모 Job에 연결되지 않아 자동 취소되지 않고, 예외는 미아 되고, 화면/요청이 끝나도 계속 돈다
 ✅ **수명 있는 스코프에서만 launch**: viewModelScope·lifecycleScope(안드로이드)·요청 스코프(서버)·`coroutineScope {}`(suspend 내) — "이 작업은 누가 죽이는가"에 답이 있는 스코프
 **왜**: 구조적 동시성은 Kotlin 코루틴의 존재 이유다 — 부모 취소가 자식에 전파되고 예외가 위로 모인다. GlobalScope는 그 트리에서 이탈한 고아 — dev-go의 "종료 경로 없는 고루틴"과 같은 죄이고, 공식 문서가 delicate API로 격리한 이유.
 
@@ -52,7 +52,7 @@ Kotlin 공식 문서 + *Kotlin in Action* 전통. **"Kotlin의 가치는 짧아�
 
 ### 5. 가변 기본값 (var·MutableList 반사)
 ❌ `var items: MutableList<Item>` 필드 + 외부 노출 — 누가 언제 바꾸는지 추적 불능
-✅ 기본값 뒤집기: `val` + 읽기 전용 컬렉션(`List`) 우선 — 변경은 copy(data class)나 새 리스트로. 가변이 필요한 곳만 명시적으로 좁게
+✅ 기본값 뒤집기: `val` + 읽기 전용 컬렉션(`List`) 우선 — 변경은 copy(data class)나 새 리스트로. 가변이 필요한 곳만 명시적으로 좁게. 읽기 전용 List와 val, data class copy는 깊은 불변성을 보장하지 않는다
 **왜**: 코틀린이 val/var, List/MutableList를 분리한 것은 가변성을 선택 비용으로 만들기 위해서다 — 반사적 var는 그 설계를 무효화한다. 불변 기본값은 동시성 안전(dev-concurrency 회피 서열 ②)의 공짜 절반이기도 하다.
 
 ### 6. scope 함수 체인 미로

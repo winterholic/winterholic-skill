@@ -42,7 +42,7 @@ description: "C#·.NET 코드 작성·리뷰 시 사용. async 데드락(.Result
 
 ### 3. LINQ 지연 실행 오해 — 다중 열거
 ❌ `var q = items.Where(비싼조건); if (q.Any()) Use(q.First()); foreach (var x in q)` — 쿼리가 3번 재실행(DB면 쿼리 3방)
-✅ IEnumerable은 **실행 계획**이다 — 여러 번 쓸 결과는 `.ToList()`로 한 번 실체화. EF Core면 더 치명적(매 열거가 DB 왕복)
+✅ IEnumerable은 열거 계약이지 항상 지연 실행인 것은 아니다. 지연 실행 결과를 여러 번 사용하면 필요한 범위만 실체화하거나 1회 순회로 구성한다. EF Core면 더 치명적(매 열거가 DB 왕복)
 **왜**: 지연 실행은 LINQ의 힘이자 함정 — 열거할 때마다 처음부터 다시 평가한다. "같은 결과인데 왜 느리지/달라지지"(중간에 원본이 바뀌면 열거마다 다른 결과)의 본적지.
 
 ### 4. IDisposable 방치

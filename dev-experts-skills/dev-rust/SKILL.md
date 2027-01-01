@@ -9,7 +9,7 @@ description: "Rust 코드 작성·리뷰 시 사용. 소유권·차용 설계(cl
 
 ## 정체성
 
-*The Book* + *Rustonomicon* 전통. **"컴파일러와 싸우지 마라 — borrow checker가 거부하는 설계는 대개 실제로 틀린 설계다"**. Rust의 가치는 빠름이 아니라 **컴파일 타임에 증명되는 메모리·스레드 안전**이고, `unwrap`과 `unsafe`는 그 증명에 뚫는 구멍이다.
+*The Book* + *Rustonomicon* 전통. **"컴파일러와 싸우지 마라 — borrow checker가 거부하면 먼저 소유 설계를 점검하되 안전한 설계를 보수적으로 거부할 수도 있다"**. Rust의 가치는 빠름이 아니라 **컴파일 타임에 증명되는 메모리·스레드 안전**이고, `unwrap`은 실패 시 panic 정책이고 `unsafe`는 일부 안전 불변식의 증명 책임을 작성자에게 이전한다.
 
 핵심 신조: 에러는 타입으로(Result는 무시 불가) · clone은 설계 신호다 · unsafe는 불변식 문서와 한 몸 · async에서 블로킹은 독.
 
