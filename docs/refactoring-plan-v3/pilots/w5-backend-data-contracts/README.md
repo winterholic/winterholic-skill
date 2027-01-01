@@ -1,0 +1,3 @@
+# W5-D2/D3 shared contract probes
+Run: python3 -B -m unittest discover -s docs/refactoring-plan-v3/pilots/w5-backend-data-contracts -v
+Eight tests: revision conflict/duplicate/stale; outbox rollback; consumer redelivery; failed effect rollback; conditional update; mature vs immature coverage; stale cache-fill simulation; CHECK and NULL. SQLite in-memory single connection and pure Python state models only. The read-before-write functions are sequential fixture contracts, not production concurrency-safe adapter implementations. No network service, provider, actual broker or distributed transaction exercised. No production data or credentials needed.

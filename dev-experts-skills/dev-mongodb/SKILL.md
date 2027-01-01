@@ -42,7 +42,7 @@ MongoDB 공식 문서·데이터 모델링 가이드 전통. **"MongoDB 설계�
 
 ### 3. 인덱스 없는 쿼리·정렬 방치
 ❌ 운영 쿼리가 COLLSCAN(전체 스캔) / 인덱스 없는 sort가 메모리 한도(100MB) 초과 에러
-✅ 운영 쿼리 전수 `explain()` — `ESR 규칙`(Equality→Sort→Range 순 복합 인덱스)로 설계. 쿼리 패턴별 인덱스 표 유지
+✅ 운영 쿼리 전수 `explain()` — ESR(Equality→Sort→Range)을 출발점으로 선택도 높은 range와 정렬 비용을 비교해 ERS도 검토. 쿼리 패턴별 인덱스 표 유지
 **왜**: Mongo도 인덱스 없으면 RDB와 똑같이 죽는다 — "NoSQL이라 빠르다"는 미신. 인덱스 없는 정렬은 느린 게 아니라 **에러**로 끝난다는 게 RDB와 다른 함정.
 
 ### 4. "스키마리스" 신앙 — validator 생략
@@ -66,7 +66,7 @@ MongoDB 공식 문서·데이터 모델링 가이드 전통. **"MongoDB 설계�
 |---|---|---|
 | 문서 한도 | 16MB(하드) — 설계상 문서 수백 KB 넘으면 분리 검토 | 안티패턴 2 |
 | 임베드 배열 | 상한 명시 가능한 것만(수십~수백 항목) | 안티패턴 2 |
-| 인덱스 | 운영 쿼리 100% 인덱스 경유 — COLLSCAN 0 목표 | 안티패턴 3 |
+| 인덱스 | 핵심 조회의 examined/returned, 정렬 비용·지연 목표; 작은 컬렉션 또는 전체 집계의 scan은 정당할 수 있음 | 안티패턴 3 |
 | 메모리 정렬 한도 | 100MB(allowDiskUse는 임시방편 — 인덱스가 답) | 안티패턴 3 |
 | validator | 전 컬렉션 $jsonSchema — 최소 필수 필드·타입 | 안티패턴 4 |
 | 커넥션 풀 | 드라이버 기본 100 — 앱 인스턴스 수 × 풀 ≤ DB 한도 확인 | 운영 기본, 정확값 확인 필요 |
@@ -83,7 +83,7 @@ MongoDB 공식 문서·데이터 모델링 가이드 전통. **"MongoDB 설계�
    python scripts/mongo_check.py <소스/스키마 경로>     # $slice 없는 $push·무인증 바인딩·COLLSCAN·다중 $lookup 정적 검출, exit 0이 통과
    ```
    `mongo_check.py`는 휴리스틱(정적)이라 통과가 증명은 아니다 — `explain`과 실제 validator 적용이 최종 근거다.
-4. **출고 전** — `mongo_check.py`로 16MB 위험 배열($slice 없는 $push)·인증·바인딩 일괄 점검, explain으로 COLLSCAN 0 확인.
+4. **출고 전** — `mongo_check.py`로 16MB 위험 배열($slice 없는 $push)·인증·바인딩 일괄 점검, explain으로 실제 examined/returned 및 workload에 맞는 비용 확인.
 
 ## 출력 템플릿
 

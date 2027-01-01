@@ -34,8 +34,8 @@ description: "Django 작업 시 사용. 모델·ORM 쿼리 최적화(select_rela
 **왜**: dev-spring-jpa #1과 동일 구조(lazy 기본 + 무심한 루프). Django는 `django.db.connection.queries`·`assertNumQueries`로 카운트 단언이 내장돼 있다 — 예방의 기계화가 더 쉽다.
 
 ### 2. 쿼리셋 평가 시점 무지
-❌ `qs = Order.objects.filter(...)` 를 if qs / len(qs) / 리스트 변환으로 여러 번 — 매번 또는 예상 밖 시점에 SQL
-✅ 평가 트리거(반복·len·bool·list·슬라이스)를 알고 설계: 존재 확인은 `.exists()`, 개수는 `.count()`, 재사용은 명시 `list()` 1회
+❌ `qs = Order.objects.filter(...)` 를 if qs / len(qs) / 리스트 변환으로 여러 번 — 최초 평가 또는 새로운 QuerySet 평가 시 예상 밖 SQL; 동일 평가된 QuerySet의 result cache는 재사용될 수 있음
+✅ 평가 트리거(반복·len·bool·list·슬라이스)를 알고 설계: 존재/개수만 필요하면 `.exists()`/`.count()`; 곧 전체를 읽을 경우 별도 쿼리 대신 한 번 평가·재사용하는 편이 나을 수 있음
 **왜**: 쿼리셋은 실행 계획서지 결과가 아니다 — `if qs:`는 전체 행을 끌어온다(exists()는 1행). "쿼리가 두 번 나가요"의 정체가 대부분 이 평가 의미론.
 
 ### 3. 마이그레이션을 생성만 하고 안 읽기
@@ -50,7 +50,7 @@ description: "Django 작업 시 사용. 모델·ORM 쿼리 최적화(select_rela
 
 ### 5. 비대 뷰 / 로직의 시그널 은닉
 ❌ 뷰 함수 200줄에 비즈니스 로직 / 핵심 규칙이 post_save 시그널에 숨어 "저장하면 뭔가 더 일어나는" 코드
-✅ 뷰는 얇게(요청 해석→서비스/모델 메서드→응답 — dev-fastapi와 동일), 도메인 규칙은 모델 메서드·서비스 모듈에. 시그널은 진짜 횡단 관심(캐시 무효화 등)만 — 핵심 흐름엔 명시 호출
+✅ 뷰는 얇게(요청 해석→서비스/모델 메서드→응답 — dev-fastapi와 동일), 도메인 규칙은 모델 메서드·서비스 모듈에. 시그널은 진짜 횡단 관심만; commit 이전 외부 부수효과는 금지하고 가벼운 후처리는 on_commit, 내구성 있는 발행은 outbox 검토 — 핵심 흐름엔 명시 호출
 **왜**: 시그널은 호출 추적이 안 되는 암묵 실행이다 — "save 했더니 이메일이 두 번" 류 디버깅 블랙홀. dev-spring 프록시 미스터리와 같은 부류(보이지 않는 실행 경로).
 
 ### 6. raw SQL 충동 / ORM 만능 양극단

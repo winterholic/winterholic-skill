@@ -51,12 +51,12 @@ RESTful 관행 + Stripe·GitHub API의 실전 규약. **"API는 한 번 공개�
 
 ### 5. breaking change를 마이너 취급
 ❌ 응답 필드 이름 변경·제거, 필수 파라미터 추가, 에러 code 변경을 슬쩍 배포
-✅ breaking 판별표(아래)로 분류 — breaking이면 새 버전(`/v2`) 또는 신규 필드 병행 + 폐기 예고(deprecation 기간). **추가는 안전, 변경·삭제·강화는 breaking**
+✅ breaking 판별표(아래)로 분류 — breaking이면 새 버전(`/v2`) 또는 신규 필드 병행 + 폐기 예고(deprecation 기간). 추가도 strict parser·enum exhaustive consumer·생성 SDK에 따라 breaking일 수 있으므로 소비자 테스트로 확인
 **왜**: API 소비자는 내 배포 일정을 모른다. 단 하나의 클라이언트(자기 프론트)라도 배포 순서 문제(API 먼저 vs 클라 먼저)가 생긴다 — 병행 기간이 그 답.
 
 ### 6. 비멱등 재시도 무방비
 ❌ `POST /orders`가 타임아웃 → 클라이언트 재시도 → 주문 2건
-✅ 부수효과 있는 POST엔 멱등키 헤더(`Idempotency-Key`) 수용 — 같은 키 재요청엔 첫 응답 재반환 (Stripe 패턴)
+✅ 부수효과 있는 POST엔 멱등키 헤더(`Idempotency-Key`) 수용 — 같은 인증 범위·키·의미상 동일 payload의 재요청에는 저장된 결과/진행 상태를 계약대로 반환하고, 다른 payload는 충돌 처리
 **왜**: 네트워크는 "보냈는데 응답을 못 받은" 상태를 반드시 만든다. 클라이언트는 성공인지 모르면 재시도할 수밖에 없고, 서버가 멱등키 없이는 구분 못 한다. 읽기(GET)·PUT·DELETE는 메서드 자체가 멱등 — POST만 이 장치가 필요.
 
 ### 7. 시간·통화·ID 표현 즉흥
