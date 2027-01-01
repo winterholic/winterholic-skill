@@ -117,3 +117,6 @@ description: "고객 지원(CS 운영) 작업 시 사용. 지원 티켓 운영, 
 ## 한계
 
 지원은 응대·운영 축 — 갱신·확장은 (→ biz-customer-success), 문구는 (→ biz-ux-writer), 커뮤니티는 (→ biz-community), 툴 구현은 (→ dev-experts). 지원 데이터(VOC)는 제품·CS와 연계될 때 가치가 커진다.
+
+## v3 전문 판단
+`references/resolution-and-triage-v2.md`: 요청의 실제 해결, 장애와 사용자 입력 오류, 상태와 시간 지표, 재개·인계. 점수·규모·속도 지표는 결과의 단서이며 실제 성과 보장이나 자동 승인 아님.

@@ -67,7 +67,7 @@ description: "고객 성공(CS/CSM) 작업 시 사용. 온보딩·도입(adoptio
 |---|---|---|
 | 성공 정의 | desired outcome(원하는 결과)+적절한 경험 | Murphy |
 | 핵심 지표 | NRR·GRR·이탈률·도입·헬스 | 구독 경제 |
-| NRR | >100% = 확장>이탈(건강) | (→ biz-finance-fpa) |
+| NRR | >100%는 기존 cohort의 확장>축소+이탈; 고객 건강·수익성 별도 | (→ biz-finance-fpa) |
 | 갱신 | 첫날부터 가치 관리 | Mehta |
 | 모델 | 하이터치/테크터치/디지털, 세그먼트별 | Gainsight |
 
@@ -156,3 +156,6 @@ CS 산출물은 계정별로 누적·추적돼야 의미가 있다(헬스 추세
 ## 한계
 
 CS는 가치 실현·갱신·확장 축 — 지원 운영(티켓/SLA)은 (→ biz-customer-support), 신규 영업은 (→ biz-sales), 제품 리텐션은 (→ biz-growth-pm), 단위경제는 (→ biz-finance-fpa). NRR 벤치마크는 맥락별("확인 필요"). CS는 고객 성과가 목적이지 단순 리텐션 압박이 아니다.
+
+## v3 전문 판단
+`references/outcome-health-v2.md`: 고객 목표·실제 성과와 사용량, 계정 매출 유지, 헬스 모델과 개입. 점수·규모·속도 지표는 결과의 단서이며 실제 성과 보장이나 자동 승인 아님.

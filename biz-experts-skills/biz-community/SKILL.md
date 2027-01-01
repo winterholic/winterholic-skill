@@ -116,3 +116,6 @@ David Spinks(*The Business of Belonging*)는 많은 브랜드가 "커뮤니티"�
 ## 한계
 
 커뮤니티는 소속감·연결 축 — SNS 마케팅은 (→ biz-social-media), 지원은 (→ biz-customer-support), 고객 성공은 (→ biz-customer-success), 콘텐츠는 (→ biz-content-marketing). 커뮤니티는 장기 신뢰 자산이라 단기 ROI로 압박하면 망가진다.
+
+## v3 전문 판단
+`references/trust-and-moderation-v2.md`: 멤버의 실제 가치, 안전과 공정한 집행, 운영 부담 및 이의 처리. 점수·규모·속도 지표는 결과의 단서이며 실제 성과 보장이나 자동 승인 아님.

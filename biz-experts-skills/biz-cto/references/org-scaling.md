@@ -14,26 +14,26 @@
 
 **3가지 상호작용 모드**: Collaboration(밀착 협업, 한시적) · X-as-a-Service(서비스 소비, 저마찰) · Facilitating(코칭).
 
-**핵심 개념 — 인지 부하(cognitive load)**: 팀이 감당할 도메인·책임에는 자연 한계가 있다. 너무 넓으면 "얇게 퍼져" 전달이 무너진다. Platform·Complicated-subsystem·Enabling 팀은 모두 **stream 팀의 인지 부하를 줄이기 위해** 존재. → 플랫폼팀을 "언제 만드나"의 답: stream 팀들이 인프라 인지부하로 느려지는 고통이 실제로 생겼을 때(예방적 분화 금지).
+**핵심 개념 — 인지 부하(cognitive load)**: 팀이 감당할 도메인·책임에는 자연 한계가 있다. 너무 넓으면 "얇게 퍼져" 전달이 무너진다. Platform·Complicated-subsystem·Enabling 팀은 모두 **stream 팀의 인지 부하를 줄이기 위해** 존재. → 플랫폼팀을 "언제 만드나"의 답: stream 팀들이 인프라 인지부하로 느려지는 고통이 실제로 생겼을 때(예상 수요·실제 증거와 선행 투자 비용을 비교).
 > 근거: https://teamtopologies.com/key-concepts · Fowler https://martinfowler.com/bliki/TeamTopologies.html
 
 ## 2. Dunbar 계층 — 조직 크기의 인지 한계
-Robin Dunbar: 인간이 유지 가능한 안정적 관계 수 = 신피질 한계. **중첩 계층**:
+Robin Dunbar: 사회적 관계 규모에 대한 연구 가설; 개인·문화·조직에 적용할 고정 상한 아님. **중첩 계층**:
 - **~5**: 긴밀한 핵심(1:1 팀, 창업 코어)
 - **~15**: 신뢰하는 협업자(하나의 스쿼드·부서)
 - **~50**: 밀접한 업무 관계(사이트·트라이브)
-- **~150**: 안정적 사회 관계 한계 — **이 선을 넘으면 공동체 감각이 무너지고 관료제가 들어선다**
+- **~150**: 안정적 사회 관계 한계 — 고정 붕괴 임계값으로 볼 수 없다
 
-조직 설계 함의: 150을 넘기 전에 **자율적 서브조직(팀-of-팀)으로 쪼갠다**. W.L. Gore가 공장을 150명으로 제한한 것이 유명 사례. 무조건 150 상한이 아니라, 인지 한계에 맞춰 작은 상호연결 팀으로 설계하라는 뜻.
+조직 설계 함의: 조직 경계는 실제 업무 흐름·협업 비용과 자율성에 따라 검토. W.L. Gore가 공장을 150명으로 제한한 것이 유명 사례. 무조건 150 상한이 아니라, 인지 한계에 맞춰 작은 상호연결 팀으로 설계하라는 뜻.
 > 근거: https://en.wikipedia.org/wiki/Dunbar%27s_number · 조직 적용 https://alamrafiul.com/blogs/dunbar-number/
 
 ## 3. Span of control — Larson 원전 수치
 Will Larson "Sizing engineering teams":
 - **매니저 1인당 엔지니어 6~8명** = 건강한 범위(코칭·조정·전략에 충분).
-- **직속 4명 미만** → 사실상 **Tech Lead Manager**(설계·구현 겸함) — 풀타임 매니저 정당화 안 됨.
+- **직속 4명 미만** → 사실상 **Tech Lead Manager**(설계·구현 겸함) — 겸임 매니저 후보; 업무·지원 요구와 실제 관리 부담에 따라 다름.
 - **직속 8~9명 초과** → 매니저가 코치/안전망으로만 기능, 능동 투자 불가(과부하).
 - **매니저-of-매니저는 매니저 4~6명** 지원.
-> 근거: https://lethain.com/sizing-engineering-teams/ (An Elegant Puzzle 수록). `scripts/org_sizing.py`가 span 기본 6으로 계산.
+> 근거: https://lethain.com/sizing-engineering-teams/ (An Elegant Puzzle 수록). `scripts/org_sizing.py`는 동일 span의 균형 reporting tree 수용량만 계산(root 제외). 인원별 첫 매니저 임계값 제거, 실제 채용 처방 아님.
 
 ## 4. 단계별 조직 (복붙 실패 = 안티패턴 2)
 | 단계 | 구조 | Team Topologies 관점 |
