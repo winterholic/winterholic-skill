@@ -1,0 +1,2 @@
+# W5-B4 finance and leadership probes
+2027-01-02 base 4a316dc16ec5217f5fdc4736185d970784ae5e9d. Nine v2 refs and selected SKILL sections; four original calculators examined. Actual seven Python tests PASS; source hashes and compatibility in pilot README. IFRS IAS7 public summary, YC SAFE calculator, OPM structured interviews, What Matters committed/aspirational OKRs, GOV.UK error guidance and Conjointly PSM reference consulted. No real organization, cap table, survey, forecast or user/model effect. No acceptance.
