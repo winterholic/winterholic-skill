@@ -7,12 +7,12 @@
 
 - **Spread** = (인수가 − 현재가). 예: 인수가 $55, 현재가 $50 → spread $5 = 10%.
 - **연율화 수익** = spread / 잔여기간. 10% spread가 6개월 후 종료 → 연 20%.
-- 거래비용·차입·deal 실패 확률 차감 후 **현실적 spread 3~7%**, 레버리지·회전으로 net 연 7~12%(저상관).
+- spread와 실제 비용/차입·기간·무산 위험을 분리. 기존 3~7%/7~12% 수치는 이 범위의 원전·표본·비용 정의 미검증으로 일반 기대수익에서 제외.
 - 현금 인수: target 매수. 주식 인수: target 매수 + acquirer 공매도(교환비율 헤지).
 
 ## 2. Deal Break Risk (핵심 위험)
 
-- **넓은 spread = 시장이 보는 deal 실패 확률↑**. break 시 target가 급락(때로 −50%+).
+- **넓은 spread는** 실패 위험, 지연, 위험 premium, 비용/유동성 및 대가 변동 등의 합성 신호. break 시 target가 급락(때로 −50%+).
 - 위험 원천: ①규제·반독점(antitrust) ②자금조달(financing) ③주주 승인 ④실사·MAC 조항 ⑤경쟁 입찰 무산.
 - 비대칭: 성공 시 작은 spread, 실패 시 큰 손실 → **분산(여러 deal)** 필수.
 
@@ -25,7 +25,7 @@
 
 | 유형 | 수익 원천 | 핵심 리스크 |
 |---|---|---|
-| Merger arb(현금) | 확정 spread 수렴 | deal break |
+| Merger arb(현금) | 성사 조건부 spread 수렴 | deal break·지연·조건 변경 |
 | Merger arb(주식) | 교환비율 + acquirer 헤지 | 비율 변동·acquirer 하락 |
 | Tender offer | 공개매수가 vs 시장가 | 응모율·미달 |
 | Spinoff | 강제매도 저평가([[greenblatt-special-situations]]) | 부채 떠넘기기 |
@@ -44,4 +44,7 @@
 
 ## 7. 비판과 한계
 
-위험차익은 **시장 급락기에 동반 손실**(보험 매도형) — "평소 잔돈 줍다 가끔 큰 손실". deal break·규제 변수는 예측 곤란. 개인은 정보·실행·차입 우위 부족 → 분산·downside 한정 필수.
+위험차익은 **시장 급락기에 동반 손실**(보험 매도형) — "평소 잔돈 줍다 가끔 큰 손실". deal break·규제 변수는 예측 곤란. 개인은 정보·실행·차입 우위 부족 → 분산/유동성·tail loss를 검토하되 추정 downside를 보장 손실 한도로 간주하지 않음.
+
+## v3 연결
+`event-tree-and-conditional-value-v2.md`: 실제 Adobe–Figma 무산 공시와 시간/확률/대가의 조건부 계산. 위 Baker/Mitchell 연구 수치 및 당시 표본/방법은 기존 참조로만 남고 이번 원전 검증 아님. 실제 target spread/백테스트 미실행.

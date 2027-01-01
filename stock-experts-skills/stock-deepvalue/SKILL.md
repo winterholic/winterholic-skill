@@ -163,3 +163,6 @@ Graham의 원형 사례. 주가 약 $65짜리 회사가 철도채권 등 우량 
 ## 한계
 
 NCAV는 무형자산 비중 높은 현대 기업(소프트웨어·플랫폼)에 부적합. 저평가가 수년 지속될 수 있어(촉매 부재) 인내·분산 필수. 단일 종목 몰빵 금지.
+
+## v3 적용 정합성
+`references/asset-recovery-and-value-traps-v2.md` 및 `value-realization-gate.md`의 기업 존속/회수 시나리오, 연결·우선 청구권/비유동 비용, 가격과 공시 as-of. NCAV<0은 net-net 스크린의 부적합이지 전체 기업가치 음수라는 의미가 아니다. 실제 Microsoft FY2025의 음수 NCAV proxy 사례를 참고. 기존 W0-A calculator의 엄격 cutoff·회수 MOS 분리 유지. 현재 가격/회수 근거 없는 투자 결론 금지.
