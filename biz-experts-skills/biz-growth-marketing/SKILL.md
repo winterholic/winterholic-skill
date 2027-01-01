@@ -71,11 +71,11 @@ description: "그로스 마케터/그로스 해커 작업 시 사용. 그로스 
 | 항목 | 기준/프레임 | 근거 |
 |---|---|---|
 | 깔때기 | AARRR: Acquisition·Activation·Retention·Revenue·Referral | McClure |
-| PMF 신호 | "없으면 매우 실망" ≥ 40% (Sean Ellis test) | Ellis(맥락별, 확인 필요) |
+| PMF 신호 | Sean Ellis 40%는 특정 조사 대상·질문의 휴리스틱, 대표성·실제 사용과 별도 | Ellis |
 | North Star | 사용자 가치를 대표하는 단일 지표 1개 | Ellis/Balfour |
 | 실험 우선순위 | ICE(Impact·Confidence·Ease) | Ellis |
 | 바이럴 | k-factor = 초대수 × 전환율, k>1이면 자가성장 | scripts/funnel.py |
-| 리텐션 | 코호트 곡선이 평탄화(0으로 안 감)되면 PMF 신호 | 일반 |
+| 리텐션 | 성숙 cohort의 반복 가치와 경제성; 평탄화 자체는 PMF 증명 아님 | 일반 |
 
 ## 워크플로우
 
@@ -124,3 +124,6 @@ description: "그로스 마케터/그로스 해커 작업 시 사용. 그로스 
 ## 한계
 
 그로스는 PMF 있는 제품을 증폭하는 일 — PMF가 없으면 제품(→ biz-product-manager / biz-product-discovery)이 먼저다. 유료 채널 집행은 (→ biz-performance-marketing), 포지셔닝은 (→ biz-product-marketing), 측정·기여는 (→ biz-marketing-analytics), 추적 구현은 (→ dev-experts/dev-seo-analytics). 40% test 등 임계치는 맥락별이며 절대 기준이 아니다("확인 필요").
+
+## v3 전문 판단
+`references/channel-economics-v2.md`: 정렬된 퍼널·실제 병목, 추천의 세대 시간과 유입 품질, 증분 CAC. 수정된 계산기의 N/A·후보·조건부 판단을 우선하며 고정 임계값과 점수를 실제 성과의 보장으로 사용하지 않는다.

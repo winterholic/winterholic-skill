@@ -118,3 +118,6 @@ description: "마케팅 애널리스트 작업 시 사용. 어트리뷰션(기�
 ## 한계
 
 부패 중간(프라이버시·추적 정책 변화). 제품 행동 분석은 (→ biz-product-analytics), 광고 집행은 (→ biz-performance-marketing), 사업 BI는 (→ biz-data-analyst), 태깅 구현은 (→ dev-seo-analytics). 어떤 모델도 진실이 아니다 — 증분성 실험이 가장 가까운 인과, 그것도 비용·설계 제약이 있다.
+
+## v3 전문 판단
+`references/causal-budget-evidence-v2.md`: 귀속과 증분 추정, 실험의 분모·간섭·결측, MMM의 가정과 외삽. 수정된 계산기의 N/A·후보·조건부 판단을 우선하며 고정 임계값과 점수를 실제 성과의 보장으로 사용하지 않는다.

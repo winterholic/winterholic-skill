@@ -13,3 +13,7 @@
 Google Ads Conversion Lift https://support.google.com/google-ads/answer/12003020 (검색 발췌 확인): 노출 여부에 따른 통제 실험으로 증분 효과를 측정하는 접근. 제품 외 채널에도 원리를 적용할 수 있으나 무작위화/간섭/귀속 창·표본 제약을 확인.
 ## 실험과 정지
 동일 기간/대상/단위에서 적격 유입·활성·성숙 retention·공헌이익·사용자 불만을 함께 본다. 겹치는 채널의 고객을 합산하지 않는다. 작은 팀은 가장 불확실하고 큰 병목 하나를 검증하고 확대/중단 기준을 사전 고정. 실험 횟수/PMF 설문 단일 점수는 성과의 증거가 아니다.
+
+## v3: 유입과 병목은 연결되지만 단순 순위가 아니다
+획득 cohort의 동일 사람·정해진 시간창·순서·단계 적격성 확인. 100→40→0→0이라면 40%, 0%, 이후 분모 없음(N/A)이다. 100→100에서는 관측 leak 없음. event count/주문 count와 unique users를 섞지 않는다. `funnel.py`는 중첩된 정수 cohort count만 받아 증가/음수/비유한 입력을 거부한다. 최저 전환율이 최대 가치 개선 지점이라는 보장 없음: 실제 추가 성공 인원, downstream 전환·가치, 개입 비용, 지연 및 장기 영향. 예시 1000→100→80에서 첫 단계를 1pp 개선하면 +10×.8=8건, 두 번째를 10pp 개선하면 +10건이라는 조건부 산술. 비용/실현 가능성은 별도. 추천 k=초대/적격 사용자×전환율은 해당 세대의 기대 비율이며 동일 수신자 중복·시간·포화·수신거부·부정 유입 및 retention을 제외하면 지속 성장률이 아님. k>1 자체가 수익/무한 성장 보장 아님.
+채널 평균 CAC와 추가 예산의 증분 CAC, 전체 공헌가치, 기존 구매자 재귀속/유료-오가닉 cannibalization, cohort maturity를 확인. 채널의 실제 증분 효과는 관측 모델이나 단순 퍼널로 식별 불가. Google Ads Conversion Lift 공식 검색 발췌(https://support.google.com/google-ads/answer/12003020, 2027-01-02); [실행 사례](../../../docs/refactoring-plan-v3/pilots/marketing-decision-contracts/README.md)에서 zero denominator·invalid conversion 검증. 실제 캠페인 미실행.

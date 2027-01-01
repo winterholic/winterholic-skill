@@ -155,3 +155,6 @@ python scripts/motion_check.py gtm.json   # 인자 없이 실행 시 데모
 ## 한계
 
 GTM은 진입 모션·구조 축 — 포지셔닝·런칭 실행은 (→ biz-product-marketing), 사업 전략은 (→ biz-business-strategy), 그로스 실험은 (→ biz-growth-marketing), 직접 영업 기법은 (→ biz-sales). 모션 선택은 단위경제(→ biz-finance-fpa)와 함께. GTM은 단계마다 진화하므로 한 번 정하고 끝이 아니다.
+
+## v3 전문 판단
+`references/motion-and-entry-v2.md`: 고객의 구매·도입 여정, ICP와 실제 가치, GTM 모션의 제약 및 공헌이익. 수정된 계산기의 N/A·후보·조건부 판단을 우선하며 고정 임계값과 점수를 실제 성과의 보장으로 사용하지 않는다.
