@@ -122,3 +122,6 @@ description: "스타트업 투자 유치 작업 시 사용. 피치덱 구조, �
 ## 한계
 
 부패 중간(시장·조건 변동). 창업 의사결정은 (→ biz-ceo-founder), 재무 모델은 (→ biz-finance-fpa), 전략은 (→ biz-business-strategy), 개인 투자·주식은 (→ stock-experts). **이 스킬은 법률·세무 자문이 아니다 — 모든 조항·계약은 변호사·세무사 검토 필수**(→ life-legal).
+
+## v3 전문 판단
+`references/dilution-and-terms-v2.md`: 가격·경제권·의결권의 차이, fully diluted 기준, option pool·SAFE의 계약별 전환. 수정된 계산기의 입력/반환 계약을 우선하고, 정량 임계값을 실제 승인이나 성과의 보장으로 쓰지 않는다.

@@ -66,7 +66,7 @@ description: "스타트업 재무·FP&A 작업 시 사용. 단위경제(unit eco
 | 항목 | 공식/기준 | 근거 |
 |---|---|---|
 | 런웨이 | 현금 / 월 순번레이트 | 일반 |
-| LTV | (ARPU × 총마진%) / 이탈률 | Skok |
+| LTV | (ARPU × 총마진%) / 양의 월 이탈률(정상상태 proxy; 실제 공헌·수명 별도) | Skok |
 | LTV:CAC | ~3:1 지향(산업별) | Skok(확인 필요) |
 | 회수기간 | CAC / (월 ARPU × 마진) | Skok |
 | NRR | (기초MRR+확장-이탈-다운) / 기초MRR | SaaS |
@@ -119,3 +119,6 @@ description: "스타트업 재무·FP&A 작업 시 사용. 단위경제(unit eco
 ## 한계
 
 FP&A는 단위경제·현금 축 — 투자 유치는 (→ biz-fundraising), 가격은 (→ biz-pricing-monetization), 분석 코드는 (→ dev-data-analysis). **회계장부·세무 신고·감사는 회계사·세무사 영역**(→ life-tax). 벤치마크(3:1 등)는 산업별 상이("확인 필요"). 이 스킬은 의사결정 지원이지 회계 자문이 아니다.
+
+## v3 전문 판단
+`references/cash-and-scenario-v2.md`: 현금 원장과 손익의 차이, 단위경제의 관측 단위, 시나리오와 자금 부족 시점. 수정된 계산기의 입력/반환 계약을 우선하고, 정량 임계값을 실제 승인이나 성과의 보장으로 쓰지 않는다.

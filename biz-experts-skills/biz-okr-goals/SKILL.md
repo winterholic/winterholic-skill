@@ -150,3 +150,6 @@ KR 지표 정의를 위임할 스킬이 없으면, KR은 **기준선·목표치�
 ## 한계
 
 OKR은 목표 정렬·집중 도구지 전략 자체가 아니다 — 무엇을 목표할지(전략)는 (→ biz-product-strategy/biz-business-strategy), 지표 정의는 (→ biz-product-analytics), 성과관리·1:1은 (→ biz-management). OKR 운영 방식(채점 척도 등)은 조직마다 달라 정답이 아니다("확인 필요").
+
+## v3 전문 판단
+`references/measurement-and-gaming-v2.md`: 관측 가능한 목표와 필수 제약, 방향·분모·결측 및 목표 유형별 해석. 수정된 계산기의 입력/반환 계약을 우선하고, 정량 임계값을 실제 승인이나 성과의 보장으로 쓰지 않는다.
