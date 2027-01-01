@@ -117,3 +117,6 @@ Goldratt의 제약이론(*The Goal*)은 시스템 처리량이 **병목(제약)*
 ## 한계
 
 BizOps는 프로세스·시스템·정렬 축 — 제품 분석은 (→ biz-product-analytics), 재무는 (→ biz-finance-fpa), HR은 (→ biz-people-hr), 자동화·통합 코드는 (→ dev-experts). 운영은 지속 개선이라 한 번 설계로 끝이 아니다.
+
+## v3 전문 판단
+`references/flow-exception-economics-v2.md`: 흐름·대기·병목, 예외의 비용, 자동화의 순효과와 데이터 원장. 점수·고정 임계값은 비교용 가설이며 실제 사업 성과의 증명이 아니다.

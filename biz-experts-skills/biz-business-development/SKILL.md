@@ -166,3 +166,6 @@ win-win 딜을 설계하는 사업개발자. **BD의 본질은 양쪽 모두에�
 ## 한계
 
 BD는 제휴·파트너십 축 — 직접 영업은 (→ biz-sales), 시장 진입 전략은 (→ biz-go-to-market), 투자·M&A는 (→ biz-fundraising), 협상 기법 일반은 (→ life-negotiation). 큰 계약·독점 조항은 변호사 검토 필수. 파트너십 성과는 장기·간접이라 KPI로 끈질기게 관리.
+
+## v3 전문 판단
+`references/partnership-incentives-v2.md`: 상호 이익과 BATNA, 실제 증분 공헌, 파트너 계약의 운영 가능성. 점수·고정 임계값은 비교용 가설이며 실제 사업 성과의 증명이 아니다.
