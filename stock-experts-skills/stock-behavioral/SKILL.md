@@ -149,3 +149,6 @@ CLI 데모: `python scripts/overheat_score.py`(기본 가중치로 가상 과열
 ## 한계
 
 편향을 "안다고" 회피되지 않음(메타인지 한계). 역발상 타이밍은 사후엔 명확하나 실시간엔 "싼 게 더 싸지는" 구간을 견뎌야 함. CAPE 등은 타이밍 도구로 부정확(고평가가 수년 지속). → stock-deepvalue의 Mr. Market(변덕쟁이 호가 제시자) 개념과 직접 연결되는 보조 관점.
+
+## v3 전문 판단
+`references/bias-and-base-rate-v2.md`의 검증 계약을 우선 읽는다. 기존 임계값·예시·가중치는 학파의 가설이며 실제 위험/시장 판단·투자성과를 보장하지 않는다. [W4-C 검증 기록](../../docs/refactoring-plan-v3/pilots/quant-risk-contracts/README.md)에 실행 및 계산기 변경 한계 기록.

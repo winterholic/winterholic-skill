@@ -190,3 +190,6 @@ description: "주식 분석 전문가 스킬군의 CIO 라우터. 사용자의 �
 ## 한계
 
 라우터는 전문가 품질의 합 이상을 만들지 못한다 — 각 SKILL.md가 draft 단계임을 전제로, 결론은 항상 실데이터 검증과 사용자 판단을 거쳐야 한다. 투자 자문이 아니다.
+
+## v3 전문 판단
+`references/synthesis-and-evidence-independence-v2.md`의 검증 계약을 우선 읽는다. 기존 임계값·예시·가중치는 학파의 가설이며 실제 위험/시장 판단·투자성과를 보장하지 않는다. [W4-C 검증 기록](../../docs/refactoring-plan-v3/pilots/quant-risk-contracts/README.md)에 실행 및 계산기 변경 한계 기록.
