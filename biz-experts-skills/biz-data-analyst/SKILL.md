@@ -116,3 +116,6 @@ description: "비즈니스 데이터 분석가 작업 시 사용. 사업 지표 
 ## 한계
 
 비즈 분석은 지표·해석·의사결정 축 — 제품 행동은 (→ biz-product-analytics), 마케팅 기여는 (→ biz-marketing-analytics), 재무 모델은 (→ biz-finance-fpa), SQL·파이프라인 구현은 (→ dev-data-analysis/dev-data-engineering). 분석은 결정을 돕지 대신하지 않는다 — 데이터엔 늘 한계·편향이 있다.
+
+## v3 전문 판단
+`references/decision-data-quality-v2.md`의 grain과 join 검증, source-to-report reconciliation, 불확실성과 비교 집단. 총량도 의사결정에 필요할 수 있고 차트 수나 지표 형태만으로 분석 품질을 판정하지 않는다.

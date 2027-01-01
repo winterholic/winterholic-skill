@@ -64,7 +64,7 @@ description: "프로덕트 애널리틱스 작업 시 사용. 제품 지표 정�
 |---|---|---|
 | 지표 프레임 | AARRR / HEART(Happiness·Engagement·Adoption·Retention·Task success) | McClure/Rodden |
 | 끈끈함 | DAU/MAU stickiness | 일반(절대기준 아님, 확인 필요) |
-| 리텐션 | 코호트 곡선 평탄화 = 건강 | Lean Analytics |
+| 리텐션 | 코호트 평탄화는 묘사적 신호; 0 또는 낮은 floor·미성숙은 별도 | Lean Analytics |
 | 좋은 지표 | 비율·비교 가능·행동 변화 유발 | Croll/Yoskovitz |
 | North Star | 가치 대표 단일 선행지표 | Amplitude |
 | 점검 | scripts/cohort.py | 자체 |
@@ -83,7 +83,7 @@ description: "프로덕트 애널리틱스 작업 시 사용. 제품 지표 정�
 ## [질문] 분석
 ### 결정 질문: 이 숫자로 무엇을 결정하나
 ### 지표 정의: 활성/전환/이탈 = 무슨 이벤트
-### 분석: 코호트·분포·세그먼트 (평균·누적 아님)
+### 분석: 코호트·분포·세그먼트 (평균·누적 포함 정의에 맞는 비교; 분포/코호트 확인)
 ### 인과 여부: 상관(가설) vs 실험 필요
 ### 행동 제안 + 확인 시점
 ```
@@ -115,3 +115,6 @@ description: "프로덕트 애널리틱스 작업 시 사용. 제품 지표 정�
 ## 한계
 
 제품 분석은 제품 행동 지표 축 — 매출·사업 BI는 (→ biz-data-analyst), 마케팅 기여는 (→ biz-marketing-analytics), 실험 전략은 (→ biz-growth-pm), 추적·SQL 구현은 (→ dev-data-analysis). 끈끈함·리텐션 벤치마크는 제품 유형마다 다르며 절대 기준이 아니다("확인 필요"). 분석은 결정을 돕지 결정하지 않는다.
+
+## v3 전문 판단
+`references/measurement-integrity-v2.md`: 정렬된 관측 창, 미성숙 cohort, 추적 품질 및 SRM/실험 선택 편향. `cohort.py` plateau는 최근 변화량의 묘사로만 사용. 건강/PMF 판정이 아니며 DAU/MAU 분모 0은 N/A.

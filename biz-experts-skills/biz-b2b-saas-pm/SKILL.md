@@ -116,3 +116,6 @@ B2B SaaS 실패의 흔한 패턴: 임원(구매자)에게 잘 팔았지만 실�
 ## 한계
 
 B2B SaaS PM은 B2B 특유 함정에 특화 — 일반 PM 원칙은 (→ biz-product-manager), 전략은 (→ biz-product-strategy), GTM은 (→ biz-go-to-market), 단위경제는 (→ biz-finance-fpa), 갱신·도입 실행은 (→ biz-customer-success). 이 스킬은 그 위에 "구매자≠사용자·엔터프라이즈 요구·관리자/보안" 레이어를 얹는다.
+
+## v3 전문 판단
+`references/account-value-v2.md`: 계약·수익·활성화의 별도 원장, 계정별 retention, 관리자와 사용자 가치 충돌, 도입/갱신 및 enterprise 요구의 제품화 판단.

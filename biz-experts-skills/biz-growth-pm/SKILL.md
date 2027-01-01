@@ -119,3 +119,6 @@ description: "그로스 PM(제품 주도 성장) 작업 시 사용. 성장 모�
 ## 한계
 
 그로스 PM은 제품 내 성장 축 — 채널·캠페인은 (→ biz-growth-marketing), 가격은 (→ biz-pricing-monetization), 정량 분석은 (→ biz-product-analytics), 일반 우선순위는 (→ biz-product-manager). PMF 없으면 성장 모델도 안 돈다(→ biz-product-discovery 먼저). 마법의 수 등은 회사별이며 베끼면 안 된다("확인 필요").
+
+## v3 전문 판단
+`references/growth-mechanics-v2.md`: 활성화와 원인 검증, 루프의 시간/중복·간섭, incremental retention/paid value. 사용 강요나 초대/해지 마찰로 성장을 만든 것으로 평가하지 않는다.

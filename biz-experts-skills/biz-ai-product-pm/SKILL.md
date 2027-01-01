@@ -120,3 +120,6 @@ description: "AI/LLM 프로덕트 매니저 작업 시 사용. AI 기능 기획,
 ## 한계
 
 부패가 가장 빠른 스킬 — 모델·가격·정책은 (→ claude-api)와 공식 문서가 항상 이긴다. 구현·RAG·평가 코드는 (→ dev-llm-engineering), 학습은 (→ dev-ml-basics), 프라이버시는 (→ dev-privacy-compliance). 이 스킬은 **제품 판단**(무엇을·위험·UX·측정) 축이지 기술 구현이 아니다.
+
+## v3 전문 판단
+`references/ai-task-risk-evals-v2.md`: 과업별 실패 비용, 사용자 수정 부담, 실제 완료와 유효한 거부, 인간 검토의 운영비용 및 평가 분포. 모델의 자가 확신도는 보정된 정확도 확률이 아니다. 자동 실행 권한과 내용 품질을 별개 판단한다.
