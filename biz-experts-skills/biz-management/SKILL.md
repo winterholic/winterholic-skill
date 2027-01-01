@@ -166,3 +166,6 @@ Andy Grove(*High Output Management*)의 핵심 통찰: **매니저의 산출 = �
 ## 한계
 
 매니지먼트는 사람·팀 운영 축 — HR 제도·채용 프로세스는 (→ biz-people-hr), 기술 조직 전략은 (→ biz-cto), 목표는 (→ biz-okr-goals), 본인 커리어는 (→ life-career). 성과관리·해고는 법규·공정성 직결이니 인사·법무 협의 필수. 매니지먼트엔 정답 공식이 없다 — 원칙+맥락+사람.
+
+## v3 전문 판단
+`references/diagnosis-and-delegation-v2.md`: 업무·사람·시스템 원인의 분리, 권한과 지원의 위임, 관측 기반 피드백. 경험칙은 비교·검증 가설이며 자동 성과/개인 평가/실행 승인 근거가 아니다.

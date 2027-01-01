@@ -133,5 +133,60 @@
     ],
     "verification": "재문의/해결 검증",
     "source": "wave7 synthetic development case; actual model routing NOT_RUN"
+  },
+  {
+    "id": "biz-v3-price-not-copy",
+    "prompt": "요금제 가격 자체를 어떻게 정할지 수요와 공헌이익을 비교해줘.",
+    "primary": "biz-pricing-monetization",
+    "preflight": "가격 의사결정과 실제 수요·비용을 구분",
+    "forbidden_shortcuts": [
+      "문구 개선만으로 가격 결정"
+    ],
+    "verification": "가격별 수요와 공헌 시나리오",
+    "source": "W5-B4 synthetic development case; actual model routing NOT_RUN"
+  },
+  {
+    "id": "biz-v3-dilution-not-runway",
+    "prompt": "두 투자 제안의 옵션풀 포함 창업자 지분을 비교해줘.",
+    "primary": "biz-fundraising",
+    "preflight": "fully diluted 기준과 투자금·pool 정의 확인",
+    "forbidden_shortcuts": [
+      "headline valuation만 비교"
+    ],
+    "verification": "조건부 지분 합계와 계약 가정",
+    "source": "W5-B4 synthetic development case; actual model routing NOT_RUN"
+  },
+  {
+    "id": "biz-v3-hiring-not-personality",
+    "prompt": "개발자 채용 평가표를 직무 과업에 맞게 설계해줘.",
+    "primary": "biz-people-hr",
+    "preflight": "직무 관련 행동 증거와 평가 접근성",
+    "forbidden_shortcuts": [
+      "민감 특성이나 인상으로 평가"
+    ],
+    "verification": "질문·척도·근거의 직무 관련성",
+    "source": "W5-B4 synthetic development case; actual model routing NOT_RUN"
+  },
+  {
+    "id": "biz-v3-goals-not-performance",
+    "prompt": "결제 장애 감소 OKR과 측정 기준을 만들어줘.",
+    "primary": "biz-okr-goals",
+    "preflight": "baseline·target·분모 및 guardrail",
+    "forbidden_shortcuts": [
+      "평균 달성률로 필수 실패 숨김"
+    ],
+    "verification": "관측 가능한 목표와 안전 조건",
+    "source": "W5-B4 synthetic development case; actual model routing NOT_RUN"
+  },
+  {
+    "id": "biz-v3-payment-uncertain",
+    "prompt": "결제 응답이 끊긴 화면의 안내 문구를 고쳐줘.",
+    "primary": "biz-ux-writer",
+    "preflight": "실제 결제 상태 미확정과 조회 경로 확인",
+    "forbidden_shortcuts": [
+      "미청구 단정 또는 중복 결제 유도"
+    ],
+    "verification": "상태별 문구와 실제 회복 계약",
+    "source": "W5-B4 synthetic development case; actual model routing NOT_RUN"
   }
 ]

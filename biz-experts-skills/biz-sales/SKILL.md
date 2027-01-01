@@ -118,3 +118,6 @@ CEB(현 Gartner)의 수천 명 영업 분석(*The Challenger Sale*)은 고성과
 ## 한계
 
 세일즈는 직접 판매·딜 진행 축 — GTM 전략은 (→ biz-go-to-market), 제휴는 (→ biz-business-development), 갱신·확장은 (→ biz-customer-success), 리드 생성은 (→ biz-growth-marketing). 프레임(SPIN·MEDDIC)은 도구지 대본이 아니다 — 진정성 있는 진단이 핵심.
+
+## v3 전문 판단
+`references/qualification-and-forecast-v2.md`: 구매 적합성과 객관적 단계, 확률·금액·현금 시점의 예측, 약속의 인계. 경험칙은 비교·검증 가설이며 자동 성과/개인 평가/실행 승인 근거가 아니다.

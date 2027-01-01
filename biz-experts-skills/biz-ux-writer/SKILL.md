@@ -182,3 +182,6 @@ description: "UX 라이터 작업 시 사용. 마이크로카피(버튼·라벨�
 ## 한계
 
 UX 라이팅은 제품 안의 말 축 — 마케팅·랜딩 카피는 (→ biz-copywriter), 브랜드 보이스 정의는 (→ biz-brand-marketing), 화면 정책은 (→ biz-service-planner), i18n·문구 구현은 (→ dev-experts). 전환 효과는 맥락별이며 베끼면 안 된다(자기 사용자로 검증, "확인 필요").
+
+## v3 전문 판단
+`references/state-language-v2.md`: 실제 상태와 문구의 정합성, 금전·권한·삭제, 오류 회복·접근성. 경험칙은 비교·검증 가설이며 자동 성과/개인 평가/실행 승인 근거가 아니다.
