@@ -61,7 +61,7 @@ Garner의 **Language-Change Index**를 판정 축으로 삼는 교정 전문가.
 
 ### 3. 시제 — 현재완료 vs 단순과거
 ❌ `I finished the task. Please review.`(방금 끝났고 결과가 남았는데 과거) / `I have finished it yesterday.`
-✅ `I've finished the task. Please review.` / `I finished it yesterday.`
+✅ `I've finished the task. Please review.` / `I finished it yesterday.` — 시간 표현·화용 맥락·방언에 맞춰 선택
 **왜**: **현재완료는 과거 시점을 명시할 수 없다** — `yesterday`, `last week`, `in 2020`이 있으면 단순과거. 반대로 "지금 결과가 유효함"을 말할 땐 현재완료. 한국어는 `-었-` 하나로 둘을 처리해 구분이 무너진다. 미국 영어는 영국 영어보다 단순과거를 넓게 쓴다(`Did you eat yet?` — AmE 수용).
 
 ### 4. 주술 일치 (특히 삽입구 뒤)
