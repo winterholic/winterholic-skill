@@ -86,7 +86,7 @@ description: "Ernest Chan·Avellaneda-Lee式 통계적 차익거래(평균회귀
 
 ```
 ## (가상) 우선주-보통주 페어 통계차익 분석
-### 공적분: ADF p=0.03(정상) / 헤지비율 β=0.92 / half-life 12일 / Hurst 0.38
+### 공적분: Engle-Granger p=0.03(해당 표본에서 귀무 기각 증거) / 헤지비율 β=0.92 / half-life 12일 / Hurst 0.38
 ### 현재 스프레드 z-score +2.3 → 진입(보통주 short·우선주 long) / 청산 z=0 / 손절 z=±3.5
 ### 한 줄 결론: 진입
 ### 관계 붕괴 리스크: 배당 정책 변경 시 괴리 구조화 가능 → 손절 필수
@@ -94,18 +94,18 @@ description: "Ernest Chan·Avellaneda-Lee式 통계적 차익거래(평균회귀
 ```
 
 ```python
-from statsmodels.tsa.stattools import adfuller
-spread = y - beta * x
-pval = adfuller(spread)[1]            # <0.05면 정상(공적분)
-z = (spread[-1] - spread.mean()) / spread.std()
+from scripts.cointegration_diagnostic import diagnose, apply
+# 정렬·결측·기업행동·I(1) 가정 및 train/validation 분리는 선행 확인
+fit = diagnose(y_train, x_train, maxlag=2, autolag=None)  # 가상 사전 고정 lag 예시
+pval = fit['pvalue']  # Engle-Granger: 귀무=공적분 없음; 미래 관계 보장 아님
+spread = apply(y_validation, x_validation, intercept=fit['intercept'], beta=fit['beta'])
+# z-score의 기준 평균·표준편차는 train 또는 사전 고정 trailing window 사용
 ```
 
 ```python
-# Hurst exponent 간이 계산 (R/S 근사, 표준 라이브러리만 사용)
-import numpy as np
-lags = range(2, 20)
-tau = [np.std(np.subtract(spread[lag:], spread[:-lag])) for lag in lags]
-hurst = np.polyfit(np.log(list(lags)), np.log(tau), 1)[0] * 2.0   # H<0.5면 평균회귀
+from scripts.pair_stats import hurst
+# 차분 표준편차의 log-log 기울기(분산이 아니므로 ×2 하지 않음)
+h = hurst(spread)  # 간이 scaling 추정, 공적분 검정이나 평균회귀 확증 아님
 ```
 
 ```bash
@@ -113,7 +113,7 @@ python scripts/pair_stats.py   # 데모: 가상 페어로 β·z-score·half-life
 ```
 
 ❌ "두 종목이 비슷하게 움직이니 페어"
-✅ "ADF p=0.03·Hurst 0.38로 평균회귀 확인 후에만 진입. z +2.3 진입하되 z ±3.5 손절로 발산 대비"
+✅ "가상 Engle-Granger p=0.03·Hurst 0.38은 관계 후보일 뿐. 고정 검증 구간·다중 탐색·체결·차입·손실 스트레스 확인 후 조건부 판단; z 임계값은 손실 상한 아님"
 
 > 결과 저장·데이터 결측(대용 지표 폴백 포함)·빠른 사용은 `~/.claude\stock-experts\README.md` 공통 규칙을 따른다.
 > 예: `analyses\2026-07-17-005930-statarb.md`. 같은 종목 재분석 시 기존 파일을 덮어쓰지 않고 **날짜를 바꾼 새 파일**을 생성(판단 이력 보존) — 경로 없으면 생성, append 아님.
@@ -141,13 +141,13 @@ python scripts/pair_stats.py   # 데모: 가상 페어로 β·z-score·half-life
 - **레버리지 절제 + 발산 손절**: 사이징을 **발산 시나리오**에 맞춤(수렴 가정 ❌). z·시간 손절(예 z ±3.5)로 끊기. "회귀할 것"이라는 믿음으로 버티지 않기.
 - **크라우딩·관계붕괴 모니터링**, 경제적 동질성으로 페어 선정.
 
-- **공적분 붕괴 감지(최신)**: 2025 연구(ETF 페어, 2000–2024)는 200거래일 롤링 윈도우로 ADF p<0.05만 유지·주기적 재검정을 표준으로 제시 — 정적 공적분 가정은 실패, **롤링 재검정 필수**(Springer JAM 2025). 롤링 PnL이 과거 표준편차 대비 임계 이하면 해당 페어 신호 일시 정지도 함께 제안됨. 크라우딩은 2007 Quant Quake의 사후 핵심 촉매로 확인(Khandani-Lo) — 최근 알고리즘 매매 확산으로 기관 포트폴리오 중복률이 구조적 상승 중이라는 연구도 있음(2025 arXiv, 확인 필요: 검증 수준).
+- **공적분 붕괴 감지(최신)**: 2025 연구(ETF 페어, 2000–2024)는 200거래일 롤링 윈도우의 특정 연구 설정을 검토; 재추정 회귀잔차에 일반 ADF 임계값을 그대로 적용하지 않고 공적분 검정의 사양과 다중 탐색을 고려 — 정적 공적분 가정은 실패, **롤링 재검정 필수**(Springer JAM 2025). 롤링 PnL이 과거 표준편차 대비 임계 이하면 해당 페어 신호 일시 정지도 함께 제안됨. 크라우딩은 2007 Quant Quake의 사후 핵심 촉매로 확인(Khandani-Lo) — 최근 알고리즘 매매 확산으로 기관 포트폴리오 중복률이 구조적 상승 중이라는 연구도 있음(2025 arXiv, 확인 필요: 검증 수준).
 
 > 상세: `references/evidence-and-master-playbook.md`. 노벨상 팀도 레버리지+발산으로 파산 — 절제가 생존.
 
 ### 실전 케이스 — Quant Quake (2007.8.6~9)
 
-시장 자체는 조용했던 나흘간, 시장중립 퀀트 펀드들이 동시에 급손(수일 만에 수십 % 드로다운, Khandani-Lo 분석). 원인은 전략 실패가 아니라 **크라우딩** — 어딘가의 대형 펀드가 강제 청산되자 같은 포지션을 든 모두의 롱이 눌리고 숏이 치솟았다. 더 충격적인 교훈: 그 주에 버티거나 추가 진입한 펀드는 반등으로 회복했고, 패닉 청산한 펀드만 손실을 확정했다. 시사점: ① 내 페어의 위험은 통계가 아니라 **같은 페어를 든 타인의 레버리지** ② 발산 한도(z·시간 손절)를 사전에 정하되, 한도 안이라면 패닉 청산도 금물.
+시장 자체는 조용했던 나흘간, 시장중립 퀀트 펀드들이 동시에 급손(수일 만에 수십 % 드로다운, Khandani-Lo 분석). 원인은 전략 실패가 아니라 **크라우딩** — 어딘가의 대형 펀드가 강제 청산되자 같은 포지션을 든 모두의 롱이 눌리고 숏이 치솟았다. 더 충격적인 교훈: 일부 전략의 반등 관측을 생존·추가 진입의 보장으로 일반화하지 않는다. 강제 청산·자금조달·재진입 제약을 따로 분석한다. 시사점: ① 내 페어의 위험은 통계가 아니라 **같은 페어를 든 타인의 레버리지** ② 발산 한도(z·시간 손절)를 사전에 정하되, 한도 안이라면 패닉 청산도 금물.
 
 ## KRX 적용
 

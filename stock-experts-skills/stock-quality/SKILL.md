@@ -45,7 +45,7 @@ description: "Warren Buffett·Munger式 퀄리티 컴파운더 관점으로 종�
 ## 정량 점검 (실데이터로)
 
 - **ROIC ≥ 자본비용**을 장기간(예 7~10년) 유지하는가 (단발 아닌 지속성).
-  - ROIC = NOPAT(영업이익×(1−실효세율)) ÷ 투하자본(순운전자본+순유형자산). WACC 대략치 = 무위험금리 + β×주식위험프리미엄 (실무 출발점 8~10%).
+  - ROIC = NOPAT(영업이익×(1−실효세율)) ÷ 투하자본(순운전자본+순유형자산). CAPM 자기자본비용 Ke = 무위험금리 + β×주식위험프리미엄. WACC = E/(D+E)×Ke + D/(D+E)×Kd×(1−t), 시장가치 가중치와 실현 가능한 한계 절세율 사용; 기타 자본 청구권은 별도. 무부채 등 특수 경우 외 Ke와 WACC를 혼동 금지. FCFF에는 WACC, FCFE에는 Ke를 일관되게 적용. `scripts/capital_cost.py`로 가정별 검산.
   - 내재가치 산출 절차(DCF·역DCF·잔여이익)는 `stock-deepvalue/references/valuation-methods.md` 공용.
 - 높고 안정적인 ROE(부채 의존 아닌), 두자릿수 매출·이익 성장.
 - 잉여현금흐름(FCF) 흑자, 낮은 자본집약도, 합리적 부채.

@@ -10,3 +10,6 @@ AR(1) s_t=a+φs_(t−1)+ε. 0<φ<1에서 equilibrium a/(1−φ)와 반감기 −
 두 leg의 일부 체결·borrow recall·corporate action·시장 종료 시간 불일치의 경로를 stress. 시장중립의 dollar/beta/factor neutrality는 다른 제약이며 모두 충족해도 liquidity·basis·tail 위험 남음. 관계 붕괴 시 추정 beta 변경과 손실 관리의 인과를 분리. 실험에서 .5의 monotonic half-life 1 period와 −1 진동, 상수 및 mismatch를 검증. 실제 공적분 검정/시장 replay 없음. https://www.statsmodels.org/devel/generated/statsmodels.tsa.stattools.coint.html 공식 검색 발췌 2027-01-01; Chan 원전 및 실제 페어 검증 미완료.
 
 [실행 및 한계](../../../docs/refactoring-plan-v3/pilots/quant-risk-contracts/README.md).
+
+## W7 정본 충돌 교정
+W7 실행 보강: `scripts/cointegration_diagnostic.py`의 diagnose는 사전 정의된 training sample에서 상수 포함 augmented Engle–Granger 검정을 수행하고 추정 intercept/beta를 반환한다. apply는 검증 구간에 이를 고정 적용. I(1), 타임스탬프/결측, 추정 구간 및 다중 탐색은 호출자가 확인해야 하며 결과의 i1_verified는 false. 거의 완전 공선성은 p=0을 신뢰하지 않고 거부한다. Hurst log-lag **표준편차** 기울기에 2를 곱하지 않는다. [statsmodels coint 공식 문서](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.coint.html) 확인. 합성 공적분·독립 random walk·퇴화 입력 대조 테스트 통과; 실제 거래 검증 아님.

@@ -97,9 +97,9 @@ from scripts.ml_validation import triple_barrier, deflated_sharpe
 # 삼중장벽 라벨: 익절 +5% / 손절 -3% / 10봉 만료
 label = triple_barrier(prices, entry_idx=0, tp_pct=0.05, sl_pct=0.03, max_hold=10)
 
-# DSR: 관측 샤프 0.12, 50회 시도, 관측기간 1250봉(일간 5년)
+# DSR: 관측 단일 봉 단위 비연율 샤프 0.12, 독립 시도 50회 가정, 1250봉
 dsr = deflated_sharpe(sr_hat=0.12, n_trials=50, T=1250, var_across_trials=0.01) # synthetic variance only
-print(f"DSR={dsr:.3f} -> {'신뢰 가능(>0.95)' if dsr > 0.95 else '과적합 의심'}")
+print(f"DSR={dsr:.3f} (모형 가정하 선택편향 보정 진단; 독립 실전 검증과 별개)")
 ```
 
 **필요 패키지**: `scripts/ml_validation.py`는 표준 라이브러리(`math`, `statistics`)만 사용해 별도 설치 없이 즉시 실행된다. 다만 실전 CPCV(다중 경로 분할)·메타라벨링(2차 분류)·MDA 특성중요도까지 계산하려면 `pandas`·`numpy`·`scikit-learn`(권장)이 필요하다. 설치 불가 환경이면 `triple_barrier`·`deflated_sharpe` 두 함수로 라벨링·DSR까지는 계산하되, CPCV·MDA는 정성적 판단(레짐별 분리 관찰·특성군 우선순위 추정)으로 대체하고 "정량 검증 일부 생략" 명시.
@@ -154,7 +154,7 @@ Zillow는 자사 주택 가격예측 모델(Zestimate 기반)로 집을 직접 �
 
 ## 레퍼런스
 
-- `scripts/ml_validation.py` — 삼중장벽 라벨링 + DSR(축소 샤프, 시도 횟수 반영) 계산기 (`python scripts/ml_validation.py` 데모).
+- `scripts/ml_validation.py` — 삼중장벽 라벨링 + DSR(확률형 진단 통계량, 샤프 수치 자체가 아님) 계산기 (`python scripts/ml_validation.py` 데모).
 - `references/lopez-de-prado-ml.md` — 바, 삼중장벽, 메타라벨링, purge/embargo/CPCV, DSR/PBO, Jansen, 비판.
 - `references/ml-methods-models.md` — 피처 엔지니어링(fractional diff), GBM vs LSTM/Transformer, 앙상블, walk-forward 5+, 라벨링.
 - `references/alt-data-nlp-sentiment.md` — 대안데이터 분류(카드·위성·웹·지오), NLP/센티먼트(RavenPack·FinBERT), 채택·비용, alpha decay, KRX 고유 신호.

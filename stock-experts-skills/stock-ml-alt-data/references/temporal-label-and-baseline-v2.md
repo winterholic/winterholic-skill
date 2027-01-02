@@ -11,3 +11,6 @@ DSR은 selected Sharpe를 trial dispersion/independent-trial count 및 nonnormal
 공식 https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html 직접 본문, Bailey/López de Prado https://davidhbailey.com/dhbpapers/deflated-sharpe.pdf 공개 검색 발췌(전문·식 전체 재감사 아님), 2027-01-01. label/DSR/overlap 단위 회귀 통과, 실제 model fit·CPCV/PBO/HAC·시장 수익률 미실행.
 
 [실행 및 한계](../../../docs/refactoring-plan-v3/pilots/quant-risk-contracts/README.md).
+
+## W7 정본 충돌 교정
+W7 DSR: Bailey/López de Prado 2014 [논문 초록](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551)의 선택편향·비정규 수익률 교정 목적 확인. DSR은 확률형 진단이지 연율 Sharpe 자체 또는 실전 성공 확률이 아니다. 입력 sr_hat과 trial 간 분산은 동일 비연율 관측기간 단위, T는 그 관측 수, skew와 non-excess kurtosis는 같은 수익률 단위. 서로 상관된 전략들을 독립 시도 수로 단순 합산하거나 시도 분산을 임의 대입하지 않는다. 자기상관·비정상성·시도 누락은 별도 한계. 0.95 초과를 출시/거래 승인으로 해석 금지. 이번 DSR 구현 자체 재실행하지 않음.

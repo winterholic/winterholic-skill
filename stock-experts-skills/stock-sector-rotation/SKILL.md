@@ -123,7 +123,7 @@ for row in rs_rank(sectors, benchmark, ratio_window=50, mom_window=10):
 ## 거장의 실전 규율 (정직한 평결)
 
 - **학술 평결(정직)**: **국면 타이밍 기반 섹터 로테이션의 초과수익은 입증되지 않았다** — Molchanov(2024) 등은 "경기사이클 섹터 로테이션은 신화에 가깝다"고 본다. 국면은 사후에야 명확하고 잦은 로테이션은 비용을 유발.
-- **방어 가능한 부분은 상대강도(모멘텀)뿐**: RRG(RS-Ratio/Momentum)·섹터 모멘텀은 약한 엣지(후행·휩쏘). → **확신을 낮추고 보조 도구로.**
+- **방어 가능한 부분은 상대강도(모멘텀)뿐**: 상대강도/섹터 모멘텀은 비용·표본·국면에 따라 달라지는 가설(후행·휩쏘). 독자 proxy는 공식 RRG 지표와 구분. → **확신을 낮추고 보조 도구로.**
 - **사용 규율**: 거시 게이트로 cyclical/defensive 큰 방향만 → RS로 교차검증 → 종목은 다른 스킬. buy&hold 대비 우위를 가정하지 말 것. net(거래세·비용) 반영.
 
 > 상세: `references/evidence-and-master-playbook.md`. 단독 알파 주장 금지 — 국면 타이밍은 학술적으로 불확실.
@@ -154,7 +154,7 @@ for row in rs_rank(sectors, benchmark, ratio_window=50, mom_window=10):
 
 ## 레퍼런스
 
-- `scripts/rs_rank.py` — 섹터 RS-Ratio·RS-Momentum 랭킹(RRG 단순화) 계산기 (`python scripts/rs_rank.py` 데모).
+- `scripts/rs_rank.py` — 독자 상대가격 이동평균 정규화·변화량 랭킹(공식 RRG 알고리즘 아님) 계산기 (`python scripts/rs_rank.py` 데모).
 - `references/stovall-sector-rotation.md` — 4국면·선호섹터, 수익률곡선 연계, RS 실행, KRX, 비판(학계 반박 포함).
 - `references/rrg-relative-strength.md` — RRG(RS-Ratio/Momentum 4사분면·시계방향), 11 GICS, 섹터 ETF, 모멘텀 로테이션.
 - `references/sector-factor-integration.md` — 방어/경기민감 축, 섹터×팩터 상호작용, 거시 게이트 결합, 실행 프레임, KRX 보정.

@@ -110,12 +110,12 @@ description: "주식 분석의 사후 채점·트랙레코드 관리 메타 스�
 - 계산은 `scripts/scorecard_calc.py`. ledger 행을 레코드 리스트로 옮긴 뒤 분기 리뷰에서 실행:
 
 ```bash
-# 데모 출력(Brier·스킬별 적중률·캘리브레이션 표) 확인
+# 데모 출력(Brier·스킬별 사건발생률·캘리브레이션 표) 확인
 python ~/.claude\stock-experts\stock-scorecard\scripts\scorecard_calc.py
 ```
 ```python
 # ledger 행 → 레코드 리스트로 옮겨 분기 산출
-from scorecard_calc import brier, hit_rate_by, calibration_table
+from scorecard_calc import brier, event_rate_by, classification_accuracy, calibration_table
 recs = [{"skill": "trend", "confidence": 0.75, "outcome": 1}, ...]  # ledger에서 채움
 print(f"Brier {brier(recs):.3f}")          # 0에 가까울수록 좋음(0.25=동전)
 for row in calibration_table(recs):         # 구간별 과신 격차
@@ -141,7 +141,7 @@ if (Test-Path "~/.claude\stock-experts\analyses\ledger.md") { "OK" } else { "MIS
 ### 과정: [규칙 준수 / 위반(어느 단계)] → 4분면: [실력/불운/요행/교훈]
 ### 오류 귀속(빗나감 시): [①~⑤] + 근거
 ### 환류: [없음 / 패턴 N/3회째 / 수정 제안: 스킬·섹션]
-### 누적: 적중률 N/M · Brier 0.NN · 과신 격차 ±N%p
+### 누적: resolved N/전체 M · 사건발생률 · Brier 0.NN · 과신 격차 ±N%p (분류 정확도는 사전 정의 threshold 별도)
 ```
 
 **섹션별 규칙(각 줄 1~2문장 고정)**: `결과`는 스코어카드의 성공 기준 원문과 실측값을 나란히 병기(비교 가능하게 — "8주 내 +10%" vs "-4%" 식). `과정`은 위반이면 워크플로우의 어느 단계인지 특정. `오류 귀속`은 적중 시 생략, 빗나감 시에만 표기. `누적`은 매번 최신 ledger 집계로 갱신(이전 값 복붙 금지).
@@ -154,7 +154,7 @@ if (Test-Path "~/.claude\stock-experts\analyses\ledger.md") { "OK" } else { "MIS
 ### 과정: 규칙 준수(체크리스트 5/5 충족 확인) → 4분면: 불운 — 규칙 유지
 ### 오류 귀속: ⑤ 불운/노이즈 — 단, 시장 M이 분석 2주 후 하향 전환(M 재점검 주기 메모)
 ### 환류: 없음 (③ 패턴 아님. "시장 M 중간 재점검" 유사 사례 1/3회째 — 관찰)
-### 누적: 적중률 7/11 · Brier 0.21 · 75% 구간 과신 격차 −8%p
+### 누적: resolved 11/전체 14(가상) · 사건발생률 7/11 · Brier 0.21 · 75% 구간 과신 격차 −8%p
 ```
 
 ❌ "틀렸으니 30주MA를 20주로 바꾸자" (단일 사례 과적합 + 결과로 과정 재단)
@@ -178,7 +178,7 @@ if (Test-Path "~/.claude\stock-experts\analyses\ledger.md") { "OK" } else { "MIS
 
 ## 레퍼런스
 
-- `scripts/scorecard_calc.py` — Brier score·스킬별 적중률·확신도 구간 캘리브레이션 표 (`python scripts/scorecard_calc.py` 데모).
+- `scripts/scorecard_calc.py` — Brier score·스킬별 사건발생률·확신도 구간 캘리브레이션 표 및 명시적 임계값의 분류 정확도 (`python scripts/scorecard_calc.py` 데모).
 - `references/feedback-loop-evidence.md` — Tetlock·Brier·resulting·Dalio issue log·복기 전통의 실증과 ledger 스키마 정의.
 
 ## 한계

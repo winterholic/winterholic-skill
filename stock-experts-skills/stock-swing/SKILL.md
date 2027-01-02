@@ -56,7 +56,7 @@ description: "William O'Neil式 CAN SLIM으로 스윙·중기 모멘텀 성장�
 | High-tight flag(드묾·강력) | flag 상단 돌파 |
 
 - base depth 정상 12~33%(약세장 직후 40%+ 허용).
-- 돌파 거래량 평소 평균 **+40%↑**, pivot 돌파 당일 매수, 진입가 ±5% 내에서만 추가(extended 회피).
+- 돌파 거래량 평소 평균 **+40%↑**, pivot 돌파 당일 매수, 학파의 매수 구간은 해당 pivot을 기준으로 비교하고 실제 tick·체결 가능성·유동성 확인; 진입가 기준 ±5%와 혼동하지 않는다.
 
 ## 매도 규율
 
@@ -99,7 +99,7 @@ description: "William O'Neil式 CAN SLIM으로 스윙·중기 모멘텀 성장�
 > 전문(가상 H성장주 전체 분석, 위 템플릿을 실제 값으로 채운 형태): `references/oneil-canslim.md` §11.
 
 ❌ "신고가라 위험해서 회피"
-✅ "신고가 = N 충족 신호. 7기준 + pivot 돌파 + 거래량 +52% → 매수, −7~8% 손절 절대 준수"
+✅ "신고가 = N 충족 신호. 7기준·pivot·거래량은 선별 조건. 비용·갭·계좌 위험 검토 후 조건부 판단, stop trigger는 체결 손실 상한 아님"
 
 > 결과 저장(`analyses/{날짜}-{종목}-swing.md`, 덮어쓰기 금지·날짜별 새 파일)·데이터 결측(대용 지표 폴백 포함)·빠른 사용은 `~/.claude\stock-experts\README.md` 공통 규칙을 따른다.
 

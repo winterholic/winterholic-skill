@@ -11,3 +11,6 @@ IC는 시점별 횡단면 feature와 이후 수익률의 순위/선형 상관 �
 원전 https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/six_portfolios.html construction 직접 확인, OP/INV 관련 검색 발췌(2027-01-01). OLS known coefficients/collinear/zero IC 검사 통과. noisy multiple regression, HAC, actual historical return·PIT 재구축 미검증.
 
 [실행 및 한계](../../../docs/refactoring-plan-v3/pilots/quant-risk-contracts/README.md).
+
+## W7 정본 충돌 교정
+W7: [Kenneth French 데이터 라이브러리 5-factor construction](https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/Data_Library/f-f_5_factors_2x3.html) 확인. SMB/HML/RMW/CMA는 명시된 포트폴리오 수익률 차이로 구성되며 지역·시점·통화·universe가 달라지면 다른 팩터. 회귀 절편은 해당 모형의 조건부 설명 잔차 평균; t-stat 비유의는 α=0의 증명도 모든 수익이 팩터 노출에서 왔다는 증명도 아님. 비용 차감 수익률과 위험조정 α는 별도.
