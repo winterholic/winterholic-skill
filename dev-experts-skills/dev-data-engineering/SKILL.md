@@ -80,7 +80,7 @@ description: "데이터 수집·적재 파이프라인(ETL/ELT) 설계·구현 �
    ```
    python scripts/pipeline_check.py <파이프라인.py>   # 구조 냄새 기계 검출, exit 0이 통과
    pytest -x -q                                       # 정제 순수 함수 단위 테스트(dev-tdd)
-   # 멱등성 스모크: 같은 기준일 2회 실행 → 행수 동일 확인 쿼리
+   # 멱등성 스모크: 같은 입력 revision 2회 실행 → key별 값·중복·coverage·watermark/receipt를 비교하는 쿼리(행수만으로 멱등 증명 불가)
    ```
 
 ## 출력 템플릿
@@ -114,7 +114,7 @@ $ 멱등 스모크(2회 실행 행수) → <1줄>
 ### 검증:
 $ python scripts/pipeline_check.py collector/ → total: 0 finding(s)
 $ pytest -x -q → 9 passed
-$ 멱등 스모크 → 1회차 2,431행 = 2회차 2,431행 (중복 0)
+$ 행수 스모크 → 가상 2,431행 = 2,431행; 키 유일성·값 checksum/차이·삭제/재처리·receipt 별도 검증 전 멱등 미확정
 ### 백필: python -m collector.daily --from 2016-01-01 --to ... (같은 코드, 기간 인자)
 ```
 

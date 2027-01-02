@@ -12,3 +12,6 @@ cache-aside의 동시 miss/stampede, write 후 invalidation과 오래된 조회�
 [Redis eviction](https://redis.io/docs/latest/develop/reference/eviction/) 공식 문서. TTL과 eviction은 다른 계약이다. allkeys 정책은 TTL이 없는 키도 제거할 수 있고, noeviction의 쓰기 오류는 무제한 원천 fallback으로 해결하지 않는다. 캐시, 재인증 가능한 세션, durable queue/권위 상태는 각각 손실 허용량·복구 전략·메모리/영속 설정이 다르므로 별도 역할 또는 인스턴스를 검토.
 cache-aside 반례: reader가 miss 후 원천 v1을 읽음→writer가 v2 commit 및 cache delete→reader가 늦게 v1 SET. delete만으로 stale 방지 실패. cache generation을 읽기 전에 기록하고 fill 때 같은 generation인지 원자적으로 검사하는 정책, 버전이 포함된 키, 권위 저장소 재조회, 또는 약한 정합성의 명시적 허용 중 선택. version/generation과 DB commit의 동기화도 별도 실패 경계이며 이를 해결하지 않으면 강한 일관성을 주장하지 않는다. 동시 재계산 lease는 중복 감소용; 권위 DB의 조건부 쓰기를 대체하지 않는다.
 공용 pure Python 모델에서 세대 불일치 stale fill 거절, 동일 세대 정상 fill 확인. 실제 Redis 원자 연산, 네트워크/eviction/영속·failover 검증은 미실행.
+
+## W7 정합성 교정
+[Redis lock 공식 문서](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/)에서 asynchronous replication failover의 상호배제 실패와 random token 기반 원자적 소유자 확인/해제를 설명. lease 만료 후 오래된 worker는 계속 실행할 수 있으므로 권위 자원의 쓰기는 monotonic fencing token 또는 version CAS를 자원 측에서 강제할 때만 보호된다. lock 소유 토큰은 fencing token 자체가 아니다. stale 캐시 덮어쓰기와 결제 같은 비가역 효과의 위험 허용량은 다름. 실제 Redis 장애 실험 미수행.

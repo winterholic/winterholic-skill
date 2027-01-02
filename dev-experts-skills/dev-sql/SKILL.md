@@ -48,7 +48,7 @@ Markus Winand(*Use The Index, Luke*) + Bill Karwin(*SQL Antipatterns*) 전통. *
 ### 4. 깊은 OFFSET 페이지네이션
 ❌ `LIMIT 20 OFFSET 100000` — 5001페이지를 위해 100020행을 읽고 100000행을 버림
 ✅ keyset(커서): `WHERE (created_at, id) < (:last_created, :last_id) ORDER BY created_at DESC, id DESC LIMIT 20` — 마지막 본 지점부터 인덱스로 직행
-**왜**: OFFSET 비용은 페이지 번호에 비례 증가 — 크롤러가 뒷페이지를 훑는 순간 DB가 눕는다. keyset은 페이지 무관 상수 비용이고, 행 삽입·삭제 시 중복/누락도 없다(OFFSET은 있다).
+**왜**: OFFSET 비용은 페이지 번호에 비례 증가 — 크롤러가 뒷페이지를 훑는 순간 DB가 눕는다. keyset은 적절한 인덱스와 선택 조건에서 깊은 OFFSET 탐색 비용을 줄인다. 고유 tie-breaker·NULL/정렬 방향을 계약으로 고정해도 변경 가능한 정렬 키, 동시 갱신·삭제와 스냅숏 변화로 중복/누락이 발생할 수 있다. 일관된 전체 내보내기는 snapshot 또는 명시적 버전/immutable key와 범위 정책을 선택한다.
 
 ### 5. NULL 3치 논리 무시
 ❌ `WHERE status != 'done'` 으로 "done 아닌 것 전부"를 기대 — status가 NULL인 행은 **빠진다**

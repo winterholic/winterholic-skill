@@ -37,12 +37,12 @@ description: "PostgreSQL 작업 시 사용. 쿼리 튜닝(EXPLAIN 읽기), 인�
 ### 2. 복합 인덱스 컬럼 순서 무지
 ❌ `CREATE INDEX ON candles (base_date, code)` 인데 쿼리는 `WHERE code = ? AND base_date BETWEEN ...`
 ✅ **등호 조건 컬럼 먼저, 범위 조건 나중**: `(code, base_date)` — 선행 등호와 첫 범위 조건은 일반적으로 B-tree 탐색 구간을 줄인다. 후행 조건도 index 내부 필터/PG18 skip scan으로 활용 가능하므로 실제 비용과 정렬 요구를 확인
-**왜**: 복합 인덱스는 전화번호부다 — (성, 이름) 순서 책에서 "이름이 김인 사람"은 전체를 뒤져야 한다. 순서가 틀린 복합 인덱스는 있어도 못 탄다. 단 **PG 18부터 B-tree skip scan**으로, 선행 컬럼 카디널리티가 낮고 후행이 `=` 조건일 때 플래너가 선행 distinct 값을 건너뛰며 인덱스를 탈 수 있다(자동·`=` 한정, 범위·부등호엔 무효) — 여전히 컬럼 순서 설계가 기본이고 skip scan은 안전망일 뿐. EXPLAIN에 "Index Skip Scan" 노드로 확인.
+**왜**: 복합 인덱스는 전화번호부다 — (성, 이름) 순서 책에서 "이름이 김인 사람"은 전체를 뒤져야 한다. 순서가 틀린 복합 인덱스는 있어도 못 탄다. 단 **PG 18부터 B-tree skip scan**으로, 선행 컬럼 카디널리티가 낮고 후행이 `=` 조건일 때 플래너가 선행 distinct 값을 건너뛰며 인덱스를 탈 수 있다(비용 기반 선택이며 선행 equality 누락 또는 일부 non-equality 조건에서도 적용 가능; 후행 제약과 distinct 분포를 실제 계획으로 확인) — 여전히 컬럼 순서 설계가 기본이고 skip scan은 안전망일 뿐. 별도 Index Skip Scan 노드가 반드시 존재하는 것은 아니다. PG18 EXPLAIN ANALYZE의 Index Searches 등 실제 계획과 반복 탐색 비용을 확인.
 
 ### 3. 인덱스 컬럼을 함수로 감싸기
 ❌ `WHERE date(created_at) = '2026-06-11'` / `WHERE code::int = 5930`
 ✅ 범위로 풀기: `WHERE created_at >= '2026-06-11' AND created_at < '2026-06-12'` — 또는 데이터 타입/시간대와 expression immutability를 확인한 표현식 인덱스. timestamptz의 date 변환은 세션 시간대에 의존하므로 그대로 immutable index expression이 아님
-**왜**: 컬럼에 함수·형변환이 붙는 순간 일반 인덱스는 무효(인덱스엔 원값이 저장돼 있다). 암시적 형변환(문자 컬럼 = 숫자 리터럴)도 같은 함정 — 에러 없이 Seq Scan으로 조용히 추락한다.
+**왜**: 컬럼에 함수·형변환을 적용하면 기존 인덱스 조건으로 활용하기 어려울 수 있으나 연산자·형변환 방향·expression index·optimizer에 따라 다름(인덱스엔 원값이 저장돼 있다). 문자/숫자 비교는 PostgreSQL에서 연산자 부재 오류가 날 수도 있다. 타입 일치와 실제 계획을 확인한다.
 
 ### 4. OFFSET 페이지네이션
 ❌ `LIMIT 50 OFFSET 100000` — 뒤 페이지로 갈수록 선형으로 느려짐(10만 행을 만들고 버린다)
@@ -78,8 +78,8 @@ description: "PostgreSQL 작업 시 사용. 쿼리 튜닝(EXPLAIN 읽기), 인�
 
 ## 워크플로우 (느린 쿼리 처방)
 
-1. **재현·측정** — `EXPLAIN (ANALYZE, BUFFERS) <쿼리>`. 운영에서 위험하면 트랜잭션으로 감싸고 ROLLBACK.
-2. **계획 읽기** — 보는 순서: ① 가장 안쪽·비용 큰 노드 ② actual rows vs 플래너 추정 rows 괴리(통계 낡음 → `ANALYZE`) ③ Rows Removed by Filter(인덱스 부재/못 탐) ④ Buffers(read 많음 = 캐시 미스).
+1. **재현·측정** — `EXPLAIN (ANALYZE, BUFFERS) <쿼리>`. 운영에서 위험하거나 부수효과가 불명확하면 일반 EXPLAIN부터 사용하고 격리된 복제 데이터 환경에서 실행한다. ANALYZE는 실제 쿼리를 수행하며 ROLLBACK은 sequence 소비, 외부 효과, 잠금/부하를 되돌리지 못한다.
+2. **계획 읽기** — 보는 순서: ① 가장 안쪽·비용 큰 노드 ② actual rows vs 플래너 추정 rows 괴리(통계 낡음 → `ANALYZE`) ③ Rows Removed by Filter(인덱스 부재/못 탐) ④ Buffers(shared read는 PostgreSQL 버퍼에 없던 블록 읽기; OS 캐시 히트 여부 및 실제 디스크 I/O는 별도).
 3. **처방 1개씩** — 인덱스 추가·쿼리 재작성(함수 제거·keyset)·통계 갱신 중 하나만 적용 → 재측정. 동시 처방은 무엇이 효과였는지 모르게 한다.
 4. **검증 (피드백 루프)**:
    ```

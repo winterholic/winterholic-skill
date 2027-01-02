@@ -19,3 +19,6 @@ HTTPX 기본 5초 network inactivity timeout은 전체 request deadline과 같�
 CPython 3.13 free-threaded는 experimental, 3.14에서는 supported build option(기본 build와 동일하다는 의미 아님). 실제 build/GIL runtime 상태·확장 모듈의 GIL 재활성화 및 thread-safety를 확인. GIL을 공유 상태의 논리적 원자성 보증으로 삼지 않는다. CPU 작업의 process/thread 선택은 확장 모듈이 GIL을 놓는지, 프로세스 직렬화 및 메모리·시작 비용에 따라 측정.
 ## 실제 재현
 [python_contracts.py](../../../docs/refactoring-plan-v3/pilots/language-runtime-contracts/python_contracts.py): frozen list alias, DST fold, sibling 실패 후 cleanup, to_thread의 await 취소 후 worker 생존과 명시 release를 실제 Python 3.13.5에서 확인. 외부 HTTP 호출/실제 I/O load/free-threaded 미실행. 원전: https://docs.python.org/3.13/library/asyncio-task.html (TaskGroup/cancellation 관련 본문), https://www.python-httpx.org/advanced/timeouts/ (기본과 네 timeout 관련 본문), https://docs.python.org/3.13/library/datetime.html (fold 비교 관련 발췌), https://docs.python.org/3.14/whatsnew/3.14.html (free-threading 지원 관련 발췌) 2027-01-01 확인. 전체 문서/모든 버전 적합성 미확인.
+
+## W7 정합성 교정
+[asyncio task 공식 문서](https://docs.python.org/3.14/library/asyncio-task.html#asyncio.to_thread): to_thread는 블로킹 I/O에 적합하고 GIL 활성 CPython에서 순수 Python CPU 병렬화의 일반 해법이 아니다. GIL 해제 native extension/free-threaded build는 별도 측정. 이미 시작한 thread 함수는 await 취소 후에도 실행될 수 있음(실제 thread event 기반 로컬 테스트). 외부 효과는 deadline/협력 취소/멱등 처리/receipt 확인으로 관리.

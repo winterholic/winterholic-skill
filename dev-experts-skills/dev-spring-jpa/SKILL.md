@@ -51,7 +51,7 @@ description: "JPA·Hibernate·Spring Data JPA 작업 시 사용. 영속성 컨�
 ### 5. 엔티티에 setter 전부 + 기본 생성자 public
 ❌ 만능 setter — 어디서든 아무 필드나 변경, 변경 의도 추적 불가
 ✅ setter 금지: 생성은 정적 팩토리/빌더, 변경은 **의도가 이름인 메서드**(`order.cancel()`, `candle.adjustClose(...)`) — 더티체킹이 그 변경을 UPDATE로(dev-ddd #2의 JPA 구현). 기본 생성자는 `protected`(JPA 스펙 요구 최소한)
-**왜**: JPA는 트랜잭션 커밋 시 변경된 필드를 자동 UPDATE한다(더티체킹) — setter가 열려 있으면 "누가 언제 바꿨는지"가 코드에서 안 보인다. 의도 메서드는 불변식 검증 지점이기도 하다.
+**왜**: 관리 상태 엔티티의 변경은 flush 시 SQL로 동기화될 수 있다(쿼리 전 자동 flush, 명시적 flush, commit 등). flush는 commit이나 내구성 보장이 아니며 UPDATE 컬럼 선택은 provider 설정에 의존 — setter가 열려 있으면 "누가 언제 바꿨는지"가 코드에서 안 보인다. 의도 메서드는 불변식 검증 지점이기도 하다.
 
 ### 6. saveAll 루프 + flush 무지 (벌크 작업을 단건 패턴으로)
 ❌ 10만 행을 `repo.save()` 루프 — 영속성 컨텍스트에 10만 엔티티 누적(메모리) + 단건 INSERT 10만 방

@@ -37,7 +37,7 @@ description: "Python 언어 코어 작업 시 사용. 파이썬다운(Pythonic) 
 ### 2. async 함수 안의 블로킹 호출
 ❌ `async def fetch(): r = requests.get(url); time.sleep(1)`
 ✅ `async def fetch(): async with httpx.AsyncClient() as c: r = await c.get(url); await asyncio.sleep(1)`
-**왜**: 블로킹 호출 1개가 **이벤트 루프 전체**를 세운다 — 동시 처리 중인 다른 모든 요청이 같이 멈춘다. CPU 작업은 `asyncio.to_thread()` 또는 ProcessPool로.
+**왜**: 블로킹 호출 1개가 **이벤트 루프 전체**를 세운다 — 동시 처리 중인 다른 모든 요청이 같이 멈춘다. 블로킹 I/O는 `asyncio.to_thread()` 후보. GIL 활성 CPython의 순수 Python CPU 작업은 process pool 등 별도 실행 자원을 검토; GIL을 해제하는 확장이나 free-threaded 빌드는 조건이 다르다. await 취소가 실행 중인 thread 함수를 자동 중단하지 않으므로 deadline·협력 취소·효과 조회를 설계한다.
 
 ### 3. 침묵하는 예외 (bare/broad except)
 ❌ `try: process() except Exception: pass`

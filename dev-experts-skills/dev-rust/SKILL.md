@@ -52,7 +52,7 @@ description: "Rust 코드 작성·리뷰 시 사용. 소유권·차용 설계(cl
 
 ### 5. async 런타임에서 블로킹
 ❌ tokio 태스크 안에서 `std::thread::sleep` / 동기 파일 IO / CPU 1초 계산
-✅ `tokio::time::sleep().await` / `tokio::fs` / 블로킹 IO·DB 드라이버는 `spawn_blocking`(전용 풀, ~500스레드) / **무거운 CPU 계산은 spawn_blocking이 아니라 rayon이나 전용 런타임**(spawn_blocking 풀은 코어 수보다 스레드가 많아 CPU-bound엔 부적합) — 워커 스레드를 점유하는 모든 것은 격리
+✅ `tokio::time::sleep().await` / `tokio::fs` / 블로킹 IO·DB 드라이버는 `spawn_blocking`(설정 가능한 blocking pool; 기본 상한을 실제 동시성으로 오인 금지; queue와 종료 계약 확인) / **무거운 CPU 계산은 semaphore로 동시성을 제한한 blocking pool 또는 rayon/전용 실행기 비교**. 시작한 spawn_blocking 작업은 일반 async abort로 중지되지 않으므로 협력 취소·shutdown 정책 필요 — 워커 스레드를 점유하는 모든 것은 격리
 **왜**: tokio 워커는 코어 수만큼뿐이다. 하나가 블로킹되면 그 워커의 모든 태스크가 정지 — "async인데 가끔 전체가 멈칫"의 표준 원인. (dev-python asyncio의 블로킹 함정과 동일 구조.)
 
 ### 6. 에러 타입 전략 부재
@@ -67,7 +67,7 @@ description: "Rust 코드 작성·리뷰 시 사용. 소유권·차용 설계(cl
 | clippy | `cargo clippy -- -D warnings` CI 의무 + **코어 경로 crate는 `unwrap_used`/`expect_used` 명시 opt-in** | 기본 `-D warnings`는 default·correctness 군만 잡고 `unwrap_used`는 **allow-by-default인 restriction 군**이라 안 걸린다 — `[lints.clippy] unwrap_used="deny"`로 직접 켜야 한다(clippy 공식) |
 | unwrap 허용 | 테스트 + 증명된 불변식(expect에 근거 문자열)만 | 안티패턴 1 |
 | unsafe | `// SAFETY:` 없는 unsafe 0건, `#![forbid(unsafe_code)]` 기본(필요한 crate만 해제) | 안티패턴 3 |
-| spawn_blocking 문턱 | `.await` 사이 연속 점유 ~10~100µs 초과면 주의, ms급이면 spawn_blocking; **무거운 CPU 계산은 spawn_blocking이 아니라 rayon/전용 런타임** | Alice Ryhl "Async: What is blocking?"(tokio 메인테이너) — spawn_blocking 풀은 ~500스레드라 블로킹 IO에 적합하나 코어 수보다 많아 CPU-bound엔 부적합 |
+| spawn_blocking 문턱 | `.await` 사이 연속 점유 ~10~100µs 초과면 주의, ms급이면 spawn_blocking; **CPU 계산은 동시성 제한 blocking pool 또는 rayon/전용 실행기 비교** | Alice Ryhl "Async: What is blocking?"(tokio 메인테이너) — spawn_blocking 풀은 ~500스레드라 블로킹 IO에 적합하나 코어 수보다 많아 CPU-bound엔 부적합 |
 | 의존성 감사 | `cargo audit` 분기 1회+ | RUSTSEC 공급망 (→ dev-dependency-security) |
 
 ## 워크플로우 (Rust 코드 작업 1건)

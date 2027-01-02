@@ -18,3 +18,6 @@ PG18 B-tree는 선행 equality와 첫 non-equality 조건으로 스캔 구간을
 ## 실제 검증 경계
 [W3-B 실물](../../../docs/refactoring-plan-v3/pilots/backend-contracts/README.md)은 SQLite BEGIN IMMEDIATE의 단일 writer 직렬화에서 잔량 초과/동일 key 중복/실패 rollback 검증. PostgreSQL의 statement snapshot·row wait/re-evaluation·SSI/optimizer/실제 pool·vacuum 증거 아님. 실제 PG 설치/driver가 없어 NOT_RUN. 다음 실제 통합 시험은 두 독립 connection의 동일 row 조건부 update, write skew 및 Serializable retry, unique claim과 동시 재전송, EXPLAIN actual rows/loops 및 pool wait를 별도로 실행.
 원전 2027-01-01: https://www.postgresql.org/docs/18/transaction-iso.html §13.2, https://www.postgresql.org/docs/18/indexes-multicolumn.html §11.3 관련 본문 직접 확인, https://www.postgresql.org/docs/18/using-explain.html, https://www.postgresql.org/docs/18/functions-info.html, https://www.postgresql.org/docs/18/routine-vacuuming.html, https://www.postgresql.org/docs/18/sql-createindex.html 관련 페이지 조회. 실제 버전과 세부 옵션 확인 필요.
+
+## W7 정합성 교정
+PG18 B-tree skip scan은 별도 node 이름이나 equality-only 규칙으로 판정하지 않는다. [다중 컬럼 인덱스](https://www.postgresql.org/docs/18/indexes-multicolumn.html), [EXPLAIN 해석](https://www.postgresql.org/docs/18/using-explain.html)의 Index Searches와 반복 탐색 비용·실제 행수 비교. 운영 쿼리의 부수효과가 불명확하면 ANALYZE 없이 계획만 확인하고 실제 실행은 격리 환경으로. ROLLBACK은 sequence/외부 함수의 효과·이미 발생한 부하까지 복구하지 못한다. 이번 SQLite 외부 함수 반례는 일반 원리 재현이지 PG18 계획 실행 검증 아님.

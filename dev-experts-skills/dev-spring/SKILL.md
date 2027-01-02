@@ -40,8 +40,8 @@ description: "Spring·Spring Boot 작업 시 사용. DI(생성자 주입), 빈 �
 
 ### 3. 트랜잭션 경계 무의식 (서비스 전체 @Transactional)
 ❌ 클래스 레벨 @Transactional로 외부 API 호출·파일 I/O까지 트랜잭션 안에
-✅ 경계는 "원자적이어야 하는 DB 작업 묶음"만 — 외부 호출은 트랜잭션 밖으로(커밋 후 이벤트 — dev-event-driven #1). 읽기 전용 조회는 `readOnly = true`를 검토하되 transaction manager/DB의 힌트/실제 강제 여부를 확인
-**왜**: 트랜잭션 안의 외부 API 대기 = 커넥션 점유 + 락 유지(dev-postgres idle in transaction과 동일 메커니즘). readOnly는 영속성 컨텍스트 더티체킹 생략으로 성능 + 의도 문서화.
+✅ 경계는 "원자적이어야 하는 DB 작업 묶음"만 — 외부 호출은 가능한 한 트랜잭션 밖으로. 반드시 수행되어야 할 외부 효과는 단순 AFTER_COMMIT listener가 아니라 같은 트랜잭션에 durable outbox/작업 기록 후 재시도·재조정. 콜백 자체는 crash 유실 가능. 읽기 전용 조회는 `readOnly = true`를 검토하되 transaction manager/DB의 힌트/실제 강제 여부를 확인
+**왜**: 트랜잭션 안의 외부 API 대기 = 커넥션 점유 + 락 유지(dev-postgres idle in transaction과 동일 메커니즘). readOnly의 효과는 transaction manager/ORM/DB 설정과 버전별로 달라지는 힌트일 수 있으며 쓰기 금지·dirty checking 생략을 일반 보장하지 않는다.
 
 ### 4. 예외 타입과 롤백 규칙 불일치
 ❌ 검사 예외(checked) 던지고 "롤백되겠지" — 기본 설정에서는 RuntimeException/Error에 rollback, checked는 기본 commit 대상. 버전별 전역/메서드 rollback 설정 확인

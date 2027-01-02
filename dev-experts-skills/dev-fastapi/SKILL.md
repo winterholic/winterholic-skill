@@ -32,7 +32,7 @@ tiangolo 공식 문서 + full-stack-fastapi-template 전통. **"타입힌트가 
 ### 1. async def 안의 동기 블로킹 (FastAPI 함정 1순위)
 ❌ `async def list_users(): return session.execute(...)` — 동기 SQLAlchemy/requests를 async 엔드포인트에서 호출
 ✅ 동기 라이브러리면 **`def`로 선언**(FastAPI가 스레드풀에서 돌려줌) 또는 async 드라이버(asyncpg·httpx)로 통일
-**왜**: async def 안의 블로킹은 이벤트 루프를 세워 **전체 동시 요청**이 멈춘다. `def`는 스레드풀이라 안전 — "전부 async가 빠르다"는 미신이고, 혼합 시 `def`가 오히려 정답인 경우가 많다.
+**왜**: async def 안의 블로킹은 이벤트 루프를 세워 **전체 동시 요청**이 멈춘다. 동기 `def`는 프레임워크의 제한된 스레드풀에서 실행되지만 pool 포화·공유 상태·DB 연결·취소 후 작업 지속은 별도 위험 — "전부 async가 빠르다"는 미신이고, 혼합 시 `def`가 오히려 정답인 경우가 많다.
 
 ### 2. 모델 없는 경계 (ORM 객체·dict 직접 반환)
 ❌ `@app.get("/users/{id}") ... return db_user` — response_model 없이 ORM 객체 그대로
@@ -42,7 +42,7 @@ tiangolo 공식 문서 + full-stack-fastapi-template 전통. **"타입힌트가 
 ### 3. 전역 DB 세션·클라이언트
 ❌ `session = SessionLocal()` 모듈 전역 → 모든 요청이 한 세션 공유(트랜잭션 뒤엉킴, 커넥션 누수)
 ✅ yield 의존성: `def get_db(): db = SessionLocal(); try: yield db; finally: db.close()` + `Depends(get_db)`
-**왜**: 세션은 요청 수명이다. 전역 공유는 동시 요청에서 한 요청의 rollback이 다른 요청 데이터를 날린다. (httpx.AsyncClient 같은 커넥션 풀 보유 객체는 반대로 **lifespan에서 1회 생성** — 수명이 앱 단위라서. 수명 기준으로 가른다.)
+**왜**: 세션은 단일 동기 작업 또는 async task의 unit-of-work 수명에 맞춘다. 요청 내부 병렬 task도 하나의 AsyncSession을 공유하지 않는다. 전역 공유는 동시 요청에서 한 요청의 rollback이 다른 요청 데이터를 날린다. (httpx.AsyncClient 같은 커넥션 풀 보유 객체는 반대로 **lifespan에서 1회 생성** — 수명이 앱 단위라서. 수명 기준으로 가른다.)
 
 ### 4. 검증 직접 구현 (Pydantic 우회)
 ❌ `data = await request.json(); if "email" not in data: raise HTTPException(400)`

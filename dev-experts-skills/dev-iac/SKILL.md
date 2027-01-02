@@ -40,8 +40,8 @@ IaC 실무 전통, **스노우플레이크 서버 박멸**. **"손으로 ssh 들
 
 ### 3. 상태(state) 파일 방치·공유 실패
 ❌ Terraform state를 로컬에만 / git에 커밋(시크릿 평문 포함) / 잠금 없이 동시 apply
-✅ 원격 백엔드(S3 등)에 state 저장 + 잠금 + 백업 + 절대 수동 편집 금지. state엔 민감정보가 평문이라 암호화·접근통제 (S3 백엔드 잠금은 Terraform 1.11+에서 `use_lockfile=true`가 GA·권장 — 기존 DynamoDB 잠금은 deprecated, 향후 제거 예정)
-**왜**: Terraform state는 "현재 인프라의 진실"이라 신성하다 — 손상·분실되면 Terraform이 인프라를 인식 못 해 중복 생성·삭제. git 커밋은 state 내 평문 시크릿 유출. 잠금 없는 동시 apply는 state 손상(두 사람이 동시에). state는 백업·잠금·암호화 대상.
+✅ 원격 백엔드(S3 등)에 state 저장 + 잠금 + 백업 + 절대 수동 편집 금지. state엔 민감정보가 평문이라 암호화·접근통제 (S3 backend의 use_lockfile 지원·기존 DynamoDB 잠금 전환은 설치 Terraform 버전별 공식 backend 계약과 모든 실행자 호환성을 확인)
+**왜**: Terraform state는 리소스 identity/관측 상태의 기록이며 실제 공급자 상태와 drift 가능 — 손상·분실되면 Terraform이 인프라를 인식 못 해 중복 생성·삭제. git 커밋은 state 내 평문 시크릿 유출. 잠금 없는 동시 apply는 state 손상(두 사람이 동시에). state는 백업·잠금·암호화 대상.
 
 ### 4. 시크릿을 코드·state에 평문
 ❌ 비밀번호·키를 .tf/.yml에 하드코딩 / state에 평문 노출

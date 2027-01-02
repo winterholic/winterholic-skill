@@ -40,7 +40,7 @@ description: "Redis 사용 설계 시 사용. 캐시 전략(cache-aside·TTL 설
 
 ### 3. cache stampede 무방비
 ❌ 인기 키 만료 순간 — 동시 요청 수백 개가 일제히 원천(DB) 재조회 → DB 스파이크
-✅ 방어 사다리: ① 단일 재계산 락(`SET lock NX EX` — lease 기간의 중복 완화, 만료 시 중복 가능; stale 응답 허용 범위 명시) ② TTL 지터(만료 시각 분산) ③ 초인기 키는 백그라운드 선갱신
+✅ 방어 사다리: ① 단일 재계산 락(`SET lock unique-token NX PX ttl` — token 일치 비교와 삭제를 원자적으로 수행; 만료·failover에서 중복 가능. 오래된 작업의 권위 상태 변경은 downstream fencing/version 조건 필요; stale 허용 범위 명시) ② TTL 지터(만료 시각 분산) ③ 초인기 키는 백그라운드 선갱신
 **왜**: 캐시 도입으로 DB가 평소 한가해진 만큼, 만료 순간의 동시 관통이 더 치명적이 된다 — 캐시가 만든 평화가 캐시가 만든 사고로. dev-data-engineering 재시도 지터와 같은 동시 돌진 문제.
 
 ### 4. 무효화 무설계 (갱신했는데 옛 데이터)

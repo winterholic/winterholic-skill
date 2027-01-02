@@ -12,3 +12,6 @@ checkpoint는 target commit 확인 이후 또는 재전송 가능한 durable 상
 [Apache Beam programming guide](https://beam.apache.org/documentation/programming-guide/)의 event time/watermark/late data 계약을 참고. batch cursor와 event-time watermark는 개념이 다르고, 어느 것도 모든 기대 업무 키의 수신 증명이 아니다. 운영 원장은 (source, entity, interval, observation time)의 기대 집합과 확보 집합을 대조하고 공급원 갱신 지연/휴일/장애를 분리한다. 기대 1~5, 확보 1/3/4, 확정 가능 1~4라면 2는 재수집 후보, 5는 아직 미성숙. 수집 성공률만 보고 누락을 덮지 않는다.
 Backfill은 원본 revision 우선순위가 있어야 한다. 새 revision 2를 저장한 뒤 revision 1의 과거 재수집이 도착하면 최신 값을 덮지 않는다. 같은 revision의 다른 payload는 정정 정보가 아니라 충돌 가능성이므로 격리하고 공급원 계약을 확인. checkpoint는 target durable commit 확인 이후 전진하며, 응답 유실 시 재전송/조회 검증이 가능해야 한다. 원본 저장 위치와 보존 기간은 권위 저장소/권리 정책에 따름.
 공용 probe: revision 역순·동일·충돌, outbox 원자성, 관측 누락과 미성숙 구분. SQLite 단일 연결과 합성 일정의 관찰일 뿐 실제 provider·Beam·백필 운영은 미검증.
+
+## W7 정합성 교정
+행수 일치는 멱등 검증의 필요 후보이지 충분조건 아님: SQLite에서 id=1,value=10 한 행을 재실행 UPDATE value=value+10 하면 1행 그대로지만 내용은 20. 같은 입력 revision과 변환 버전에서 key 집합·중복·값 및 tombstone·partition coverage·watermark·durable receipt를 비교하고 실패/재실행/동시성 경계별 확인.

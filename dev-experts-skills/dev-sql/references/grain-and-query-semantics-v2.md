@@ -19,3 +19,6 @@ keyset은 stable total order(동률 고유 키, 방향·NULL 정렬 및 비교 �
 sequence 소진은 max(id)만 보면 안 된다. cache/rollback/삭제/건너뛰기/복제·증분/cycle 및 column vs sequence 한도, 발급률과 migration lead time의 관계. BIGINT도 영구 무한은 아니며 데이터 분포·외부 표현/JS safe integer/FK migration을 함께 검토.
 ## 실제 검증
 [backend_contracts.py](../../../docs/refactoring-plan-v3/pilots/backend-contracts/backend_contracts.py) SQLite 3.46.1에서 grain 300/200/100과 nullable NOT IN 0 vs NOT EXISTS 1을 실제 assert. ORM stale 객체/transaction rollback 및 동시 writer 검증도 수행. 다른 엔진에서 optimizer/row locking/plan은 미실행. PG18 https://www.postgresql.org/docs/18/functions-subquery.html §9.24.2–3의 scalar/row comparison 관련 본문 2027-01-01 확인. SQL 표준 유료 전문/전체 dialect 및 역사적 장애 재확인 없음.
+
+## W7 정합성 교정
+Keyset은 고유 정렬키·방향·NULL 순서·비교 조건·동일 snapshot 계약을 명시. 1차 (score,id)=(10,1),(20,2)를 읽고 1번 score를 40으로, 아직 안 읽은 3번을 5로 바꾸면 다음 cursor (20,2) 이후 1번 재등장, 3번 누락. SQLite 실제 재현. 일관 export는 snapshot/immutable version으로 고정; 실시간 feed는 재등장·누락 허용 범위와 dedup/reconciliation을 설계. index 접근과 filter selectivity에 따라 실행 비용 달라짐.
