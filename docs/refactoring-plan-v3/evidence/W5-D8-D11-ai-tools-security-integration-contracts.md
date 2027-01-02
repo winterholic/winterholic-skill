@@ -1,0 +1,17 @@
+# W5-D8–D11 AI, tools, security and integration decision contracts
+2027-01-02 KST · base deaa4945b4bd04ae4136f88677220124d0bf6d41
+Targeted review of the main-body anti-pattern guidance and existing v2 specialist reference for all 24 skills. Corrected primary instructions and appended specific counterexamples and decision contracts to existing referenced files. No changes to harness, router metadata, installation or candidate status. Full legacy scripts, v2 workpacks, primary-source coverage and independent effect audit remain pending.
+## D8: AI/data/media
+Computer vision: inverse letterbox and event metrics; data analysis: join grain/null and duplicate amount trap; LLM: conditional evaluation, source and action validation; FFmpeg: streamcopy versus exact cutting and format contracts; ML: grouped/time split and leakage.
+## D9: development tools
+Git: explicit expected SHA and collaboration safety; hardware: actual component compatibility and power limits; open-source license: AGPL conditional scope and SPDX obligations; regex: engine-specific timeout and literal/fullmatch; tech writing: reader task and reproducibility; PowerShell: execution host and native exit status.
+## D10: security and business effects
+Auth: rotation concurrency and token purpose; cryptography: nonce/key/AAD boundaries; dependencies: lockfile versus deployed inventory; notification: intent versus uncertain delivery; payments: per-operation idempotency and reconciliation; privacy: valid legal basis and deletion after restore; web security: cookie/authorization and CSRF boundary.
+## D11: integration
+Bot: durable operations and resource authorization; chief architect: risk and minimal specialist routing; IoT: electrical limits and offline spool; realtime: gap detection and replay; SEO: redirects/canonical/measurement; scraping: authorization and freshness.
+## Source verification
+Retrieved relevant official excerpts from scikit-learn common pitfalls, FFmpeg documentation, git-push documentation, Microsoft automatic variables/error handling, RFC 9700, OWASP CSRF prevention, RFC 9309, Stripe idempotency API and Google Search redirects. URLs are in applicable references. GNU AGPL primary page was inaccessible, so the correction relies on the existing reference's narrower section 13 distinction, not a fresh full license audit. Remaining references use existing anchors and engineering reasoning, not newly verified complete source texts. Legal, hardware-specific and vendor-specific claims require target verification.
+## Executed
+Python 3.13.5, pandas 2.2.3, scikit-learn 1.8.0, cryptography 46.0.4, FFmpeg 7.1.5. Eight tests passed without skips (3.156 seconds). Local test source Git blob SHA aae75936c904df5ba164999e563c0f4c158efc4f. Actual pandas join, group split, AES-GCM associated-data integrity and FFmpeg synthetic remux/decode; Python regex, letterbox arithmetic, retrieval denominator and sequence gap model. [Reproduction](../pilots/w5-ai-tools-security-integration-contracts/README.md).
+## Not run
+Real LLM/vision model, actual camera/hardware/Pi, precise media cuts or quality, Windows runtime, external auth/provider/payment/notification/bot, production security/privilege test, actual license/legal audit, production SEO/crawl or realtime, independent evaluation and actual installation. No real user service, data or device touched. All 24 remain AUDIT_IN_PROGRESS, not accepted.

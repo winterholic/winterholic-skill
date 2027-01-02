@@ -7,3 +7,6 @@
 queued/sent-to-provider/accepted/delivered/failed/opened의 의미를 분리. provider가 accepted했다고 사용자에게 읽혔거나 실제 도착했다고 단정 금지. durable queue/outbox는 전달 복구에 유용; 단순 저위험 동기 호출도 명시된 시간/실패 계약이면 가능. 메시지 업무 ID·템플릿 버전·대상과 중복 억제, 모호한 외부 응답의 재조정. 중요한 본문은 최소 정보, 로그에 개인정보/인증값을 남기지 않는다.
 ## 검증
 자체 mock 전달에서 동의 철회, 중복, 실패·재시도·지연·상태 구분. 실제 공급자 전달 및 수신율/법적 정책은 미검증.
+
+## v3 판단 — 적용 조건과 실패 반례
+unique intent가 외부 발송 exactly-once를 보장하지 않는다. 발송 전 sent 기록은 crash 시 유실, 발송 후 기록은 응답 유실 시 중복 위험. pending→accepted/unknown/failed, provider message ID·멱등 키 및 조회, 재시도 한도와 대사 계약을 설계. queued 광고가 발송되기 전 opt-out/채널별 설정을 다시 확인한다. provider accepted, delivered, read는 다른 상태이며 open tracking은 신뢰·개인정보 한계가 있다. 법령과 제공자 요건은 적용 관할·메시지 유형별 현행 원문 확인 전 단정하지 않는다. 실제 발송 없음.

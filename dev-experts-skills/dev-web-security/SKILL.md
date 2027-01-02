@@ -52,7 +52,7 @@ OWASP + 실제 침해 사례 전통. **"보안의 제1원리는 '입력을 신�
 
 ### 5. CSRF 무방비 / SameSite 미설정
 ❌ 쿠키 세션 + CSRF 토큰 없음 — 타 사이트가 사용자 브라우저로 위조 요청
-✅ SameSite=Lax/Strict 쿠키(1차 방어) + 상태 변경 요청에 CSRF 토큰(프레임워크 기본 활용) — API 토큰(Authorization 헤더) 방식은 CSRF에 구조적으로 안전(쿠키 자동 전송이 아니라서)
+✅ SameSite=Lax/Strict 쿠키(1차 방어) + 상태 변경 요청에 CSRF 토큰(프레임워크 기본 활용) — 브라우저가 자동 첨부하지 않는 Authorization 토큰은 일반 cookie CSRF 위험을 줄이나 client-side CSRF·XSS·자동 credential 경로는 별도 검토
 **왜**: 쿠키는 브라우저가 **자동 전송**한다 — 그래서 인증되지만 그래서 위조 가능. SameSite가 현대 1차 방어선이고 토큰이 2차. JWT를 헤더로 쓰면 이 문제 자체가 줄지만 그건 dev-auth 결정.
 
 ### 6. 위험 기능 기본 활성·과다 노출

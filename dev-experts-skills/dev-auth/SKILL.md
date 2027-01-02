@@ -40,7 +40,7 @@ OAuth2/OIDC 표준 + "직접 구현 금지" 규율. **"인증의 1원칙은 '직
 
 ### 3. refresh token rotation·저장 부재
 ❌ refresh token이 영구·재사용 가능 — 한 번 탈취되면 영원히 갱신 가능
-✅ rotation: refresh 사용 시마다 새 것 발급 + 옛 것 무효 + **재사용 탐지**(이미 쓴 refresh가 다시 오면 탈취로 간주, 해당 계열 전체 무효화). refresh는 서버 저장(취소 가능)
+✅ rotation: refresh 사용 시마다 새 것 발급 + 옛 것 무효 + **재사용 탐지**(재사용은 탈취 가능 신호; rotation의 token family 무효화 및 정상 동시 refresh·응답 유실 정책을 설계). refresh는 서버 저장(취소 가능)
 **왜**: refresh token은 장기 자격증명이라 탈취 가치가 높다. rotation + 재사용 탐지는 탈취를 자동 감지·차단하는 메커니즘 — OAuth 2.1이 SPA에 권장하는 표준. (회전의 race condition은 dev-fastapi/handoff 사례에서 본 advisory lock 영역.)
 
 ### 4. 인가를 인증과 혼동 / 토큰 클레임 맹신

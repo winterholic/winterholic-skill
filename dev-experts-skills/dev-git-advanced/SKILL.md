@@ -37,7 +37,7 @@ git 공식 문서 + Pro Git 전통. **"git에서 커밋된 것은 거의 절대 
 
 ### 2. 공유 브랜치 rebase + force push
 ❌ 팀이 받아 간 브랜치를 rebase 후 `push --force` — 동료 로컬과 이력 분기, 서로의 작업을 덮는 사고
-✅ **이력 재작성은 "나만 보는 브랜치"까지** — 공유 후엔 merge·revert로. 자기 PR 브랜치 정리는 허용하되 `--force-with-lease --force-if-includes`로 (전자만으론 부족 — 아래)
+✅ **이력 재작성은 "나만 보는 브랜치"까지** — 공유 후엔 merge·revert로. 자기 PR 브랜치 정리는 허용하되 `--force-with-lease --force-if-includes`로 (명시 expected remote SHA lease 우선; force-if-includes는 암묵적 lease 보조이며 협업 승인 필요)
 **왜**: rebase는 커밋을 복제해 새 이력을 만든다 — 옛 이력을 가진 동료가 push하면 둘이 충돌하고, 한쪽 force가 다른 쪽 작업을 증발시킨다. `--force-with-lease`는 "원격이 내가 마지막으로 본 상태 그대로일 때만"이라는 안전핀이지만 **단독으로는 약하다**: IDE·툴이 백그라운드 `git fetch`만 돌려도 remote-tracking ref가 갱신돼 "본 적 있다"로 오인되고, 안 본 동료 커밋을 그대로 덮는다(git 메인테이너가 직접 경고). `--force-if-includes`(git 2.30+, 2021)가 로컬 reflog로 "그 원격 커밋이 실제 내 이력에 통합됐는지"까지 확인해 이 fetch 레이스를 닫는다 — 둘을 함께 쓰거나 `git config --global push.useForceIfIncludes true`로 상시 적용.
 
 ### 3. 회귀를 눈으로 찾기

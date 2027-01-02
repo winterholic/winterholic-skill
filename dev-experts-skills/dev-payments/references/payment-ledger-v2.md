@@ -7,3 +7,6 @@
 결제 완료 화면은 사용자 흐름 신호일 뿐 정산 증거 아님. 공급자가 보증하는 서버 응답·검증된 알림·조회 중 실제 계약에 맞는 근거로 전이. 알림은 중복/역순/지연 가능. 외부 사건 ID와 업무 효과, 주문 권위의 원자적 기록, 누락 시 대사. 예: 10000 승인·4000 부분 환불 → 잔여 6000(수수료/정산 별도). 누적 환불이 확정 금액을 넘지 않는 불변식. 결제 상태와 배송/권한 부여를 분리한다.
 ## 검증
 격리된 자체 fixture의 상태 전이, 재전송, 금액 보존·대사 차이. 실제 PG sandbox·실결제·금융 법규 및 운영 원장 검증은 별도. 테스트에서 실제 금융정보 사용 금지.
+
+## v3 판단 — 적용 조건과 실패 반례
+[Stripe idempotency](https://docs.stripe.com/api/idempotent_requests). 결제 멱등 키는 order 전체 하나가 아니라 authorize/capture/refund 등 업무 의도별 구분; 동일 키 다른 payload 거절. 제공자 key retention과 API 버전을 확인(Stripe v1의 저장 응답·만료와 v2 동작이 다름). timeout 후 unknown 상태를 유지하고 동일 키 또는 상태 조회로 대사. 웹훅은 signature 검증·durable 수락·ID 중복 및 순서 역전을 처리. paid/captured/refunded/settled를 별도 의미로 두고 부분 환불 누적액·통화·금액 단위 보존. 실 PG 결제/환불 없음.

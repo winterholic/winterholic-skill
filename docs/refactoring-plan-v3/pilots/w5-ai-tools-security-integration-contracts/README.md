@@ -1,0 +1,4 @@
+# W5-D8 through D11 local contract probes
+Run: python3 -B -m unittest discover -s docs/refactoring-plan-v3/pilots/w5-ai-tools-security-integration-contracts -v
+
+Requires pandas, scikit-learn and cryptography; optional ffmpeg/ffprobe (test explicitly skipped if absent). Tested versions: Python 3.13.5, pandas 2.2.3, scikit-learn 1.8.0, cryptography 46.0.4, FFmpeg 7.1.5. All inputs are synthetic. Media files are confined to a temporary directory and removed automatically. No external calls, production credentials, payment, messaging, model or hardware operation. Letterbox and sequence-gap arithmetic are illustrative models, not actual OpenCV/model or realtime service tests; AEAD exercises the real library, not production key management. The remux check confirms codec metadata, duration and decoding, not precise editing or visual quality.
