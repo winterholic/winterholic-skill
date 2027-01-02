@@ -32,11 +32,11 @@ Chrome 공식 확장 문서(MV3) 전통. **"확장의 background는 서버가 �
 
 ### 1. service worker 전역 변수 신앙
 ❌ `let sessionData = {};` 를 SW 전역에 두고 메시지마다 누적 — 30초 idle 후 SW 종료, 데이터 증발
-✅ 상태는 즉시 `chrome.storage.session`(민감·휘발) / `chrome.storage.local`(영속)에 — SW는 **매 이벤트마다 새로 태어난다고 가정**하고 핸들러 진입 시 storage에서 복원
+✅ 상태는 즉시 `chrome.storage.session`(메모리 기반 세션; 비밀 저장소는 아님) / `chrome.storage.local`(재시작 간 보존; 권한·민감정보 정책 필요)에 — SW는 **매 이벤트마다 새로 태어난다고 가정**하고 핸들러 진입 시 storage에서 복원
 **왜**: MV3 SW는 이벤트 기반 수명이다 — "가끔만 초기화되는" 게 아니라 종료가 정상 동작. 전역 변수 코드는 개발자도구를 열어둔 동안(SW가 안 죽음)은 멀쩡해서, 개발 중엔 재현이 안 되는 최악의 함정.
 
 ### 2. 권한 욕심 manifest
-❌ `"permissions": ["tabs", "history", "<all_urls>", ...]` — "나중에 쓸지 모르니" 전부 선언
+❌ tabs/history 등 API permissions와 <all_urls> host_permissions를 과도하게 선언 — "나중에 쓸지 모르니" 전부 선언
 ✅ 기능별 알리바이 있는 최소만 + 가능하면 `activeTab`(클릭한 탭만, 경고문구 없음)·`optional_permissions`(필요 시점 요청)
 **왜**: 권한은 ① 설치 경고문구(전환율 하락) ② 심사 강화·반려 사유 ③ 침해 시 폭발 반경, 3중 비용이다. `<all_urls>`+`history` 조합은 "모든 사이트에서 방문기록 읽는 앱"으로 읽힌다 — 사용자도 구글 심사도.
 
@@ -47,7 +47,7 @@ Chrome 공식 확장 문서(MV3) 전통. **"확장의 background는 서버가 �
 
 ### 4. 메시지 채널 비동기 응답 누락
 ❌ `chrome.runtime.onMessage.addListener((msg, _, sendResponse) => { fetch(...).then(r => sendResponse(r)); })` — 응답 도착 전 채널 닫힘(`message port closed`)
-✅ 비동기 응답이면 리스너에서 `return true`(채널 유지) — 단 리스너에 `async`를 붙이지 말 것(Chrome에선 `async` 리스너=Promise 반환=`sendResponse(true)`와 동일 취급이라 의도와 어긋남). `return true`는 `.then()` 안이 아니라 리스너 최상위에 둘 것.
+✅ 비동기 응답이면 리스너에서 `return true`(채널 유지) — Chrome 148+는 Promise 응답도 지원하나 devtools_page 등 버전별 예외와 복수 listener 경쟁을 확인. 구버전 호환에는 async가 아닌 listener에서 literal true + sendResponse 사용. `return true`는 `.then()` 안이 아니라 리스너 최상위에 둘 것.
 **왜**: onMessage 채널은 리스너가 동기 반환하면 닫힌다는 명세 — `return true`는 "응답 예정" 선언이다. 한 줄 누락이 "가끔 응답이 안 와요"(`message channel closed before a response was received`)가 되고, fetch 속도에 따라 간헐 재현이라 디버깅이 길다.
 
 ### 5. 원격 코드·과도한 수집 (심사 반려·퇴출 사유)

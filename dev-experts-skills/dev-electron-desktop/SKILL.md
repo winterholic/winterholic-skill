@@ -37,7 +37,7 @@ Electron 공식 보안 가이드 전통. **"Electron 앱의 렌더러는 '내 �
 
 ### 2. IPC 만능 통로
 ❌ `ipcMain.handle('invoke', (e, fnName, args) => services[fnName](...args))` — 렌더러가 메인의 아무 함수나 호출하는 범용 게이트
-✅ **채널별 좁은 계약**: `ipcMain.handle('file:save', validated handler)` 식으로 기능 단위 등록 + preload에서 그 채널만 함수로 노출 + 인자 검증(렌더러 입력은 불신)
+✅ **채널별 좁은 계약**: `ipcMain.handle('file:save', validated handler)` 식으로 기능 단위 등록 + preload에서 그 채널만 함수로 노출 + 인자 스키마 및 senderFrame/허용 origin·업무 권한 검증(렌더러 입력은 불신)
 **왜**: 범용 게이트는 안티패턴 1을 우회 복원한 것이다 — contextIsolation을 켜도 IPC가 만능이면 공격면은 그대로. 채널 목록이 곧 렌더러의 권한 명세서가 되게 설계한다.
 
 ### 3. 메인 프로세스 블로킹
@@ -57,7 +57,7 @@ Electron 공식 보안 가이드 전통. **"Electron 앱의 렌더러는 '내 �
 
 ### 6. 서명·검증 없는 자동 업데이트
 ❌ 자체 서버에서 zip 받아 교체하는 수제 업데이터 / 코드 서명 생략
-✅ electron-updater(서명 검증 내장) + OS별 코드 서명(Windows Authenticode·macOS notarization) — 서명 없으면 업데이트 채널이 곧 악성코드 배포 채널
+✅ 검증된 updater와 플랫폼별 실제 서명 검증·publisher/업데이트 채널 설정 + OS별 코드 서명(Windows Authenticode·macOS notarization) — 서명 없으면 업데이트 채널이 곧 악성코드 배포 채널
 **왜**: 업데이트는 "원격에서 코드를 받아 실행"하는 기능이다 — TLS만으론 서버 탈취 시 무방비. 서명 검증은 공급망 공격의 마지막 방어선이고, OS 경고창(SmartScreen·Gatekeeper) 회피를 위해서도 필수.
 
 ## 정량 기준 (출발점)

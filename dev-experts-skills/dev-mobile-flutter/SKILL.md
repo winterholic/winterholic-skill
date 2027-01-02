@@ -37,12 +37,12 @@ Flutter 공식 문서·성능 가이드 전통. **"Flutter의 60fps는 공짜가
 
 ### 2. build() 안에서 비싼 일
 ❌ build()에서 정렬·필터링·JSON 파싱·객체 생성(`DateFormat(...)` 매번 생성)
-✅ build는 **레이아웃 선언만**. 계산은 상태 변경 시점에 1회(initState·상태관리 계층), 포맷터류는 필드로 승격
+✅ build는 빠르고 부수효과 없는 UI 구성; 가벼운 파생 계산은 허용하고 무거운 계산/IO는 분리. 계산은 상태 변경 시점에 1회(initState·상태관리 계층), 포맷터류는 필드로 승격
 **왜**: build는 프레임마다 불릴 수 있다는 게 계약이다(애니메이션 중엔 실제로 60회/초). "한 번이면 싼 작업 × 60fps × 트리 전파"가 jank의 표준 산식.
 
 ### 3. 메인 isolate 블로킹 (jank의 왕도)
 ❌ 큰 응답 `jsonDecode`(수 MB)·이미지 처리·암호화를 await만 믿고 메인에서 — await는 **동시성이지 병렬이 아니다**
-✅ CPU 작업은 `compute()` 또는 `Isolate.run()`으로 별도 isolate에. IO는 async로 충분, CPU는 isolate가 답
+✅ native의 CPU 병목은 `compute()`/`Isolate.run()` 후보; web의 compute는 같은 main thread에서 실행되므로 별도 전략 필요. IO는 async로 충분, CPU는 isolate가 답
 **왜**: Dart의 async는 단일 isolate 이벤트 루프다 — jsonDecode가 100ms 걸리면 그 100ms 동안 프레임이 6개 스킵된다("Skipped frames" 로그). Go 고루틴 감각으로 쓰면 틀린다.
 
 ### 4. ListView(children:) — 전체 선(先)생성
@@ -52,7 +52,7 @@ Flutter 공식 문서·성능 가이드 전통. **"Flutter의 60fps는 공짜가
 
 ### 5. dispose 누락 — 컨트롤러·구독 누수
 ❌ TextEditingController·AnimationController·StreamSubscription·Timer를 만들고 dispose() 미구현
-✅ **initState에서 만든 것은 dispose에서 전부 해제** — 1:1 대응을 리뷰 체크리스트로. AnimationController는 미해제 시 ticker가 영원히 돈다
+✅ State가 소유한 controller/subscription/timer 등을 dispose에서 해제; 외부에서 빌린 객체는 소유자에게 위임 — 1:1 대응을 리뷰 체크리스트로. AnimationController는 미해제 시 ticker가 영원히 돈다
 **왜**: 화면을 떠나도 리스너·타이머가 살아 메모리 누수 + 백그라운드 CPU + "이미 dispose된 위젯에 setState" 크래시(`setState() called after dispose()`)로 이어진다.
 
 ### 6. async 갭 너머의 BuildContext

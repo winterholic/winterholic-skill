@@ -37,7 +37,7 @@ Vue 공식 문서(Evan You 설계 철학) 전통. **"Vue의 반응성은 마법�
 
 ### 2. watch로 파생 상태 만들기
 ❌ `watch(items, () => { total.value = sum(items.value) })` — 초기값 누락(immediate 깜빡), 의존 추가 시 누수, 연쇄 watch 폭포
-✅ `const total = computed(() => sum(items.value))` — 파생은 선언으로. watch는 **부수효과**(API 호출·로깅·라우팅)에만
+✅ `const total = computed(() => sum(items.value))` — 파생은 선언으로. watch는 주로 부수효과/외부 상태 동기화에 사용; 순수 파생값은 computed로
 **왜**: computed는 의존을 자동 추적하고 캐싱하며 동기적으로 일관된다. watch 파생은 "어느 순서로 언제 갱신되는가"를 수동 관리하는 것 — 상태 불일치 버그의 양식장이다.
 
 ### 3. props 직접 변경 (단방향 위반)

@@ -32,7 +32,7 @@ RN 공식 문서 + Expo 공식 전통. **"RN의 함정은 '웹처럼 보이는�
 
 ### 1. 근거 없는 bare 워크플로 시작
 ❌ "유연성을 위해" React Native CLI bare로 시작 — 빌드 환경(Xcode·Gradle) 직접 관리 + 업그레이드 지옥을 자청
-✅ **Expo 기본**(SDK 56 기준 대부분의 네이티브 요구를 config plugin·development build로 충족) — escape hatch: 특수 네이티브 SDK가 Expo 미지원임을 **확인한 후**에만 prebuild/bare
+✅ **Expo 기본**(SDK 56 기준 대부분의 네이티브 요구를 config plugin·development build로 충족) — escape hatch: config plugin/development build로 충족 여부를 확인하고, prebuild와 수동 native 프로젝트 관리의 비용을 별도로 선택
 **왜**: "Expo는 제약 많다"는 2020년 지식의 화석이다(EAS·dev build 이후 해소). bare의 비용은 시작이 아니라 **모든 업그레이드마다** 청구된다 — RN 마이너 업그레이드의 네이티브 diff를 수동 적용하는 일.
 
 ### 2. ScrollView + map으로 긴 목록
@@ -41,8 +41,8 @@ RN 공식 문서 + Expo 공식 전통. **"RN의 함정은 '웹처럼 보이는�
 **왜**: ScrollView는 가상화가 없다 — 자식 전원이 네이티브 뷰로 생성된다. Flutter의 ListView(children:)와 동일 함정이며, 똑같이 mock 10건에선 안 보이고 운영 데이터에서 터진다.
 
 ### 3. renderItem 안 인라인 함수·스타일
-❌ `renderItem={({item}) => <Card style={{margin: 8}} onPress={() => go(item)} />}` — 스크롤마다 새 함수·새 객체 → 전 행 리렌더
-✅ Card를 `React.memo`로, 스타일은 `StyleSheet.create` 상수로, 콜백은 `useCallback` — 행 컴포넌트의 props를 참조 안정하게
+❌ `renderItem={({item}) => <Card style={{margin: 8}} onPress={() => go(item)} />}` — 부모 렌더 시 참조가 바뀌어 memo 경계를 무효화할 수 있음; 실제 row 렌더 범위는 측정 필요
+✅ Card를 `React.memo`로, 스타일은 `StyleSheet.create` 상수로, 콜백은 `useCallback` — 실제 병목이 있고 memo 경계가 유효하면 props를 참조 안정하게; stale closure·비교 비용 점검
 **왜**: 가상화 목록의 성능은 "행이 리렌더 안 됨"에 의존한다. 인라인 객체는 매번 새 참조라 memo를 무력화 — React 일반 원리(dev-react)지만 목록 스크롤에서 비용이 60fps로 증폭되는 게 모바일 고유.
 
 ### 4. 이미지 원본 그대로

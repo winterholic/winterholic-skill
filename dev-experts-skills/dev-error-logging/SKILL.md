@@ -35,17 +35,17 @@ description: "구조적 로깅·에러 추적 구현 시 사용. 로그 레벨 �
 
 ### 2. 로그 레벨 무규율
 ❌ 전부 INFO / 디버그 print를 운영에 / 에러도 아닌데 ERROR 남발 → 경보 오염
-✅ 레벨 규약: DEBUG(개발 진단), INFO(정상 흐름 이정표), WARNING(비정상이나 처리됨), ERROR(처리 실패·조치 필요), CRITICAL(서비스 위협). 운영은 INFO+, ERROR는 dev-monitoring 경보와 연결
+✅ 레벨 규약: DEBUG(개발 진단), INFO(정상 흐름 이정표), WARNING(비정상이나 처리됨), ERROR(처리 실패·조치 필요), CRITICAL(서비스 위협). 운영 레벨은 환경·비용·진단 정책에 맞춤; 경보는 ERROR 건수만이 아니라 영향·SLO·지속성 기준
 **왜**: 레벨이 무의미하면 필터가 무의미해진다 — 전부 INFO면 노이즈에서 신호를 못 찾고, ERROR 남발은 dev-monitoring 알람 피로로 직결. 레벨은 "누가 언제 봐야 하나"의 분류다.
 
 ### 3. 비밀·PII를 로그에
 ❌ 비밀번호·토큰·카드번호·주민번호를 그대로 / 요청 바디 통째 덤프
-✅ 민감 필드 마스킹(필터·구조적 로거의 redaction): `password=[REDACTED]` · 전체 객체 로깅 시 민감 키 자동 제거 · PII는 최소 수집(dev-privacy-compliance)
+✅ 민감 필드 마스킹(필터·구조적 로거의 redaction): `password=[REDACTED]` · 전체 객체 로깅을 기본 금지하고 허용된 필드만 기록; 필요한 redaction은 구조·메시지·예외·URL 등 모든 경로에서 검증 · PII는 최소 수집(dev-privacy-compliance)
 **왜**: dev-web-security #4·dev-auth와 한 뿌리 — 로그는 광범위 접근(개발자·운영·로그 수집 SaaS)에 노출되고 장기 보존된다. "지우면 되지"가 아니라 들어가는 순간 노출. GDPR·개인정보보호법상 로그도 개인정보 처리다.
 
 ### 4. 상관관계 ID 부재 (흩어진 로그)
 ❌ 한 요청이 만든 로그들이 서로 연결 안 됨 — 동시 요청들의 로그가 뒤섞여 추적 불가
-✅ 요청 진입 시 correlation/request ID 생성 → 컨텍스트(contextvars/MDC)로 전파 → 모든 로그에 자동 포함. 서비스 간이면 헤더로 전파(dev-msa 추적)
+✅ 요청 진입 시 correlation/request ID 생성 → 컨텍스트(contextvars/MDC)로 전파 → 요청/작업 컨텍스트가 있는 로그에 자동 포함; startup/background 및 async 경계도 구분. 서비스 간이면 헤더로 전파(dev-msa 추적)
 **왜**: 동시성 환경에서 ID 없는 로그는 100명의 대화가 한 채널에 섞인 것과 같다 — "이 에러를 낸 요청이 그 전에 뭘 했나"를 못 잇는다. 상관 ID는 흩어진 로그를 한 스토리로 묶는 실.
 
 ### 5. 예외를 메시지만 (스택·컨텍스트 손실)

@@ -6,3 +6,8 @@ Vega-Lite [Encoding](https://vega.github.io/vega-lite/docs/encoding.html), [Scal
 단위·분모·기간·결측·불확실성, 표본 수, aggregate와 raw 관계. 집계·binning·downsample은 패턴을 바꿀 수 있음. dual-axis의 임의 관계·3D 면적 왜곡, pie 과다 범주 주의. 탐색에는 filter/brush 및 선택 상태·reset·empty/loading; 설명에는 주장과 근거 표시.
 ## 검증
 원본 값/합계와 mark 대조, scale/domain 및 missing policy, 좁은 화면·키보드·대체 표. wave12는 비율과 %p 산술만 검증. 실제 chart encoding/rendering·오독/렌더 성능은 미검증.
+
+## v3 판단 — 숫자 의미와 시각적 해석을 일치시키기
+비율을 기간/집단별로 합칠 때 분모가 다르면 비율의 단순 평균과 전체 비율이 다르다. 예: 1/1=100%, 9/99≈9.09%의 평균은 약 54.55%지만 전체 10/100은 10%. 차트의 grain, 집계 함수, denominator, missing vs zero를 정의하고 적절한 가중을 사용한다. 시계열에서 누락된 관측은 0으로 채우거나 무조건 선으로 연결하지 않는다. 보간 여부와 불확실성을 표현한다.
+막대의 길이 비교에는 0 baseline을 기본으로 하고, 작은 차이는 점/선과 명시 축 범위로 표현한다. 분포의 heavy tail에는 로그축이 유용하지만 0/음수 처리와 상대 차이의 해석을 공개한다. 탐색용 차트는 중립 제목, 확정된 분석은 근거 있는 주장형 제목. 색만으로 차이를 전달하지 않고 label/shape/표/접근 가능한 요약을 제공한다.
+대량 시계열 downsample은 원본의 극값·갭·이벤트를 지우지 않도록 질문에 맞는 min/max envelope 등의 방법을 비교하고 zoom 시 재조회. 공용 Python probe는 분모/누락 계산만 검증; 실제 chart 렌더·관찰자 평가 NOT_RUN.
