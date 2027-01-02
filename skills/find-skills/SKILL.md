@@ -10,6 +10,7 @@ This skill helps you discover and install skills from the open agent skills ecos
 ## v2 판단 보강 (필요 시 로드)
 
 - `references/provenance-and-installation-v2.md` — 기존 실행 계약과 함께 사용하며 미검증 결과를 완료로 표시하지 않는다.
+- **v3 실행 판단:** 순위는 발견용 신호다. 추천 전 source·license·실행 코드·지원 host를 확인하고 발견 요청만으로 설치하지 않는다.
 
 ## When to Use This Skill
 
@@ -47,7 +48,7 @@ When a user asks for help with something, identify:
 
 ### Step 2: Check the Leaderboard First
 
-Before running a CLI search, check the [skills.sh leaderboard](https://skills.sh/) to see if a well-known skill already exists for the domain. The leaderboard ranks skills by total installs, surfacing the most popular and battle-tested options.
+For optional discovery, check the [skills.sh leaderboard](https://skills.sh/) to see if a well-known skill already exists for the domain. The leaderboard ranks skills by total installs, surfacing the most popular and battle-tested options.
 
 For example, top skills for web development include:
 - `vercel-labs/agent-skills` — React, Next.js, web design (100K+ installs each)

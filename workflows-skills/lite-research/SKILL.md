@@ -10,6 +10,7 @@ deep-research(대규모 fan-out 리포트 공장)와 메인 즉답 사이의 빈
 ## v2 판단 보강 (필요 시 로드)
 
 - `references/source-independence-v2.md` — 기존 workflow의 실행 경계·권한·예산을 보존하며, 실제 관측과 합성 검증 및 미실행을 구분한다.
+- **v3 실행 판단:** 조사 agent 수가 아니라 독립 원전·직접 근거·반례·시점을 확인하고 동일 원전의 재인용을 독립 증거로 세지 않는다.
 
 ## 왜 이 형태인가 (원리 — spar·senior-review에서 실측 검증됨)
 

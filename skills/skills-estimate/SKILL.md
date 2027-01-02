@@ -8,6 +8,7 @@ description: "이미 만들어진 Claude Code 스킬(SKILL.md)의 완성도를 1
 ## v2 판단 보강 (필요 시 로드)
 
 - `references/static-versus-outcome-v2.md` — 기존 책임 경계와 적용 조건 및 실제 검증 범위를 확인한다.
+- **v3 실행 판단:** 14항목 정적 점수와 실제 발동·과업 효과는 별개이며 미실행을 통과나 0점으로 바꾸지 않는다.
 
 ## 왜 이 스킬이 필요한가
 

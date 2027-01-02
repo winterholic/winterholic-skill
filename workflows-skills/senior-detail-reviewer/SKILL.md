@@ -10,6 +10,7 @@ effort: high
 ## v2 판단 보강 (필요 시 로드)
 
 - `references/finding-and-uncertainty-v2.md` — 기존 workflow의 실행 경계·권한·예산을 보존하며, 실제 관측과 합성 검증 및 미실행을 구분한다.
+- **v3 실행 판단:** 이전 finding을 최신 revision에서 다시 위치·전제·재현 여부를 확인하고 사실·추정·검증 불가를 나눈다.
 
 ## 이 스킬이 존재하는 이유
 

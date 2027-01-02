@@ -1,0 +1,4 @@
+# W6 local contract probes
+Run: python3 -B docs/refactoring-plan-v3/pilots/w6-general-and-workflow-contracts/test_contracts.py
+
+Requires Python Playwright and a usable Chromium browser, plus Git. The fixture prefers a system chromium or google-chrome binary and otherwise uses Playwright's bundled browser. The environment initially lacked the bundled headless browser; the system Chromium was used successfully. No network requests or production applications. All HTML is synthetic, and the Git fixture creates and removes a temporary repository. The toast test reconstructs the document, not a real backend persistence or page reload test. Geometry and focus checks are examples, not a full accessibility or design audit. The evidence denominator check is a synthetic arithmetic contract. No real host/agent/installer/MCP/workflow execution or independent model comparison is implied.

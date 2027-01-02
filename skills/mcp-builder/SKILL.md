@@ -9,6 +9,7 @@ license: Complete terms in LICENSE.txt
 ## v2 판단 보강 (필요 시 로드)
 
 - `references/tool-contract-and-compatibility-v2.md` — 기존 실행 계약과 함께 사용하며 미검증 결과를 완료로 표시하지 않는다.
+- **v3 실행 판단:** 실제 client/SDK의 지원 버전·권한·side effect 경계와 재시도 계약을 먼저 정하고 도구 수를 성과로 삼지 않는다.
 
 ## Overview
 
@@ -27,7 +28,7 @@ Creating a high-quality MCP server involves four main phases:
 #### 1.1 Understand Modern MCP Design
 
 **API Coverage vs. Workflow Tools:**
-Balance comprehensive API endpoint coverage with specialized workflow tools. Workflow tools can be more convenient for specific tasks, while comprehensive coverage gives agents flexibility to compose operations. Performance varies by client—some clients benefit from code execution that combines basic tools, while others work better with higher-level workflows. When uncertain, prioritize comprehensive API coverage.
+Balance comprehensive API endpoint coverage with specialized workflow tools. Workflow tools can be more convenient for specific tasks, while comprehensive coverage gives agents flexibility to compose operations. Performance varies by client—some clients benefit from code execution that combines basic tools, while others work better with higher-level workflows. When uncertain, start with the smallest coherent task surface and expand using measured client task failures and coverage.
 
 **Tool Naming and Discoverability:**
 Clear, descriptive tool names help agents find the right tools quickly. Use consistent prefixes (e.g., `github_create_issue`, `github_list_repos`) and action-oriented naming.

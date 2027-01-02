@@ -8,6 +8,7 @@ description: "WebFetch가 빈 껍데기만 가져오는 JS 렌더링 페이지(S
 ## v2 판단 보강 (필요 시 로드)
 
 - `references/authorized-content-and-provenance-v2.md` — 기존 책임 경계와 적용 조건 및 실제 검증 범위를 확인한다.
+- **v3 실행 판단:** 본문의 실제 준비 신호를 확인하고 접근 제한·부분 추출·출처 불명 상태를 성공으로 표시하지 않는다.
 
 ## 언제 쓰는가
 
@@ -28,7 +29,7 @@ description: "WebFetch가 빈 껍데기만 가져오는 JS 렌더링 페이지(S
 
 ## 실행 방법
 
-`scripts/fetch.py`를 Bash로 호출한다. Python(시스템 python3) + playwright + chromium은 이미 설치돼 있다.
+`scripts/fetch.py`를 Bash로 호출한다. Python(시스템 python3), playwright, 지원 브라우저의 설치 여부를 먼저 확인한다.
 
 **기본 사용:**
 ```bash

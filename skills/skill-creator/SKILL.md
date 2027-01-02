@@ -16,6 +16,7 @@ description: Claude Code 스킬(SKILL.md + 번들)을 새로 만들거나 이미
 ## v2 판단 보강 (필요 시 로드)
 
 - `references/skill-type-and-evaluation-v2.md` — 기존 책임 경계와 적용 조건 및 실제 검증 범위를 확인한다.
+- **v3 실행 판단:** 유형별 과업과 반례를 먼저 정의하고 작성자 자체 체크와 독립 효과 평가를 분리한다.
 
 ## 번들 안내 — 필요할 때만 연다
 

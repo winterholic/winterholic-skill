@@ -8,6 +8,7 @@ description: Use when implementing any feature or bugfix, before writing impleme
 ## v2 판단 보강 (필요 시 로드)
 
 - `references/behavior-and-safe-adaptation-v2.md` — 기존 책임 경계와 적용 조건 및 실제 검증 범위를 확인한다.
+- **v3 실행 판단:** 실패 이유가 의도한 업무 계약 위반인지 확인하고 구현 세부가 아닌 외부 행동의 회귀를 검증한다.
 
 ## Overview
 
@@ -100,7 +101,7 @@ Confirm:
 - Failure message is expected
 - Fails because feature missing (not typos)
 
-**Test passes?** You're testing existing behavior. Fix test.
+**Test passes?** It may protect existing behavior; keep it if valuable, but it does not demonstrate the missing behavior's RED. Add the intended failing counterexample.
 
 **Test errors?** Fix error, re-run until it fails correctly.
 

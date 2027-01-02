@@ -10,6 +10,7 @@ effort: high
 ## v2 판단 보강 (필요 시 로드)
 
 - `references/resume-and-batch-contract-v2.md` — 기존 workflow의 실행 경계·권한·예산을 보존하며, 실제 관측과 합성 검증 및 미실행을 구분한다.
+- **v3 실행 판단:** 작업 단위를 목표·충돌 경계·필수 증거·재개 지점으로 묶고, 명시된 Git 권한과 실제 원격 상태를 우선한다.
 
 ## 이 스킬이 존재하는 이유
 
@@ -71,7 +72,7 @@ for f in <finding 파일 목록>; do git show HEAD:"$f" | cat -n; done   # → f
 ```
 base가 불명확하면 `origin/main`(없으면 `master`) 가정하고 그 사실을 처리 라운드에 한 줄 명시.
 
-**⑤ 작업 브랜치 확보**: 이미 작업 브랜치면 그대로. main/master 위라면 `/git-workflow` 규칙대로 브랜치를 만든 뒤 진행(타입은 `fix`/`refactor` 등 4종). 브랜치명을 `args.branch`로.
+**⑤ 작업 브랜치 확보**: 이미 작업 브랜치면 그대로. main/master 위라면 프로젝트 Git 정책과 사용자가 명시한 직접 main 반영 권한을 확인한다. 직접 반영이 허용되지 않으면 `/git-workflow`에 따라 브랜치를 만든다. 브랜치명을 `args.branch`로.
 
 수집한 걸로 `args`를 만든다:
 ```json

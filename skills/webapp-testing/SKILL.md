@@ -11,11 +11,12 @@ To test local web applications, write native Python Playwright scripts.
 **Helper Scripts Available**:
 - `scripts/with_server.py` - Manages server lifecycle (supports multiple servers)
 
-**Always run scripts with `--help` first** to see usage. DO NOT read the source until you try running the script first and find that a customized solution is abslutely necessary. These scripts can be very large and thus pollute your context window. They exist to be called directly as black-box scripts rather than ingested into your context window.
+**Always run scripts with `--help` first** to see usage. For known trusted helpers prefer --help and documented usage; inspect provenance, source and side effects before executing unfamiliar code. These scripts can be very large and thus pollute your context window. They exist to be called directly as black-box scripts rather than ingested into your context window.
 
 ## v2 판단 보강 (필요 시 로드)
 
 - `references/journey-and-recovery-v2.md` — 기존 책임 경계와 적용 조건 및 실제 검증 범위를 확인한다.
+- **v3 실행 판단:** 화면 준비와 클릭 성공 외에 실제 업무 결과·상태 보존·오류 복구를 검증한다.
 
 ## Decision Tree: Choosing Your Approach
 

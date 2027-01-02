@@ -15,6 +15,7 @@ description: >-
 ## v2 판단 보강 (필요 시 로드)
 
 - `references/claim-surface-and-receipt-v2.md` — 기존 책임 경계와 적용 조건 및 실제 검증 범위를 확인한다.
+- **v3 실행 판단:** 완료 주장을 code·test·artifact·remote main·deployment·실제 사용자 과업으로 나누고 관측한 단계만 완료로 표시한다.
 
 ## 비유로 한 줄
 

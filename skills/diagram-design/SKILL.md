@@ -24,6 +24,7 @@ If validation or delivery fails, preserve the last known-good output, report the
 ## v2 판단 보강 (필요 시 로드)
 
 - `references/semantic-and-perceptual-v2.md` — 기존 실행 계약과 함께 사용하며 미검증 결과를 완료로 표시하지 않는다.
+- **v3 실행 판단:** 의미 관계·노드/edge 완전성·실제 렌더를 분리 검증하고 geometry 점수로 독자 이해를 인증하지 않는다.
 
 ## 0. First-time setup — style guide gate
 
