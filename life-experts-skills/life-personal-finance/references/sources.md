@@ -11,7 +11,7 @@
 | ISA 비과세 초과분 세율 | **9.9% 분리과세** (일반 금융소득 15.4%보다 낮음) | 금융사 | https://www.shinhansec.com/wts/wealth-management/isa/isa_intro_tab1/contents.do | 2026-06 | 빠름 |
 | ISA 서민형 가입요건 | 근로소득 5천만원 이하 또는 종합소득 3,800만원 이하 | 금융사 | https://fintechkorea.kr/isa-account-guide-2026/ | 2026-06 | 빠름 |
 | ISA 의무가입 기간 | **3년** (중도 해지 시 세제 혜택 미적용) | 금융사 | https://www.shinhansec.com/wts/wealth-management/isa/isa_intro_tab1/contents.do | 2026-06 | 빠름 |
-| ISA 납입 한도 | 연간 4,000만원 / 총 2억원 | 금융사 | https://fintechkorea.kr/isa-account-guide-2026/ | 2026-06 | 빠름 |
+| ISA 납입 한도 | 일반 ISA 연간 2,000만원 / 총 1억원 (계좌 유형·가입시점별 이월/기간·개편 적용 별도 확인) | 신한투자증권·하나증권 | https://m.shinhansec.com/mweb/fnin/fisa/ffisa1001 ; https://www.hanaw.com/main/finance/ISA/FP_090100_T1.cmd | 2027-01-02 조회 | 빠름 |
 | 비상금 권장 | 월 필수지출 × 3~6개월 (즉시 인출 가능 예금/파킹) | 보글헤드 원칙(부패 느림) | https://www.bogleheads.org/wiki/Emergency_fund | 2026-06 | 느림 |
 
 ## 공식 채널·핫라인
