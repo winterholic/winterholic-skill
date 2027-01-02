@@ -13,6 +13,7 @@ RC/1.0/출시의 판단과 증거 수집. 단일 PR 리뷰/수정·배포 자체
 - `references/evidence-and-profiles.md` — 해당 전문 지식과 판단 분기·반례·검증 계약.
 - `references/decision-and-review.md` — 해당 전문 지식과 판단 분기·반례·검증 계약.
 - `examples/pilot-brief.md` — 개발용 합성 과제와 한계(holdout 아님).
+- `scripts/release_gate.py` — 선언된 증거의 revision·필수 게이트·조건 만료 판정 보조. 실제 증거의 진위, 완전성, 출시 승인 권한은 별도 독립 검토.
 ## 핵심 안티패턴
 - CI green만으로 출시 승인 금지. 위 지식의 원인·대안·실제 검증으로 판단.
 - 필수 미검증을 평균 점수로 상쇄 금지. 위 지식의 원인·대안·실제 검증으로 판단.

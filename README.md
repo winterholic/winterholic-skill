@@ -603,7 +603,7 @@ winterholic-skill/
 - `pr-review`, `self-review` (한국어 작업본 — 다만 `imported-sub-skills/`에 동명 스냅샷이 함께 있어, 일부가 외부 출처에서 출발했는지는 **확인 필요**)
 - `web-browse` (자작 추정 — **확인 필요**)
 
-### Anthropic 공식 — `anthropics/skills` (LICENSE.txt 동봉으로 확정)
+### Anthropic 계열 — `anthropics/skills` (로컬 표기·라이선스 근거, 정확한 upstream revision 별도 확인)
 
 - `mcp-builder`, `webapp-testing`
 
@@ -617,7 +617,7 @@ winterholic-skill/
 
 ### Vercel 생태계
 
-- `vercel-react-best-practices` — frontmatter `license: MIT`, `author: vercel`로 **확정**
+- `vercel-react-best-practices` — frontmatter `license: MIT`, `author: vercel` 표기; 원본 revision 및 라이선스 전문 별도 확인
 
 - `web-design-guidelines` — Vercel 계열로 추정 (**확인 필요**)
 
@@ -631,7 +631,7 @@ winterholic-skill/
   
   https://github.com/shadcn-ui/ui
 
-### Supabase (확정)
+### Supabase (로컬 metadata 표기, 원본 revision 별도 확인)
 
 - `supabase-postgres-best-practices` — frontmatter `license: MIT`, `author: supabase`
   
@@ -661,9 +661,9 @@ winterholic-skill/
 
 ## 10. 라이선스
 
-이 저장소는 **MIT License**로 배포한다. 전문은 [`LICENSE`](./LICENSE) 참고. (© 2026 Kim Daeseon)
+이 저장소의 직접 작성한 부분은 **MIT License**를 적용한다. 전문은 [`LICENSE`](./LICENSE) 참고. (© 2026 Kim Daeseon) 외부 스킬·보존 원본·번들 자산에 대한 일괄 MIT 재라이선스 또는 재배포 승인이 아니다.
 
-다만 한 가지 짚어둘 점이 있다. MIT가 적용되는 건 **내가 직접 만든 부분**(전문가 팩 3종, 디스패처, 자작 스킬·문서 등 §9의 "직접 제작" 항목)이다. `imported-sub-skills/`를 비롯해 외부에서 들여온 스킬들은 **각자 원저작자의 라이선스를 그대로 따른다** — Anthropic, Vercel, Supabase, Google, obra/Superpowers 등. 그대로 가져다 쓰기 전에 §9의 출처와 각 원본 라이선스를 함께 확인하길 권한다.
+다만 한 가지 짚어둘 점이 있다. MIT가 적용되는 건 **내가 직접 만든 부분**(전문가 팩 4종, 디스패처, 자작 스킬·문서 등 §9의 "직접 제작" 항목)이다. `imported-sub-skills/`를 비롯해 외부에서 들여온 스킬들은 **각자 원저작자의 라이선스를 그대로 따른다** — Anthropic, Vercel, Supabase, Google, obra/Superpowers 등. 그대로 가져다 쓰기 전에 §9의 출처와 각 원본 라이선스를 함께 확인하길 권한다.
 
 ## v2 신규 후보 주의
 
@@ -672,3 +672,7 @@ winterholic-skill/
 ## v2 온디맨드 및 외부 원본 검토
 
 [독립 적용 가이드와 출처/라이선스 상태](docs/skill-adapters-v2/README.md)를 먼저 확인한다. 25개 경로 중 2개 로컬 스킬 개정, 나머지 23개 기존 subtree 보존. docx/pdf/pptx/xlsx의 로컬 proprietary 라이선스는 복제·개작·배포 제한을 명시하므로 권리 확인 전 해당 원본의 신규 배포/설치/개작을 보류한다. 기존 파일의 존재는 허가가 아니다. frontend-design 등 미확인 권리 및 upstream pin도 별도 검토 필요. 독립 가이드는 원본의 배포나 자동 활성화를 승인하지 않는다.
+
+## v3 보존·후보 검토
+
+[경로별 점검 결과](docs/refactoring-plan-v3/evidence/W6-P1-P4-candidate-boundary-audit.md)와 [기계 판독 기록](docs/refactoring-plan-v3/evidence/W6-P1-P4-candidate-boundary-audit.json)을 참조한다. 23개 보존 경로의 로컬 Git hash 일치는 권리 또는 설치 수락이 아니다. 12개 후보의 활성 카탈로그 제외는 실제 호스트의 자동 발견/설치 격리 증명이 아니다. 권한 미확정 원본의 신규 복제·배포·설치를 금지하고, 설치 도구는 별도 검증 전 승인하지 않는다.
