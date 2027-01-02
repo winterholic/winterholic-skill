@@ -37,17 +37,17 @@ K8s 공식 문서 + SRE 운용 전통. **"K8s는 '원하는 상태'를 선언하
 
 ### 2. liveness probe 만능 신앙
 ❌ liveness에 DB 연결 검사까지 — DB 순단에 전 pod 동시 재시작 폭풍 (장애 증폭기)
-✅ 3종 구분: **liveness = "프로세스가 교착인가"만**(가장 가볍게) · readiness = "트래픽 받을 수 있나"(의존성 검사는 여기) · startup = 느린 부팅 보호. 의존성 장애는 재시작으로 안 풀린다
+✅ 3종 구분: **liveness = "프로세스가 교착인가"만**(가장 가볍게) · readiness = "트래픽 받을 수 있나"(필수 의존성 검사 후보; shared dependency 장애로 전체 endpoint를 제거할지 의도적으로 선택) · startup = 느린 부팅 보호. 의존성 장애는 재시작으로 안 풀린다
 **왜**: liveness 실패 = 컨테이너 강제 재시작이다. DB가 죽었을 때 앱을 재시작해봤자 DB는 살아나지 않고, 대신 캐시 워밍업·커넥션 재수립 부하가 추가돼 복구를 늦춘다 — 잘못된 liveness는 장애의 소방수가 아니라 방화범.
 
 ### 3. :latest 태그·가변 태그 배포
 ❌ `image: myapp:latest` — 어제의 latest와 오늘의 latest가 다른 이미지, 노드별로도 다를 수 있음
-✅ 불변 태그(커밋 SHA·semver) + CI가 태그를 갱신하는 흐름 — "지금 클러스터에 뭐가 돌고 있나"가 항상 답 가능해야
+✅ 검증한 digest 또는 변경 금지 정책이 적용된 태그 + CI가 태그를 갱신하는 흐름 — "지금 클러스터에 뭐가 돌고 있나"가 항상 답 가능해야
 **왜**: latest는 롤백을 불가능하게 한다(이전 latest가 뭐였는지 아무도 모름). 장애 시 "코드는 안 바꿨는데" 류의 미스터리 — 재현성 없는 배포는 배포가 아니라 도박이다(dev-docker 동일 원칙의 클러스터 증폭판).
 
 ### 4. 중단 내성 무설계 (replica 1 + PDB 없음)
 ❌ replicas: 1로 "K8s가 알아서 무중단" 기대 — 노드 업그레이드 drain마다 그 서비스 다운
-✅ 무중단 요구 서비스는 replicas 2+ + `PodDisruptionBudget`(최소 가용 선언) + anti-affinity(동일 노드 몰림 방지) — 3종 세트
+✅ 무중단 요구 서비스는 replicas 2+ + `PodDisruptionBudget`(최소 가용 선언) + anti-affinity(동일 노드 몰림 방지) — 가용성 설계 후보; PDB는 voluntary eviction에 한정되고 rollout·강제 삭제·노드 장애를 모두 보호하지 않음
 **왜**: K8s의 자가복구는 "죽으면 다시 띄움"이지 "안 죽게 함"이 아니다. drain·축출·스팟 회수는 일상 이벤트고, PDB 없는 클러스터에서 자동 노드 업그레이드는 곧 순차 장애 투어가 된다.
 
 ### 5. 시크릿을 ConfigMap·Git에

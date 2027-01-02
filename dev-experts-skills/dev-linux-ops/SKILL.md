@@ -31,7 +31,7 @@ systemd·전통 유닉스 관행 + 구글 SRE의 "토일 줄이기" 정신. **"�
 
 ### 1. nohup·screen 데몬
 ❌ `nohup python collector.py &` — 재부팅하면 사라지고, 죽어도 아무도 모름
-✅ systemd 유닛: `Restart=on-failure` + journal 로그 + `systemctl enable` — 재부팅 생존·죽음 감지·로그 일원화가 공짜
+✅ systemd 유닛: `Restart=on-failure` + journal 로그 + `systemctl enable` — 부팅 시 시작·재시작·로그 정책을 명시할 수 있음; start rate limit·실패 알림과 실제 업무 상태는 별도
 **왜**: nohup 프로세스는 관리 주체가 없다. "서버 재부팅했더니 수집이 며칠 멈춰 있었다"의 표준 원인. 임시 실행은 OK — **이틀 이상 살 프로세스는 유닛으로**.
 
 ### 2. 추측 진단 (로그 안 보고 재시작)
@@ -46,7 +46,7 @@ systemd·전통 유닉스 관행 + 구글 SRE의 "토일 줄이기" 정신. **"�
 
 ### 4. root 일상 사용·sudo 만능
 ❌ 전부 root로 작업 / 앱을 root로 실행 / `chmod 777`로 권한 문제 "해결"
-✅ 앱 전용 사용자(`User=` in 유닛) + 디렉토리 소유권 정렬(`chown -R app:app /srv/app`) + 777 대신 **누가 무엇을 못 해서 막혔는지** 확인(`ls -l`·`id`·`namei -l <경로>`)
+✅ 앱 전용 사용자(`User=` in 유닛) + 디렉토리 소유권 정렬(필요한 경로만 소유권 수정(기존 파일·symlink·공유 디렉터리 확인 후)) + 777 대신 **누가 무엇을 못 해서 막혔는지** 확인(`ls -l`·`id`·`namei -l <경로>`)
 **왜**: 777은 권한 문제를 보안 문제로 바꾼다. root 실행 앱은 침해 시 서버 전체가 끝 — 컨테이너 비root(dev-docker)와 같은 원리.
 
 ### 5. 디스크 풀을 당해서 알기
@@ -56,7 +56,7 @@ systemd·전통 유닉스 관행 + 구글 SRE의 "토일 줄이기" 정신. **"�
 
 ### 6. ssh 비밀번호 인증·root 로그인 방치
 ❌ 기본 sshd 설정 그대로 (PasswordAuthentication yes, PermitRootLogin)
-✅ 키 인증 전용(`PasswordAuthentication no`) + `PermitRootLogin no` + 가능하면 포트 변경·fail2ban. **변경 후 기존 세션 유지한 채 새 세션으로 접속 확인**(잠금 방지)
+✅ 키 인증 전용(`PasswordAuthentication no`) + `PermitRootLogin no` + 접근 경로 제한과 인증·방화벽 정책 우선; 포트 변경은 보안 경계 자체가 아님. **변경 후 기존 세션 유지한 채 새 세션으로 접속 확인**(잠금 방지)
 **왜**: 외부 노출 ssh는 분 단위로 무차별 대입을 맞는다. 단, 자기 자신을 잠그는 사고가 더 흔하므로 "기존 세션 유지" 절차가 규칙의 절반이다.
 
 ### 7. 서버 위 수작업 무기록

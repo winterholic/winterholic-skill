@@ -35,7 +35,7 @@ IaC 실무 전통, **스노우플레이크 서버 박멸**. **"손으로 ssh 들
 
 ### 2. 비멱등 프로비저닝
 ❌ Ansible에서 `command: apt install x` / 셸 스크립트로 "있으면 에러" — 재실행 시 깨짐
-✅ 멱등 모듈 사용(Ansible `apt:`·`copy:`·`template:` 모듈은 멱등) / Terraform은 선언형이라 본질적 멱등 / 셸은 최후 + `creates`/조건으로 멱등화
+✅ 멱등 모듈 사용(Ansible `apt:`·`copy:`·`template:` 모듈은 멱등) / Terraform은 선언적 수렴을 목표로 하나 provider 동작·외부 변경·provisioner에 따라 재적용 결과 확인 필요 / 셸은 최후 + `creates`/조건으로 멱등화
 **왜**: IaC는 반복 적용된다(변경·복구·확장) — dev-data-engineering 멱등과 같은 원리. 비멱등 플레이북은 두 번째 실행에서 깨지거나 중복. Ansible 모듈은 "원하는 상태"를 선언(이미 그 상태면 skip)하므로 멱등 — 생 command/shell이 멱등성 파괴의 주범.
 
 ### 3. 상태(state) 파일 방치·공유 실패
@@ -45,7 +45,7 @@ IaC 실무 전통, **스노우플레이크 서버 박멸**. **"손으로 ssh 들
 
 ### 4. 시크릿을 코드·state에 평문
 ❌ 비밀번호·키를 .tf/.yml에 하드코딩 / state에 평문 노출
-✅ 시크릿 매니저(Vault·Infisical·클라우드 시크릿) 참조 + Ansible Vault(암호화) + state 암호화. 변수로 주입(코드엔 참조만)
+✅ 시크릿 매니저(Vault·Infisical·클라우드 시크릿) 참조 + Ansible Vault(암호화) + state와 saved plan 암호화/접근통제. 변수·secret 참조로 주입해도 provider가 실제 값을 state/plan에 기록할 수 있음
 **왜**: dev-docker #4·dev-spring #7·dev-web-security #4와 한 뿌리 — IaC 코드는 git에 들어가고 state는 평문이라 시크릿이 이중으로 샌다. 사용자 Infisical이 이미 옳은 방향.
 
 ### 5. 거대 모놀리식 구성 (전부 한 파일/한 state)
@@ -55,7 +55,7 @@ IaC 실무 전통, **스노우플레이크 서버 박멸**. **"손으로 ssh 들
 
 ### 6. plan 안 보고 apply / 파괴적 변경 무경계
 ❌ `terraform apply -auto-approve` 습관 / plan의 destroy·replace를 안 읽고 승인
-✅ **plan을 항상 읽는다** — 특히 destroy/replace(데이터 손실!) 표시. 운영은 plan 리뷰 후 apply. 상태 보유 리소스(DB·디스크)는 lifecycle `prevent_destroy`
+✅ **plan을 항상 읽는다** — 특히 destroy/replace(데이터 손실!) 표시. 운영은 plan 리뷰 후 apply. 상태 보유 리소스는 prevent_destroy·서비스 deletion protection·백업 등 다층 보호 검토(구성 제거 시 prevent_destroy만으로 보호되지 않음)
 **왜**: terraform plan은 "무엇이 생성·변경·**파괴**될지"를 미리 보여준다 — 안 읽고 apply는 dev-postgres·dev-linux-ops의 추측 실행과 동형. 특히 일부 변경은 리소스 replace(삭제 후 생성)를 유발해 DB·디스크 데이터가 날아간다. plan 읽기가 마지막 방어선.
 
 ## 정량 기준 (출발점)

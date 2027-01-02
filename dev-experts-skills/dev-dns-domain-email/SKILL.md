@@ -35,7 +35,7 @@ DNS·이메일 인증 실무 전통. **"DNS는 전화번호부고 이메일 인�
 
 ### 2. 이메일 인증 없이 발송 (스팸함 직행)
 ❌ SPF/DKIM/DMARC 없이 자체 도메인으로 메일 발송 — 스팸 분류·차단
-✅ 3종 세트: SPF(허용 발신 서버 IP) + DKIM(서명으로 위변조 방지) + DMARC(둘 실패 시 정책 + 리포트). 발송 전 필수 설정
+✅ 3종 세트: SPF(허용 발신 서버 IP) + DKIM(서명으로 위변조 방지) + DMARC(SPF 또는 DKIM 중 적어도 하나의 인증 성공과 Author/From 도메인 alignment를 평가하고 정책/보고 적용). 발송 전 필수 설정
 **왜**: 현대 메일 수신 서버(Gmail·Outlook)는 인증 없는 메일을 스팸·차단한다(2024 Gmail/Yahoo 발신자 요구사항 강화). SPF만으로 부족 — 전달(forwarding) 시 깨진다. 3종이 세트로 작동해야 "신뢰된 발신자". 인증 없는 도메인은 스푸핑에도 악용된다.
 
 ### 3. 도메인·인증서 만료 방치
@@ -45,12 +45,12 @@ DNS·이메일 인증 실무 전통. **"DNS는 전화번호부고 이메일 인�
 
 ### 4. CNAME·MX 오용
 ❌ 루트 도메인에 CNAME(`example.com CNAME ...` — RFC 위반, MX·기타 레코드와 충돌) / MX를 IP로 지정 / CNAME 체인 과다
-✅ 루트는 A/AAAA(또는 ALIAS/ANAME — 제공자 기능), CNAME은 서브도메인만. MX는 **호스트명**을 가리키고 그 호스트가 A 레코드. CNAME 대상도 A로 끝나야
+✅ 루트는 A/AAAA(또는 ALIAS/ANAME — 제공자 기능), CNAME은 서브도메인만. MX는 호스트명을 가리키고 주소 A/AAAA로 해석되어야 하며 MX target의 CNAME은 피한다. CNAME chain도 대상의 실제 RR 유형으로 해석
 **왜**: 루트 CNAME은 표준 위반이라 MX(메일)·NS와 공존 불가 — 메일이 죽는다. MX에 IP 직접 지정도 무효(호스트명만). CNAME 체인이 길면 해석 지연·실패. 레코드 타입의 규칙을 모르면 "메일만 안 오는" 미스터리.
 
 ### 5. DMARC를 강제부터 (p=reject 바로)
 ❌ DMARC 첫 설정에 `p=reject` — 정당한 메일(서드파티 발송·전달)이 거부되어 누락
-✅ 단계적: `p=none`(모니터링만, 리포트 수집) → 정당 발송원 전부 SPF/DKIM 정렬 확인 → `p=quarantine` → `p=reject`. rua= 리포트 주소로 누가 내 도메인으로 보내는지 파악
+✅ 단계적: `p=none`(모니터링만, 리포트 수집) → 정당 발송원 전부 SPF 또는 DKIM 인증 성공 및 From alignment를 각 합법 발송원에서 확인 → `p=quarantine` → `p=reject`. rua= 리포트 주소로 누가 내 도메인으로 보내는지 파악
 **왜**: DMARC는 강력해서 위험하다 — 바로 reject면 미처 인증 안 한 정당 발송(뉴스레터 서비스·CRM·전달)이 전부 차단되어 메일 누락. p=none으로 현황 파악(리포트) 후 조이는 게 표준. dev-monitoring·dev-cicd의 "report-only부터" 정신.
 
 ### 6. DDNS·동적 IP 무관리 (홈서버)

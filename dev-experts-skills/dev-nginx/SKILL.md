@@ -37,7 +37,7 @@ nginx 공식 문서·"If is Evil" 위키 전통. **"nginx 설정은 절차형 �
 
 ### 2. proxy_pass 끝 슬래시 함정
 ❌ `location /app/ { proxy_pass http://backend; }` 와 `proxy_pass http://backend/;` 의 차이를 모른 채 복붙
-✅ 규칙: **URI 없는 proxy_pass = 원본 경로 그대로**(`/app/x` → backend`/app/x`) / **URI 있으면(끝 `/` 포함) location 부분을 치환**(`/app/x` → backend`/x`). 의도를 주석으로 박고 한 가지 스타일로 통일
+✅ 규칙: 일반 prefix location에서 URI 없는 proxy_pass는 원 요청 URI를 전달(내부 rewrite 등 예외 확인)(`/app/x` → backend`/app/x`) / 정적 URI가 있는 일반 prefix location에서는 정규화된 URI의 matching prefix를 치환(정규식·named location·변수·rewrite는 별도 규칙)(`/app/x` → backend`/x`). 의도를 주석으로 박고 한 가지 스타일로 통일
 **왜**: 슬래시 하나로 백엔드가 받는 경로가 달라진다 — "/app/만 빼고 전달"할 의도가 이중 경로(`/app/app/x`)나 경로 소실이 되는 게 리버스 프록시 설정 사고 1위. 진단은 백엔드 액세스 로그에서 실수신 경로 확인. 추가 함정: prefix가 `/`로 끝나는 location(`location /app/`)이 proxy_pass를 쓰면, 슬래시 없는 `/app` 요청에 nginx가 **301로 `/app/`을 강제**한다(공식 동작) — 원치 않으면 `location = /app`을 별도로 둔다.
 
 ### 3. location 안의 if (If is Evil)
@@ -47,7 +47,7 @@ nginx 공식 문서·"If is Evil" 위키 전통. **"nginx 설정은 절차형 �
 
 ### 4. 기본 한도·타임아웃 방치
 ❌ 파일 업로드 1MB 초과 시 413 (client_max_body_size 기본 1m) / 느린 백엔드에 504·502 (proxy_read_timeout 기본 60s, 버퍼 부족)
-✅ 워크로드 기준 명시 선언: `client_max_body_size`(업로드 상한 합의값) · `proxy_read_timeout`(백엔드 p99 + 여유) · SSE/스트리밍 경로는 `proxy_buffering off`
+✅ 워크로드 기준 명시 선언: `client_max_body_size`(업로드 상한 합의값) · `proxy_read_timeout`(연속 upstream read 간 idle 한도; 전체 deadline은 별도) · SSE/스트리밍 경로는 `proxy_buffering off`
 **왜**: 기본값은 보수적 소규모 기준이다 — "업로드가 안 돼요"(413)·"긴 요청만 끊겨요"(504)·"SSE가 뭉쳐서 와요"(버퍼링)는 전부 기본값 미인지. 거꾸로 무한정 키우는 것도 금물(슬로우 클라이언트 자원 점유).
 
 ### 5. 구식 TLS·헤더 누락

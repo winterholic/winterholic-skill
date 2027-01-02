@@ -31,7 +31,7 @@ description: "Docker·컨테이너 작업 시 사용. Dockerfile 작성(멀티�
 
 ### 1. latest 태그 운영
 ❌ `image: postgres:latest` — 어느 날 재생성하면 메이저 업그레이드가 무단 적용
-✅ 메이저.마이너 고정(`postgres:18.4` 또는 최소 `postgres:18`) + 갱신은 의도적 커밋으로
+✅ 호환 버전 태그는 업데이트 범위의 표현; 동일 산출물 재현에는 검증한 이미지 digest를 고정하고 보안 갱신은 의도적으로 수행
 **왜**: latest는 "그때그때 다른 것"이다. 재현 불가(어제의 latest ≠ 오늘의 latest) + 데이터 디렉토리 버전 불일치로 기동 실패가 전형적 사고. dev-fastapi의 Pydantic 2.1 사태와 같은 구조 — 고정 없는 의존은 시한폭탄.
 
 ### 2. 레이어 캐시를 죽이는 COPY 순서
@@ -56,7 +56,7 @@ description: "Docker·컨테이너 작업 시 사용. Dockerfile 작성(멀티�
 
 ### 6. 자원 한도·재시작 정책 부재
 ❌ 한도 없는 14개 서비스 — 하나가 메모리를 먹으면 OOM killer가 무작위 저격(exited 137)
-✅ 서비스마다 `mem_limit`(또는 deploy.resources)·`restart: unless-stopped` 명시 + DB류는 내부 설정을 한도와 정렬(dev-postgres 사용자 환경 규칙)
+✅ 서비스마다 `mem_limit`(또는 deploy.resources)·서비스 수명과 실패 정책에 맞는 restart 설정(일회성 작업에 무한 재시작 강제 금지) + DB류는 내부 설정을 한도와 정렬(dev-postgres 사용자 환경 규칙)
 **왜**: 한도가 없으면 장애가 "어느 서비스가 죽을지 모르는 룰렛"이 된다. 137 = 128+SIGKILL(보통 OOM) — 로그 없이 죽었으면 먼저 `docker inspect`로 OOMKilled 확인. 단 OOMKilled 플래그는 **컨테이너 cgroup 한도 초과**에서만 true다 — 호스트 전체 OOM은 false로 나오니 그땐 `dmesg | grep -i oom`로 커널 로그까지 봐야 한다.
 
 ### 7. 로그 무제한 방치

@@ -30,12 +30,12 @@ description: "네트워크 작업 시 사용. HTTP/1.1·2·3 동작, TLS·인증
 
 ### 1. 추측 진단 (계층 안 나누고 재부팅)
 ❌ "인터넷 안 돼" → 공유기 재부팅 반복 — 어느 계층인지 모름
-✅ 계층 배제 순서: `ping 8.8.8.8`(L3 경로) → `nslookup host`(DNS) → `curl -v host`(TCP+TLS+HTTP) → 앱 로그. 각 단계가 성공/실패로 범위를 좁힌다
+✅ 계층 배제 순서: `ping 8.8.8.8`(L3 경로) → `nslookup host`(DNS) → `curl -v host`(TCP+TLS+HTTP) → 앱 로그. 각 관측으로 가설을 좁히되 ICMP 차단과 TCP/HTTP 경로 성공은 독립적일 수 있음
 **왜**: dev-linux-ops·dev-postgres의 추측 금지와 동형 — 네트워크는 계층이 명확해 분해가 특히 강력하다. "ping은 되는데 curl 안 됨" = DNS·방화벽·앱 문제로 즉시 좁혀짐. 재부팅은 증상이 우연히 사라질 뿐.
 
 ### 2. 타임아웃 없는 연결
 ❌ 외부 호출에 타임아웃 미설정 — 상대가 응답 안 하면 영원히 대기(스레드·커넥션 점유)
-✅ connect/read 타임아웃 분리 설정(dev-python·dev-fastapi 정량 기준) + keepalive로 연결 재사용 + 재시도는 백오프(dev-data-engineering)
+✅ connect/read/전체 deadline을 분리 설정(dev-python·dev-fastapi 정량 기준) + keepalive로 연결 재사용 + 재시도는 백오프(dev-data-engineering)
 **왜**: 네트워크는 "느림"과 "죽음"을 구분 못 한다 — 타임아웃이 그 경계를 정한다. 타임아웃 없는 호출 하나가 워커 풀 전체를 행으로 만든다(가장 흔한 장애 증폭). 이 스킬이 여러 언어 스킬에서 반복 강조되는 이유.
 
 ### 3. TLS를 비활성/검증 끄기
@@ -55,7 +55,7 @@ description: "네트워크 작업 시 사용. HTTP/1.1·2·3 동작, TLS·인증
 
 ### 6. DNS 캐시·전파 무시
 ❌ DNS 레코드 바꾸고 즉시 반영 기대 / 캐시된 옛 IP로 계속 연결 / `/etc/hosts` 임시 수정 방치
-✅ TTL 인지(변경은 전파에 TTL만큼 소요) · 변경 전 TTL 낮춰두기 · 캐시 플러시로 진단(`systemd-resolve --flush-caches`) · hosts 임시 수정은 추적·원복
+✅ TTL 인지(기존 캐시 TTL·negative caching·resolver 정책에 따라 관측이 달라짐) · 변경 전 TTL 낮춰두기 · 캐시 플러시로 진단(`systemd-resolve --flush-caches`) · hosts 임시 수정은 추적·원복
 **왜**: DNS는 여러 층(브라우저·OS·리졸버·권한 서버)에 캐시된다 — "바꿨는데 안 바뀜"의 정체. TTL을 모르면 전환 시점을 못 잡는다(레코드 설계는 dev-dns-domain-email). hosts 임시 수정을 잊으면 "나만 되는/안 되는" 미스터리.
 
 ## 정량 기준 (출발점)
