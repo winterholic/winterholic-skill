@@ -18,3 +18,6 @@ per-frame simulation/renderer와 React의 화면 의미 상태는 서로 다른 
 ## 실제 반례와 검증 범위
 [W3-D 실물](../../../docs/refactoring-plan-v3/pilots/frontend-world-contracts/README.md): 실제 Chromium의 React 16.0.0 class state에서 a:1 클릭 후 [a,b]→[b,a]. 안정 key는 a:1을 보존, index key는 a:0이 되어 상태 identity가 위치에 붙는 반례. 이 runtime에는 hooks가 없으므로 현대 StrictMode Effect/useSyncExternalStore, concurrent rendering, hydration, Compiler/Profiler는 실행하지 않았다. 별도 JS World를 React로 렌더링했다는 뜻도 아님.
 원전 2027-01-01: https://react.dev/learn/preserving-and-resetting-state, https://react.dev/reference/react/StrictMode, https://react.dev/reference/react/useSyncExternalStore 관련 본문 직접 확인(페이지 React 19.3 표시). 기존 역사적 원전 전체와 최신 runtime은 별도 검증.
+
+## W7 정합성 교정
+[React StrictMode](https://react.dev/reference/react/StrictMode) 공식 문서: 개발 중 추가 render 및 effect setup/cleanup 검사; root 아닌 subtree에만 StrictMode가 적용된 경우 초기 mount effect의 추가 실행이 다를 수 있다. production remount/dependency 변화에서도 setup은 반복 가능. 사용자 이벤트 핸들러 자체는 업무 exactly-once 계약이 아니므로 결제/제출 재시도는 서버 멱등 처리와 분리. React runtime 이번 pass 미실행.

@@ -7,7 +7,7 @@ description: "Next.js 앱 작업 시 사용. App Router 구조, 서버/클라이
 
 > 기준: Next.js 16 / App Router / Turbopack 기본(dev·build 모두) / React 19.2 / Node 20.9+ (2026-06, 16 발표 2025-10-21·공식 블로그) · 부패 등급: **최속(분기 점검 의무)** — 버전 의존 세부는 항상 공식 문서·기보유 next-best-practices가 이긴다. 이 문서는 잘 안 변하는 경계 원칙·함정 위주.
 >
-> Next 16 진입 시 즉시 깨지는 것: ① `cookies()`·`headers()`·`draftMode()`·`params`·`searchParams`는 **async**(반드시 `await`) — 15에서 비동기화, 16에서 동기 사용 경로 제거 ② `experimental.ppr`/`experimental.dynamicIO` 플래그 폐지 → `cacheComponents: true`로 통합 ③ Turbopack이 빌드까지 기본(webpack은 `--webpack` 명시). 업그레이드는 `npx @next/codemod@canary upgrade latest` 전제.
+> Next 16 진입 시 즉시 깨지는 것: ① `cookies()`·`headers()`·`draftMode()`·`params`·`searchParams`는 **async**(반드시 `await`) — 15에서 비동기화, 16에서 동기 사용 경로 제거 ② `experimental.ppr`/`experimental.dynamicIO` 플래그 폐지 → `cacheComponents: true`로 통합 ③ Turbopack이 빌드까지 기본(webpack은 `--webpack` 명시). 업그레이드는 설치 버전과 목표 버전을 명시하고 해당 공식 migration guide 및 고정된 codemod 버전을 검토; 운영 브랜치에서 latest/canary를 맹목 실행하지 않는다.
 
 ## 정체성
 
@@ -53,7 +53,7 @@ Vercel 공식 문서 전통. **"서버가 기본, 클라이언트는 선언한 �
 
 ### 5. 캐시 동작을 추측 (명시 없는 fetch)
 ❌ "왜 데이터가 안 바뀌지?"/"왜 매번 느리지?" — 캐시·렌더 모드를 기본값에 맡기고 추측
-✅ 의도를 코드로: 정적이면 명시적 revalidate(`export const revalidate = 3600` 또는 fetch 옵션), 항상 신선해야 하면 `dynamic = "force-dynamic"`/`cache: "no-store"`, 변경 시점 갱신은 `revalidatePath/Tag`. **버전마다 기본값이 변해온 영역이므로(15에서 fetch 기본 no-cache화) 기본값 의존 금지**. Next 16의 Cache Components(`cacheComponents: true` + `use cache` 디렉티브)를 켰다면 캐시는 fetch 옵션이 아니라 `use cache`로 표시한 함수·컴포넌트 단위로 옮겨간다 — 이 경우 PPR이 기본이 되어 정적 셸 + 동적 구멍 모델로 사고한다(아래 실전 케이스 참조)
+✅ 의도를 코드로: Cache Components 비활성(이전 모델)과 활성 모드를 먼저 분리한다. 비활성일 때 route segment revalidate/dynamic 및 fetch 옵션을 지원 버전에 맞게 선택. 활성일 때 dynamic/revalidate/fetchCache segment 설정을 사용하지 말고 `use cache`·`cacheLife`·runtime data의 Suspense 경계를 적용. mutation 후 read-your-own-writes와 stale-while-revalidate 요구에 따라 updateTag/revalidateTag/revalidatePath의 버전별 의미를 구분. **버전마다 기본값이 변해온 영역이므로(15에서 fetch 기본 no-cache화) 기본값 의존 금지**. Next 16의 Cache Components(`cacheComponents: true` + `use cache` 디렉티브)를 켰다면 캐시는 fetch 옵션이 아니라 `use cache`로 표시한 함수·컴포넌트 단위로 옮겨간다 — 이 경우 PPR이 기본이 되어 정적 셸 + 동적 구멍 모델로 사고한다(아래 실전 케이스 참조)
 **왜**: Next 캐싱은 강력하지만 레이어가 많다(fetch 캐시·라우트 캐시·라우터 캐시). 명시가 없으면 "되는 것 같은" 상태와 "안 바뀌는" 상태를 오간다 — 캐시는 선언한 만큼만 믿는다.
 
 ### 6. Server Action을 공개 API가 아니라고 착각
@@ -63,7 +63,7 @@ Vercel 공식 문서 전통. **"서버가 기본, 클라이언트는 선언한 �
 
 ### 7. 이미지·폰트·메타데이터 수동 처리
 ❌ `<img>` 생 태그·CSS @import 폰트·head 수동 조작
-✅ `next/image`(자동 최적화·레이아웃 시프트 방지)·`next/font`(셀프 호스팅·FOUT 방지)·`generateMetadata`(라우트별 SEO) — 프레임워크가 만든 길
+✅ `next/image`(자동 최적화·레이아웃 시프트 방지)·`next/font`(셀프 호스팅 및 fallback/레이아웃 최적화; FOUT 부재 보장 아님)·`generateMetadata`(라우트별 SEO) — 프레임워크가 만든 길
 **왜**: 이 셋은 Next가 존재하는 이유의 절반(성능 기본값) — 우회하면 Core Web Vitals(LCP·CLS)를 수동으로 다시 발명해야 한다. SEO 상세는 dev-seo-analytics.
 
 ## 정량 기준 (출발점)
@@ -79,7 +79,7 @@ Vercel 공식 문서 전통. **"서버가 기본, 클라이언트는 선언한 �
 ## 워크플로우 (페이지·기능 신설)
 
 1. **경계 스케치 먼저** — 라우트 트리에 서버(데이터)와 클라이언트(상호작용) 경계를 표시: "페이지=RSC, <검색창>·<차트>만 client". 이 스케치가 코드보다 먼저.
-2. **데이터 흐름** — 읽기: 서버 컴포넌트 직접 fetch(+캐시 의도 명시). 쓰기: Server Action(검증+인증) → revalidate. 외부 소비자 있을 때만 route handler(계약은 dev-rest-api-design).
+2. **데이터 흐름** — 읽기: 서버 컴포넌트 직접 fetch(+캐시 의도 명시). 쓰기: Server Action(매 호출 입력·인증·객체/tenant 인가·멱등성 확인) → commit 성공 후 목적에 맞는 invalidation. cache key/출력 직렬화가 사용자·tenant 권한을 넘지 않도록 검증. 외부 소비자 있을 때만 route handler(계약은 dev-rest-api-design).
 3. **클라이언트 잎 구현** — dev-react 규칙으로(훅·상태). 서버에서 받은 props는 직렬화 가능해야 함(함수·Date 주의 — Date는 문자열로 넘겨 클라에서 파싱).
 4. **검증 (피드백 루프)**:
    ```

@@ -37,12 +37,12 @@ description: "암호화 실무 적용 시 사용. 직접 구현 금지 원칙(�
 
 ### 2. 비밀번호를 암호화(가역)·맨 해시로 저장
 ❌ AES로 암호화해 저장(키 있으면 전부 복호화 — 유출 시 전 계정) / SHA256(pw) 단순 해시(GPU로 초당 수십억 대입·레인보우 테이블)
-✅ **전용 비밀번호 해시**: argon2id(권장) 또는 bcrypt — 솔트 자동 포함·의도적 저속. 검증은 라이브러리 verify 함수로(직접 비교 금지). "비밀번호 찾기"는 재설정 링크다(원문 발송이 가능하면 그 시스템은 잘못됐다)
+✅ **전용 비밀번호 해시**: argon2id(권장) 또는 scrypt; 기존 bcrypt는 구현별 72-byte 등 입력 한도와 무음 절단을 확인하고 migration을 설계. 솔트는 검증된 API 사용, 파라미터는 자원 예산에 맞게 측정. 검증은 라이브러리 verify 함수로(직접 비교 금지). "비밀번호 찾기"는 재설정 링크다(원문 발송이 가능하면 그 시스템은 잘못됐다)
 **왜**: 비밀번호의 보안 요구는 "우리도 못 본다"이다 — 가역 저장은 요구 자체의 위반(Adobe 2013이 이 죄로 1.5억 건 — evidence). 고속 해시는 유출 시 대입 속도가 곧 붕괴 속도 — 전용 해시의 저속성은 버그가 아니라 방어다.
 
 ### 3. 모드·IV 무지 (ECB·nonce 재사용)
 ❌ AES-ECB(같은 평문 블록 = 같은 암호문 — 패턴이 비친다) / IV/nonce를 고정값·재사용(GCM에서 재사용은 키 노출급 치명)
-✅ **AEAD 기본**: AES-GCM 또는 ChaCha20-Poly1305(암호화+무결성 한 번에) + nonce는 매 암호화마다 유일(라이브러리 자동 생성 사용) — secretbox 등 검증 라이브러리도 nonce 유일성·키 수명·사용 목적의 계약을 지켜야 한다
+✅ **AEAD 기본**: AES-GCM 또는 ChaCha20-Poly1305(암호화+무결성 한 번에) + nonce는 동일 키에서 알고리즘의 유일성 계약 충족. 자동 생성 API 존재 여부를 확인하고 random nonce의 충돌 확률·키별 호출 한도 또는 내구성 있는 counter/키 회전을 설계 — secretbox 등 검증 라이브러리도 nonce 유일성·키 수명·사용 목적의 계약을 지켜야 한다
 **왜**: 모드 선택은 "세부 옵션"이 아니라 보안성의 본체다 — ECB 펭귄(암호화했는데 그림이 보이는 유명 시연)이 그 증거. GCM nonce 재사용은 인증 키 복원까지 허용하는 수학적 붕괴 — "랜덤이겠지"가 아니라 구조로 보장해야 한다.
 
 ### 4. 키를 코드·레포·DB 본문에
@@ -57,7 +57,7 @@ description: "암호화 실무 적용 시 사용. 직접 구현 금지 원칙(�
 
 ### 6. 해시·암호화·인코딩 혼동
 ❌ "base64로 암호화했다"(인코딩 — 누구나 복원) / "복호화 가능한 해시"(형용모순) / 무결성 확인에 맨 해시(위조 가능 — HMAC이어야)
-✅ 용도 사전 고정: **인코딩**(표현 변환 — 보안 0) / **해시**(단방향 지문 — 무결성은 HMAC으로 키 동반) / **암호화**(가역+키) / **서명**(작성자 증명) — 요구를 이 4단어로 번역한 뒤 도구를 고른다
+✅ 용도 사전 고정: **인코딩**(표현 변환 — 보안 0) / **해시**(내용 지문; 신뢰된 digest와 비교하는 비적대적 무결성 확인) / **MAC**(공유 키 기반 인증·무결성; 공격자가 digest를 바꿀 수 있는 경계에서는 맨 해시 불충분) / **암호화**(가역+키) / **서명**(검증된 공개키와 메시지의 결합·무결성; 키 소유자 신원과 권한은 별도 신뢰 계약) — 요구를 이 4단어로 번역한 뒤 도구를 고른다
 **왜**: 용어 혼동은 곧 위협 모델 혼동이다 — "base64 암호화" 코드는 보호하고 있다는 착각만 만든다(최악의 상태: 무방비보다 나쁜 안심). 요구의 번역이 정확하면 도구 선택은 거의 자동이다.
 
 ## 정량 기준 (출발점)
@@ -85,7 +85,7 @@ description: "암호화 실무 적용 시 사용. 직접 구현 금지 원칙(�
    # 보안 난수 발급(직접 구현 아님 — 표준 secrets 모듈)
    python -c "import secrets; print(len(secrets.token_urlsafe(32)))"
    # 고수준 암호화 API 데모(키·IV·인증을 라이브러리가 처리 — 프리미티브 조합 아님)
-   # 주: Fernet은 AES-CBC+HMAC(AEAD 아님) — 신규 AEAD가 필요하면 AESGCM/ChaCha20Poly1305(아래)
+   # 주: Fernet은 AES-CBC와 HMAC을 결합한 인증 암호화 포맷이며 임의 AAD를 받는 일반 AEAD API와는 다름 — 신규 AEAD가 필요하면 AESGCM/ChaCha20Poly1305(아래)
    python -c "from cryptography.fernet import Fernet; k=Fernet.generate_key(); f=Fernet(k); c=f.encrypt(b'x'); print(f.decrypt(c))"
    python -c "from cryptography.hazmat.primitives.ciphers.aead import AESGCM; import os; k=AESGCM.generate_key(256); a=AESGCM(k); n=os.urandom(12); c=a.encrypt(n,b'x',None); print(a.decrypt(n,c,None))"  # AEAD(GCM) — nonce 매번 유일
    # 키 하드코딩: 시크릿 스캐너(gitleaks류) 1회 (→ dev-git-advanced #4)

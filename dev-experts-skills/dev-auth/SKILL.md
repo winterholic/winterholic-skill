@@ -30,18 +30,18 @@ OAuth2/OIDC 표준 + "직접 구현 금지" 규율. **"인증의 1원칙은 '직
 
 ### 1. 비밀번호 직접 처리 (해시 자작·약한 알고리즘)
 ❌ `md5(password)` / `sha256(password + salt)` 자작 / 평문 저장
-✅ **argon2id**(권장) 또는 bcrypt — 라이브러리가 솔트·작업계수·검증을 다 한다. 직접 솔트 조합 0
+✅ **argon2id**(권장) 또는 bcrypt — 검증된 API로 salt와 검증을 처리하되 작업계수·메모리·동시 로그인 자원 한도를 실측한다. bcrypt의 입력 byte 한도 및 기존 계정 migration을 확인하고 무음 잘림 금지
 **왜**: 빠른 해시(md5·sha)는 GPU로 초당 수십억 시도 — 비밀번호용이 아니다. 느린 해시(argon2/bcrypt)가 무차별 대입을 비싸게 만든다. 솔트·페퍼·작업계수를 직접 조합하는 순간 미묘한 실수(타이밍·솔트 재사용)가 들어온다 — 라이브러리 호출 2줄이 정답.
 
 ### 2. JWT를 만능 세션으로 (취소 불가 무시)
 ❌ 모든 상태를 JWT에 담고 만료만 길게 — 로그아웃·권한 변경·탈취 시 **취소 불가**(만료까지 유효)
 ✅ 트레이드오프 인지: 짧은 access token(분 단위) + refresh token(서버 저장·취소 가능) 조합. 즉시 취소가 중요하면 세션(서버 상태)이 더 단순할 수 있다
-**왜**: JWT의 장점(무상태·검증만)이 곧 단점(취소 불가)이다 — "탈취된 토큰을 막을 수 없다"가 긴 수명 JWT의 구조적 결함. "JWT가 현대적"이라 무조건 선택하는 게 가장 흔한 오설계. 세션은 구식이 아니라 다른 트레이드오프.
+**왜**: 오프라인 서명 검증만 사용하는 JWT는 즉시 취소가 자동 제공되지 않는다. introspection/denylist/session version 등 상태 확인을 추가하면 가능하지만 가용성·freshness 비용이 생긴다 — "탈취된 토큰을 막을 수 없다"가 긴 수명 JWT의 구조적 결함. "JWT가 현대적"이라 무조건 선택하는 게 가장 흔한 오설계. 세션은 구식이 아니라 다른 트레이드오프.
 
 ### 3. refresh token rotation·저장 부재
 ❌ refresh token이 영구·재사용 가능 — 한 번 탈취되면 영원히 갱신 가능
 ✅ rotation: refresh 사용 시마다 새 것 발급 + 옛 것 무효 + **재사용 탐지**(재사용은 탈취 가능 신호; rotation의 token family 무효화 및 정상 동시 refresh·응답 유실 정책을 설계). refresh는 서버 저장(취소 가능)
-**왜**: refresh token은 장기 자격증명이라 탈취 가치가 높다. rotation + 재사용 탐지는 탈취를 자동 감지·차단하는 메커니즘 — OAuth 2.1이 SPA에 권장하는 표준. (회전의 race condition은 dev-fastapi/handoff 사례에서 본 advisory lock 영역.)
+**왜**: refresh token은 장기 자격증명이라 탈취 가치가 높다. rotation + 재사용 탐지는 탈취를 자동 감지·차단하는 메커니즘 — RFC 9700 §4.14.2는 public client refresh token에 sender-constraining 또는 rotation을 요구한다. 실제 IdP 지원과 client 유형 확인. (회전의 race condition은 dev-fastapi/handoff 사례에서 본 advisory lock 영역.)
 
 ### 4. 인가를 인증과 혼동 / 토큰 클레임 맹신
 ❌ "로그인했으니 통과"(인증=인가 착각) / JWT의 role 클레임을 검증 없이 신뢰
@@ -56,7 +56,7 @@ OAuth2/OIDC 표준 + "직접 구현 금지" 규율. **"인증의 1원칙은 '직
 ### 6. 토큰·세션을 안전하지 않게 보관·전송
 ❌ JWT를 localStorage(XSS로 탈취) / 토큰을 URL에(dev-web-security #4) / 세션 쿠키에 Secure·HttpOnly 없음
 ✅ 세션 쿠키는 `HttpOnly`(JS 접근 차단) + `Secure`(HTTPS만) + `SameSite`. SPA 토큰은 메모리 보관(localStorage 회피) 또는 HttpOnly 쿠키 + CSRF 대책 조합
-**왜**: 토큰 보관 위치가 탈취 표면을 결정한다 — localStorage는 XSS 한 방에 털린다. HttpOnly 쿠키는 XSS로 못 읽지만 CSRF 대책이 세트(dev-web-security #5). 완벽한 단일 정답이 없는 트레이드오프라 의식적 선택이 필요.
+**왜**: 토큰 보관 위치가 탈취 표면을 결정한다 — localStorage는 XSS 한 방에 털린다. HttpOnly 쿠키는 JS의 직접 읽기를 제한하지만 XSS가 인증된 요청을 실행하는 것은 막지 않는다. CSRF와 XSS 방어가 모두 필요(dev-web-security #5). 완벽한 단일 정답이 없는 트레이드오프라 의식적 선택이 필요.
 
 ## 정량 기준 (출발점)
 

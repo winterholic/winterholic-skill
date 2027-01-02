@@ -32,7 +32,7 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 
 ### 1. 떠 있는 Promise (fire-and-forget)
 ❌ `saveLog(entry);` — async 함수를 await 없이 호출, 실패는 unhandled rejection으로 증발
-✅ `await saveLog(entry);` 또는 의도적 백그라운드면 `saveLog(entry).catch(err => logger.error('saveLog', err));` — **명시적 처리 없는 Promise 0개**
+✅ `await saveLog(entry);` 또는 유실을 허용하는 best-effort 작업만 명시적 백그라운드 처리와 오류 관측. 업무 필수 효과는 durable job과 종료/복구 계약 필요; `.catch`가 완료나 내구성을 보장하지 않음 — **명시적 처리 없는 Promise 0개**
 **왜**: Node에서 unhandled rejection은 (버전·설정 따라) 프로세스 종료까지 간다. 더 흔한 피해는 "저장 안 됐는데 성공 응답" — 실패가 어디에도 기록되지 않아 데이터 유실을 몇 주 뒤에 안다.
 
 ### 2. 루프 안 await 직렬화 (또는 반대로 무한 동시)
@@ -58,7 +58,7 @@ description: "순수 JavaScript(브라우저·Node 공통 언어 계층) 작성�
 ### 6. 비동기 사이의 공유 상태 경합
 ❌ `const cur = cache.get(k); if (!cur) { cache.set(k, await build(k)); }` — await 사이에 다른 요청이 끼어들어 이중 빌드/덮어쓰기
 ✅ 진행 중 Promise를 먼저 캐시해 동일 key의 동시 요청을 합친다. reject 후 재시도/eviction, 성공 TTL, 오래된 entry가 새 값을 삭제하지 않는 조건, 취소·사용자별 key 경계를 명시.
-**왜**: JS는 싱글 스레드지만 **await로 제어권을 양보하면 다른 작업과 인터리빙 가능**된다 — "락 없이 안전"은 동기 코드까지만. read-modify-write가 await를 품으면 경쟁 조건이다(Redis stampede의 인프로세스판).
+**왜**: JS는 싱글 스레드지만 **await로 제어권을 양보하면 다른 작업과 인터리빙 가능**된다 — 한 JS agent 안에서 await 없는 동기 구간의 run-to-completion과 전체 시스템의 원자성은 다르다. worker/SharedArrayBuffer, 재진입 callback, 외부 시스템과 여러 프로세스는 별도 동기화가 필요. read-modify-write가 await를 품으면 경쟁 조건이다(Redis stampede의 인프로세스판).
 
 ### 7. 배열 메서드 의미 오용
 ❌ `arr.map(x => { sideEffect(x); })` (반환 버림) / `arr.sort()`로 숫자 정렬(사전순!) / sort가 원본 변경임을 잊음

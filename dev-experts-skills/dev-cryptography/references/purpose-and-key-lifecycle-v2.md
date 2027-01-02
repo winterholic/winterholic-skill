@@ -10,3 +10,6 @@ NIST [Authenticator management](https://pages.nist.gov/800-63-4/sp800-63b/authen
 
 ## v3 판단 — 적용 조건과 실패 반례
 암호화는 confidentiality, 인증 암호는 integrity/authenticity를 함께 다루지만 업무 권한·replay 방지는 별도. AEAD nonce는 같은 키에서 재사용하지 않는 생성/저장 정책이 필요하며 AAD로 버전·tenant·레코드 identity를 묶을 수 있다(기밀화하지 않음). key rotation 시 신규 쓰기와 기존 복호화의 key ID를 구분하고 복구 전 old key 삭제 금지. 비밀번호 해시는 파라미터·버전·재해시 정책을 실제 환경과 라이브러리 기준으로 결정. 실서비스 키/암호문 사용 금지; 합성 로컬 테스트와 운영 보증 구분.
+
+## W7 정합성 교정
+[OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) Argon2id 또는 scrypt 우선, 기존 bcrypt는 구현의 72-byte 입력 한도 등과 호환 migration 확인. Unicode 25자(가 반복)는 UTF-8 75 bytes라는 실제 Node 테스트. AEAD nonce uniqueness는 동일 키 범위에서 관리하고 AAD로 의도한 context를 인증하되 실제 권한 판단을 대체하지 않는다. 실제 Node WebCrypto AES-GCM roundtrip 및 다른 AAD의 복호화 거부 테스트; nonce collision, KMS, key rotation 및 실제 애플리케이션 검증은 미수행. Fernet은 인증 암호화 포맷이며 arbitrary AAD interface는 별개.

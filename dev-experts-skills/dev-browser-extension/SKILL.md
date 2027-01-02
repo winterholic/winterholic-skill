@@ -32,7 +32,7 @@ Chrome 공식 확장 문서(MV3) 전통. **"확장의 background는 서버가 �
 
 ### 1. service worker 전역 변수 신앙
 ❌ `let sessionData = {};` 를 SW 전역에 두고 메시지마다 누적 — 30초 idle 후 SW 종료, 데이터 증발
-✅ 상태는 즉시 `chrome.storage.session`(메모리 기반 세션; 비밀 저장소는 아님) / `chrome.storage.local`(재시작 간 보존; 권한·민감정보 정책 필요)에 — SW는 **매 이벤트마다 새로 태어난다고 가정**하고 핸들러 진입 시 storage에서 복원
+✅ 상태는 즉시 `chrome.storage.session`(worker 재시작 간 유지 가능, 브라우저 재시작/확장 reload·update 등에서는 소멸; 비밀 저장소 아님) / `chrome.storage.local`(브라우저 재시작 간 보존, 삭제·권한·민감정보 정책 필요)에 — SW는 **매 이벤트마다 새로 태어난다고 가정**하고 이벤트 리스너를 초기 평가에서 동기 등록하고 비동기 상태 복원 완료 후 처리. concurrent read-modify-write와 강제 종료 중 미완료 쓰기는 별도 직렬화/transaction 및 재처리 계약 필요
 **왜**: MV3 SW는 이벤트 기반 수명이다 — "가끔만 초기화되는" 게 아니라 종료가 정상 동작. 전역 변수 코드는 개발자도구를 열어둔 동안(SW가 안 죽음)은 멀쩡해서, 개발 중엔 재현이 안 되는 최악의 함정.
 
 ### 2. 권한 욕심 manifest

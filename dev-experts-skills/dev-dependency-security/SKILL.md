@@ -47,7 +47,7 @@ description: "의존성·공급망 보안 점검 시 사용. 버전 고정(lockf
 
 ### 4. 자동 업데이트 무리뷰 머지
 ❌ Dependabot PR을 CI 통과만 보고 자동 머지 — 악성 버전도 테스트는 통과한다(악성 코드는 기능을 안 깨뜨린다)
-✅ 패치 버전·신뢰 패키지는 자동화하더라도: ① 메이저·드문 패키지는 changelog·diff 확인 ② **출시 직후 버전 유예**(수일 — 생태계의 카나리아가 먼저 밟게) ③ 유지자 교체·소유권 이동 뉴스는 경계 신호(event-stream의 경로)
+✅ 패치 버전·신뢰 패키지는 자동화하더라도: ① 메이저·드문 패키지는 changelog·diff 확인 ② **비긴급 변경에 위험 기반 유예**(선택적). 실제 악용 중인 취약점의 긴급 패치는 유예를 기계 적용하지 않고 격리 검증·빠른 배포 ③ 유지자 교체·소유권 이동 뉴스는 경계 신호(event-stream의 경로)
 **왜**: 공급망 악성 코드의 설계 목표가 "테스트 통과 + 조용히 실행"이다 — CI green은 무해 증명이 아니다. 출시 직후가 가장 위험한 창(악성 버전의 평균 생존 시간은 짧다 — 며칠 유예가 큰 필터).
 
 ### 5. CI·빌드 환경의 과권한
@@ -88,7 +88,7 @@ description: "의존성·공급망 보안 점검 시 사용. 버전 고정(lockf
    ```
    (lockfile 기준 재설치 확인: Node `npm ci` · Python `pip install -r requirements.txt`(해시 고정판) 또는 `uv sync --locked`(lockfile이 최신인지 검증까지 — 단순 고정 설치는 `--frozen`, 검증 없이 lock 그대로).)
 
-   **스캐너가 없을 때 대응**: `pip-audit`/`npm audit`/`cargo audit`는 외부 의존이다 — 미설치 환경이면 ① `pipx install pip-audit`(격리 설치, 프로젝트 오염 없음) 또는 ② 설치 권한이 없으면 GitHub Advisory·OSV.dev에 패키지명+버전 수동 조회로 최소 점검하고 "스캐너 미실행: <이유>" 한 줄 기록. CI에 스캐너가 이미 있으면 로컬 미설치는 무방(게이트는 CI가 잡는다) — 어느 쪽도 없으면 도입 전 그 사실을 먼저 보고한다.
+   **스캐너가 없을 때 대응**: `pip-audit`/`npm audit`/`cargo audit`는 외부 의존이다 — 미설치 환경이면 ① `pipx install pip-audit`(격리 설치, 프로젝트 오염 없음) 또는 ② 설치 권한이 없으면 GitHub Advisory·OSV.dev에 패키지명+버전 수동 조회로 최소 점검하고 "스캐너 미실행: <이유>" 한 줄 기록. CI 스캐너의 실제 실행·DB freshness·coverage·failure 정책이 확인된 경우 로컬 중복 설치 생략 가능; 취약점 미검출은 안전 인증 아님 — 어느 쪽도 없으면 도입 전 그 사실을 먼저 보고한다.
 
 ## 워크플로우 B — 보안 공지 대응 (Log4Shell형)
 
@@ -99,7 +99,7 @@ description: "의존성·공급망 보안 점검 시 사용. 버전 고정(lockf
 
 ### 산출물 위치·갱신 규칙
 
-- **lockfile**: 레포 루트(패키지 매니페스트와 같은 위치) — `package-lock.json`·`uv.lock`·`requirements.txt`(해시 고정판). 항상 커밋, 매니페스트와 **같은 커밋에 동봉**(둘이 어긋나면 재현성이 깨진다). 직접 수동 편집 금지 — 매니저 명령으로만 갱신(diff에 의도한 패키지만 들었는지 확인).
+- **lockfile**: 레포 루트(패키지 매니페스트와 같은 위치) — `package-lock.json`·`uv.lock`·`requirements.txt`(해시 고정판). 애플리케이션/재현 빌드용 lockfile은 매니페스트와 같은 변경으로 관리; 배포 라이브러리의 소비자 resolution 계약은 별도(둘이 어긋나면 재현성이 깨진다). 직접 수동 편집 금지 — 매니저 명령으로만 갱신(diff에 의도한 패키지만 들었는지 확인).
 - **SBOM/영향 조회 스크립트**: 개인은 `scripts/dep-scan.*`(레포 순회), 조직은 SBOM 도구 산출물을 `sbom/` 또는 CI 아티팩트로. append가 아니라 **매 빌드 overwrite**(SBOM은 현재 상태의 스냅샷이지 누적 로그가 아니다).
 - **공지 대응 기록(ledger)**: append-only 1행씩 누적(공통 README ledger 규칙) — 과거 대응 이력은 지우지 않는다.
 

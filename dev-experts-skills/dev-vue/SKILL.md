@@ -53,7 +53,7 @@ Vue 공식 문서(Evan You 설계 철학) 전통. **"Vue의 반응성은 마법�
 ### 5. 비동기 watch 경합 (stale 응답 승리)
 ❌ `watch(query, async q => { results.value = await search(q) })` — 타이핑 중 이전 요청이 늦게 도착해 최신 결과를 덮음
 ✅ cleanup 활용: `watch(query, async (q, _, onCleanup) => { let stale = false; onCleanup(() => stale = true); const r = await search(q); if (!stale) results.value = r; })`
-**왜**: 네트워크 응답 순서는 요청 순서를 보장하지 않는다. "가끔 검색 결과가 한 글자 전 것" 류의 재현 안 되는 버그 — onCleanup은 Vue가 이 경합 전용으로 준 도구다(React useEffect cleanup과 동형).
+**왜**: 네트워크 응답 순서는 요청 순서를 보장하지 않는다. "가끔 검색 결과가 한 글자 전 것" 류의 재현 안 되는 버그 — cleanup은 일반적인 부수효과 수명 계약이다. await 이전에 등록하고 오래된 결과 적용을 막는다. Vue 3.5+ onWatcherCleanup은 동기 실행 중에만 호출 가능; AbortController를 쓰더라도 서버 작업의 실제 취소는 별개(React useEffect cleanup과 동형).
 
 ### 6. 거대 컴포넌트 + composable 미분리
 ❌ 800줄 SFC에 fetch·폼·모달·테이블 로직 혼재 — Options API 시절 mixin 지옥의 재림
@@ -67,7 +67,7 @@ Vue 공식 문서(Evan You 설계 철학) 전통. **"Vue의 반응성은 마법�
 | 신규 문법 | `<script setup>` + Composition 단일 표준 (Options 신규 금지) | 공식 권장·생태계 방향 |
 | key | v-for 전수 안정 id — index key는 정적·불변 목록만 | 안티패턴 4 |
 | 컴포넌트 분리 문턱 | 책임 3개+ 또는 ~300줄 → composable/자식 분리 | 안티패턴 6 |
-| watch 용도 | 부수효과 전용 — 파생 값이면 무조건 computed | 안티패턴 2 |
+| watch 용도 | 외부 효과/비동기 상태는 watch 후보; 순수 동기 파생 값은 computed 또는 단순 계산. 측정과 수명 계약으로 선택 | 안티패턴 2 |
 | 전역 상태 | 컴포넌트 2계층+ 공유 시 Pinia — props drilling 3단 이상이 신호 | 공식 권장 store |
 | Vapor 모드(3.6) | 2026-06 여전히 beta — 프로덕션 신규 도입은 stable까지 보류, 컴포넌트 단위 opt-in이라 기존 vDOM 코드 무영향 | 버전 경계(확인 필요: stable 시점 — H2 2026 목표, vuejs.org 추적) |
 

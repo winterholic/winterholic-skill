@@ -37,7 +37,7 @@ OWASP + 실제 침해 사례 전통. **"보안의 제1원리는 '입력을 신�
 
 ### 2. 출력 인코딩 맥락 혼동 (XSS)
 ❌ 사용자 입력을 HTML에 그대로 / `innerHTML = userInput` / 템플릿 자동이스케이프 끄기
-✅ **출력 맥락별 인코딩**: HTML 본문(엔티티), 속성, JS, URL이 각각 다른 이스케이프. 프레임워크 자동 이스케이프 유지(React·템플릿) + `dangerouslySetInnerHTML`·`|safe`는 정제(DOMPurify) 후만
+✅ **출력 맥락별 인코딩**: HTML 본문(엔티티), 속성, JS, URL이 각각 다른 이스케이프. 프레임워크 자동 이스케이프 유지(React·템플릿) + HTML 삽입이 꼭 필요한 경우 해당 맥락에 맞는 검증된 sanitizer(예: DOMPurify)를 사용하고 정제 후 재가공·위험 URL·DOM sink·정책 변경을 검토. HTML sanitizer는 JS/URL/CSS 맥락의 일반 검증기가 아님
 **왜**: XSS는 "어느 맥락에 들어가는가"의 문제다 — HTML 안전 문자열이 JS 컨텍스트에선 위험. 자동 이스케이프를 끄는 순간(편의·리치텍스트) 책임이 개발자로 넘어온다. 저장형 XSS는 한 번 저장되면 전 사용자에게 발사된다.
 
 ### 3. 접근 제어를 UI·클라이언트로 (IDOR·권한 상승)
@@ -47,13 +47,13 @@ OWASP + 실제 침해 사례 전통. **"보안의 제1원리는 '입력을 신�
 
 ### 4. 비밀을 코드·로그·URL에
 ❌ 하드코딩 키 / 토큰을 쿼리스트링(`?token=`)으로 / 비밀번호·카드번호를 로그에
-✅ 비밀은 환경/시크릿 매니저(Infisical) · 토큰은 헤더·바디 · 로그는 민감 필드 마스킹(dev-error-logging) · git 이력 점검(이미 커밋됐으면 회전)
+✅ 비밀은 환경/시크릿 매니저(Infisical) · credential은 표준 헤더/안전한 쿠키 또는 프로토콜이 요구하는 body; URL·로그·추적·오류 응답에 노출하지 않는다 · 로그는 민감 필드 마스킹(dev-error-logging) · git 이력 점검(이미 커밋됐으면 회전)
 **왜**: dev-docker #4·dev-spring #7·dev-django #4와 한 뿌리. URL 비밀은 브라우저 이력·프록시 로그·Referer 헤더로 샌다. 로그의 비밀은 로그 접근자 전원에게 노출 — "지우면 되지"가 아니라 노출 즉시 회전 대상.
 
 ### 5. CSRF 무방비 / SameSite 미설정
 ❌ 쿠키 세션 + CSRF 토큰 없음 — 타 사이트가 사용자 브라우저로 위조 요청
 ✅ SameSite=Lax/Strict 쿠키(1차 방어) + 상태 변경 요청에 CSRF 토큰(프레임워크 기본 활용) — 브라우저가 자동 첨부하지 않는 Authorization 토큰은 일반 cookie CSRF 위험을 줄이나 client-side CSRF·XSS·자동 credential 경로는 별도 검토
-**왜**: 쿠키는 브라우저가 **자동 전송**한다 — 그래서 인증되지만 그래서 위조 가능. SameSite가 현대 1차 방어선이고 토큰이 2차. JWT를 헤더로 쓰면 이 문제 자체가 줄지만 그건 dev-auth 결정.
+**왜**: 쿠키는 브라우저가 **자동 전송**한다 — 그래서 인증되지만 그래서 위조 가능. SameSite는 site 기준으로 동작하며 origin과 다르다. 동일 site의 다른 origin, top-level navigation, cross-site 통합 등 실제 경계에 맞춰 CSRF 토큰/Origin 검증과 안전한 메서드 계약을 적용. CORS는 인증·인가나 CSRF 차단의 일반 대체물이 아님. JWT를 헤더로 쓰면 이 문제 자체가 줄지만 그건 dev-auth 결정.
 
 ### 6. 위험 기능 기본 활성·과다 노출
 ❌ 디버그 모드 운영(dev-django #4)·스택트레이스 노출·디렉토리 리스팅·불필요 메서드·관리 엔드포인트 공개

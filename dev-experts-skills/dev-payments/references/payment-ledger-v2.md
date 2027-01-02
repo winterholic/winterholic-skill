@@ -10,3 +10,6 @@
 
 ## v3 판단 — 적용 조건과 실패 반례
 [Stripe idempotency](https://docs.stripe.com/api/idempotent_requests). 결제 멱등 키는 order 전체 하나가 아니라 authorize/capture/refund 등 업무 의도별 구분; 동일 키 다른 payload 거절. 제공자 key retention과 API 버전을 확인(Stripe v1의 저장 응답·만료와 v2 동작이 다름). timeout 후 unknown 상태를 유지하고 동일 키 또는 상태 조회로 대사. 웹훅은 signature 검증·durable 수락·ID 중복 및 순서 역전을 처리. paid/captured/refunded/settled를 별도 의미로 두고 부분 환불 누적액·통화·금액 단위 보존. 실 PG 결제/환불 없음.
+
+## W7 정합성 교정
+[Stripe idempotency](https://docs.stripe.com/api/idempotent_requests) 실제 API v1은 endpoint execution 시작 후 첫 결과를 기록(오류 응답 포함), 최소 24시간 이후 키 제거 가능; 제거된 키 재사용은 새 요청이 될 수 있다. v2는 성공한 효과를 반복하지 않고 부분/실패 작업을 지원 범위에서 재시도하는 별도 계약이다. 다른 PG에 그대로 일반화 금지. [Webhook](https://docs.stripe.com/webhooks)은 원시 body 기반 signature 검증 등 공급자 계약 준수. 사용자 대기시간 초과는 금전 상태 실패가 아니다. 동일 환불의 재시도와 같은 금액의 두 독립 부분환불은 작업 identity가 달라야 한다. 개발용 Map fixture는 identity 구분만 검증, PG/원장 실제 내구성 미검증.

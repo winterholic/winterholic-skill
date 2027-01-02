@@ -36,7 +36,7 @@ react.dev 신공식 문서(Dan Abramov 멘탈모델 — "Thinking in React"·"Yo
 ### 2. 이벤트 로직을 Effect로
 ❌ `useEffect(() => { if (submitted) sendAnalytics(); }, [submitted])` — "제출했다"는 이벤트를 상태+Effect로 재구성
 ✅ 제출 핸들러에서 직접 `sendAnalytics()` — **사용자 행동에 반응하는 코드는 이벤트 핸들러**, Effect는 렌더된 상태와 외부 시스템을 동기화하는 도구. 렌더 순수성 및 cleanup 계약을 고려
-**왜**: 이벤트→상태→Effect 경유는 인과를 시간축으로 흩뿌린다 — StrictMode 2회 실행·리렌더에 의한 중복 발화가 전부 여기서 나온다. "이 코드는 왜 도는가"의 답이 "사용자가 X를 해서"면 핸들러다.
+**왜**: 이벤트→상태→Effect 경유는 인과를 시간축으로 흩뿌린다 — StrictMode는 개발 중 순수성 및 setup/cleanup을 추가 검증하며 루트 적용 여부에 따라 초기 effect 재실행이 다르다. 실제 remount·dependency 변경·재시도에서도 중복 효과 가능. 이벤트 핸들러 역시 두 번 클릭이나 네트워크 재시도에 대한 멱등성은 별도. "이 코드는 왜 도는가"의 답이 "사용자가 X를 해서"면 핸들러다.
 
 ### 3. 의존성 배열 거짓말
 ❌ 경고 끄려고 의존성 누락 / `// eslint-disable-next-line react-hooks/exhaustive-deps`
@@ -46,7 +46,7 @@ react.dev 신공식 문서(Dan Abramov 멘탈모델 — "Thinking in React"·"Yo
 ### 4. 모든 곳에 useMemo/useCallback/React.memo
 ❌ 측정 없이 전부 메모이제이션 — 코드 2배, 효과 0
 ✅ 기본은 없이. 추가 조건: ① React DevTools Profiler로 비싼 리렌더 **확인** ② memo된 자식에 넘기는 참조 안정화 ③ 의존성으로 쓰이는 참조 안정화 — 셋 중 하나일 때만
-**왜**: 메모이제이션은 비교 비용+무효화 버그 리스크가 있는 최적화다. React Compiler가 1.0 stable(2025-10-07, react.dev 블로그)로 자동 메모이제이션을 production-ready로 제공하므로, 컴파일러 채택 프로젝트에선 수동 메모는 원칙적으로 불필요 — 신규 코드는 컴파일러에 맡기고 useMemo/useCallback은 "Effect 의존성으로 쓰이는 값을 안정화" 같은 정밀 제어 escape hatch로만(공식 권고). 미채택 프로젝트는 #4 세 조건+측정 후. (확인 필요: 프로젝트의 컴파일러 채택 여부 — 안정화 단계 자체는 더 이상 미확정 아님)
+**왜**: 메모이제이션은 비교 비용+무효화 버그 리스크가 있는 최적화다. React Compiler가 적용된 범위에서는 자동 최적화를 활용할 수 있다. 컴파일 제외 코드·기존 memo 경계·프로파일 결과를 확인하며 correctness를 memo 보존에 의존하지 않는다 — 신규 코드는 컴파일러에 맡기고 useMemo/useCallback은 "Effect 의존성으로 쓰이는 값을 안정화" 같은 정밀 제어 escape hatch로만(공식 권고). 미채택 프로젝트는 #4 세 조건+측정 후. (확인 필요: 프로젝트의 컴파일러 채택 여부 — 안정화 단계 자체는 더 이상 미확정 아님)
 
 ### 5. key로 index / key 누락 조작 리스트
 ❌ `items.map((x, i) => <Row key={i} />)` — 정렬·삽입·삭제 시 상태가 엉뚱한 행에 붙음

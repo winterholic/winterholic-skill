@@ -37,8 +37,8 @@ Electron 공식 보안 가이드 전통. **"Electron 앱의 렌더러는 '내 �
 
 ### 2. IPC 만능 통로
 ❌ `ipcMain.handle('invoke', (e, fnName, args) => services[fnName](...args))` — 렌더러가 메인의 아무 함수나 호출하는 범용 게이트
-✅ **채널별 좁은 계약**: `ipcMain.handle('file:save', validated handler)` 식으로 기능 단위 등록 + preload에서 그 채널만 함수로 노출 + 인자 스키마 및 senderFrame/허용 origin·업무 권한 검증(렌더러 입력은 불신)
-**왜**: 범용 게이트는 안티패턴 1을 우회 복원한 것이다 — contextIsolation을 켜도 IPC가 만능이면 공격면은 그대로. 채널 목록이 곧 렌더러의 권한 명세서가 되게 설계한다.
+✅ **채널별 좁은 계약**: `ipcMain.handle('file:save', validated handler)` 식으로 기능 단위 등록 + preload에서 그 채널만 함수로 노출 + 모든 privileged IPC에서 senderFrame의 실제 URL·허용 origin/프로토콜·창/프레임 identity·업무 권한과 인자를 검증. 문자열 prefix 비교 금지. navigation·iframe·popup·permission 정책 및 capability별 최소 접근을 별도로 적용
+**왜**: 범용 게이트는 안티패턴 1을 우회 복원한 것이다 — contextIsolation/sandbox는 필요할 수 있으나 IPC가 광역 capability를 노출하면 권한 경계가 무너진다. raw ipcRenderer 또는 event 객체를 bridge로 전달하지 않는다. 채널 목록이 곧 렌더러의 권한 명세서가 되게 설계한다.
 
 ### 3. 메인 프로세스 블로킹
 ❌ 메인에서 동기 IO(`fs.readFileSync` 대용량)·CPU 계산·`dialog.showMessageBoxSync` 남용

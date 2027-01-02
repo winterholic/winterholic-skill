@@ -42,7 +42,7 @@ Flutter 공식 문서·성능 가이드 전통. **"Flutter의 60fps는 공짜가
 
 ### 3. 메인 isolate 블로킹 (jank의 왕도)
 ❌ 큰 응답 `jsonDecode`(수 MB)·이미지 처리·암호화를 await만 믿고 메인에서 — await는 **동시성이지 병렬이 아니다**
-✅ native의 CPU 병목은 `compute()`/`Isolate.run()` 후보; web의 compute는 같은 main thread에서 실행되므로 별도 전략 필요. IO는 async로 충분, CPU는 isolate가 답
+✅ native의 CPU 병목은 `compute()`/`Isolate.run()` 후보; web의 compute는 같은 main thread에서 실행되므로 별도 전략 필요. I/O와 CPU를 측정해 선택. native isolate 이동·메시지 전송 비용 및 플랫폼 제약을 포함하고, web compute는 병렬화하지 않는다
 **왜**: Dart의 async는 단일 isolate 이벤트 루프다 — jsonDecode가 100ms 걸리면 그 100ms 동안 프레임이 6개 스킵된다("Skipped frames" 로그). Go 고루틴 감각으로 쓰면 틀린다.
 
 ### 4. ListView(children:) — 전체 선(先)생성
@@ -73,7 +73,7 @@ Flutter 공식 문서·성능 가이드 전통. **"Flutter의 60fps는 공짜가
 | jsonDecode isolate 문턱 | 응답 ~100KB+ 또는 파싱 수십 ms+ 면 compute() | 안티패턴 3, 정확 문턱 실측 |
 | 목록 | 동적 데이터는 항목 수 무관 .builder 기본 | 안티패턴 4 |
 | lint | `flutter_lints` 기본셋 + prefer_const·use_build_context_synchronously 의무 | 안티패턴 1·6 기계 검출 |
-| 이미지 | 표시 크기로 리사이즈(cacheWidth/Height) — 원본 디코딩 금지 | 메모리 OOM 단골 |
+| 이미지 | 표시 크기로 리사이즈(cacheWidth/Height) — 표시 크기·DPR·줌 요구에 맞는 decode/서버 resize 후보; 플랫폼과 image provider별 지원을 확인 | 메모리 OOM 단골 |
 
 ## 워크플로우 (Flutter 작업 1건)
 

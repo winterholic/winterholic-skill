@@ -10,3 +10,6 @@ heartbeat/idle 정책·재연결 backoff/jitter·bounded queue/느린 소비자�
 
 ## v3 판단 — 적용 조건과 실패 반례
 재연결 시 Last-Event-ID는 서버가 재생 가능한 보존 로그와 cursor 계약을 제공해야 의미가 있다. snapshot revision 5 이후 delta 6,8을 받으면 7 누락을 감지하고 replay 또는 최신 snapshot을 요청. 8만 적용 후 7을 버리면 증분 효과가 유실될 수 있다. snapshot과 구독 전환 사이 race도 cursor로 보호한다. reconnect backoff와 connection 한도, heartbeat는 가용성; 사용자 권한 변경·토큰 만료·구독 scope는 별도. Redis Pub/Sub은 재생 가능한 log가 아니므로 offline 보장과 구별. 실제 SSE/WS/broker 부하 및 복구 시험 미수행.
+
+## W7 정합성 교정
+delta와 절대값 snapshot을 구분. 전송 범위 내 sequence 6 이후 8을 받으면 cursor=6 유지 후 7 replay 또는 authoritative snapshot, 이후 8 적용. 과거 버전 무시만으로는 증분 효과가 유실된다. Node 합성 순서 테스트는 gap/duplicate/replay의 최소 반례; 실제 연결, epoch·권한·subscription scope 및 crash 사이 cursor 저장은 별도.

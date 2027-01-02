@@ -10,3 +10,6 @@
 
 ## v3 판단 — 적용 조건과 실패 반례
 [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html). 인증된 주체와 리소스 접근 권한은 별개. OAuth access token과 OIDC ID token의 목적을 구분하고 issuer/audience/expiry·허용 알고리즘과 redirect/PKCE 계약을 라이브러리로 검증. refresh rotation은 원자적인 소비/발급 상태를 유지하며 정상 동시 호출과 탈취 재사용을 다룬다. 서버 세션도 fixation 방지·logout/revocation·절대/유휴 만료 및 CSRF 정책이 필요. 객체 소유권과 tenant 범위를 모든 권한 경계에서 확인. 실제 IdP 연동과 세션 침투 검증 미수행.
+
+## W7 정합성 교정
+[RFC 9700 §4.14.2](https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14.2) public client refresh token은 sender-constrained 또는 rotation으로 replay 탐지 계약을 갖춰야 한다. 실제 IdP의 지원 방식과 family 폐기·동시 refresh·응답 유실 처리·로그아웃과 access token 취소의 범위를 구분한다. JWT는 포맷이지 revocation 정책이 아니다. HttpOnly는 직접 읽기 제한이지 XSS 요청 실행 방어가 아니다. bcrypt byte 제한 및 무음 절단 여부도 구현별 확인.

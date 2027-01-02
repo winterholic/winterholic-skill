@@ -15,3 +15,6 @@ single-flight는 동일 key에 진행 중 Promise를 공유하는 국소 조정�
 Number 정수 최소 단위는 모든 입력과 중간 결과가 safe integer 범위일 때 정확하다. Number.MAX_SAFE_INTEGER를 넘는 정수에서 값이 합쳐질 수 있다. BigInt는 소수 연산이 아니고 Number와 혼합 산술을 허용하지 않으며 JSON의 기본 직렬화 대상도 아니다. 원래 문자열에서 정수/decimal을 생성하고 단위/정밀도/반올림·범위 검사를 명시; 이미 Number로 손실된 ID를 뒤늦게 BigInt로 바꿔 복원할 수 없다. 음수·세금·비율·여러 통화의 반올림 시점을 도메인 정책으로 둔다. spread/toSorted는 바깥 구조의 복제이지 element의 깊은 불변이 아니다. Map key와 object property의 동등성·소유권 차이를 구분한다.
 ## 실제 검증
 [javascript_contracts.mjs](../../../docs/refactoring-plan-v3/pilots/language-runtime-contracts/javascript_contracts.mjs) Node 22.16.0 실행 PASS: Promise.all reject 이후 sibling 완료, 동일 Promise의 공유 및 일시 실패 eviction 후 재시도, safe integer 초과 표현 충돌/BigInt. 실제 네트워크·AbortSignal·프로세스 간 coordination·메모리/부하 미실행. MDN Promise.all https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all 관련 본문 2027-01-01 확인; 기존 실행 모델/마이크로태스크 발췌와 실제 Node 표본은 범위가 다름.
+
+## W7 정합성 교정
+[MDN Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises): Promise.all의 aggregate rejection은 이미 시작한 sibling operation을 취소하지 않는다. 실제 deferred Promise fixture로 rejection 이후 sibling effect 완료를 확인. abort 요청도 서버 commit/외부 효과 철회를 보장하지 않음. 장기 작업은 durable intent/reconciliation을 구분. Node test만으로 여러 worker/외부 시스템 atomicity를 인증하지 않는다.

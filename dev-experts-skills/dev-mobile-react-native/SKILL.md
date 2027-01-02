@@ -43,12 +43,12 @@ RN 공식 문서 + Expo 공식 전통. **"RN의 함정은 '웹처럼 보이는�
 ### 3. renderItem 안 인라인 함수·스타일
 ❌ `renderItem={({item}) => <Card style={{margin: 8}} onPress={() => go(item)} />}` — 부모 렌더 시 참조가 바뀌어 memo 경계를 무효화할 수 있음; 실제 row 렌더 범위는 측정 필요
 ✅ Card를 `React.memo`로, 스타일은 `StyleSheet.create` 상수로, 콜백은 `useCallback` — 실제 병목이 있고 memo 경계가 유효하면 props를 참조 안정하게; stale closure·비교 비용 점검
-**왜**: 가상화 목록의 성능은 "행이 리렌더 안 됨"에 의존한다. 인라인 객체는 매번 새 참조라 memo를 무력화 — React 일반 원리(dev-react)지만 목록 스크롤에서 비용이 60fps로 증폭되는 게 모바일 고유.
+**왜**: 가상화 목록의 성능은 렌더/레이아웃·JS/native 스레드·이미지·window 설정·row identity와 비용에 의존한다. 리렌더 횟수만 최적화하지 않는다. 인라인 객체는 매번 새 참조라 memo를 무력화 — React 일반 원리(dev-react)지만 목록 스크롤에서 비용이 60fps로 증폭되는 게 모바일 고유.
 
 ### 4. 이미지 원본 그대로
 ❌ 서버 원본(4000px 사진)을 80px 썸네일 자리에 — 디코딩 메모리는 표시 크기가 아니라 **원본 픽셀 수**로 든다 → 저사양 단말 OOM
 ✅ 서버/CDN 리사이즈 변형을 요청(썸네일 URL) + `expo-image`(캐싱·placeholder 내장) 사용
-**왜**: 이미지 메모리는 width×height×4바이트 — 4000×3000 사진 한 장이 48MB다. 목록에 20장이면 1GB. 크래시 리포트의 OOM 상당수가 이 단순 곱셈이다.
+**왜**: RGBA8 비압축 디코딩 버퍼의 단순 추정은 width×height×4바이트이며 실제 downsampling·pixel format·복수 버퍼·GPU cache에 따라 달라진다 — 4000×3000 사진 한 장이 48MB다. 목록에 20장이면 1GB. 크래시 리포트의 OOM 상당수가 이 단순 곱셈이다.
 
 ### 5. 웹 습관 이식
 ❌ hover 의존 UI · 고정 px 절대 배치 · 키보드가 입력창을 가리는 채 방치 · 노치 영역 무시
